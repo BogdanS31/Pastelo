@@ -114,6 +114,21 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Încercările: 7 la nivelurile 1–5 și la primele 3 cuvinte dintr-o lungime nouă; în rest, 6.
 - La pierdere rămâi la același nivel, cu alt cuvânt. Statisticile zilei nu se schimbă.
 
+## Duel 1v1 la Blocuri (prin link, fără server)
+
+- Codul e în `blocuri/duel.js`. Butonul e „⚔️ Duel 1v1” (`#bDuel`) din meniul Blocuri.
+- Un duel e o partidă clasică cu piese din seed. Se pornește cu `window.__duelSeed = cod`, apoi `__pstart("cls", 1)`.
+  - RNG-ul e `or("duel" + seed)`.
+  - Regulile sunt fixe (`Ye`), fără asistență și fără rotirile bonus din Plus (`c.rot = Zo`).
+  - Duelul nu salvează partida clasică (`sv_cls`) și nu are fantomă.
+- La final, `ya()` apelează `window.__duelEnd(score, seed)` în loc de `#over`.
+- Linkul arată așa: `blocuri/index.html?duel=<base64url JSON {s, a, as[, b, bs]}>`.
+  - `a` / `as` sunt numele și scorul celui care provoacă.
+  - `b` / `bs` sunt numele și scorul celui care răspunde.
+- Duelurile mele se țin în `pst_duels[seed]`: `{role: host|guest, st, sc, done, a, as}`.
+  - Scorul se salvează în fiecare secundă, ca o reîncărcare să nu dea o a doua încercare.
+- Funcții expuse din IIFE: `__pstart`, `__pG`, `__pshow`, `__pLe`.
+
 ## Bun venit în Plus
 
 - `shared/plus.js` (`window.PPLUS`) se folosește în ambele jocuri.

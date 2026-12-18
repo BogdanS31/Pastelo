@@ -1,0 +1,215 @@
+/* Pastelo Blocuri – Duel 1v1 prin link (fără server).
+   Cum merge:
+   1. Jucătorul A apasă „Duel 1v1”, joacă o partidă clasică cu piese generate dintr-un cod (seed) aleator.
+   2. La final primește un link: blocuri/index.html?duel=<cod>, în care sunt codul, numele și scorul lui.
+   3. Prietenul B deschide linkul, acceptă și joacă EXACT aceleași piese (aceleași reguli, fără bonusuri Plus).
+   4. B vede rezultatul și îl poate trimite înapoi (link cu ambele scoruri) sau poate cere revanșa.
+   Fiecare duel se joacă o singură dată: scorul se salvează în pst_duels pe parcurs, deci reîncărcarea paginii nu dă o a doua încercare.
+   Scorurile din link nu sunt verificate pe server; e un joc între prieteni. */
+(function () {
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
+  function L() { return get("lang", "ro") === "en" ? "en" : "ro"; }
+  function fmt(n) { return (n || 0).toLocaleString(L() === "en" ? "en-GB" : "ro-RO"); }
+  // „2.340 de puncte”, „15 puncte”, „1 punct” (ro) / „2,340 points” (en)
+  function pts(n) {
+    if (L() === "en") return fmt(n) + (n === 1 ? " point" : " points");
+    var r = n % 100; return fmt(n) + (n === 1 ? " punct" : n === 0 || (r >= 1 && r <= 19) ? " puncte" : " de puncte");
+  }
+  function me() { return (get("lbName", "") || "").trim() || (L() === "en" ? "A friend" : "Un prieten"); }
+
+  var TX = {
+    ro: {
+      btn: "⚔️ Duel 1v1", sub: "provoacă un prieten",
+      introT: "Duel 1v1", introP: "Joci o partidă, apoi trimiți linkul unui prieten. El primește exact aceleași piese, în aceeași ordine. Cine face mai multe puncte câștigă!",
+      start: "Începe duelul", close: "Închide", later: "Nu acum", home: "Acasă",
+      chT: "{a} te provoacă!", chP: "Joci exact aceleași piese ca {a}. Ai o singură încercare.", toBeat: "Scor de bătut",
+      accept: "Accept duelul",
+      hostT: "Ai făcut {s}!", hostP: "Acum trimite linkul unui prieten. El joacă exact aceleași piese și vedeți cine e mai bun.",
+      sendCh: "Trimite provocarea",
+      win: "Ai câștigat!", lose: "Ai pierdut de data asta", draw: "Egalitate!",
+      winOf: "{w} câștigă!", sendRes: "Trimite rezultatul", rematch: "Revanșă",
+      ownT: "Acesta e duelul tău", ownP: "Ai făcut {s}. Trimite linkul unui prieten ca să joace și el.",
+      waitP: "Încă nu știi rezultatul. Când prietenul tău termină, îți poate trimite linkul cu rezultatul.",
+      playToo: "Joacă și tu duelul", copied: "Linkul e copiat. Trimite-l prietenului!",
+      shCh: "⚔️ Te provoc la un duel la Blocuri pe Pastelo! Am făcut {s}. Primești exact aceleași piese. Mă poți întrece?",
+      shRes: "⚔️ Duel la Blocuri pe Pastelo: {b} {bs} – {a} {as}. {w} Revanșă?",
+      shResW: "{n} câștigă!", shResD: "Egalitate!", bad: "Linkul de duel nu e valid.",
+      pts: "puncte", you: "tu", duelTag: "Duel"
+    },
+    en: {
+      btn: "⚔️ 1v1 Duel", sub: "challenge a friend",
+      introT: "1v1 Duel", introP: "Play one game, then send the link to a friend. They get exactly the same pieces, in the same order. Highest score wins!",
+      start: "Start the duel", close: "Close", later: "Not now", home: "Home",
+      chT: "{a} challenges you!", chP: "You play exactly the same pieces as {a}. You get one try.", toBeat: "Score to beat",
+      accept: "Accept the duel",
+      hostT: "You scored {s}!", hostP: "Now send the link to a friend. They play exactly the same pieces and you'll see who's better.",
+      sendCh: "Send the challenge",
+      win: "You won!", lose: "You lost this time", draw: "It's a draw!",
+      winOf: "{w} wins!", sendRes: "Send the result", rematch: "Rematch",
+      ownT: "This is your duel", ownP: "You scored {s}. Send the link to a friend so they can play too.",
+      waitP: "You don't know the result yet. When your friend finishes, they can send you the link with the result.",
+      playToo: "Play this duel too", copied: "Link copied. Send it to your friend!",
+      shCh: "⚔️ I challenge you to a duel in Blocks on Pastelo! I scored {s}. You get exactly the same pieces. Can you beat me?",
+      shRes: "⚔️ Blocks duel on Pastelo: {b} {bs} – {a} {as}. {w} Rematch?",
+      shResW: "{n} wins!", shResD: "Draw!", bad: "This duel link is not valid.",
+      pts: "points", you: "you", duelTag: "Duel"
+    }
+  };
+  function x() { return TX[L()]; }
+  function f(str, o) { return str.replace(/\{(\w+)\}/g, function (_, k) { return o[k] !== undefined ? o[k] : ""; }); }
+
+  // ---------- link ----------
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function dec(t) {
+    try { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; var o = JSON.parse(decodeURIComponent(escape(atob(t))));
+      if (!o || typeof o.s !== "string" || !/^[a-z0-9]{4,16}$/.test(o.s)) return null;
+      o.as = Math.max(0, Math.min(1e9, +o.as || 0)); if (o.b !== undefined) o.bs = Math.max(0, Math.min(1e9, +o.bs || 0));
+      o.a = String(o.a || "").slice(0, 24); if (o.b !== undefined) o.b = String(o.b || "").slice(0, 24);
+      return o; } catch (e) { return null; }
+  }
+  function link(o) { return new URL("index.html?duel=" + enc(o), location.href).href; }
+  function newSeed() { var a = ""; for (var i = 0; i < 10; i++) a += "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]; return a; }
+
+  // ---------- duelurile mele ----------
+  function duels() { var d = get("duels", {}); return d && typeof d === "object" ? d : {}; }
+  function saveDuel(seed, o) { var d = duels(); d[seed] = Object.assign(d[seed] || {}, o); var k = Object.keys(d); if (k.length > 60) delete d[k[0]]; set("duels", d); }
+
+  // ---------- fereastra ----------
+  var CSS =
+    "#bDuel{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550}" +
+    "#duelMod .card{width:min(92vw,370px);text-align:center;padding:22px 20px}" +
+    "#duelMod h3{margin:4px 0 6px;font-size:24px;font-weight:900}#duelMod p{margin:4px 0 10px;color:var(--mut,#8a8398);font-weight:600}" +
+    "#duelMod .dIc{font-size:42px;line-height:1;animation:dPop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes dPop{from{transform:scale(0) rotate(-30deg)}}" +
+    "#duelMod .vs{display:flex;align-items:stretch;gap:8px;margin:12px 0}" +
+    "#duelMod .pl{flex:1;background:var(--bg,#fbf7f2);border-radius:18px;padding:12px 8px;border:3px solid transparent;transition:transform .3s}" +
+    "#duelMod .pl.w{border-color:var(--p1);transform:scale(1.04)}#duelMod .pl small{display:block;font-weight:800;color:var(--mut,#8a8398);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    "#duelMod .pl b{display:block;font-size:26px;font-weight:900}#duelMod .pl i{font-style:normal;font-size:18px}" +
+    "#duelMod .vsT{align-self:center;font-weight:900;color:var(--mut,#8a8398)}" +
+    "#duelMod .beat{background:var(--bg,#fbf7f2);border-radius:16px;padding:10px;margin:10px 0}#duelMod .beat small{display:block;color:var(--mut,#8a8398);font-weight:800}#duelMod .beat b{font-size:30px;font-weight:900}" +
+    "#duelMod .big{margin-top:8px;width:100%}#duelMod .dGo{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550}";
+  function ensure() {
+    if (document.getElementById("duelMod")) return;
+    var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+    var m = document.createElement("div"); m.className = "mod"; m.id = "duelMod"; m.innerHTML = '<div class="card"></div>';
+    m.addEventListener("click", function (e) { if (e.target === m) hide(); });
+    document.body.appendChild(m);
+  }
+  function show(html, btns) {
+    ensure();
+    var m = document.getElementById("duelMod"), c = m.querySelector(".card");
+    c.innerHTML = html;
+    btns.forEach(function (b) {
+      var el = document.createElement("button"); el.className = "big" + (b.cls ? " " + b.cls : ""); el.textContent = b.t;
+      el.onclick = function () { if (!b.keep) hide(); b.fn && b.fn(); }; c.appendChild(el);
+    });
+    m.classList.add("on");
+  }
+  function hide() { var m = document.getElementById("duelMod"); if (m) m.classList.remove("on"); }
+  function esc(t) { var d = document.createElement("i"); d.textContent = t; return d.innerHTML; }
+  function toast(t) { var el = document.getElementById("toast"); if (!el) return; el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.remove("on"); }, 2600); }
+
+  function share(text, url) {
+    var full = text + "\n" + url;
+    if (navigator.share) { navigator.share({ text: full }).catch(function (e) { if (!e || e.name !== "AbortError") copy(full); }); return; }
+    copy(full);
+  }
+  function copy(t) {
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(x().copied); }, function () { window.prompt("", t); });
+  }
+
+  // ---------- pornire ----------
+  function play(seed) {
+    hide();
+    try { window.__pLe && window.__pLe(); } catch (e) {}
+    window.__duelSeed = seed;
+    window.__pstart("cls", 1);
+  }
+  function startNew() { var s = newSeed(); saveDuel(s, { role: "host", st: 1, t: Date.now() }); play(s); }
+  function accept(o) { saveDuel(o.s, { role: "guest", st: 1, a: o.a, as: o.as, t: Date.now() }); play(o.s); }
+
+  // scorul se salvează pe parcurs: o reîncărcare nu dă o încercare nouă
+  setInterval(function () {
+    var g = window.__pG && window.__pG(); if (!g || !g.duel || g.over) return;
+    var d = duels()[g.duel]; if (d && !d.done && (d.sc || 0) !== g.score) saveDuel(g.duel, { sc: g.score });
+  }, 1000);
+
+  // ---------- final de partidă ----------
+  window.__duelEnd = function (score, seed) {
+    var d = duels()[seed] || {}; saveDuel(seed, { sc: score, done: 1 });
+    if (d.role === "guest") return result({ s: seed, a: d.a, as: d.as, b: me(), bs: score }, "b");
+    hostDone(seed, score);
+  };
+  function hostDone(seed, score) {
+    var t = x(), o = { s: seed, a: me(), as: score };
+    show('<div class="dIc">⚔️</div><h3>' + esc(f(t.hostT, { s: pts(score) })) + "</h3><p>" + esc(t.hostP) + "</p>", [
+      { t: t.sendCh, cls: "dGo", keep: true, fn: function () { share(f(t.shCh, { s: pts(score) }), link(o)); } },
+      { t: t.home, cls: "ghost", fn: home }
+    ]);
+  }
+  // rezultatul, din perspectiva mea: „a” = cel care a provocat, „b” = cel care a răspuns
+  function result(o, mine) {
+    var t = x(), a = o.as, b = o.bs, myS = mine === "a" ? a : mine === "b" ? b : null, oth = mine === "a" ? b : a;
+    var title = mine ? (myS > oth ? t.win : myS < oth ? t.lose : t.draw) : (a === b ? t.draw : f(t.winOf, { w: esc(a > b ? o.a : o.b) }));
+    var ico = mine ? (myS > oth ? "🏆" : myS < oth ? "😅" : "🤝") : "⚔️";
+    var nameA = esc(o.a) + (mine === "a" ? " (" + t.you + ")" : ""), nameB = esc(o.b) + (mine === "b" ? " (" + t.you + ")" : "");
+    var html = '<div class="dIc">' + ico + "</div><h3>" + (mine ? esc(title) : title) + "</h3>" +
+      '<div class="vs"><div class="pl' + (b > a ? " w" : "") + '"><small>' + nameB + "</small><b>" + fmt(b) + "</b>" + (b > a ? "<i>👑</i>" : "") + "</div>" +
+      '<span class="vsT">vs</span><div class="pl' + (a > b ? " w" : "") + '"><small>' + nameA + "</small><b>" + fmt(a) + "</b>" + (a > b ? "<i>👑</i>" : "") + "</div></div>";
+    var w = a === b ? t.shResD : f(t.shResW, { n: a > b ? o.a : o.b });
+    var btns = [];
+    if (mine === "b") btns.push({ t: t.sendRes, cls: "dGo", keep: true, fn: function () { share(f(t.shRes, { a: o.a, as: fmt(a), b: o.b, bs: fmt(b), w: w }), link(o)); } });
+    btns.push({ t: t.rematch, cls: mine === "b" ? "" : "dGo", fn: startNew });
+    btns.push({ t: t.home, cls: "ghost", fn: home });
+    show(html, btns);
+  }
+  function home() { try { window.__pshow && window.__pshow("menu"); } catch (e) {} }
+
+  // ---------- deschiderea unui link de duel ----------
+  function openLink(o) {
+    var t = x(), d = duels()[o.s];
+    if (o.b !== undefined) {   // link cu rezultat
+      var mine = d && d.role === "host" ? "a" : d && d.role === "guest" ? "b" : null;
+      return result(o, mine);
+    }
+    if (d && d.role === "host") {
+      return show('<div class="dIc">⚔️</div><h3>' + esc(t.ownT) + "</h3><p>" + esc(f(t.ownP, { s: pts(o.as) })) + "</p><p>" + esc(t.waitP) + "</p>", [
+        { t: t.sendCh, cls: "dGo", keep: true, fn: function () { share(f(t.shCh, { s: pts(o.as) }), link(o)); } },
+        { t: t.close, cls: "ghost" }
+      ]);
+    }
+    if (d && d.role === "guest" && d.st) {   // l-ai jucat deja (sau l-ai început): arată rezultatul
+      if (!d.done) saveDuel(o.s, { done: 1 });
+      return result({ s: o.s, a: o.a, as: o.as, b: me(), bs: d.sc || 0 }, "b");
+    }
+    show('<div class="dIc">⚔️</div><h3>' + esc(f(t.chT, { a: o.a })) + "</h3><p>" + esc(f(t.chP, { a: o.a })) + "</p>" +
+      '<div class="beat"><small>' + esc(t.toBeat) + "</small><b>" + fmt(o.as) + "</b></div>", [
+      { t: t.accept, cls: "dGo", fn: function () { accept(o); } },
+      { t: t.later, cls: "ghost" }
+    ]);
+  }
+
+  // ---------- butonul din meniu ----------
+  function paintBtn() {
+    var b = document.getElementById("bDuelT"), s = document.getElementById("duelst");
+    if (b) b.textContent = x().btn; if (s) s.textContent = x().sub;
+  }
+  function init() {
+    ensure(); paintBtn();
+    var b = document.getElementById("bDuel");
+    if (b) b.onclick = function () {
+      var t = x();
+      show('<div class="dIc">⚔️</div><h3>' + esc(t.introT) + "</h3><p>" + esc(t.introP) + "</p>", [
+        { t: t.start, cls: "dGo", fn: startNew }, { t: t.close, cls: "ghost" }
+      ]);
+    };
+    ["lRO", "lEN"].forEach(function (id) { var e = document.getElementById(id); if (e) e.addEventListener("click", function () { setTimeout(paintBtn, 30); }); });
+    var q = new URLSearchParams(location.search).get("duel");
+    if (q) {
+      try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])duel=[^&]*&?/, "$1").replace(/[?&]$/, "")); } catch (e) {}
+      var o = dec(q);
+      setTimeout(function () { if (o) openLink(o); else toast(x().bad); }, 700);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
