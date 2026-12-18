@@ -76,6 +76,13 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - 8 teme premium, 0,99 € fiecare sau toate cu Pastelo Plus: Retro, Clasic, Sakura, Toamnă, Iarnă, Bomboane, Arcade, Grădină. Sunt la finalul listei `ce` din cod, cu `prem:!0`, `id` și `name:{ro,en}`.
 - Temele cumpărate: `pst_themes` (listă de id-uri). În setări, rândul „Temă” arată doar tema curentă și deschide meniul „Teme” (`#thShop`), cu trei secțiuni: Temele tale, Se deblochează jucând, Mai multe teme (de cumpărat).
 
+## Figurine (accesorii pentru jeleu)
+
+- Definite în `shared/figurine.js` (`window.PFIG`), folosite de Blocuri (mascota `#mas`, rândul „Figurină” din setări, meniul `#figShop`) și de pagina principală (avatarul și alegerea din profil).
+- 1 gratuită (Jeleu), 6 la 0,99 € (Pisicuță, Pirat, Vrăjitor, Rege, Bucătar, Astronaut), 8 vin cu temele premium (Domnul Retro, Domnul Clasic, Floare de cireș, Căciulă de toamnă, Fular de iarnă, Fundiță, Ochelari pixel, Grădinar). Pastelo Plus le include pe toate.
+- Chei: `pst_fig` (figurina aleasă), `pst_figs` (figurinele cumpărate). Cele cu temă se dețin automat dacă tema e în `pst_themes`; la cumpărarea temei, figurina se aplică singură.
+- Accesoriile sunt desenate în coordonatele jeleului (0–40); culoarea jeleului rămâne a temei (în joc) sau a profilului (pe pagina principală).
+
 ## Zen
 
 - Fără „Game over”: când nu mai sunt mutări, tabla se golește („Respiră…”) și sesiunea continuă.

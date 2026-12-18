@@ -7,6 +7,7 @@
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
 <link rel="stylesheet" href="shared/pastelo.css">
+<script src="shared/figurine.js"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -33,6 +34,12 @@
   .pins button.on::after { content: "✓"; position: absolute; right: -3px; top: -3px; width: 18px; height: 18px; border-radius: 50%; background: var(--p4); color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
   .pins button:active { transform: scale(.92); }
   .pinNote { font-size: 13px; }
+  .av { display: block; }
+  .av svg { width: 100%; height: 100%; overflow: visible; }
+  .me .av { width: 40px; height: 46px; margin-top: -6px; }
+  .pins.figs button { width: 54px; height: 60px; border-radius: 16px; padding: 4px; }
+  .pins.figs button svg { width: 100%; height: 100%; }
+  .pins.figs button.on::after { content: "✓"; }
   .plusTag { font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: linear-gradient(135deg, #ffe28a, #ffb2c8, #a6a1e8); color: #3d3550; vertical-align: 2px; }
   .plusTag[hidden] { display: none; }
   .me.plus .av { filter: drop-shadow(0 0 0 #ffe28a) drop-shadow(0 0 3px #ffd36b); }
@@ -154,7 +161,7 @@
 <div class="wrap">
   <div class="top">
     <button class="me card" id="meBtn">
-      <svg class="av" id="meAv"><use href="#blob"/></svg>
+      <span class="av" id="meAv"></span>
       <span class="who"><b><span id="meName"></span> <span class="plusTag" id="plusTag" hidden>✨ Plus</span></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
       <span class="mini" id="meBd" aria-hidden="true"></span>
     </button>
@@ -206,9 +213,12 @@
 
 <div class="mod" id="meMod"><div class="card">
   <h3 data-t="profile"></h3>
-  <svg class="av" id="modAv"><use href="#blob"/></svg>
+  <span class="av" id="modAv"></span>
   <input id="nameIn" maxlength="14" autocomplete="off">
   <div class="swatches" id="sw"></div>
+  <div class="pinT" data-t="figT"></div>
+  <div class="pins figs" id="figPick"></div>
+  <p class="pinNote" data-t="figNote"></p>
   <div class="pinT" data-t="pinT"></div>
   <div class="pins" id="pins"></div>
   <p class="pinNote" id="pinNote"></p>
@@ -262,7 +272,7 @@
       profile: "Profilul tău", level: "Nivel", gamesN: "Jocuri", save: "Salvează", close: "Închide",
       guest: "Jucător", lvl: "Nivel {n}", toNext: "Încă {x} XP până la nivelul {n}",
       unlocked: "Insignă nouă: {b}!", locked: "Încă blocată", got: "Deblocată ✓", allDay: "Ai terminat toate provocările de azi!",
-      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Auto", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo."
+      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], figT: "Figurina ta", figNote: "Mai multe figurine găsești în Blocuri → Setări → Figurină.", pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Auto", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo."
     },
     en: {
       sub: "Small games, every day.", todayT: "Today's challenges",
@@ -274,7 +284,7 @@
       profile: "Your profile", level: "Level", gamesN: "Games", save: "Save", close: "Close",
       guest: "Player", lvl: "Level {n}", toNext: "{x} XP to level {n}",
       unlocked: "New badge: {b}!", locked: "Still locked", got: "Unlocked ✓", allDay: "You finished all of today's challenges!",
-      days: ["M", "T", "W", "T", "F", "S", "S"], pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games."
+      days: ["M", "T", "W", "T", "F", "S", "S"], figT: "Your figurine", figNote: "Find more figurines in Blocks → Settings → Figurine.", pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games."
     }
   };
 
@@ -437,7 +447,7 @@
 
     // profil
     var color = COLORS[get("avatar", 0)] || COLORS[0];
-    $("meAv").style.color = color; $("modAv").style.color = color;
+    drawAvatars(color, null);
     $("meName").textContent = get("lbName", "") || x.guest;
     $("meLvl").textContent = x.lvl.replace("{n}", D.level) + " · " + nf(D.xpIn) + "/" + nf(D.xpNeed) + " XP";
     var plus = get("plus", false) === true || get("free", false) === true;
@@ -611,12 +621,34 @@
     COLORS.forEach(function (c, i) {
       var b = document.createElement("button"); b.style.background = c; b.className = i === pick ? "on" : "";
       b.setAttribute("aria-label", c);
-      b.onclick = function () { pick = i; $("modAv").style.color = c; buildSwatches(); };
+      b.onclick = function () { pick = i; drawAvatars(c, pickFig, true); buildSwatches(); buildFigs(); };
       sw.appendChild(b);
+    });
+  }
+  // figurina (accesoriul jeleului), aceeași ca în Blocuri
+  var pickFig = "none";
+  function curFig() { return window.PFIG ? PFIG.selected().id : "none"; }
+  function drawAvatars(color, figId, modalOnly) {
+    if (!window.PFIG) return;
+    if (!modalOnly) $("meAv").innerHTML = PFIG.svg(curFig(), color);
+    $("modAv").innerHTML = PFIG.svg(figId || curFig(), color);
+  }
+  function buildFigs() {
+    var box = $("figPick"), color = COLORS[pick] || COLORS[0];
+    if (!window.PFIG) return;
+    box.innerHTML = "";
+    PFIG.list.forEach(function (f) {
+      if (!PFIG.owned(f.id)) return;
+      var b = document.createElement("button");
+      b.innerHTML = PFIG.svg(f.id, color); b.title = PFIG.name(f, lang); b.setAttribute("aria-label", PFIG.name(f, lang));
+      b.className = f.id === pickFig ? "on" : "";
+      b.onclick = function () { pickFig = f.id; drawAvatars(color, f.id, true); buildFigs(); };
+      box.appendChild(b);
     });
   }
   $("meBtn").addEventListener("click", function () {
     pick = get("avatar", 0); buildSwatches();
+    pickFig = curFig(); drawAvatars(COLORS[pick] || COLORS[0], pickFig, true); buildFigs();
     pickPins = pinned(get("badges", [])); renderPins();
     $("nameIn").value = get("lbName", ""); $("nameIn").placeholder = t().guest;
     $("meMod").classList.add("on");
@@ -624,6 +656,7 @@
   $("saveMe").addEventListener("click", function () {
     var nm = $("nameIn").value.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 14);
     set("lbName", nm); set("avatar", pick); set("pinned", pickPins.slice(0, 3));
+    if (window.PFIG) PFIG.choose(pickFig);
     $("meMod").classList.remove("on"); render(false);
   });
 
