@@ -89,6 +89,7 @@
   .help p { text-align: left; color: var(--ink); font-weight: 600; }
   .help .chip { display: inline-block; width: 18px; height: 18px; border-radius: 5px; vertical-align: -3px; margin-right: 6px; }
   .chip.ok { background: var(--ok); } .chip.near { background: var(--near); } .chip.no { background: var(--no); }
+  .mHelp:focus:not(:focus-visible) { outline: none; box-shadow: none; }
   .hTh { font-size: 13px; font-weight: 800; color: var(--mut); margin: -4px 0 6px; }
   /* Pastelo: meniul de intrare */
   #menu { position: fixed; inset: 0; z-index: 5; background: var(--bg); overflow-y: auto; display: none; }
@@ -416,7 +417,6 @@
       b.classList.toggle("on", len === n);
       b.querySelector("small").innerHTML = x.lv[len] + (today ? (s.won ? ' <span class="dot">✓</span>' : " ·") : "");
     });
-    ["hT", "h1", "h4"].forEach(function (id) { $(id).textContent = x[id]; });
     paintHelpColors();
     $("helpClose").textContent = x.ok;
     $("sPlayedL").textContent = x.played; $("sWinL").textContent = x.winPct; $("sStrL").textContent = x.streak;
@@ -427,6 +427,8 @@
   // instrucțiunile arată culorile exacte ale temei active (pătrățele colorate, nu nume de culori)
   function paintHelpColors() {
     var x = t(), chip = function (c) { return '<i class="chip ' + c + '"></i>'; };
+    ["hT", "h1", "h4"].forEach(function (id) { $(id).textContent = x[id]; });
+    $("helpClose").textContent = x.ok;
     ["h2", "h3"].forEach(function (id) { $(id).innerHTML = x[id].replace("{ok}", chip("ok")).replace("{near}", chip("near")).replace("{no}", chip("no")); });
     var th = window.PSHOP && PSHOP.themes[+get("theme", 0)] || null;
     $("hTh").textContent = th ? x.hTh.replace("{t}", th[lang] || th.ro) : "";
