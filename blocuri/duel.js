@@ -1,6 +1,6 @@
 /* Pastelo Blocuri – Duel 1v1 prin link (fără server).
    Cum merge:
-   1. Jucătorul A apasă „Duel 1v1”, joacă o partidă clasică cu piese generate dintr-un cod (seed) aleator.
+   1. Jucătorul A termină o partidă Clasică și apasă „Provoacă un prieten” (piesele primite sunt notate în jurnal).
    2. La final primește un link: blocuri/index.html?duel=<cod>, în care sunt codul, numele și scorul lui.
    3. Prietenul B deschide linkul, acceptă și joacă EXACT aceleași piese (aceleași reguli, fără bonusuri Plus).
    4. B vede rezultatul și îl poate trimite înapoi (link cu ambele scoruri) sau poate cere revanșa.
@@ -92,7 +92,6 @@
 
   // ---------- fereastra ----------
   var CSS =
-    "#bDuel{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550}" +
     "#duelMod .card{width:min(92vw,370px);text-align:center;padding:22px 20px}" +
     "#duelMod h3{margin:4px 0 6px;font-size:24px;font-weight:900}#duelMod p{margin:4px 0 10px;color:var(--mut,#8a8398);font-weight:600}" +
     "#duelMod .dIc{font-size:42px;line-height:1;animation:dPop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes dPop{from{transform:scale(0) rotate(-30deg)}}" +
@@ -141,8 +140,9 @@
     window.__duelSeed = seed;
     window.__pstart("cls", 1);
   }
-  function startNew() { var s = newSeed(); saveDuel(s, { role: "host", st: 1, t: Date.now() }); play(s); }
-  function accept(o) { saveDuel(o.s, { role: "guest", st: 1, a: o.a, as: o.as, t: Date.now() }); window.__duelReplay = unpack(o); play(o.s); }
+  // revanșa: o partidă Clasică nouă; la final, butonul „Provoacă un prieten” trimite provocarea înapoi
+  function startNew() { hide(); try { window.__pLe && window.__pLe(); } catch (e) {} window.__pstart("cls", 1); }
+  function accept(o) { try { window.__py ? window.__py.set("tutDone", true) : set("tutDone", true); } catch (e) {} saveDuel(o.s, { role: "guest", st: 1, a: o.a, as: o.as, t: Date.now() }); window.__duelReplay = unpack(o); play(o.s); }
 
   // scorul se salvează pe parcurs: o reîncărcare nu dă o încercare nouă
   setInterval(function () {
@@ -219,21 +219,8 @@
     ]);
   }
 
-  // ---------- butonul din meniu ----------
-  function paintBtn() {
-    var b = document.getElementById("bDuelT"), s = document.getElementById("duelst");
-    if (b) b.textContent = x().btn; if (s) s.textContent = x().sub;
-  }
   function init() {
-    ensure(); paintBtn();
-    var b = document.getElementById("bDuel");
-    if (b) b.onclick = function () {
-      var t = x();
-      show('<div class="dIc">⚔️</div><h3>' + esc(t.introT) + "</h3><p>" + esc(t.introP) + "</p>", [
-        { t: t.start, cls: "dGo", fn: startNew }, { t: t.close, cls: "ghost" }
-      ]);
-    };
-    ["lRO", "lEN"].forEach(function (id) { var e = document.getElementById(id); if (e) e.addEventListener("click", function () { setTimeout(paintBtn, 30); }); });
+    ensure();
     var q = new URLSearchParams(location.search).get("duel");
     if (q) {
       try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])duel=[^&]*&?/, "$1").replace(/[?&]$/, "")); } catch (e) {}
