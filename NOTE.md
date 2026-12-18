@@ -70,6 +70,11 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Fără „pay-to-win”: nimic din Plus nu schimbă Provocarea zilei.
 - Plata e încă demonstrativă. Pentru plata reală: conturi + verificare pe server + Stripe / Lemon Squeezy.
 
+## Zen
+
+- Fără „Game over”: când nu mai sunt mutări, tabla se golește („Respiră…”) și sesiunea continuă.
+- Punctaj în frunze 🍃 (`c.zp`, salvat în `pst_zenPts`): +1 pe bloc așezat, +10 × linii² la ștergere (1 linie 10, 2 linii 40, 3 linii 90), +5 × (streak−1) × linii. Se păstrează peste golirile de tablă; un Zen nou pornește de la 0.
+
 ## De reținut
 
 - Clasamentul din Blocuri merge doar în versiunea de pe claude.ai. Pe site-ul propriu va avea nevoie de un backend (mai târziu).
