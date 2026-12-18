@@ -219,7 +219,7 @@
       lostT: "Data viitoare!", winP: "Ai ghicit din {k}/6 încercări.", winP1: "Ai ghicit din prima încercare!", rvT: "Rezultatele de azi", rvC: "Cuvinte noi în {t}", lostP: "Cuvântul era:",
       played: "Jucate", winPct: "Câștigate", streak: "Zile la rând",
       share: "Trimite rezultatul", next: "Încearcă {n} litere", close: "Închide",
-      copied: "Rezultat copiat. Lipește-l unde vrei!", saved: "Imaginea s-a descărcat, iar textul e copiat.", fail: "Nu am putut copia",
+      copied: "Linkul spre joc e copiat.", saved: "Imaginea s-a descărcat, iar linkul spre joc e copiat.", fail: "Nu am putut copia",
       days: "zile la rând", day1: "zi la rând", game: "Cuvinte",
       hT: "Cum se joacă",
       h1: "Ghicește cuvântul zilei din 6 încercări. Fără diacritice: ă și â devin a, î devine i, ș devine s, ț devine t.",
@@ -243,7 +243,7 @@
       lostT: "Next time!", winP: "You got it in {k}/6 tries.", winP1: "You got it on the first try!", rvT: "Today's results", rvC: "New words in {t}", lostP: "The word was:",
       played: "Played", winPct: "Won", streak: "Day streak",
       share: "Share result", next: "Try {n} letters", close: "Close",
-      copied: "Result copied. Paste it anywhere!", saved: "Image downloaded and text copied.", fail: "Could not copy",
+      copied: "Game link copied.", saved: "Image downloaded and game link copied.", fail: "Could not copy",
       days: "day streak", day1: "day streak", game: "Words",
       hT: "How to play",
       h1: "Guess the word of the day in 6 tries.",
@@ -647,8 +647,7 @@
   function share() {
     var x = t(), loc = lang === "en" ? "en-GB" : "ro-RO";
     var date = new Date().toLocaleDateString(loc, { day: "numeric", month: "short" }).replace(".", "");
-    var E = { ok: "🟩", near: "🟨", no: "⬜" }, blocks = [], title, d;
-    function toE(res) { return res.map(function (q) { return E[q]; }).join(""); }
+    var blocks = [], title, d;
     if (review) {
       // previzualizare: toate cuvintele zilei, într-un singur mesaj și o singură imagine
       [5, 6, 7].forEach(function (len) {
@@ -665,10 +664,8 @@
       d = mode === "lv" ? 0 : (get("wday", { streak: 1 }).streak || 1);
     }
     var link = new URL("../", location.href).href;
-    var text = "Pastelo " + x.game + " · " + title + "\n\n" +
-      blocks.map(function (b) { return b.head + "\n" + b.rows.map(toE).join("\n"); }).join("\n\n") +
-      (d ? "\n\n🔥 " + d + " " + (d === 1 ? x.day1 : x.days) : "") + "\n" + link;
-    shareOut(text, shareImage(blocks, title, d));
+    // se trimite doar imaginea și linkul spre joc, fără alt text
+    shareOut(link, shareImage(blocks, title, d));
   }
 
   // imaginea de partajat: tablele colorate (fără litere, ca să nu dezvăluie cuvântul), în stilul Pastelo
@@ -711,10 +708,10 @@
     cv.toBlob(function (blob) {
       var file = blob && new File([blob], "pastelo-cuvinte.png", { type: "image/png" });
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], text: text }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+        navigator.share({ files: [file], url: text }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
         return;
       }
-      if (navigator.share && !file) { navigator.share({ text: text }).catch(function () {}); return; }
+      if (navigator.share && !file) { navigator.share({ url: text }).catch(function () {}); return; }
       if (blob) {
         var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pastelo-cuvinte.png";
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
