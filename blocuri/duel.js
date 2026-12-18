@@ -22,8 +22,8 @@
 
   var TX = {
     ro: {
-      btn: "⚔️ Duel 1v1", sub: "provoacă un prieten",
-      introT: "Duel 1v1", introP: "Joci o partidă, apoi trimiți linkul unui prieten. El primește exact aceleași piese, în aceeași ordine. Cine face mai multe puncte câștigă!",
+      btn: "⚔️ Duel unu la unu", sub: "provoacă un prieten",
+      introT: "Duel unu la unu", introP: "Joci o partidă, apoi trimiți linkul unui prieten. El primește exact aceleași piese, în aceeași ordine. Cine face mai multe puncte câștigă!",
       start: "Începe duelul", close: "Închide", later: "Nu acum", home: "Acasă",
       chT: "{a} te provoacă!", chP: "Joci exact aceleași piese ca {a}. Ai o singură încercare.", toBeat: "Scor de bătut",
       accept: "Accept duelul",

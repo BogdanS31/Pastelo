@@ -15,7 +15,7 @@
           fg: "Toate cele 14 figurine", fgP: "accesorii pentru jeleul tău, în ambele jocuri",
           rot: "+2 rotiri", rotP: "la începutul fiecărei partide de Blocuri (nu în Provocarea zilei)",
           bd: "Insigna ✨ Plus", bdP: "pe profilul tău de pe pagina principală",
-          see: "Vezi temele", ok: "Super!" },
+          see: "Vezi temele", ok: "Minunat!" },
     en: { t: "Welcome to Pastelo Plus!", p: "Thank you! Here's everything you got:",
           ads: "No ads", adsP: "across the whole site, no interruptions",
           th: "All 13 themes", thP: "including the 8 new ones: Retro, Classic, Sakura, Autumn, Winter, Candy, Arcade, Garden",

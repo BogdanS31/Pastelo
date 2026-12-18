@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="shared/lang.js"></script>
 <script src="shared/nozoom.js"></script>
-<script src="shared/update.js" data-v="40"></script>
+<script src="shared/update.js" data-v="41"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
@@ -231,7 +231,7 @@
   <p class="pinNote" id="pinNote"></p>
   <div class="pstats">
     <div class="st"><small data-t="level"></small><b id="pLvl">1</b></div>
-    <div class="st"><small>XP</small><b id="pXp">0</b></div>
+    <div class="st"><small data-t="xpL"></small><b id="pXp">0</b></div>
     <div class="st"><small data-t="gamesN"></small><b id="pGames">0</b></div>
   </div>
   <p id="pNext"></p>
@@ -272,14 +272,14 @@
     ro: {
       sub: "Jocuri mici, în fiecare zi.", todayT: "Provocările de azi",
       next: "Provocări noi în {t}", allDone: "Gata pe azi! Revino peste {t}",
-      daily: "Joacă azi", blocks: "Blocuri", blocksDesc: "Pune piesele, completează linii, fă combo-uri.",
+      daily: "Joacă azi", blocks: "Blocuri", blocksDesc: "Pune piesele, completează linii, fă serii.",
       words: "Cuvinte", wordsDesc: "Ghicește cuvântul zilei: 5, 6 sau 7 litere.", play: "Joacă",
       doneToday: "✓ Jucat azi · {n} puncte", notYet: "Provocarea de azi te așteaptă", wordsDone: "Azi: {k}/3 niveluri terminate",
       badgesT: "Insigne", footer: "Pastelo · jocuri minimaliste",
       profile: "Profilul tău", level: "Nivel", gamesN: "Jocuri", save: "Salvează", close: "Închide",
-      guest: "Jucător", lvl: "Nivel {n}", toNext: "Încă {x} XP până la nivelul {n}",
+      guest: "Jucător", lvl: "Nivel {n}", toNext: "Încă {x} puncte de experiență până la nivelul {n}",
       unlocked: "Insignă nouă: {b}!", locked: "Încă blocată", got: "Deblocată ✓", allDay: "Ai terminat toate provocările de azi!",
-      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], figT: "Figurina ta", figNote: "Mai multe figurine găsești în Blocuri → Setări → Figurină.", pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Auto", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo."
+      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], figT: "Figurina ta", figNote: "Mai multe figurine găsești în Blocuri → Setări → Figurină.", pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Automat", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo.", xp: "exp.", xpL: "Experiență"
     },
     en: {
       sub: "Small games, every day.", todayT: "Today's challenges",
@@ -291,7 +291,7 @@
       profile: "Your profile", level: "Level", gamesN: "Games", save: "Save", close: "Close",
       guest: "Player", lvl: "Level {n}", toNext: "{x} XP to level {n}",
       unlocked: "New badge: {b}!", locked: "Still locked", got: "Unlocked ✓", allDay: "You finished all of today's challenges!",
-      days: ["M", "T", "W", "T", "F", "S", "S"], figT: "Your figurine", figNote: "Find more figurines in Blocks → Settings → Figurine.", pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games."
+      days: ["M", "T", "W", "T", "F", "S", "S"], figT: "Your figurine", figNote: "Find more figurines in Blocks → Settings → Figurine.", pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games.", xp: "XP", xpL: "XP"
     }
   };
 
@@ -371,7 +371,7 @@
     { id: "quick", ic: "⚡", ro: ["Fulger", "Ghicește un cuvânt din 1 sau 2 încercări."], en: ["Lightning", "Guess a word in 1 or 2 tries."], ok: function (D) { return D.wQuick > 0; } },
     { id: "seven", ic: "🧠", ro: ["Expert", "Ghicește un cuvânt de 7 litere."], en: ["Expert", "Solve a 7-letter word."], ok: function (D) { return D.w7 > 0; } },
     { id: "k1", ic: "⭐", ro: ["1.000 de puncte", "Fă 1.000 de puncte la Blocuri."], en: ["1,000 points", "Score 1,000 points in Blocks."], ok: function (D) { return D.best >= 1000; } },
-    { id: "combo", ic: "💥", ro: ["Combo ×5", "Fă un streak de 5 la Blocuri."], en: ["Combo ×5", "Get a 5 streak in Blocks."], ok: function (D) { return D.combo >= 5; } }
+    { id: "combo", ic: "💥", ro: ["Serie ×5", "Fă o serie de 5 la Blocuri."], en: ["Combo ×5", "Get a 5 streak in Blocks."], ok: function (D) { return D.combo >= 5; } }
   ];
 
   // insignele desenate de mână, în stilul Pastelo (fără emoji)
@@ -473,7 +473,7 @@
     var color = COLORS[get("avatar", 0)] || COLORS[0];
     drawAvatars(color, null);
     $("meName").textContent = get("lbName", "") || x.guest;
-    $("meLvl").textContent = x.lvl.replace("{n}", D.level) + " · " + nf(D.xpIn) + "/" + nf(D.xpNeed) + " XP";
+    $("meLvl").textContent = x.lvl.replace("{n}", D.level) + " · " + nf(D.xpIn) + "/" + nf(D.xpNeed) + " " + (x.xp || "XP");
     var plus = get("plus", false) === true || get("free", false) === true;
     $("meBtn").classList.toggle("plus", plus);
     $("plusTag").hidden = !plus;

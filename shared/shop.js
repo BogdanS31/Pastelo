@@ -28,15 +28,15 @@
   ];
 
   var TX = {
-    ro: { set: "Setări", lang: "Limbă", look: "Aspect", auto: "Auto", light: "Luminos", dark: "Întunecat", colors: "Temă culori", fig: "Figurină",
-          vib: "Vibrații", sfx: "Sunete", mus: "Muzică", vol: "Volum", home: "Acasă", restart: "Restart", noads: "Fără reclame", close: "Închide", apply: "Aplică", applied: "Aplicată ✓",
+    ro: { set: "Setări", lang: "Limbă", look: "Aspect", auto: "Automat", light: "Luminos", dark: "Întunecat", colors: "Temă culori", fig: "Figurină",
+          vib: "Vibrații", sfx: "Sunete", mus: "Muzică", vol: "Volum", home: "Acasă", restart: "Reîncepe", noads: "Fără reclame", close: "Închide", apply: "Aplică", applied: "Aplicată ✓",
           thT: "Teme", thP: "Alege culorile cu care joci. Temele noi: 0,99 € fiecare, sau toate cu Pastelo Plus.",
           mine: "Temele tale", lockS: "Se deblochează jucând Blocuri (linii șterse)", more: "Mai multe teme",
           unlock: "Se deblochează la {u} linii șterse în Blocuri ({l}/{u})", plusAll: "Toate temele cu Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus activ ✓",
           bonus: "Bonus: figurina ", bought: "Cumpărat ✓",
           fT: "Figurine", fP: "Accesorii pentru jeleul tău, pe tot site-ul. 0,99 € bucata, unele vin cadou cu temele.",
           fMine: "Figurinele tale", fBuy: "De cumpărat", fTheme: "Vin cu temele", withT: "Cu tema ", choose: "Alege", chosen: "Aleasă ✓",
-          shT: "Fără reclame", demo: "Demo: aici se va conecta plata reală din magazin.",
+          shT: "Fără reclame", demo: "Variantă de probă: aici se va conecta plata reală din magazin.",
           o1T: "Fără reclame", o1P: "Nicio reclamă între partide și nicio întrerupere, pe tot site-ul. Reclamele pentru rotiri rămân opționale, doar dacă le alegi tu.",
           o2T: "Pastelo Plus", o2Tag: "Cea mai bună", o2P: "Tot ce e la „Fără reclame”, plus: toate temele deblocate, inclusiv cele 8 teme noi (Retro, Clasic, Sakura și altele), toate cele 14 figurine, +2 rotiri la începutul fiecărei partide de Blocuri (nu în Provocarea zilei) și insigna ✨ Plus pe profil.",
           buy: "Cumpără", on: "Activat ✓", inc: "Inclus ✓" },
