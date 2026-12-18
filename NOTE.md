@@ -162,6 +162,12 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - se apelează `PPLUS.seen()`.
 - Cu Plus nu mai apar notificări de „temă nouă deblocată jucând” (`Na` iese imediat, iar `pn` golește `thnew`).
 
+## Limba de pornire
+
+- `shared/lang.js` e încărcat primul în toate paginile.
+- Dacă `pst_lang` lipsește, se ia prima limbă din `navigator.languages` care e `ro`/`mo` sau `en`. Altfel, engleză.
+- Alegerea manuală din setări nu se schimbă.
+
 ## Actualizare automată (telefon)
 
 - `shared/update.js` e inclus cu `data-v="N"` în toate cele 3 pagini.

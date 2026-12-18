@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script src="../shared/lang.js"></script>
 <script src="../shared/nozoom.js"></script>
-<script src="../shared/update.js" data-v="38"></script>
+<script src="../shared/update.js" data-v="39"></script>
 <title>Pastelo – Cuvinte</title>
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
@@ -550,6 +551,7 @@
     var x = t(), st = lvState(), w = get("wday", { last: "", streak: 0 });
     $("mTitle").innerHTML = x.title.split("").map(function (c, i) { return '<i style="animation-delay:' + (i * 0.05) + 's">' + c + "</i>"; }).join("");
     $("mSub").textContent = x.mSub;
+    document.title = "Pastelo – " + x.title; document.documentElement.lang = lang;
     if (window.PFIG) $("mJel").innerHTML = PFIG.svg(PFIG.selected().id, getComputedStyle(document.documentElement).getPropertyValue("--p0").trim() || "#7ec8e3");
     $("mDayT").textContent = "☀️ " + x.dayT; $("mDayP").textContent = x.dayP;
     var streak = w.last === dayKey(0) || w.last === dayKey(1) ? w.streak : 0;

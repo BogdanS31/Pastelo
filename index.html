@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script src="shared/lang.js"></script>
 <script src="shared/nozoom.js"></script>
-<script src="shared/update.js" data-v="38"></script>
+<script src="shared/update.js" data-v="39"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
@@ -459,6 +460,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = x[el.dataset.t]; });
     $("setBtn").setAttribute("aria-label", x.settings);
+    document.title = lang === "en" ? "Pastelo – small games, every day" : "Pastelo – jocuri mici, în fiecare zi"; document.documentElement.lang = lang;
     renderSettings();
     $("date").textContent = new Date().toLocaleDateString(lang === "en" ? "en-GB" : "ro-RO", { day: "numeric", month: "long" });
 
