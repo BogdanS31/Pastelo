@@ -74,7 +74,7 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 
 - 5 teme de bază (Ocean gratuită, celelalte se deblochează din linii șterse sau cu Plus).
 - 8 teme premium, 0,99 € fiecare sau toate cu Pastelo Plus: Retro, Clasic, Sakura, Toamnă, Iarnă, Bomboane, Arcade, Grădină. Sunt la finalul listei `ce` din cod, cu `prem:!0`, `id` și `name:{ro,en}`.
-- Temele cumpărate: `pst_themes` (listă de id-uri). În setări apar doar temele deținute, plus butonul „+” care deschide magazinul de teme (`#thShop`).
+- Temele cumpărate: `pst_themes` (listă de id-uri). În setări, rândul „Temă” arată doar tema curentă și deschide meniul „Teme” (`#thShop`), cu trei secțiuni: Temele tale, Se deblochează jucând, Mai multe teme (de cumpărat).
 
 ## Zen
 
