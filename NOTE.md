@@ -128,6 +128,20 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Duelurile mele se țin în `pst_duels[seed]`: `{role: host|guest, st, sc, done, a, as}`.
   - Scorul se salvează în fiecare secundă, ca o reîncărcare să nu dea o a doua încercare.
 - Funcții expuse din IIFE: `__pstart`, `__pG`, `__pshow`, `__pLe`.
+- **Jurnalul pieselor:** fiecare partidă Clasică nouă (fără tutorial și fără reluare) și fiecare duel notează piesele primite în `c.plog = {p: [formă*6+culoare], t: [culori-țintă]}`.
+  - Notarea se face prin `Gn` și `__tc` / `__tcr`.
+  - `ui()` (refacerea partidelor salvate) oprește temporar jurnalul.
+- **Linkul de provocare** conține și jurnalul gazdei:
+  - `l` = 2 caractere base36 pe piesă;
+  - `u` = culorile-țintă;
+  - `r` = regulile (bit 1 = target, bit 2 = mix);
+  - `ro` = rotirile de la început.
+- **Cel provocat** primește exact aceleași piese și culori-țintă, prin `window.__duelReplay`, apoi `__R`.
+  - Primește aceleași reguli și același număr de rotiri.
+  - Ajutorul pentru începători nu contează, pentru că se reiau piesele gazdei.
+  - După ce se termină jurnalul, piesele sunt aleatoare.
+- **Ecranul de final al jocului Clasic** are butonul „⚔️ Provoacă un prieten” (`#oDuel`, prin `window.__duelOver(c)`).
+- Linkul cu rezultatul (`b` / `bs`) nu mai conține piesele.
 
 ## Bun venit în Plus
 

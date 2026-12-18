@@ -35,7 +35,7 @@
       shCh: "⚔️ Te provoc la un duel la Blocuri pe Pastelo! Am făcut {s}. Primești exact aceleași piese. Mă poți întrece?",
       shRes: "⚔️ Duel la Blocuri pe Pastelo: {b} {bs} – {a} {as}. {w} Revanșă?",
       shResW: "{n} câștigă!", shResD: "Egalitate!", bad: "Linkul de duel nu e valid.",
-      pts: "puncte", you: "tu", duelTag: "Duel"
+      pts: "puncte", you: "tu", duelTag: "Duel", chBtn: "⚔️ Provoacă un prieten"
     },
     en: {
       btn: "⚔️ 1v1 Duel", sub: "challenge a friend",
@@ -53,7 +53,7 @@
       shCh: "⚔️ I challenge you to a duel in Blocks on Pastelo! I scored {s}. You get exactly the same pieces. Can you beat me?",
       shRes: "⚔️ Blocks duel on Pastelo: {b} {bs} – {a} {as}. {w} Rematch?",
       shResW: "{n} wins!", shResD: "Draw!", bad: "This duel link is not valid.",
-      pts: "points", you: "you", duelTag: "Duel"
+      pts: "points", you: "you", duelTag: "Duel", chBtn: "⚔️ Challenge a friend"
     }
   };
   function x() { return TX[L()]; }
@@ -66,9 +66,24 @@
       if (!o || typeof o.s !== "string" || !/^[a-z0-9]{4,16}$/.test(o.s)) return null;
       o.as = Math.max(0, Math.min(1e9, +o.as || 0)); if (o.b !== undefined) o.bs = Math.max(0, Math.min(1e9, +o.bs || 0));
       o.a = String(o.a || "").slice(0, 24); if (o.b !== undefined) o.b = String(o.b || "").slice(0, 24);
+      if (o.l !== undefined && (typeof o.l !== "string" || !/^[0-9a-z]*$/.test(o.l) || o.l.length % 2)) delete o.l;
+      if (o.u !== undefined && (typeof o.u !== "string" || !/^[0-5]*$/.test(o.u))) delete o.u;
+      o.r = (+o.r || 0) & 3; o.ro = Math.max(0, Math.min(20, +o.ro || 0));
       return o; } catch (e) { return null; }
   }
   function link(o) { return new URL("index.html?duel=" + enc(o), location.href).href; }
+  // piesele primite de cel care provoacă, notate în ordine: 2 caractere pe piesă (formă*6 + culoare), 1 caracter pe culoare-țintă
+  function packLog(g) {
+    var L = g && g.plog; if (!L) return null;
+    return { l: L.p.map(function (v) { return v.toString(36).padStart(2, "0"); }).join(""), u: L.t.join(""),
+             r: (g.rules && g.rules.target ? 1 : 0) + (g.rules && g.rules.mix ? 2 : 0), ro: g.rot0 || 0 };
+  }
+  function unpack(o) {
+    if (!o.l) return null;
+    var p = []; for (var i = 0; i < o.l.length; i += 2) p.push(parseInt(o.l.substr(i, 2), 36));
+    return { p: p, t: (o.u || "").split("").map(Number), r: o.r || 0, o: o.ro || 0 };
+  }
+  function challenge(id, score) { var o = { s: id, a: me(), as: score }, pk = packLog(window.__pG && window.__pG()); if (pk) Object.assign(o, pk); return o; }
   function newSeed() { var a = ""; for (var i = 0; i < 10; i++) a += "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]; return a; }
 
   // ---------- duelurile mele ----------
@@ -87,6 +102,7 @@
     "#duelMod .pl b{display:block;font-size:26px;font-weight:900}#duelMod .pl i{font-style:normal;font-size:18px}" +
     "#duelMod .vsT{align-self:center;font-weight:900;color:var(--mut,#8a8398)}" +
     "#duelMod .beat{background:var(--bg,#fbf7f2);border-radius:16px;padding:10px;margin:10px 0}#duelMod .beat small{display:block;color:var(--mut,#8a8398);font-weight:800}#duelMod .beat b{font-size:30px;font-weight:900}" +
+    "#oDuel{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550}" +
     "#duelMod .big{margin-top:8px;width:100%}#duelMod .dGo{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550}";
   function ensure() {
     if (document.getElementById("duelMod")) return;
@@ -126,7 +142,7 @@
     window.__pstart("cls", 1);
   }
   function startNew() { var s = newSeed(); saveDuel(s, { role: "host", st: 1, t: Date.now() }); play(s); }
-  function accept(o) { saveDuel(o.s, { role: "guest", st: 1, a: o.a, as: o.as, t: Date.now() }); play(o.s); }
+  function accept(o) { saveDuel(o.s, { role: "guest", st: 1, a: o.a, as: o.as, t: Date.now() }); window.__duelReplay = unpack(o); play(o.s); }
 
   // scorul se salvează pe parcurs: o reîncărcare nu dă o încercare nouă
   setInterval(function () {
@@ -141,7 +157,7 @@
     hostDone(seed, score);
   };
   function hostDone(seed, score) {
-    var t = x(), o = { s: seed, a: me(), as: score };
+    var t = x(), o = challenge(seed, score);
     show('<div class="dIc">⚔️</div><h3>' + esc(f(t.hostT, { s: pts(score) })) + "</h3><p>" + esc(t.hostP) + "</p>", [
       { t: t.sendCh, cls: "dGo", keep: true, fn: function () { share(f(t.shCh, { s: pts(score) }), link(o)); } },
       { t: t.home, cls: "ghost", fn: home }
@@ -158,12 +174,26 @@
       '<span class="vsT">vs</span><div class="pl' + (a > b ? " w" : "") + '"><small>' + nameA + "</small><b>" + fmt(a) + "</b>" + (a > b ? "<i>👑</i>" : "") + "</div></div>";
     var w = a === b ? t.shResD : f(t.shResW, { n: a > b ? o.a : o.b });
     var btns = [];
-    if (mine === "b") btns.push({ t: t.sendRes, cls: "dGo", keep: true, fn: function () { share(f(t.shRes, { a: o.a, as: fmt(a), b: o.b, bs: fmt(b), w: w }), link(o)); } });
+    var ro = { s: o.s, a: o.a, as: o.as, b: o.b, bs: o.bs };   // linkul cu rezultatul nu mai are nevoie de piese
+    if (mine === "b") btns.push({ t: t.sendRes, cls: "dGo", keep: true, fn: function () { share(f(t.shRes, { a: o.a, as: fmt(a), b: o.b, bs: fmt(b), w: w }), link(ro)); } });
     btns.push({ t: t.rematch, cls: mine === "b" ? "" : "dGo", fn: startNew });
     btns.push({ t: t.home, cls: "ghost", fn: home });
     show(html, btns);
   }
   function home() { try { window.__pshow && window.__pshow("menu"); } catch (e) {} }
+
+  // ---------- butonul „Provoacă un prieten” de pe ecranul de final al jocului Clasic ----------
+  window.__duelOver = function (g) {
+    var b = document.getElementById("oDuel"); if (!b) return;
+    var ok = g && g.mode === "cls" && !g.duel && g.plog && g.plog.p.length > 0 && g.score > 0;
+    b.style.display = ok ? "" : "none"; if (!ok) return;
+    var t = x(); b.textContent = t.chBtn;
+    b.onclick = function () {
+      var id = newSeed(), score = g.score;
+      saveDuel(id, { role: "host", st: 1, done: 1, sc: score, t: Date.now() });
+      share(f(t.shCh, { s: pts(score) }), link(challenge(id, score)));
+    };
+  };
 
   // ---------- deschiderea unui link de duel ----------
   function openLink(o) {
