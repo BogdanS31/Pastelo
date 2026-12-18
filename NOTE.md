@@ -162,6 +162,15 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - se apelează `PPLUS.seen()`.
 - Cu Plus nu mai apar notificări de „temă nouă deblocată jucând” (`Na` iese imediat, iar `pn` golește `thnew`).
 
+## Fără zoom accidental
+
+- `shared/nozoom.js` e inclus în toate cele 3 pagini.
+- În `viewport` sunt setate `maximum-scale=1` și `user-scalable=no`.
+- `html` și `body` au `touch-action: manipulation`, ca dublu-tap-ul să nu mai mărească pagina.
+- Gesturile de ciupit (`gesture*`, `touchmove` cu 2 degete) și `wheel` cu Ctrl (ciupit pe trackpad) sunt blocate.
+- Ctrl/Cmd + plus/minus rămân active, pentru accesibilitate.
+- Am renunțat la oprirea celui de-al doilea `touchend` (trucul clasic), pentru că pierdea litere la tastarea rapidă în Cuvinte.
+
 ## Insigne
 
 - 8 insigne desenate în SVG (medalii pastel, fără emoji), în `index.html` → `BADGE_ART`, plus un lăcăt desenat pentru cele blocate. Toate desenele sunt originale, fără drepturi de autor ale altora.
