@@ -99,7 +99,7 @@
   .mod h3 { margin: 0 0 10px; font-size: 22px; font-weight: 900; }
   .mod p { color: var(--mut); margin: 6px 0; }
   .mod .av { width: 96px; height: 96px; margin: 4px auto 6px; display: block; }
-  .mod input { width: 100%; font: inherit; font-weight: 800; text-align: center; padding: 12px; border-radius: var(--r-sm); border: 2px solid var(--cell); background: var(--bg); color: var(--ink); user-select: text; }
+  .mod input:not([type="range"]) { width: 100%; font: inherit; font-weight: 800; text-align: center; padding: 12px; border-radius: var(--r-sm); border: 2px solid var(--cell); background: var(--bg); color: var(--ink); user-select: text; }
   .swatches { display: flex; gap: 8px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
   .swatches button { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 2px 6px var(--sh); }
   .swatches button.on { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); }
@@ -116,6 +116,14 @@
   .seg { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 3px; }
   .seg button { padding: 6px 11px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 13px; color: var(--mut); }
   .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px var(--sh); }
+  .set .vrow { padding-top: 0; border-bottom: 1px solid var(--cell); }
+  .set .row:has(+ .vrow) { border-bottom: 0; }
+  .vrow .vl { font-size: 13px; color: var(--mut); min-width: 44px; }
+  .vrow .vp { font-size: 13px; min-width: 38px; text-align: right; }
+  .vol { flex: 1; -webkit-appearance: none; appearance: none; height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--p4) var(--v, 100%), var(--cell) var(--v, 100%)); outline: none; }
+  .vol::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 6px var(--sh), inset 0 0 0 3px var(--p4); cursor: pointer; }
+  .vol::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--card); box-shadow: 0 1px 6px var(--sh), inset 0 0 0 3px var(--p4); cursor: pointer; }
+  .vol.off { opacity: .45; }
   .tg { width: 50px; height: 30px; border-radius: 30px; background: var(--cell); position: relative; flex: none; transition: background var(--dur-2); }
   .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 4px var(--sh); transition: transform var(--dur-2) var(--ease-out); }
   .tg.on { background: var(--p1); }
@@ -223,7 +231,9 @@
   <div class="row"><span data-t="sLang"></span><div class="seg" id="segLang"><button data-v="ro">RO</button><button data-v="en">EN</button></div></div>
   <div class="row"><span data-t="sTheme"></span><div class="seg" id="segTheme"><button data-v="auto" data-t="thAuto"></button><button data-v="light" data-t="thLight"></button><button data-v="dark" data-t="thDark"></button></div></div>
   <div class="row"><span data-t="sSfx"></span><button class="tg" data-k="sfx" data-def="1"></button></div>
+  <div class="row vrow"><span class="vl" data-t="vol"></span><input type="range" class="vol" data-k="sfxVol" min="0" max="100" step="5"><b class="vp"></b></div>
   <div class="row"><span data-t="sMus"></span><button class="tg" data-k="mus" data-def="1"></button></div>
+  <div class="row vrow"><span class="vl" data-t="vol"></span><input type="range" class="vol" data-k="musVol" min="0" max="100" step="5"><b class="vp"></b></div>
   <div class="row"><span data-t="sVib"></span><button class="tg" data-k="vib" data-def="1"></button></div>
   <div class="row"><span data-t="sLite"></span><button class="tg" data-k="lite" data-def="0"></button></div>
   <p style="font-size:13px" data-t="sNote"></p>
@@ -249,7 +259,7 @@
       profile: "Profilul tău", level: "Nivel", gamesN: "Jocuri", save: "Salvează", close: "Închide",
       guest: "Jucător", lvl: "Nivel {n}", toNext: "Încă {x} XP până la nivelul {n}",
       unlocked: "Insignă nouă: {b}!", locked: "Încă blocată", got: "Deblocată ✓", allDay: "Ai terminat toate provocările de azi!",
-      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Auto", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo."
+      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Auto", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo."
     },
     en: {
       sub: "Small games, every day.", todayT: "Today's challenges",
@@ -261,7 +271,7 @@
       profile: "Your profile", level: "Level", gamesN: "Games", save: "Save", close: "Close",
       guest: "Player", lvl: "Level {n}", toNext: "{x} XP to level {n}",
       unlocked: "New badge: {b}!", locked: "Still locked", got: "Unlocked ✓", allDay: "You finished all of today's challenges!",
-      days: ["M", "T", "W", "T", "F", "S", "S"], pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games."
+      days: ["M", "T", "W", "T", "F", "S", "S"], pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games."
     }
   };
 
@@ -560,6 +570,12 @@
       b.classList.toggle("on", !!on); b.setAttribute("aria-pressed", on ? "true" : "false");
       b.setAttribute("aria-label", b.previousElementSibling.textContent);
     });
+    document.querySelectorAll(".vol").forEach(function (r) {
+      var v = get(r.dataset.k, 1); v = Math.round((typeof v === "number" ? v : 1) * 100);
+      r.value = v; r.style.setProperty("--v", v + "%"); r.nextElementSibling.textContent = v + "%";
+      r.classList.toggle("off", get(r.dataset.k === "sfxVol" ? "sfx" : "mus", true) === false);
+      r.setAttribute("aria-label", t().vol + " " + r.parentNode.previousElementSibling.firstElementChild.textContent.toLowerCase());
+    });
   }
   $("setBtn").addEventListener("click", function () { renderSettings(); $("setMod").classList.add("on"); });
   $("segLang").addEventListener("click", function (e) {
@@ -576,6 +592,9 @@
       set(k, !on); renderSettings();
       if (k === "vib" && !on) try { navigator.vibrate && navigator.vibrate(25); } catch (e) {}
     });
+  });
+  document.querySelectorAll(".vol").forEach(function (r) {
+    r.addEventListener("input", function () { set(r.dataset.k, r.value / 100); renderSettings(); });
   });
   applyTheme();
 

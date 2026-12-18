@@ -35,7 +35,7 @@ Toate cheile au prefixul `pst_` și valori JSON:
 - `pst_lang`: `"ro"` sau `"en"`
 - `pst_w_ro5` … `pst_w_en7`: jocul de azi la Cuvinte `{ d, guesses, done, won }`
 - `pst_w_stats_ro5` …: statistici pe nivel; `pst_wday`: `{ last, streak }` pentru Cuvinte
-- Setări comune (butonul cu rotiță de pe pagina principală): `pst_lang`, `pst_uitheme` (`"auto"`/`"light"`/`"dark"`, aplicată în toate paginile), `pst_sfx`, `pst_mus`, `pst_vib`, `pst_lite` (aceleași chei ca în Blocuri).
+- Setări comune (butonul cu rotiță de pe pagina principală): `pst_lang`, `pst_uitheme` (`"auto"`/`"light"`/`"dark"`, aplicată în toate paginile), `pst_sfx`, `pst_mus`, `pst_vib`, `pst_lite` (aceleași chei ca în Blocuri), plus `pst_sfxVol` și `pst_musVol` (volum 0–1, implicit 1). În Blocuri volumul se aplică prin `window.__psv` / `window.__pmv`, iar nodurile audio sunt expuse ca `window.__pa`.
 - Pagina principală arată streak-ul cel mai lung activ dintre jocuri.
 - Pagina principală mai salvează: `pst_hist` (zilele jucate, ultimele 60), `pst_maxStreak`, `pst_badges` (insigne deblocate), `pst_avatar` (culoarea mascotei), `pst_partyDay` (confetti o dată pe zi). Numele jucătorului e `pst_lbName`, același ca în Blocuri.
 - XP = jocuri Blocuri ×10 + linii șterse + cuvinte jucate ×10 + câștigate ×20 + cuvinte de 7 litere ×10 + cel mai lung streak ×15. Nivelul următor cere 100, apoi +50 XP la fiecare nivel.
