@@ -83,6 +83,10 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Chei: `pst_fig` (figurina aleasă), `pst_figs` (figurinele cumpărate). Cele cu temă se dețin automat dacă tema e în `pst_themes`; la cumpărarea temei, figurina se aplică singură.
 - Accesoriile sunt desenate în coordonatele jeleului (0–40); culoarea jeleului rămâne a temei (în joc) sau a profilului (pe pagina principală).
 
+## Insigne
+
+- 8 insigne desenate în SVG (medalii pastel, fără emoji), în `index.html` → `BADGE_ART`, plus un lăcăt desenat pentru cele blocate. Toate desenele sunt originale, fără drepturi de autor ale altora.
+
 ## Zen
 
 - Fără „Game over”: când nu mai sunt mutări, tabla se golește („Respiră…”) și sesiunea continuă.
