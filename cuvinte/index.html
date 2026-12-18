@@ -219,7 +219,11 @@
       lostT: "Data viitoare!", winP: "Ai ghicit din {k}/6 încercări.", winP1: "Ai ghicit din prima încercare!", rvT: "Rezultatele de azi", rvC: "Cuvinte noi în {t}", lostP: "Cuvântul era:",
       played: "Jucate", winPct: "Câștigate", streak: "Zile la rând",
       share: "Trimite rezultatul", next: "Încearcă {n} litere", close: "Închide",
-      copied: "Linkul spre joc e copiat.", saved: "Imaginea s-a descărcat, iar linkul spre joc e copiat.", fail: "Nu am putut copia",
+      copied: "Invitația cu linkul spre joc e copiată.", saved: "Imaginea s-a descărcat, iar invitația cu linkul e copiată.",
+      invWon: "Am ghicit cuvântul zilei de {n} litere pe Pastelo! 🌈 Tu poți?", invLost: "Cuvântul zilei de {n} litere m-a învins azi pe Pastelo. 😅 Tu îl ghicești?",
+      invAll: "Am ghicit toate cuvintele zilei pe Pastelo! 🌈 Te provoc și pe tine.", invMix: "Am jucat cuvintele zilei pe Pastelo. 🌈 Vezi dacă le ghicești pe toate!",
+      invLv: "Am trecut de nivelul {l} la Cuvinte pe Pastelo! 🧗 Mă poți întrece?", invLvL: "Sunt la nivelul {l} la Cuvinte pe Pastelo. 🧗 Hai să vedem cât de sus ajungi!",
+      invGo: "Joacă acum:", fail: "Nu am putut copia",
       days: "zile la rând", day1: "zi la rând", game: "Cuvinte",
       hT: "Cum se joacă",
       h1: "Ghicește cuvântul zilei din 6 încercări. Fără diacritice: ă și â devin a, î devine i, ș devine s, ț devine t.",
@@ -243,7 +247,11 @@
       lostT: "Next time!", winP: "You got it in {k}/6 tries.", winP1: "You got it on the first try!", rvT: "Today's results", rvC: "New words in {t}", lostP: "The word was:",
       played: "Played", winPct: "Won", streak: "Day streak",
       share: "Share result", next: "Try {n} letters", close: "Close",
-      copied: "Game link copied.", saved: "Image downloaded and game link copied.", fail: "Could not copy",
+      copied: "Invite with the game link copied.", saved: "Image downloaded and invite with the link copied.",
+      invWon: "I guessed today's {n}-letter word on Pastelo! 🌈 Can you?", invLost: "Today's {n}-letter word beat me on Pastelo. 😅 Can you get it?",
+      invAll: "I guessed all of today's words on Pastelo! 🌈 I dare you.", invMix: "I played today's words on Pastelo. 🌈 See if you can get them all!",
+      invLv: "I passed level {l} in Words on Pastelo! 🧗 Can you beat me?", invLvL: "I'm on level {l} in Words on Pastelo. 🧗 Let's see how high you get!",
+      invGo: "Play now:", fail: "Could not copy",
       days: "day streak", day1: "day streak", game: "Words",
       hT: "How to play",
       h1: "Guess the word of the day in 6 tries.",
@@ -664,8 +672,12 @@
       d = mode === "lv" ? 0 : (get("wday", { streak: 1 }).streak || 1);
     }
     var link = new URL("../", location.href).href;
-    // se trimite doar imaginea și linkul spre joc, fără alt text
-    shareOut(link, shareImage(blocks, title, d));
+    // se trimit imaginea și o invitație scurtă cu linkul spre joc (fără litere sau pătrățele, ca să nu dezvăluie cuvântul)
+    var won = review ? blocks.every(function (b) { return b.head.indexOf("X/") < 0; }) : S.won, msg;
+    if (mode === "lv" && !review) msg = (won ? x.invLv : x.invLvL).replace("{l}", S.lv);
+    else if (review) msg = won ? x.invAll : x.invMix;
+    else msg = won ? x.invWon.replace("{n}", n) : x.invLost.replace("{n}", n);
+    shareOut(msg + "\n" + x.invGo + " " + link, shareImage(blocks, title, d));
   }
 
   // imaginea de partajat: tablele colorate (fără litere, ca să nu dezvăluie cuvântul), în stilul Pastelo
@@ -708,10 +720,10 @@
     cv.toBlob(function (blob) {
       var file = blob && new File([blob], "pastelo-cuvinte.png", { type: "image/png" });
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], url: text }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+        navigator.share({ files: [file], text: text }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
         return;
       }
-      if (navigator.share && !file) { navigator.share({ url: text }).catch(function () {}); return; }
+      if (navigator.share && !file) { navigator.share({ text: text }).catch(function () {}); return; }
       if (blob) {
         var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pastelo-cuvinte.png";
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
