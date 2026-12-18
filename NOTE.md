@@ -70,6 +70,12 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Fără „pay-to-win”: nimic din Plus nu schimbă Provocarea zilei.
 - Plata e încă demonstrativă. Pentru plata reală: conturi + verificare pe server + Stripe / Lemon Squeezy.
 
+## Teme
+
+- 5 teme de bază (Ocean gratuită, celelalte se deblochează din linii șterse sau cu Plus).
+- 8 teme premium, 0,99 € fiecare sau toate cu Pastelo Plus: Retro, Clasic, Sakura, Toamnă, Iarnă, Bomboane, Arcade, Grădină. Sunt la finalul listei `ce` din cod, cu `prem:!0`, `id` și `name:{ro,en}`.
+- Temele cumpărate: `pst_themes` (listă de id-uri). În setări apar doar temele deținute, plus butonul „+” care deschide magazinul de teme (`#thShop`).
+
 ## Zen
 
 - Fără „Game over”: când nu mai sunt mutări, tabla se golește („Respiră…”) și sesiunea continuă.
