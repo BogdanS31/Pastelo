@@ -219,7 +219,7 @@
       lostT: "Data viitoare!", winP: "Ai ghicit din {k}/6 încercări.", winP1: "Ai ghicit din prima încercare!", rvT: "Rezultatele de azi", rvC: "Cuvinte noi în {t}", lostP: "Cuvântul era:",
       played: "Jucate", winPct: "Câștigate", streak: "Zile la rând",
       share: "Trimite rezultatul", next: "Încearcă {n} litere", close: "Închide",
-      copied: "Rezultat copiat. Lipește-l unde vrei!", fail: "Nu am putut copia",
+      copied: "Rezultat copiat. Lipește-l unde vrei!", saved: "Imaginea s-a descărcat, iar textul e copiat.", fail: "Nu am putut copia",
       days: "zile la rând", day1: "zi la rând", game: "Cuvinte",
       hT: "Cum se joacă",
       h1: "Ghicește cuvântul zilei din 6 încercări. Fără diacritice: ă și â devin a, î devine i, ș devine s, ț devine t.",
@@ -243,7 +243,7 @@
       lostT: "Next time!", winP: "You got it in {k}/6 tries.", winP1: "You got it on the first try!", rvT: "Today's results", rvC: "New words in {t}", lostP: "The word was:",
       played: "Played", winPct: "Won", streak: "Day streak",
       share: "Share result", next: "Try {n} letters", close: "Close",
-      copied: "Result copied. Paste it anywhere!", fail: "Could not copy",
+      copied: "Result copied. Paste it anywhere!", saved: "Image downloaded and text copied.", fail: "Could not copy",
       days: "day streak", day1: "day streak", game: "Words",
       hT: "How to play",
       h1: "Guess the word of the day in 6 tries.",
@@ -647,33 +647,80 @@
   function share() {
     var x = t(), loc = lang === "en" ? "en-GB" : "ro-RO";
     var date = new Date().toLocaleDateString(loc, { day: "numeric", month: "short" }).replace(".", "");
-    var E = { ok: "🟩", near: "🟨", no: "⬜" };
-    var rows = S.guesses.map(function (g) { return score(g).map(function (s) { return E[s]; }).join(""); }).join("\n");
+    var E = { ok: "🟩", near: "🟨", no: "⬜" }, blocks = [], title, d;
+    function toE(res) { return res.map(function (q) { return E[q]; }).join(""); }
     if (review) {
-      // previzualizare: toate cuvintele zilei într-un singur mesaj
-      var w0 = get("wday", { streak: 1 }), d0 = w0.streak || 1, parts = [];
+      // previzualizare: toate cuvintele zilei, într-un singur mesaj și o singură imagine
       [5, 6, 7].forEach(function (len) {
-        var st = get("w_" + lang + len, null); if (!st || st.d !== dayKey(0) || !st.done) return;
-        var ans = lists[lang + "-" + len] ? lists[lang + "-" + len].a[((dayIndex() % lists[lang + "-" + len].a.length) + lists[lang + "-" + len].a.length) % lists[lang + "-" + len].a.length] : "";
+        var st = get("w_" + lang + len, null), L = lists[lang + "-" + len]; if (!st || st.d !== dayKey(0) || !st.done || !L) return;
+        var ans = L.a[((dayIndex() % L.a.length) + L.a.length) % L.a.length];
         var sc2 = function (g) { var res = [], left = {}, i; for (i = 0; i < len; i++) { if (g[i] === ans[i]) res[i] = "ok"; else left[ans[i]] = (left[ans[i]] || 0) + 1; }
           for (i = 0; i < len; i++) if (!res[i]) { if (left[g[i]]) { res[i] = "near"; left[g[i]]--; } else res[i] = "no"; } return res; };
-        parts.push(len + " · " + (st.won ? st.guesses.length : "X") + "/6\n" + st.guesses.map(function (g) { return ans ? sc2(g).map(function (q) { return E[q]; }).join("") : ""; }).join("\n"));
+        blocks.push({ len: len, head: x.letters.replace("{n}", len) + " · " + (st.won ? st.guesses.length : "X") + "/6", rows: st.guesses.map(sc2) });
       });
-      var txt = "Pastelo " + x.game + " · " + date + "\n\n" + parts.join("\n\n") + "\n\n🔥 " + d0 + " " + (d0 === 1 ? x.day1 : x.days) + "\n" + new URL("../", location.href).href;
-      if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { navigator.share({ text: txt }).catch(function () {}); return; }
-      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(x.copied, 2400); }, function () { toast(x.fail); });
-      return;
+      title = date; d = get("wday", { streak: 1 }).streak || 1;
+    } else {
+      blocks.push({ len: n, head: x.letters.replace("{n}", n) + " · " + (S.won ? S.guesses.length : "X") + "/" + ROWS, rows: S.guesses.map(score) });
+      title = mode === "lv" ? x.level.replace("{l}", S.lv) : date;
+      d = mode === "lv" ? 0 : (get("wday", { streak: 1 }).streak || 1);
     }
-    var w = get("wday", { streak: 1 }), d = w.streak || 1;
-    if (mode === "lv") d = 0;
-    var head = mode === "lv" ? x.level.replace("{l}", S.lv) + " · " + n : n + " · " + date;
-    var text = "Pastelo " + x.game + " " + head + " · " + (S.won ? S.guesses.length : "X") + "/" + ROWS + "\n" +
-      rows + (d ? "\n🔥 " + d + " " + (d === 1 ? x.day1 : x.days) : "") + "\n" + new URL("../", location.href).href;
-    if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-      navigator.share({ text: text }).catch(function () {}); return;
+    var link = new URL("../", location.href).href;
+    var text = "Pastelo " + x.game + " · " + title + "\n\n" +
+      blocks.map(function (b) { return b.head + "\n" + b.rows.map(toE).join("\n"); }).join("\n\n") +
+      (d ? "\n\n🔥 " + d + " " + (d === 1 ? x.day1 : x.days) : "") + "\n" + link;
+    shareOut(text, shareImage(blocks, title, d));
+  }
+
+  // imaginea de partajat: tablele colorate (fără litere, ca să nu dezvăluie cuvântul), în stilul Pastelo
+  function shareImage(blocks, title, d) {
+    var x = t(), cs = getComputedStyle(document.documentElement);
+    var C = { ok: cs.getPropertyValue("--ok").trim() || "#9de5c8", near: cs.getPropertyValue("--near").trim() || "#ffe28a", no: "#e3dfe8" };
+    var W = 1080, many = blocks.length > 1, cell = many ? 36 : 60, gap = many ? 6 : 10, sep = many ? 40 : 0;
+    var colW = Math.max.apply(null, blocks.map(function (b) { return b.len; })) * (cell + gap) - gap;
+    if (many) colW = Math.max(colW, 260);
+    var maxRows = Math.max.apply(null, blocks.map(function (b) { return Math.max(1, b.rows.length); }));
+    var H = 300 + 70 + maxRows * (cell + gap) + 180;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var g = cv.getContext("2d"), F = "Nunito, system-ui, sans-serif";
+    function rr(px, py, w, h, r, col) { g.fillStyle = col; g.beginPath(); g.moveTo(px + r, py); g.arcTo(px + w, py, px + w, py + h, r); g.arcTo(px + w, py + h, px, py + h, r); g.arcTo(px, py + h, px, py, r); g.arcTo(px, py, px + w, py, r); g.fill(); }
+    g.fillStyle = "#fbf7f2"; g.fillRect(0, 0, W, H);
+    rr(40, 40, W - 80, H - 80, 48, "#ffffff");
+    g.textAlign = "center"; g.fillStyle = "#4a4458";
+    g.font = "900 64px " + F; g.fillText("Pastelo " + x.game, W / 2, 150);
+    g.fillStyle = "#8a8398"; g.font = "800 36px " + F; g.fillText(title, W / 2, 205);
+    var cols = blocks.length, totalW = cols * colW + (cols - 1) * sep, x0 = (W - totalW) / 2;
+    blocks.forEach(function (b, k) {
+      var bx = x0 + k * (colW + sep), off = (colW - (b.len * cell + (b.len - 1) * gap)) / 2;
+      g.fillStyle = "#4a4458"; g.font = "800 30px " + F; g.fillText(b.head, bx + colW / 2, 300);
+      b.rows.forEach(function (res, r) {
+        res.forEach(function (q, i) { rr(bx + off + i * (cell + gap), 340 + r * (cell + gap), cell, cell, 12, C[q]); });
+      });
+    });
+    g.fillStyle = "#8a8398"; g.font = "800 32px " + F;
+    g.fillText((d ? "🔥 " + d + " " + (d === 1 ? x.day1 : x.days) + "   ·   " : "") + new URL("../", location.href).href.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H - 100);
+    return cv;
+  }
+
+  // pe telefon și pe calculator: meniul de partajare cu imaginea; dacă nu există, imaginea se descarcă și textul se copiază
+  function shareOut(text, cv) {
+    var x = t();
+    function copy(msg) {
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+        .then(function () { toast(msg || x.copied, 2600); }, function () { toast(x.fail); });
     }
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-      .then(function () { toast(x.copied, 2400); }, function () { toast(x.fail); });
+    cv.toBlob(function (blob) {
+      var file = blob && new File([blob], "pastelo-cuvinte.png", { type: "image/png" });
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], text: text }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
+        return;
+      }
+      if (navigator.share && !file) { navigator.share({ text: text }).catch(function () {}); return; }
+      if (blob) {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pastelo-cuvinte.png";
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }
+      copy(blob ? x.saved : x.copied);
+    }, "image/png");
   }
 
   // ---------- evenimente ----------
