@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="../shared/lang.js"></script>
+<script src="../shared/icons.js"></script>
 <script src="../shared/nozoom.js"></script>
-<script src="../shared/update.js" data-v="43"></script>
+<script src="../shared/update.js" data-v="44"></script>
 <title>Pastelo – Cuvinte</title>
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
@@ -554,9 +555,9 @@
     $("mSub").textContent = x.mSub;
     document.title = "Pastelo – " + x.title; document.documentElement.lang = lang;
     if (window.PFIG) $("mJel").innerHTML = PFIG.svg(PFIG.selected().id, getComputedStyle(document.documentElement).getPropertyValue("--p0").trim() || "#7ec8e3");
-    $("mDayT").textContent = "☀️ " + x.dayT; $("mDayP").textContent = x.dayP;
+    $("mDayT").innerHTML = PIC("sun") + " <span></span>"; $("mDayT").lastChild.textContent = x.dayT; $("mDayP").textContent = x.dayP;
     var streak = w.last === dayKey(0) || w.last === dayKey(1) ? w.streak : 0;
-    $("mStreak").textContent = "🔥 " + (streak || 0);
+    $("mStreak").innerHTML = PIC("fire") + " " + (streak || 0);
     var all = true;
     $("mDots").innerHTML = [5, 6, 7].map(function (len) {
       var s = get("w_" + lang + len, null), d = s && s.d === dayKey(0) && s.done;
@@ -564,7 +565,7 @@
       return '<span class="' + (d ? (s.won ? "won" : "lost") : "") + '"><b>' + len + "</b>" + (d ? (s.won ? "✓" : "✗") : x.lv[len]) + "</span>";
     }).join("");
     $("mDayGo").textContent = all ? x.again : x.play;
-    $("mLvT").textContent = "🧗 " + x.lvT; $("mLvP").textContent = x.lvP;
+    $("mLvT").innerHTML = PIC("summit") + " <span></span>"; $("mLvT").lastChild.textContent = x.lvT; $("mLvP").textContent = x.lvP;
     $("mBest").textContent = st.best ? x.best.replace("{l}", st.best) : x.letters.replace("{n}", lenFor(st.lv));
     var f = hardness(st.lv, lenFor(st.lv)), tier = tierOf(f);
     // bara: progresul spre următoarea treaptă (greutate nouă sau lungime nouă)
@@ -703,6 +704,7 @@
   }
 
   // imaginea de partajat: tablele colorate (fără litere, ca să nu dezvăluie cuvântul), în stilul Pastelo
+  var FIRE = new Image(); FIRE.src = window.PICD ? PICD("fire") : "";   // flacăra Pastelo pentru imaginea de partajare
   function shareImage(blocks, title, d) {
     var x = t(), cs = getComputedStyle(document.documentElement);
     var C = { ok: cs.getPropertyValue("--ok").trim() || "#9de5c8", near: cs.getPropertyValue("--near").trim() || "#ffe28a", no: "#e3dfe8" };
@@ -728,7 +730,10 @@
       });
     });
     g.fillStyle = "#8a8398"; g.font = "800 32px " + F;
-    g.fillText((d ? "🔥 " + d + " " + (d === 1 ? x.day1 : x.days) + "   ·   " : "") + new URL("../", location.href).href.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H - 100);
+    var foot = (d ? d + " " + (d === 1 ? x.day1 : x.days) + "   ·   " : "") + new URL("../", location.href).href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    var fw = g.measureText(foot).width, fx = W / 2 - fw / 2 + (d ? 22 : 0);
+    if (d && FIRE.complete) g.drawImage(FIRE, fx - 46, H - 132, 40, 40);
+    g.fillText(foot, d ? fx + fw / 2 : W / 2, H - 100);
     return cv;
   }
 

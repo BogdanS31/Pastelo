@@ -22,7 +22,7 @@
 
   var TX = {
     ro: {
-      btn: "⚔️ Duel unu la unu", sub: "provoacă un prieten",
+      btn: "Duel unu la unu", sub: "provoacă un prieten",
       introT: "Duel unu la unu", introP: "Joci o partidă, apoi trimiți linkul unui prieten. El primește exact aceleași piese, în aceeași ordine. Cine face mai multe puncte câștigă!",
       start: "Începe duelul", close: "Închide", later: "Nu acum", home: "Acasă",
       chT: "{a} te provoacă!", chP: "Joci exact aceleași piese ca {a}. Ai o singură încercare.", toBeat: "Scor de bătut",
@@ -37,12 +37,12 @@
       shCh: "⚔️ Te provoc la un duel la Blocuri pe Pastelo! Am făcut {s}. Primești exact aceleași piese. Mă poți întrece?",
       shRes: "⚔️ Duel la Blocuri pe Pastelo: {b} {bs} – {a} {as}. {w} Revanșă?",
       shResW: "{n} câștigă!", shResD: "Egalitate!", bad: "Linkul de duel nu e valid.",
-      learn: "🎓 Învață jocul întâi (30 s)", learnP: "E prima ta partidă? Învață jocul în 30 de secunde, apoi începe duelul.",
+      learn: "Învață jocul întâi (30 s)", learnP: "E prima ta partidă? Învață jocul în 30 de secunde, apoi începe duelul.",
       readyT: "Gata, știi să joci!", readyP: "Acum e rândul duelului cu {a}. Scor de bătut: {s}.", go: "Începe duelul",
-      pts: "puncte", you: "tu", duelTag: "Duel", chBtn: "⚔️ Provoacă un prieten"
+      pts: "puncte", you: "tu", duelTag: "Duel", chBtn: "Provoacă un prieten"
     },
     en: {
-      btn: "⚔️ 1v1 Duel", sub: "challenge a friend",
+      btn: "1v1 Duel", sub: "challenge a friend",
       introT: "1v1 Duel", introP: "Play one game, then send the link to a friend. They get exactly the same pieces, in the same order. Highest score wins!",
       start: "Start the duel", close: "Close", later: "Not now", home: "Home",
       chT: "{a} challenges you!", chP: "You play exactly the same pieces as {a}. You get one try.", toBeat: "Score to beat",
@@ -57,9 +57,9 @@
       shCh: "⚔️ I challenge you to a duel in Blocks on Pastelo! I scored {s}. You get exactly the same pieces. Can you beat me?",
       shRes: "⚔️ Blocks duel on Pastelo: {b} {bs} – {a} {as}. {w} Rematch?",
       shResW: "{n} wins!", shResD: "Draw!", bad: "This duel link is not valid.",
-      learn: "🎓 Learn the game first (30 s)", learnP: "First time playing? Learn the game in 30 seconds, then start the duel.",
+      learn: "Learn the game first (30 s)", learnP: "First time playing? Learn the game in 30 seconds, then start the duel.",
       readyT: "Done, you know how to play!", readyP: "Now it's time for the duel with {a}. Score to beat: {s}.", go: "Start the duel",
-      pts: "points", you: "you", duelTag: "Duel", chBtn: "⚔️ Challenge a friend"
+      pts: "points", you: "you", duelTag: "Duel", chBtn: "Challenge a friend"
     }
   };
   // semnul duelului, desenat pentru Pastelo: două săbii încrucișate în X, cu lamele din blocuri pastel (ca piesele din joc)
@@ -116,13 +116,13 @@
   var CSS =
     "#duelMod .card{width:min(92vw,370px);text-align:center;padding:22px 20px}" +
     "#duelMod h3{margin:4px 0 6px;font-size:24px;font-weight:900}#duelMod p{margin:4px 0 10px;color:var(--mut,#8a8398);font-weight:600}" +
-    "#duelMod .dIc{font-size:42px;line-height:1;animation:dPop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes dPop{from{transform:scale(0) rotate(-30deg)}}" +
+    "#duelMod .dIc{font-size:48px;line-height:1;height:56px;animation:dPop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes dPop{from{transform:scale(0) rotate(-30deg)}}" +
     "#duelMod .dIc .duelIc{width:64px;height:64px;display:block;margin:0 auto;filter:drop-shadow(0 3px 4px rgba(60,40,90,.18))}" +
     "#oDuel{display:flex;align-items:center;justify-content:center;gap:8px}#oDuel .duelIc{width:26px;height:26px;flex:0 0 auto}" +
     "#duelMod .vs{display:flex;align-items:stretch;gap:8px;margin:12px 0}" +
     "#duelMod .pl{flex:1;background:var(--bg,#fbf7f2);border-radius:18px;padding:12px 8px;border:3px solid transparent;transition:transform .3s}" +
     "#duelMod .pl.w{border-color:var(--p1);transform:scale(1.04)}#duelMod .pl small{display:block;font-weight:800;color:var(--mut,#8a8398);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    "#duelMod .pl b{display:block;font-size:26px;font-weight:900}#duelMod .pl i{font-style:normal;font-size:18px}" +
+    "#duelMod .pl b{display:block;font-size:26px;font-weight:900}#duelMod .pl i{font-style:normal;font-size:22px;display:block;height:24px}" +
     "#duelMod .vsT{align-self:center;font-weight:900;color:var(--mut,#8a8398)}" +
     "#duelMod .beat{background:var(--bg,#fbf7f2);border-radius:16px;padding:10px;margin:10px 0}#duelMod .beat small{display:block;color:var(--mut,#8a8398);font-weight:800}#duelMod .beat b{font-size:30px;font-weight:900}" +
     "#oDuel{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550}" +
@@ -139,7 +139,7 @@
     var m = document.getElementById("duelMod"), c = m.querySelector(".card");
     c.innerHTML = html;
     btns.forEach(function (b) {
-      var el = document.createElement("button"); el.className = "big" + (b.cls ? " " + b.cls : ""); el.textContent = b.t;
+      var el = document.createElement("button"); el.className = "big" + (b.cls ? " " + b.cls : ""); el.textContent = b.t; if (b.ic && window.PIC) el.insertAdjacentHTML("afterbegin", PIC(b.ic) + " ");
       el.onclick = function () { if (!b.keep) hide(); b.fn && b.fn(); }; c.appendChild(el);
     });
     m.classList.add("on");
@@ -175,7 +175,7 @@
       window.__tutEnd = null;
       setTimeout(function () {
         var t = x();
-        show('<div class="dIc">🎓</div><h3>' + esc(t.readyT) + "</h3><p>" + esc(f(t.readyP, { a: o.a, s: pts(o.as) })) + "</p>", [
+        show('<div class="dIc">' + PIC("learn") + '</div><h3>' + esc(t.readyT) + "</h3><p>" + esc(f(t.readyP, { a: o.a, s: pts(o.as) })) + "</p>", [
           { t: t.go, cls: "dGo", fn: function () { accept(o); } }, { t: t.later, cls: "ghost" }
         ]);
       }, 1400);
@@ -207,11 +207,11 @@
   function result(o, mine) {
     var t = x(), a = o.as, b = o.bs, myS = mine === "a" ? a : mine === "b" ? b : null, oth = mine === "a" ? b : a;
     var title = mine ? (myS > oth ? t.win : myS < oth ? t.lose : t.draw) : (a === b ? t.draw : f(t.winOf, { w: esc(a > b ? o.a : o.b) }));
-    var ico = mine ? (myS > oth ? "🏆" : myS < oth ? "😅" : "🤝") : DUEL_ICON;
+    var ico = mine ? PIC(myS > oth ? "trophy" : myS < oth ? "sweat" : "draw") : DUEL_ICON;
     var nameA = esc(o.a) + (mine === "a" ? " (" + t.you + ")" : ""), nameB = esc(o.b) + (mine === "b" ? " (" + t.you + ")" : "");
     var html = '<div class="dIc">' + ico + "</div><h3>" + (mine ? esc(title) : title) + "</h3>" +
-      '<div class="vs"><div class="pl' + (b > a ? " w" : "") + '"><small>' + nameB + "</small><b>" + fmt(b) + "</b>" + (b > a ? "<i>👑</i>" : "") + "</div>" +
-      '<span class="vsT">vs</span><div class="pl' + (a > b ? " w" : "") + '"><small>' + nameA + "</small><b>" + fmt(a) + "</b>" + (a > b ? "<i>👑</i>" : "") + "</div></div>";
+      '<div class="vs"><div class="pl' + (b > a ? " w" : "") + '"><small>' + nameB + "</small><b>" + fmt(b) + "</b>" + (b > a ? "<i>" + PIC("crown") + "</i>" : "") + "</div>" +
+      '<span class="vsT">vs</span><div class="pl' + (a > b ? " w" : "") + '"><small>' + nameA + "</small><b>" + fmt(a) + "</b>" + (a > b ? "<i>" + PIC("crown") + "</i>" : "") + "</div></div>";
     var w = a === b ? t.shResD : f(t.shResW, { n: a > b ? o.a : o.b });
     var btns = [];
     var ro = { s: o.s, a: o.a, as: o.as, b: o.b, bs: o.bs };   // linkul cu rezultatul nu mai are nevoie de piese
@@ -254,7 +254,7 @@
     }
     show('<div class="dIc">' + DUEL_ICON + '</div><h3>' + esc(f(t.chT, { a: o.a })) + "</h3><p>" + esc(f(t.chP, { a: o.a })) + "</p>" +
       '<div class="beat"><small>' + esc(t.toBeat) + "</small><b>" + fmt(o.as) + "</b></div>" + (isNew() ? "<p>" + esc(t.learnP) + "</p>" : ""),
-      (isNew() ? [{ t: t.learn, cls: "dGo", fn: function () { learn(o); } }, { t: t.accept, fn: function () { accept(o); } }]
+      (isNew() ? [{ t: t.learn, ic: "learn", cls: "dGo", fn: function () { learn(o); } }, { t: t.accept, fn: function () { accept(o); } }]
                : [{ t: t.accept, cls: "dGo", fn: function () { accept(o); } }]).concat([{ t: t.later, cls: "ghost" }]));
   }
 

@@ -38,7 +38,7 @@
           fMine: "Figurinele tale", fBuy: "De cumpărat", fTheme: "Vin cu temele", withT: "Cu tema ", choose: "Alege", chosen: "Aleasă ✓",
           shT: "Fără reclame", demo: "Variantă de probă: aici se va conecta plata reală din magazin.",
           o1T: "Fără reclame", o1P: "Nicio reclamă între partide și nicio întrerupere, pe tot site-ul. Reclamele pentru rotiri rămân opționale, doar dacă le alegi tu.",
-          o2T: "Pastelo Plus", o2Tag: "Cea mai bună", o2P: "Tot ce e la „Fără reclame”, plus: toate temele deblocate, inclusiv cele 8 teme noi (Retro, Clasic, Sakura și altele), toate cele 14 figurine, +2 rotiri la începutul fiecărei partide de Blocuri (nu în Provocarea zilei) și insigna ✨ Plus pe profil.",
+          o2T: "Pastelo Plus", o2Tag: "Cea mai bună", o2P: "Tot ce e la „Fără reclame”, plus: toate temele deblocate, inclusiv cele 8 teme noi (Retro, Clasic, Sakura și altele), toate cele 14 figurine, +2 rotiri la începutul fiecărei partide de Blocuri (nu în Provocarea zilei) și insigna Plus pe profil.",
           buy: "Cumpără", on: "Activat ✓", inc: "Inclus ✓" },
     en: { set: "Settings", lang: "Language", look: "Appearance", auto: "Auto", light: "Light", dark: "Dark", colors: "Color theme", fig: "Figurine",
           vib: "Vibration", sfx: "Sounds", mus: "Music", vol: "Volume", home: "Home", restart: "Restart", noads: "No ads", close: "Close", apply: "Apply", applied: "Applied ✓",
@@ -50,7 +50,7 @@
           fMine: "Your figurines", fBuy: "For sale", fTheme: "Come with themes", withT: "With the theme ", choose: "Pick", chosen: "Picked ✓",
           shT: "No ads", demo: "Demo: real store payment will be connected here.",
           o1T: "No ads", o1P: "No ads between games and no interruptions, across the whole site. Ads for rotations stay optional, only if you choose them.",
-          o2T: "Pastelo Plus", o2Tag: "Best value", o2P: "Everything in “No ads”, plus: all themes unlocked, including the 8 new ones (Retro, Classic, Sakura and more), all 14 figurines, +2 rotations at the start of every Blocks game (not in the Daily challenge) and the ✨ Plus badge on your profile.",
+          o2T: "Pastelo Plus", o2Tag: "Best value", o2P: "Everything in “No ads”, plus: all themes unlocked, including the 8 new ones (Retro, Classic, Sakura and more), all 14 figurines, +2 rotations at the start of every Blocks game (not in the Daily challenge) and the Plus badge on your profile.",
           buy: "Buy", on: "Active ✓", inc: "Included ✓" }
   };
 
@@ -174,8 +174,9 @@
     var fg = window.PFIG && t.prem && PFIG.forTheme(t.id);
     if (fg) { var s = document.createElement("small"); s.innerHTML = PFIG.svg(fg.id, t.colors[0]) + "<span></span>"; s.querySelector("span").textContent = "+ " + PFIG.name(fg, L()); d.appendChild(s); }
     var b = document.createElement("button"); b.className = "big";
-    b.textContent = lk ? "🔒 " + Math.min(life(), t.unlock) + "/" + t.unlock : on ? tx.applied : o ? tx.apply : "0,99 €";
+    b.textContent = lk ? Math.min(life(), t.unlock) + "/" + t.unlock : on ? tx.applied : o ? tx.apply : "0,99 €";
     if (!o) b.className += " buy"; if (lk) b.className += " ghost";
+    if (lk && window.PIC) b.insertAdjacentHTML("afterbegin", PIC("lock") + " ");
     b.onclick = function () {
       if (lk) { toast(tx.unlock.replace(/\{u\}/g, t.unlock).replace("{l}", life())); return; }
       if (!o) {
@@ -238,7 +239,7 @@
       ["psShop", "psTh", "psFig"].forEach(close);
       PPLUS.bought({ lang: L(), onThemes: function () { open("psSet"); openThemes(); } });
       paintSet(); dots();
-    } else toast("✨ Pastelo Plus!");
+    } else toast(x().plusOn);
   }
   // temele primite cu Plus sunt marcate „Nou” până la prima deschidere a meniului de teme
   var thNew = false;

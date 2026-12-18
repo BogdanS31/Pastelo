@@ -162,6 +162,16 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - se apelează `PPLUS.seen()`.
 - Cu Plus nu mai apar notificări de „temă nouă deblocată jucând” (`Na` iese imediat, iar `pn` golește `thnew`).
 
+## Pictograme: fără emoji în interfață (regulă pentru tot ce urmează)
+
+- Toate pictogramele din interfață sunt desene proprii, în `shared/icons.js`, inclus în toate paginile.
+  - Se folosesc cu `PIC("nume")` pentru HTML și cu `PICD("nume")` pentru canvas.
+  - Pictograme existente: fire, sun, summit, warn, learn, trophy, sweat, draw, crown, sparkle, noads, palette, jelly, rotate, lock.
+  - Insignele de pe pagina principală (`BADGE_ART`), săbiile duelului (`DUEL_ICON`) și figurinele (`PFIG`) sunt tot desene proprii.
+- **Orice pictogramă nouă se desenează în `icons.js`; nu se pun emoji în interfață.**
+- Emoji rămân doar în textele simple trimise prietenilor (partajare, invitații), unde nu se pot pune desene.
+- Simbolurile tipografice (✓ ✗ ⌫ ★ ✦ ×) nu sunt emoji și sunt permise.
+
 ## Limbi (8): ro, en, ru, es, pt, fr, de, it
 
 - `shared/lang.js` se încarcă primul în toate paginile.

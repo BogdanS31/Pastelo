@@ -14,14 +14,14 @@
           th: "Toate cele 13 teme", thP: "inclusiv cele 8 noi: Retro, Clasic, Sakura, Toamnă, Iarnă, Bomboane, Arcade, Grădină",
           fg: "Toate cele 14 figurine", fgP: "accesorii pentru jeleul tău, în ambele jocuri",
           rot: "+2 rotiri", rotP: "la începutul fiecărei partide de Blocuri (nu în Provocarea zilei)",
-          bd: "Insigna ✨ Plus", bdP: "pe profilul tău de pe pagina principală",
+          bd: "Insigna Plus", bdP: "pe profilul tău de pe pagina principală",
           see: "Vezi temele", ok: "Minunat!" },
     en: { t: "Welcome to Pastelo Plus!", p: "Thank you! Here's everything you got:",
           ads: "No ads", adsP: "across the whole site, no interruptions",
           th: "All 13 themes", thP: "including the 8 new ones: Retro, Classic, Sakura, Autumn, Winter, Candy, Arcade, Garden",
           fg: "All 14 figurines", fgP: "accessories for your jelly, in both games",
           rot: "+2 rotations", rotP: "at the start of every Blocks game (not in the Daily challenge)",
-          bd: "The ✨ Plus badge", bdP: "on your profile on the home page",
+          bd: "The Plus badge", bdP: "on your profile on the home page",
           see: "See themes", ok: "Great!" }
   };
 
@@ -30,12 +30,12 @@
     "#ppW.on{display:grid}" +
     "#ppW .ppC{width:min(94vw,380px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#4a4458);border-radius:26px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:ppIn .45s cubic-bezier(.3,1.5,.5,1) both;position:relative}" +
     "@keyframes ppIn{from{transform:scale(.7) translateY(20px);opacity:0}}" +
-    "#ppW .ppStar{font-size:44px;line-height:1;animation:ppSpin 1.4s ease both}@keyframes ppSpin{from{transform:rotate(-200deg) scale(0)}}" +
+    "#ppW .ppStar{font-size:44px;line-height:1;height:52px;animation:ppSpin 1.4s ease both}@keyframes ppSpin{from{transform:rotate(-200deg) scale(0)}}" +
     "#ppW h3{margin:6px 0 4px;font-size:23px;font-weight:900;background:linear-gradient(90deg,#ff9ecf,#b69cff,#7ee0f0);-webkit-background-clip:text;background-clip:text;color:transparent}" +
     "#ppW .ppP{margin:0 0 12px;color:var(--mut,#8a8398);font-weight:700}" +
     "#ppW .ppR{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--bg,#fbf7f2);margin-top:8px;opacity:0;animation:ppRow .4s ease forwards}" +
     "@keyframes ppRow{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}" +
-    "#ppW .ppI{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--card,#fff)}" +
+    "#ppW .ppI{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--card,#fff)}" +
     "#ppW .ppR b{display:block;font-weight:900;font-size:15px}#ppW .ppR small{display:block;color:var(--mut,#8a8398);font-weight:700;font-size:12px;line-height:1.3}" +
     "#ppW .ppSw{display:flex;gap:3px;margin-top:5px}#ppW .ppSw span{display:flex;border-radius:5px;overflow:hidden}#ppW .ppSw i{width:7px;height:14px}" +
     "#ppW .ppFg{display:flex;margin-top:4px}#ppW .ppFg svg{width:24px;height:24px;margin-right:-4px;overflow:visible}" +
@@ -59,15 +59,15 @@
     var fg = window.PFIG ? PFIG.list.filter(function (f) { return f.id !== "none"; }).slice(0, 9).map(function (f, i) {
       return PFIG.svg(f.id, ["#7ec8e3", "#f4a3a3", "#a6a1e8", "#ffd36b", "#9de5c8"][i % 5]); }).join("") : "";
     var rows = [
-      ["🚫", x.ads, x.adsP, ""], ["🎨", x.th, x.thP, '<div class="ppSw">' + sw + "</div>"],
-      ["🧸", x.fg, x.fgP, fg ? '<div class="ppFg">' + fg + "</div>" : ""], ["🔄", x.rot, x.rotP, ""], ["✨", x.bd, x.bdP, ""]
+      ["noads", x.ads, x.adsP, ""], ["palette", x.th, x.thP, '<div class="ppSw">' + sw + "</div>"],
+      ["jelly", x.fg, x.fgP, fg ? '<div class="ppFg">' + fg + "</div>" : ""], ["rotate", x.rot, x.rotP, ""], ["sparkle", x.bd, x.bdP, ""]
     ];
     var conf = "";
     for (var i = 0; i < 22; i++) conf += '<i class="cf" style="left:' + Math.round(Math.random() * 100) + "%;background:" +
       ["#ff9ecf", "#ffd36e", "#8fe3d1", "#b69cff", "#7ee0f0"][i % 5] + ";animation-delay:" + (Math.random() * .6).toFixed(2) + 's"></i>';
-    w.innerHTML = '<div class="ppC">' + conf + '<div class="ppStar">✨</div><h3></h3><p class="ppP"></p>' +
+    w.innerHTML = '<div class="ppC">' + conf + '<div class="ppStar">' + (window.PIC ? PIC("sparkle") : "") + '</div><h3></h3><p class="ppP"></p>' +
       rows.map(function (r, k) {
-        return '<div class="ppR" style="animation-delay:' + (0.25 + k * 0.12) + 's"><span class="ppI">' + r[0] + "</span><div><b>" + r[1] + "</b><small>" + r[2] + "</small>" + r[3] + "</div></div>";
+        return '<div class="ppR" style="animation-delay:' + (0.25 + k * 0.12) + 's"><span class="ppI">' + (window.PIC ? PIC(r[0]) : "") + "</span><div><b>" + r[1] + "</b><small>" + r[2] + "</small>" + r[3] + "</div></div>";
       }).join("") +
       '<div class="ppB"><button class="ppSee"></button><button class="ppOk"></button></div></div>';
     w.querySelector("h3").textContent = x.t; w.querySelector(".ppP").textContent = x.p;

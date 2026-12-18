@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="shared/lang.js"></script>
+<script src="shared/icons.js"></script>
 <script src="shared/nozoom.js"></script>
-<script src="shared/update.js" data-v="43"></script>
+<script src="shared/update.js" data-v="44"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
@@ -170,7 +171,7 @@
   <div class="top">
     <button class="me card" id="meBtn">
       <span class="av" id="meAv"></span>
-      <span class="who"><b><span id="meName"></span> <span class="plusTag" id="plusTag" hidden>✨ Plus</span></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
+      <span class="who"><b><span id="meName"></span> <span class="plusTag" id="plusTag" hidden>Plus</span></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
       <span class="mini" id="meBd" aria-hidden="true"></span>
     </button>
     <button class="ico" id="setBtn"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -365,14 +366,14 @@
 
   // ---------- insigne ----------
   var BADGES = [
-    { id: "first", ic: "🌱", ro: ["Primul pas", "Joacă prima provocare a zilei."], en: ["First step", "Play your first daily challenge."], ok: function (D) { return D.hist.length > 0; } },
-    { id: "s3", ic: "🔥", ro: ["3 zile la rând", "Joacă 3 zile la rând."], en: ["3-day streak", "Play 3 days in a row."], ok: function (D) { return D.maxStreak >= 3; } },
-    { id: "s7", ic: "🌈", ro: ["O săptămână", "Joacă 7 zile la rând."], en: ["One week", "Play 7 days in a row."], ok: function (D) { return D.maxStreak >= 7; } },
-    { id: "both", ic: "🎯", ro: ["Toate azi", "Termină toate cele 4 provocări într-o zi."], en: ["Full day", "Finish all 4 challenges in one day."], ok: function (D) { return D.tasks >= 4; } },
-    { id: "quick", ic: "⚡", ro: ["Fulger", "Ghicește un cuvânt din 1 sau 2 încercări."], en: ["Lightning", "Guess a word in 1 or 2 tries."], ok: function (D) { return D.wQuick > 0; } },
-    { id: "seven", ic: "🧠", ro: ["Expert", "Ghicește un cuvânt de 7 litere."], en: ["Expert", "Solve a 7-letter word."], ok: function (D) { return D.w7 > 0; } },
-    { id: "k1", ic: "⭐", ro: ["1.000 de puncte", "Fă 1.000 de puncte la Blocuri."], en: ["1,000 points", "Score 1,000 points in Blocks."], ok: function (D) { return D.best >= 1000; } },
-    { id: "combo", ic: "💥", ro: ["Serie ×5", "Fă o serie de 5 la Blocuri."], en: ["Combo ×5", "Get a 5 streak in Blocks."], ok: function (D) { return D.combo >= 5; } }
+    { id: "first", ro: ["Primul pas", "Joacă prima provocare a zilei."], en: ["First step", "Play your first daily challenge."], ok: function (D) { return D.hist.length > 0; } },
+    { id: "s3", ro: ["3 zile la rând", "Joacă 3 zile la rând."], en: ["3-day streak", "Play 3 days in a row."], ok: function (D) { return D.maxStreak >= 3; } },
+    { id: "s7", ro: ["O săptămână", "Joacă 7 zile la rând."], en: ["One week", "Play 7 days in a row."], ok: function (D) { return D.maxStreak >= 7; } },
+    { id: "both", ro: ["Toate azi", "Termină toate cele 4 provocări într-o zi."], en: ["Full day", "Finish all 4 challenges in one day."], ok: function (D) { return D.tasks >= 4; } },
+    { id: "quick", ro: ["Fulger", "Ghicește un cuvânt din 1 sau 2 încercări."], en: ["Lightning", "Guess a word in 1 or 2 tries."], ok: function (D) { return D.wQuick > 0; } },
+    { id: "seven", ro: ["Expert", "Ghicește un cuvânt de 7 litere."], en: ["Expert", "Solve a 7-letter word."], ok: function (D) { return D.w7 > 0; } },
+    { id: "k1", ro: ["1.000 de puncte", "Fă 1.000 de puncte la Blocuri."], en: ["1,000 points", "Score 1,000 points in Blocks."], ok: function (D) { return D.best >= 1000; } },
+    { id: "combo", ro: ["Serie ×5", "Fă o serie de 5 la Blocuri."], en: ["Combo ×5", "Get a 5 streak in Blocks."], ok: function (D) { return D.combo >= 5; } }
   ];
 
   // insignele desenate de mână, în stilul Pastelo (fără emoji)
@@ -466,7 +467,7 @@
     document.documentElement.lang = window.PL ? PL.code : lang;
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = x[el.dataset.t]; });
     // Cuvinte are deocamdată doar română și engleză: în celelalte limbi, un avertisment bine vizibil pe card
-    var wn = $("wordsNote"); if (wn) { wn.hidden = !x.wordsNote; wn.textContent = x.wordsNote ? "⚠️ " + x.wordsNote : ""; }
+    var wn = $("wordsNote"); if (wn) { wn.hidden = !x.wordsNote; wn.textContent = x.wordsNote || ""; if (x.wordsNote && window.PIC) wn.insertAdjacentHTML("afterbegin", PIC("warn") + " "); }
     $("setBtn").setAttribute("aria-label", x.settings);
     document.title = "Pastelo – " + t().sub.replace(/\.$/, "").replace(/^./, function (c) { return c.toLowerCase(); }); document.documentElement.lang = window.PL ? PL.code : lang;
     renderSettings();
@@ -479,7 +480,7 @@
     $("meLvl").textContent = x.lvl.replace("{n}", D.level) + " · " + nf(D.xpIn) + "/" + nf(D.xpNeed) + " " + (x.xp || "XP");
     var plus = get("plus", false) === true || get("free", false) === true;
     $("meBtn").classList.toggle("plus", plus);
-    $("plusTag").hidden = !plus;
+    $("plusTag").hidden = !plus; if (window.PIC && !$("plusTag").querySelector("svg")) $("plusTag").insertAdjacentHTML("afterbegin", PIC("sparkle") + " ");
     requestAnimationFrame(function () { $("meXp").style.width = Math.round(D.xpIn / D.xpNeed * 100) + "%"; });
     $("pLvl").textContent = D.level; $("pXp").textContent = nf(D.xp); $("pGames").textContent = nf(D.gamesTotal);
     $("pNext").textContent = x.toNext.replace("{x}", nf(D.xpNeed - D.xpIn)).replace("{n}", D.level + 1);
@@ -495,7 +496,7 @@
     for (var i = 6; i >= 0; i--) {
       var k = dayKey(i), dt = new Date(Date.now() - i * 864e5), on = D.hist.indexOf(k) >= 0;
       var c = document.createElement("div"); if (i === 0) c.className = "now";
-      c.innerHTML = '<i class="' + (on ? "on" : "") + '" style="animation-delay:' + ((6 - i) * 0.07) + 's">' + (on ? "🔥" : "") + "</i>" + x.days[(dt.getDay() + 6) % 7];
+      c.innerHTML = '<i class="' + (on ? "on" : "") + '" style="animation-delay:' + ((6 - i) * 0.07) + 's">' + (on ? (window.PIC ? PIC("fire") : "") : "") + "</i>" + x.days[(dt.getDay() + 6) % 7];
       wk.appendChild(c);
     }
     D.allDone = D.tasks >= 4;
