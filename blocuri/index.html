@@ -358,19 +358,9 @@ body.clay{
 </style>
 
 <style>
-/* Pastelo: bara de informații din joc, pe un singur rând */
-#hudbar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(100%,420px);padding:7px 10px 7px 14px;margin-bottom:14px;background:var(--card);border-radius:18px;box-shadow:0 2px 10px var(--sh)}
-#hudbar .goal{width:auto;flex:0 1 auto;min-width:0;flex-direction:row;align-items:center;flex-wrap:nowrap;gap:8px;margin:0;font-size:14px;white-space:nowrap}
-#hudbar #gchips{justify-content:flex-start}
-#hudbar .gc,#hudbar #rotc{box-shadow:none;background:var(--bg)}
-#hudbar #strk{flex:none;width:auto;margin:0 0 0 auto;height:auto;gap:8px;font-weight:700}
-#hudbar #mas{position:static;margin:0;width:30px;height:30px;flex:none}
-#hudbar #gchips{flex-wrap:nowrap}
-/* mai multe obiective: streak sus, nivelul și obiectivele dedesubt, pe orizontală */
-#hudbar:has(.gc + .gc){flex-wrap:wrap;justify-content:center;row-gap:8px;padding:8px 10px}
-#hudbar:has(.gc + .gc) #strk{margin:0 auto}
-#hudbar:has(.gc + .gc) .goal{order:2;flex:1 1 100%;justify-content:center;flex-wrap:wrap;white-space:normal;row-gap:6px}
-#hudbar:has(.gc + .gc) #gchips{flex-wrap:wrap;justify-content:center}
+/* Pastelo: mai mult spațiu între nivel, obiective și streak (mascota rămâne pe loc) */
+.goal{gap:9px;margin-bottom:12px}
+#strk{gap:16px;margin-bottom:14px;height:28px}
 </style>
 </head>
 <body>
@@ -412,10 +402,8 @@ body.clay{
    <button class="ico gb" data-i18n-aria="aria.set"><svg class="gear"><use href="#g"/></svg></button>
   </div>
   <div id="mid">
-   <div id="hudbar">
    <div class="goal" id="goal"><span id="gtxt"></span><div id="gchips"></div></div>
    <div id="strk"><svg id="mas" viewBox="0 0 40 40" class="idle" aria-hidden="true"><path style="fill:var(--p0)" d="M20 4c9 0 15 7 15 16 0 9-6 16-15 16S5 29 5 20C5 11 11 4 20 4z"/><ellipse cx="13" cy="10" rx="5" ry="2.8" fill="#fff" opacity=".35"/><ellipse cx="10" cy="25" rx="3" ry="2" fill="#fff" opacity=".3"/><ellipse cx="30" cy="25" rx="3" ry="2" fill="#fff" opacity=".3"/><g class="ey"><ellipse cx="14" cy="19" rx="2.6" ry="3.3" fill="#4a4458"/><ellipse cx="26" cy="19" rx="2.6" ry="3.3" fill="#4a4458"/><circle cx="15" cy="17.8" r=".9" fill="#fff"/><circle cx="27" cy="17.8" r=".9" fill="#fff"/></g><g class="eh"><path d="M11 21q3-6 6 0M23 21q3-6 6 0" stroke="#4a4458" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><g class="es"><path d="M11 20q3 3 6 0M23 20q3 3 6 0" stroke="#4a4458" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path class="m-s" d="M16 26q4 4.5 8 0" stroke="#4a4458" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse class="m-o" cx="20" cy="28" rx="2.8" ry="3.4" fill="#4a4458"/><path class="m-f" d="M16 29q4-4 8 0" stroke="#4a4458" stroke-width="2.2" fill="none" stroke-linecap="round"/><text class="zz" x="30" y="9" font-size="9" font-weight="900" fill="#a09aae">z</text></svg><span id="stt">Streak 0</span><span id="rotc"><i data-ic="rotate"></i><b id="rotn">3</b></span></div>
-   </div>
    <div id="bw"><div id="board"></div><div id="msg"></div></div>
    <div id="tray"></div>
   </div>
