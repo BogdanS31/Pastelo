@@ -110,6 +110,9 @@
     ".psVol.off{opacity:.4}" +
     ".psAct{display:flex;gap:10px;margin-top:12px}.psAct .big{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0!important}" +
     "#psRestart{background:var(--p1);color:#3d3550}#psHome{background:var(--p2);color:#3d3550}" +
+    ".psPick{position:relative}.psNew{position:absolute;top:-8px;right:-4px;font-style:normal;font-size:10px;font-weight:900;background:#ff6b8f;color:#fff;border-radius:7px;padding:2px 6px}" +
+    ".psCard{position:relative}.psCard.isNew{box-shadow:0 0 0 3px #ff6b8f inset}.psCard.isNew::before{content:'\\2605';position:absolute;top:-9px;right:-6px;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#ff6b8f;color:#fff;font-size:12px}" +
+    ".psDot{position:relative}.psDot::after{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff6b8f;border:2px solid var(--bg)}" +
     ".psMod .ghost{background:var(--cell);color:var(--ink)}";
 
   var HTML =
@@ -157,7 +160,7 @@
       r.classList.toggle("off", get(r.dataset.t, true) === false);
       r.setAttribute("aria-label", t.vol + " " + t[r.dataset.t].toLowerCase());
     });
-    $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›"; $("psThPick").querySelector("b").textContent = tname(th);
+    $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›" + (window.PPLUS && PPLUS.isNew() ? '<em class="psNew">' + (L() === "en" ? "New" : "Nou") + "</em>" : ""); $("psThPick").querySelector("b").textContent = tname(th);
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
     $("psAct").style.display = opt.onRestart && (!opt.canRestart || opt.canRestart()) ? "" : "none";
     $("psAds").textContent = (plus() || get("noads", false) === true ? t.on : "2,99 €") + " ›";
@@ -165,7 +168,7 @@
 
   function card(n) {
     var t = THEMES[n], tx = x(), d = document.createElement("div"), o = own(n), lk = locked(n), on = n === cur();
-    d.className = "psCard" + (on ? " on" : "") + (lk ? " lk" : "");
+    d.className = "psCard" + (on ? " on" : "") + (lk ? " lk" : "") + (thNew && t.prem ? " isNew" : "");
     d.innerHTML = '<div class="pv">' + t.colors.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</div><b></b>";
     d.querySelector("b").textContent = tname(t);
     var fg = window.PFIG && t.prem && PFIG.forTheme(t.id);
@@ -229,9 +232,18 @@
     $("psBuy2").textContent = p ? t.on : t.buy; $("psBuy2").disabled = p;
   }
   function buyPlus() {
-    set("plus", true); set("noads", true); toast("✨ Pastelo Plus!");
+    set("plus", true); set("noads", true);
     paintShop(); paintTh(); paintFig(); paintSet();
+    if (window.PPLUS) {
+      ["psShop", "psTh", "psFig"].forEach(close);
+      PPLUS.bought({ lang: L(), onThemes: function () { open("psSet"); openThemes(); } });
+      paintSet(); dots();
+    } else toast("✨ Pastelo Plus!");
   }
+  // temele primite cu Plus sunt marcate „Nou” până la prima deschidere a meniului de teme
+  var thNew = false;
+  function openThemes() { thNew = !!(window.PPLUS && PPLUS.isNew()); if (thNew) PPLUS.seen(); paintTh(); open("psTh"); paintSet(); dots(); }
+  function dots() { var on = !!(window.PPLUS && PPLUS.isNew()); (opt.dots || []).forEach(function (id) { var b = $(id); if (b) b.classList.toggle("psDot", on); }); }
 
   function init(o) {
     opt = o || {};
@@ -262,14 +274,14 @@
         opt.onAudio && opt.onAudio(r.dataset.t, true);
       });
     });
-    $("psThPick").onclick = function () { paintTh(); open("psTh"); };
+    $("psThPick").onclick = openThemes;
     $("psFigPick").onclick = function () { paintFig(); open("psFig"); };
     $("psAds").onclick = function () { paintShop(); open("psShop"); };
     $("psBuy1").onclick = function () { set("noads", true); toast(x().on); paintShop(); paintSet(); };
     $("psBuy2").onclick = buyPlus;
     $("psThPlus").onclick = function () { paintShop(); open("psShop"); };
     $("psFigPlus").onclick = function () { paintShop(); open("psShop"); };
-    applyTheme();
+    applyTheme(); dots();
   }
 
   window.PSHOP = {

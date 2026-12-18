@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#fbf7f2">
 <link rel="stylesheet" href="../shared/pastelo.css">
 <script src="../shared/figurine.js"></script>
+<script src="../shared/plus.js"></script>
 <script src="../shared/shop.js"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
@@ -888,6 +889,7 @@
     setLang: function (v) { if (busy || v === lang) return; lang = v; set("lang", lang); if ($("menu").classList.contains("on")) renderMenu(); else start(); },
     toast: function (m, ms) { toast(m, ms); },
     audio: true,
+    dots: ["setBtn", "mSet"],
     home: "../index.html",
     // restart: o iei de la capăt cu același cuvânt al zilei; statisticile se numără o singură dată pe zi
     onRestart: function () { restartWord(); },

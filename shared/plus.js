@@ -1,0 +1,89 @@
+/* Pastelo – fereastra „Bun venit în Pastelo Plus”, arătată imediat după cumpărare,
+   cu tot ce a primit jucătorul. După cumpărare rămâne și notificarea pst_plusNew = true
+   (punct roșu la setări și „Nou” la Teme) până când jucătorul deschide meniul de teme.
+   Comună pentru Blocuri și Cuvinte. */
+(function () {
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
+
+  var PREM = [["#e8b86d","#d98b6c","#a7c4a0"],["#f4a3a3","#f7e59a","#9cc9ef"],["#f4a7bf","#f9d27e","#a9d3a3"],["#e9a46f","#f2c879","#b5c98e"],
+              ["#8ec9ee","#b8e3e0","#c9c0f0"],["#ff9ecf","#ffd36e","#8fe3d1"],["#7ee0f0","#f59fe0","#fff08a"],["#a8d8a0","#f5c6d6","#f8e29a"]];
+  var TX = {
+    ro: { t: "Bun venit în Pastelo Plus!", p: "Mulțumim! Iată tot ce ai primit:",
+          ads: "Fără reclame", adsP: "pe tot site-ul, fără întreruperi",
+          th: "Toate cele 13 teme", thP: "inclusiv cele 8 noi: Retro, Clasic, Sakura, Toamnă, Iarnă, Bomboane, Arcade, Grădină",
+          fg: "Toate cele 14 figurine", fgP: "accesorii pentru jeleul tău, în ambele jocuri",
+          rot: "+2 rotiri", rotP: "la începutul fiecărei partide de Blocuri (nu în Provocarea zilei)",
+          bd: "Insigna ✨ Plus", bdP: "pe profilul tău de pe pagina principală",
+          see: "Vezi temele", ok: "Super!" },
+    en: { t: "Welcome to Pastelo Plus!", p: "Thank you! Here's everything you got:",
+          ads: "No ads", adsP: "across the whole site, no interruptions",
+          th: "All 13 themes", thP: "including the 8 new ones: Retro, Classic, Sakura, Autumn, Winter, Candy, Arcade, Garden",
+          fg: "All 14 figurines", fgP: "accessories for your jelly, in both games",
+          rot: "+2 rotations", rotP: "at the start of every Blocks game (not in the Daily challenge)",
+          bd: "The ✨ Plus badge", bdP: "on your profile on the home page",
+          see: "See themes", ok: "Great!" }
+  };
+
+  var CSS =
+    "#ppW{position:fixed;inset:0;z-index:60;background:rgba(40,30,55,.45);display:none;place-items:center;padding:18px}" +
+    "#ppW.on{display:grid}" +
+    "#ppW .ppC{width:min(94vw,380px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#4a4458);border-radius:26px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:ppIn .45s cubic-bezier(.3,1.5,.5,1) both;position:relative}" +
+    "@keyframes ppIn{from{transform:scale(.7) translateY(20px);opacity:0}}" +
+    "#ppW .ppStar{font-size:44px;line-height:1;animation:ppSpin 1.4s ease both}@keyframes ppSpin{from{transform:rotate(-200deg) scale(0)}}" +
+    "#ppW h3{margin:6px 0 4px;font-size:23px;font-weight:900;background:linear-gradient(90deg,#ff9ecf,#b69cff,#7ee0f0);-webkit-background-clip:text;background-clip:text;color:transparent}" +
+    "#ppW .ppP{margin:0 0 12px;color:var(--mut,#8a8398);font-weight:700}" +
+    "#ppW .ppR{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--bg,#fbf7f2);margin-top:8px;opacity:0;animation:ppRow .4s ease forwards}" +
+    "@keyframes ppRow{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}" +
+    "#ppW .ppI{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--card,#fff)}" +
+    "#ppW .ppR b{display:block;font-weight:900;font-size:15px}#ppW .ppR small{display:block;color:var(--mut,#8a8398);font-weight:700;font-size:12px;line-height:1.3}" +
+    "#ppW .ppSw{display:flex;gap:3px;margin-top:5px}#ppW .ppSw span{display:flex;border-radius:5px;overflow:hidden}#ppW .ppSw i{width:7px;height:14px}" +
+    "#ppW .ppFg{display:flex;margin-top:4px}#ppW .ppFg svg{width:24px;height:24px;margin-right:-4px;overflow:visible}" +
+    "#ppW .ppB{display:flex;gap:10px;margin-top:16px}#ppW .ppB button{flex:1;border:0;border-radius:99px;padding:13px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;color:#3d3550}" +
+    "#ppW .ppSee{background:var(--cell,#efe9e2);color:var(--ink,#4a4458)!important}#ppW .ppOk{background:linear-gradient(90deg,#ffcf6b,#ff9db8)}" +
+    "#ppW .cf{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:ppCf 1.8s ease-in forwards;pointer-events:none}" +
+    "@keyframes ppCf{to{transform:translateY(520px) rotate(540deg);opacity:0}}";
+
+  function lang() { return get("lang", "ro") === "en" ? "en" : "ro"; }
+
+  function welcome(o) {
+    o = o || {};
+    var x = TX[o.lang || lang()];
+    if (!document.getElementById("ppW")) {
+      var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+      var d = document.createElement("div"); d.id = "ppW"; d.setAttribute("role", "dialog"); document.body.appendChild(d);
+      d.addEventListener("click", function (e) { if (e.target === d) d.classList.remove("on"); });
+    }
+    var w = document.getElementById("ppW");
+    var sw = PREM.map(function (c) { return "<span>" + c.map(function (q) { return '<i style="background:' + q + '"></i>'; }).join("") + "</span>"; }).join("");
+    var fg = window.PFIG ? PFIG.list.filter(function (f) { return f.id !== "none"; }).slice(0, 9).map(function (f, i) {
+      return PFIG.svg(f.id, ["#7ec8e3", "#f4a3a3", "#a6a1e8", "#ffd36b", "#9de5c8"][i % 5]); }).join("") : "";
+    var rows = [
+      ["🚫", x.ads, x.adsP, ""], ["🎨", x.th, x.thP, '<div class="ppSw">' + sw + "</div>"],
+      ["🧸", x.fg, x.fgP, fg ? '<div class="ppFg">' + fg + "</div>" : ""], ["🔄", x.rot, x.rotP, ""], ["✨", x.bd, x.bdP, ""]
+    ];
+    var conf = "";
+    for (var i = 0; i < 22; i++) conf += '<i class="cf" style="left:' + Math.round(Math.random() * 100) + "%;background:" +
+      ["#ff9ecf", "#ffd36e", "#8fe3d1", "#b69cff", "#7ee0f0"][i % 5] + ";animation-delay:" + (Math.random() * .6).toFixed(2) + 's"></i>';
+    w.innerHTML = '<div class="ppC">' + conf + '<div class="ppStar">✨</div><h3></h3><p class="ppP"></p>' +
+      rows.map(function (r, k) {
+        return '<div class="ppR" style="animation-delay:' + (0.25 + k * 0.12) + 's"><span class="ppI">' + r[0] + "</span><div><b>" + r[1] + "</b><small>" + r[2] + "</small>" + r[3] + "</div></div>";
+      }).join("") +
+      '<div class="ppB"><button class="ppSee"></button><button class="ppOk"></button></div></div>';
+    w.querySelector("h3").textContent = x.t; w.querySelector(".ppP").textContent = x.p;
+    var see = w.querySelector(".ppSee"), ok = w.querySelector(".ppOk");
+    see.textContent = x.see; ok.textContent = x.ok;
+    see.style.display = o.onThemes ? "" : "none";
+    see.onclick = function () { w.classList.remove("on"); o.onThemes && o.onThemes(); };
+    ok.onclick = function () { w.classList.remove("on"); };
+    w.classList.add("on");
+  }
+
+  window.PPLUS = {
+    // apelat la cumpărare: arată fereastra și pune notificarea la Teme
+    bought: function (o) { set("plusNew", true); welcome(o); },
+    welcome: welcome,
+    isNew: function () { return get("plusNew", false) === true; },
+    seen: function () { set("plusNew", false); }
+  };
+})();

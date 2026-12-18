@@ -114,6 +114,20 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Încercările: 7 la nivelurile 1–5 și la primele 3 cuvinte dintr-o lungime nouă; în rest, 6.
 - La pierdere rămâi la același nivel, cu alt cuvânt. Statisticile zilei nu se schimbă.
 
+## Bun venit în Plus
+
+- `shared/plus.js` (`window.PPLUS`) se folosește în ambele jocuri.
+- La cumpărarea Pastelo Plus, `PPLUS.bought()`:
+  - arată fereastra cu tot ce s-a primit, cu confetti și butoanele „Vezi temele” / „Super!”;
+  - setează `pst_plusNew = true`.
+- Cât timp `plusNew` e true:
+  - apare punctul roșu pe butonul de setări (în Blocuri pe `.gb`, în Cuvinte pe `#setBtn` / `#mSet`);
+  - apare eticheta „Nou” la Temă.
+- Când jucătorul deschide meniul de teme:
+  - cele 8 teme premium sunt marcate cu ★;
+  - se apelează `PPLUS.seen()`.
+- Cu Plus nu mai apar notificări de „temă nouă deblocată jucând” (`Na` iese imediat, iar `pn` golește `thnew`).
+
 ## Insigne
 
 - 8 insigne desenate în SVG (medalii pastel, fără emoji), în `index.html` → `BADGE_ART`, plus un lăcăt desenat pentru cele blocate. Toate desenele sunt originale, fără drepturi de autor ale altora.
