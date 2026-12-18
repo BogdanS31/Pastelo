@@ -83,6 +83,13 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Chei: `pst_fig` (figurina aleasă), `pst_figs` (figurinele cumpărate). Cele cu temă se dețin automat dacă tema e în `pst_themes`; la cumpărarea temei, figurina se aplică singură.
 - Accesoriile sunt desenate în coordonatele jeleului (0–40); culoarea jeleului rămâne a temei (în joc) sau a profilului (pe pagina principală).
 
+## Setări și magazin în Cuvinte
+
+- `shared/shop.js` (`window.PSHOP`) adaugă în Cuvinte butonul ⚙ cu: limbă, temă culori, figurină, aspect, vibrații, „Fără reclame”.
+- Folosește aceleași chei ca Blocuri (`pst_theme`, `pst_themes`, `pst_plus`, `pst_noads`, `pst_life`, `pst_fig`, `pst_figs`), deci cumpărările sunt comune.
+- Lista `THEMES` trebuie ținută în aceeași ordine ca `ce` din Blocuri. Fiecare temă are și `ok`/`near` (culorile literelor).
+- Figurina aleasă apare lângă titlul „Cuvinte” (`#psAv`).
+
 ## Insigne
 
 - 8 insigne desenate în SVG (medalii pastel, fără emoji), în `index.html` → `BADGE_ART`, plus un lăcăt desenat pentru cele blocate. Toate desenele sunt originale, fără drepturi de autor ale altora.

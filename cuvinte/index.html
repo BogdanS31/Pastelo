@@ -7,6 +7,8 @@
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei din 6 încercări. Trei niveluri: 5, 6 și 7 litere, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
 <link rel="stylesheet" href="../shared/pastelo.css">
+<script src="../shared/figurine.js"></script>
+<script src="../shared/shop.js"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -18,7 +20,7 @@
 
   /* sus */
   .top { display: flex; align-items: center; gap: 10px; }
-  .top h1 { flex: 1; margin: 0; text-align: center; font-size: 26px; font-weight: 900; }
+  .top h1 { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; margin: 0; text-align: center; font-size: 26px; font-weight: 900; }
   .top a.ico { text-decoration: none; font-size: 20px; }
 
   /* nivelurile */
@@ -86,9 +88,9 @@
 <div class="app">
   <div class="top">
     <a class="ico" href="../index.html" id="back" aria-label="Toate jocurile">←</a>
-    <h1 id="title">Cuvinte</h1>
+    <h1><span id="psAv"></span><span id="title">Cuvinte</span></h1>
     <button class="ico" id="helpBtn" aria-label="Cum se joacă">?</button>
-    <button class="ico" id="langBtn">EN</button>
+    <button class="ico" id="setBtn" aria-label="Setări"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
 
   <div class="levels card" id="levels">
@@ -303,7 +305,8 @@
     $("title").textContent = x.title;
     $("back").setAttribute("aria-label", x.back);
     $("helpBtn").setAttribute("aria-label", x.help);
-    $("langBtn").textContent = lang === "ro" ? "EN" : "RO";
+    $("setBtn").setAttribute("aria-label", lang === "ro" ? "Setări" : "Settings");
+    if (window.PSHOP) PSHOP.paintAvatar();
     document.querySelectorAll("#levels button").forEach(function (b) {
       var len = +b.dataset.n, s = get("w_" + lang + len, null), today = s && s.d === dayKey(0) && s.done;
       b.classList.toggle("on", len === n);
@@ -443,7 +446,13 @@
     var b = e.target.closest("button"); if (!b || busy || +b.dataset.n === n) return;
     n = +b.dataset.n; start();
   });
-  $("langBtn").addEventListener("click", function () { if (busy) return; lang = lang === "ro" ? "en" : "ro"; set("lang", lang); start(); });
+  // Pastelo: setări, teme și magazin comune cu Blocuri (shared/shop.js)
+  PSHOP.init({
+    getLang: function () { return lang; },
+    setLang: function (v) { if (busy || v === lang) return; lang = v; set("lang", lang); start(); },
+    toast: function (m, ms) { toast(m, ms); }
+  });
+  $("setBtn").addEventListener("click", function () { if (!busy) PSHOP.openSettings(); });
   $("helpBtn").addEventListener("click", function () { $("helpMod").classList.add("on"); });
   $("helpClose").addEventListener("click", function () { $("helpMod").classList.remove("on"); set("w_help", true); });
   $("closeBtn").addEventListener("click", function () { $("endMod").classList.remove("on"); });

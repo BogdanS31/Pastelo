@@ -1,0 +1,242 @@
+/* Pastelo – setări, teme și magazin comune pentru jocurile noi (Cuvinte).
+   Folosește aceleași chei ca Blocuri, deci cumpărările sunt comune pe tot site-ul:
+   pst_theme (indexul temei), pst_themes (temele cumpărate), pst_plus, pst_noads,
+   pst_life (linii șterse în Blocuri, deblochează temele gratuite), pst_fig / pst_figs.
+   Lista temelor e aceeași, în aceeași ordine, ca în Blocuri.
+   Plata e doar demonstrativă. */
+(function () {
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+
+  // ok / near = culorile literelor din Cuvinte (corect / în alt loc), alese din paleta temei
+  var THEMES = [
+    { ro: "Ocean", en: "Ocean", unlock: 0, colors: ["#7ec8e3","#9de5c8","#c3d9ff","#5fa8d3","#a6a1e8","#e0f0a8"], ok: "#9de5c8", near: "#ffe28a" },
+    { ro: "Mentă", en: "Mint", unlock: 15, colors: ["#9fe0c4","#c9ec9a","#f1e88f","#7fd3d3","#f5b7c3","#b9c9f2"], ok: "#9fe0c4", near: "#f1e88f" },
+    { ro: "Apus", en: "Sunset", unlock: 40, colors: ["#ff9aa2","#ffc285","#ffe58a","#f4a6d0","#d6a3ee","#ff8f6b"], ok: "#ff9aa2", near: "#ffe58a" },
+    { ro: "Pastel", en: "Pastel", unlock: 90, colors: ["#f6a9bd","#ffd3a3","#f3e99a","#a9e5cc","#a3d4f0","#cbb5f2"], ok: "#a9e5cc", near: "#f3e99a" },
+    { ro: "Lavandă", en: "Lavender", unlock: 180, colors: ["#c9b1f2","#e6b8f0","#f5b5d6","#b3bff5","#d9d2ff","#a8e0f0"], ok: "#a8e0f0", near: "#f5b5d6" },
+    { id: "retro", prem: 1, ro: "Retro", en: "Retro", colors: ["#e8b86d","#d98b6c","#a7c4a0","#7fb3b1","#c9a3c4","#f2d6a2"], ok: "#a7c4a0", near: "#e8b86d" },
+    { id: "classic", prem: 1, ro: "Clasic", en: "Classic", colors: ["#f4a3a3","#f8c99a","#f7e59a","#a8dba8","#9cc9ef","#c3a8e6"], ok: "#a8dba8", near: "#f7e59a" },
+    { id: "sakura", prem: 1, ro: "Sakura", en: "Sakura", colors: ["#f4a7bf","#f9d27e","#e58fae","#a9d3a3","#f6c1a3","#c8aee6"], ok: "#a9d3a3", near: "#f4a7bf" },
+    { id: "autumn", prem: 1, ro: "Toamnă", en: "Autumn", colors: ["#e9a46f","#f2c879","#c98f6a","#b5c98e","#e7b3a0","#d4a5a5"], ok: "#b5c98e", near: "#f2c879" },
+    { id: "winter", prem: 1, ro: "Iarnă", en: "Winter", colors: ["#8ec9ee","#b8e3e0","#c9c0f0","#7fb0dd","#e8b8d8","#a8d8f0"], ok: "#8ec9ee", near: "#e8b8d8" },
+    { id: "candy", prem: 1, ro: "Bomboane", en: "Candy", colors: ["#ff9ecf","#ffd36e","#8fe3d1","#b69cff","#ff9f8a","#9ad8ff"], ok: "#8fe3d1", near: "#ffd36e" },
+    { id: "arcade", prem: 1, ro: "Arcade", en: "Arcade", colors: ["#7ee0f0","#f59fe0","#fff08a","#9af0a6","#b39cf5","#ff9f9f"], ok: "#9af0a6", near: "#fff08a" },
+    { id: "garden", prem: 1, ro: "Grădină", en: "Garden", colors: ["#a8d8a0","#f5c6d6","#f8e29a","#9cc7a4","#d6b8e8","#c4e3b0"], ok: "#a8d8a0", near: "#f5c6d6" }
+  ];
+
+  var TX = {
+    ro: { set: "Setări", lang: "Limbă", look: "Aspect", auto: "Auto", light: "Luminos", dark: "Întunecat", colors: "Temă culori", fig: "Figurină",
+          vib: "Vibrații", noads: "Fără reclame", close: "Închide", apply: "Aplică", applied: "Aplicată ✓",
+          thT: "Teme", thP: "Alege culorile cu care joci. Temele noi: 0,99 € fiecare, sau toate cu Pastelo Plus.",
+          mine: "Temele tale", lockS: "Se deblochează jucând Blocuri (linii șterse)", more: "Mai multe teme",
+          unlock: "Se deblochează la {u} linii șterse în Blocuri ({l}/{u})", plusAll: "Toate temele cu Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus activ ✓",
+          bonus: "Bonus: figurina ", bought: "Cumpărat ✓",
+          fT: "Figurine", fP: "Accesorii pentru jeleul tău, pe tot site-ul. 0,99 € bucata, unele vin cadou cu temele.",
+          fMine: "Figurinele tale", fBuy: "De cumpărat", fTheme: "Vin cu temele", withT: "Cu tema ", choose: "Alege", chosen: "Aleasă ✓",
+          shT: "Fără reclame", demo: "Demo: aici se va conecta plata reală din magazin.",
+          o1T: "Fără reclame", o1P: "Nicio reclamă între partide și nicio întrerupere, pe tot site-ul. Reclamele pentru rotiri rămân opționale, doar dacă le alegi tu.",
+          o2T: "Pastelo Plus", o2Tag: "Cea mai bună", o2P: "Tot ce e la „Fără reclame”, plus: toate temele deblocate, inclusiv cele 8 teme noi (Retro, Clasic, Sakura și altele), toate cele 14 figurine, +2 rotiri la începutul fiecărei partide de Blocuri (nu în Provocarea zilei) și insigna ✨ Plus pe profil.",
+          buy: "Cumpără", on: "Activat ✓", inc: "Inclus ✓" },
+    en: { set: "Settings", lang: "Language", look: "Appearance", auto: "Auto", light: "Light", dark: "Dark", colors: "Color theme", fig: "Figurine",
+          vib: "Vibration", noads: "No ads", close: "Close", apply: "Apply", applied: "Applied ✓",
+          thT: "Themes", thP: "Pick the colors you play with. New themes: 0,99 € each, or all of them with Pastelo Plus.",
+          mine: "Your themes", lockS: "Unlock by playing Blocks (lines cleared)", more: "More themes",
+          unlock: "Unlocks at {u} lines cleared in Blocks ({l}/{u})", plusAll: "All themes with Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus active ✓",
+          bonus: "Bonus figurine: ", bought: "Bought ✓",
+          fT: "Figurines", fP: "Accessories for your jelly, across the site. 0,99 € each, some come free with themes.",
+          fMine: "Your figurines", fBuy: "For sale", fTheme: "Come with themes", withT: "With the theme ", choose: "Pick", chosen: "Picked ✓",
+          shT: "No ads", demo: "Demo: real store payment will be connected here.",
+          o1T: "No ads", o1P: "No ads between games and no interruptions, across the whole site. Ads for rotations stay optional, only if you choose them.",
+          o2T: "Pastelo Plus", o2Tag: "Best value", o2P: "Everything in “No ads”, plus: all themes unlocked, including the 8 new ones (Retro, Classic, Sakura and more), all 14 figurines, +2 rotations at the start of every Blocks game (not in the Daily challenge) and the ✨ Plus badge on your profile.",
+          buy: "Buy", on: "Active ✓", inc: "Included ✓" }
+  };
+
+  var opt = {};
+  function L() { return opt.getLang ? opt.getLang() : (get("lang", "ro") === "en" ? "en" : "ro"); }
+  function x() { return TX[L()]; }
+  function toast(m) { opt.toast && opt.toast(m, 2200); }
+  function plus() { return get("plus", false) === true || get("free", false) === true; }
+  function cur() { var n = get("theme", 0); return THEMES[n] ? n : 0; }
+  function life() { return +get("life", 0) || 0; }
+  function own(n) { var t = THEMES[n]; return !t.prem || plus() || (get("themes", []) || []).indexOf(t.id) >= 0; }
+  function locked(n) { var t = THEMES[n]; return !t.prem && !plus() && life() < t.unlock && n !== cur(); }
+  function tname(t) { return t[L()] || t.ro; }
+
+  function applyTheme() {
+    var t = THEMES[cur()], r = document.documentElement.style;
+    t.colors.forEach(function (c, i) { r.setProperty("--p" + i, c); });
+    r.setProperty("--ok", t.ok); r.setProperty("--near", t.near);
+    paintAvatar();
+  }
+  function paintAvatar() {
+    var a = $("psAv"); if (!a || !window.PFIG) return;
+    a.innerHTML = PFIG.svg(PFIG.selected().id, THEMES[cur()].colors[0]);
+    a.title = PFIG.name(PFIG.selected(), L());
+  }
+
+  var CSS =
+    ".psSet .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--cell);text-align:left;font-weight:800}" +
+    ".psSet .row:last-of-type{border-bottom:0}" +
+    ".psSeg{display:flex;background:var(--cell);border-radius:var(--r-pill);padding:3px}" +
+    ".psSeg button{padding:6px 11px;border-radius:var(--r-pill);background:none;font-weight:800;font-size:13px;color:var(--mut)}" +
+    ".psSeg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px var(--sh)}" +
+    ".psTg{width:48px;height:28px;border-radius:99px;background:var(--cell);position:relative;transition:background .2s}" +
+    ".psTg::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}" +
+    ".psTg.on{background:var(--p1)}.psTg.on::after{transform:translateX(20px)}" +
+    ".psPick{display:flex;align-items:center;gap:8px;background:var(--cell);border-radius:var(--r-pill);padding:6px 12px 6px 8px;font-weight:800;font-size:13px;color:var(--ink)}" +
+    ".psPick i{width:10px;height:18px;border-radius:4px;display:inline-block}.psPick .sw{display:flex;gap:2px}" +
+    ".psPick svg{width:26px;height:26px}" +
+    ".psMod .card{max-height:88vh;overflow:auto}" +
+    ".psSec{margin:14px 0 8px;text-align:left;font-size:13px;color:var(--mut);font-weight:900;text-transform:uppercase;letter-spacing:.04em}" +
+    ".psGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}" +
+    ".psCard{background:var(--bg);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:center;border:2px solid transparent}" +
+    ".psCard.on{border-color:var(--ink)}.psCard.lk{opacity:.7}" +
+    ".psCard b{font-size:14px}.psCard .pv{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%}" +
+    ".psCard .pv i{height:16px;border-radius:5px}.psCard svg{width:54px;height:54px}" +
+    ".psCard small{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--mut)}.psCard small svg{width:22px;height:22px}" +
+    ".psCard .big{margin-top:auto!important;width:100%;padding:8px;font-size:13px}" +
+    ".psCard .big.buy{background:var(--p4);color:#3d3550}" +
+    ".psOpt{background:var(--bg);border-radius:16px;padding:14px;margin:10px 0;text-align:left;position:relative;border:2px solid transparent}" +
+    ".psOpt.best{border-color:var(--p4)}.psOpt .tag{position:absolute;top:-10px;right:12px;background:var(--p4);color:#3d3550;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px}" +
+    ".psOpt .h{display:flex;justify-content:space-between;font-weight:900}.psOpt p{font-size:13px;margin:6px 0 10px}" +
+    "#psAv{width:34px;height:34px;display:grid;place-items:center}#psAv svg{width:34px;height:34px;overflow:visible}" +
+    ".psMod .ghost{background:var(--cell);color:var(--ink)}";
+
+  var HTML =
+    '<div class="mod psMod psSet" id="psSet"><div class="card"><h3 id="psSetT"></h3>' +
+    '<div class="row"><span data-ps="lang"></span><div class="psSeg" id="psLang"><button data-v="ro">RO</button><button data-v="en">EN</button></div></div>' +
+    '<div class="row"><span data-ps="colors"></span><button class="psPick" id="psThPick"></button></div>' +
+    '<div class="row"><span data-ps="fig"></span><button class="psPick" id="psFigPick"></button></div>' +
+    '<div class="row"><span data-ps="look"></span><div class="psSeg" id="psLook"><button data-v="auto" data-ps="auto"></button><button data-v="light" data-ps="light"></button><button data-v="dark" data-ps="dark"></button></div></div>' +
+    '<div class="row"><span data-ps="vib"></span><button class="psTg" id="psVib"></button></div>' +
+    '<div class="row"><span data-ps="noads"></span><button class="psPick" id="psAds"></button></div>' +
+    '<button class="big ghost" id="psSetX" data-ps="close"></button></div></div>' +
+    '<div class="mod psMod" id="psTh"><div class="card"><h3 data-ps="thT"></h3><p data-ps="thP"></p><div id="psThG"></div>' +
+    '<button class="big" id="psThPlus"></button><button class="big ghost" data-close="psTh" data-ps="close"></button></div></div>' +
+    '<div class="mod psMod" id="psFig"><div class="card"><h3 data-ps="fT"></h3><p data-ps="fP"></p><div id="psFigG"></div>' +
+    '<button class="big" id="psFigPlus"></button><button class="big ghost" data-close="psFig" data-ps="close"></button></div></div>' +
+    '<div class="mod psMod" id="psShop"><div class="card"><h3 data-ps="shT"></h3>' +
+    '<div class="psOpt"><div class="h"><span data-ps="o1T"></span><span>2,99 €</span></div><p data-ps="o1P"></p><button class="big" id="psBuy1"></button></div>' +
+    '<div class="psOpt best"><span class="tag" data-ps="o2Tag"></span><div class="h"><span data-ps="o2T"></span><span>4,99 €</span></div><p data-ps="o2P"></p><button class="big" id="psBuy2"></button></div>' +
+    '<p style="font-size:12px" data-ps="demo"></p><button class="big ghost" data-close="psShop" data-ps="close"></button></div></div>';
+
+  function open(id) { $(id).classList.add("on"); }
+  function close(id) { $(id).classList.remove("on"); }
+  function texts() { var t = x(); document.querySelectorAll("[data-ps]").forEach(function (e) { e.textContent = t[e.getAttribute("data-ps")]; }); }
+  function swatch(t, idx) { return '<span class="sw">' + idx.map(function (i) { return '<i style="background:' + t.colors[i] + '"></i>'; }).join("") + "</span>"; }
+
+  function paintSet() {
+    var t = x(), th = THEMES[cur()];
+    texts(); $("psSetT").textContent = t.set;
+    document.querySelectorAll("#psLang button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === L()); });
+    var look = get("uitheme", "auto");
+    document.querySelectorAll("#psLook button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === look); });
+    $("psVib").classList.toggle("on", get("vib", true) !== false);
+    $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›"; $("psThPick").querySelector("b").textContent = tname(th);
+    if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
+    $("psAds").textContent = (plus() || get("noads", false) === true ? t.on : "2,99 €") + " ›";
+  }
+
+  function card(n) {
+    var t = THEMES[n], tx = x(), d = document.createElement("div"), o = own(n), lk = locked(n), on = n === cur();
+    d.className = "psCard" + (on ? " on" : "") + (lk ? " lk" : "");
+    d.innerHTML = '<div class="pv">' + t.colors.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</div><b></b>";
+    d.querySelector("b").textContent = tname(t);
+    var fg = window.PFIG && t.prem && PFIG.forTheme(t.id);
+    if (fg) { var s = document.createElement("small"); s.innerHTML = PFIG.svg(fg.id, t.colors[0]) + "<span></span>"; s.querySelector("span").textContent = "+ " + PFIG.name(fg, L()); d.appendChild(s); }
+    var b = document.createElement("button"); b.className = "big";
+    b.textContent = lk ? "🔒 " + Math.min(life(), t.unlock) + "/" + t.unlock : on ? tx.applied : o ? tx.apply : "0,99 €";
+    if (!o) b.className += " buy"; if (lk) b.className += " ghost";
+    b.onclick = function () {
+      if (lk) { toast(tx.unlock.replace(/\{u\}/g, t.unlock).replace("{l}", life())); return; }
+      if (!o) {
+        var Ls = get("themes", []) || []; if (Ls.indexOf(t.id) < 0) Ls.push(t.id); set("themes", Ls);
+        if (fg) { PFIG.choose(fg.id); toast(tx.bonus + PFIG.name(fg, L()) + "!"); }
+      }
+      set("theme", n); applyTheme(); paintTh(); paintSet();
+    };
+    d.appendChild(b); return d;
+  }
+  function section(g, title, list, mk) {
+    if (!list.length) return;
+    var h = document.createElement("h4"); h.className = "psSec"; h.textContent = title + " · " + list.length; g.appendChild(h);
+    var w = document.createElement("div"); w.className = "psGrid"; list.forEach(function (n) { w.appendChild(mk(n)); }); g.appendChild(w);
+  }
+  function plusBtn(b) { var t = x(); b.textContent = plus() ? t.plusOn : t.plusAll; b.disabled = plus(); }
+  function paintTh() {
+    var g = $("psThG"), t = x(), mine = [], lock = [], more = []; g.innerHTML = "";
+    THEMES.forEach(function (_, n) { (!own(n) ? more : locked(n) ? lock : mine).push(n); });
+    section(g, t.mine, mine, card); section(g, t.lockS, lock, card); section(g, t.more, more, card);
+    plusBtn($("psThPlus"));
+  }
+
+  function figCard(f) {
+    var t = x(), th = THEMES[cur()], d = document.createElement("div"), o = PFIG.owned(f.id), on = PFIG.selected().id === f.id;
+    d.className = "psCard" + (on ? " on" : "");
+    d.innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b>"; d.querySelector("b").textContent = PFIG.name(f, L());
+    var b = document.createElement("button"); b.className = "big";
+    if (on) b.textContent = t.chosen;
+    else if (o) b.textContent = t.choose;
+    else if (f.type === "theme") { var tt = THEMES.filter(function (q) { return q.id === f.theme; })[0]; b.textContent = t.withT + (tt ? tname(tt) : ""); b.className += " ghost"; }
+    else { b.textContent = "0,99 €"; b.className += " buy"; }
+    b.onclick = function () {
+      if (on) return;
+      if (o) PFIG.choose(f.id);
+      else if (f.type === "theme") { close("psFig"); paintTh(); open("psTh"); return; }
+      else { PFIG.buy(f.id); toast(t.bought); }
+      paintAvatar(); paintFig(); paintSet();
+    };
+    d.appendChild(b); return d;
+  }
+  function paintFig() {
+    if (!window.PFIG) return;
+    var g = $("psFigG"), t = x(), mine = [], buy = [], th = []; g.innerHTML = "";
+    PFIG.list.forEach(function (f) { (PFIG.owned(f.id) ? mine : f.type === "theme" ? th : buy).push(f); });
+    section(g, t.fMine, mine, figCard); section(g, t.fBuy, buy, figCard); section(g, t.fTheme, th, figCard);
+    plusBtn($("psFigPlus"));
+  }
+
+  function paintShop() {
+    var t = x(), p = plus(), na = get("noads", false) === true;
+    texts();
+    $("psBuy1").textContent = p ? t.inc : na ? t.on : t.buy; $("psBuy1").disabled = p || na;
+    $("psBuy2").textContent = p ? t.on : t.buy; $("psBuy2").disabled = p;
+  }
+  function buyPlus() {
+    set("plus", true); set("noads", true); toast("✨ Pastelo Plus!");
+    paintShop(); paintTh(); paintFig(); paintSet();
+  }
+
+  function init(o) {
+    opt = o || {};
+    var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+    var w = document.createElement("div"); w.innerHTML = HTML; while (w.firstChild) document.body.appendChild(w.firstChild);
+    document.querySelectorAll(".psMod").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); }); });
+    document.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { close(b.getAttribute("data-close")); }; });
+    $("psSetX").onclick = function () { close("psSet"); };
+    document.querySelectorAll("#psLang button").forEach(function (b) { b.onclick = function () { if (opt.setLang) opt.setLang(b.dataset.v); paintSet(); paintAvatar(); }; });
+    document.querySelectorAll("#psLook button").forEach(function (b) {
+      b.onclick = function () {
+        set("uitheme", b.dataset.v);
+        if (b.dataset.v === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", b.dataset.v);
+        paintSet();
+      };
+    });
+    $("psVib").onclick = function () { set("vib", !(get("vib", true) !== false)); paintSet(); };
+    $("psThPick").onclick = function () { paintTh(); open("psTh"); };
+    $("psFigPick").onclick = function () { paintFig(); open("psFig"); };
+    $("psAds").onclick = function () { paintShop(); open("psShop"); };
+    $("psBuy1").onclick = function () { set("noads", true); toast(x().on); paintShop(); paintSet(); };
+    $("psBuy2").onclick = buyPlus;
+    $("psThPlus").onclick = function () { paintShop(); open("psShop"); };
+    $("psFigPlus").onclick = function () { paintShop(); open("psShop"); };
+    applyTheme();
+  }
+
+  window.PSHOP = {
+    init: init, themes: THEMES, applyTheme: applyTheme, paintAvatar: paintAvatar,
+    openSettings: function () { paintSet(); open("psSet"); }
+  };
+})();
