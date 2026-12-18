@@ -20,6 +20,12 @@
   .me .who b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .xpbar { display: block; height: 6px; border-radius: 6px; background: var(--cell); overflow: hidden; margin-top: 4px; }
   .xpbar i { display: block; height: 100%; width: 0; background: var(--rb); background-size: 200% 100%; border-radius: 6px; transition: width .8s var(--ease-out); }
+  /* insignele câștigate, în dreapta profilului */
+  .mini { display: flex; align-items: center; flex: none; padding-left: 4px; }
+  .mini:empty { display: none; }
+  .mini i { width: 32px; height: 32px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-style: normal; font-size: 17px; margin-left: -8px; box-shadow: 0 0 0 2.5px var(--card); animation: pop .4s var(--ease-out) both; }
+  .mini i:first-child { margin-left: 0; }
+  .mini .more { font-size: 12px; font-weight: 900; color: var(--mut); }
   .lvl { display: block; font-size: 12px; color: var(--mut); font-weight: 800; white-space: nowrap; }
 
   /* ---------- titlu ---------- */
@@ -132,6 +138,7 @@
     <button class="me card" id="meBtn">
       <svg class="av" id="meAv"><use href="#blob"/></svg>
       <span class="who"><b id="meName"></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
+      <span class="mini" id="meBd" aria-hidden="true"></span>
     </button>
     <button class="ico" id="setBtn"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
@@ -342,6 +349,17 @@
       box.appendChild(el);
     });
     $("bdCount").textContent = got.length + "/" + BADGES.length;
+
+    // ultimele 3 insigne câștigate apar lângă profil
+    var mini = $("meBd"), mine = BADGES.filter(function (b) { return got.indexOf(b.id) >= 0; });
+    mine.sort(function (a, b) { return got.indexOf(b.id) - got.indexOf(a.id); });
+    mini.innerHTML = "";
+    mine.slice(0, 3).forEach(function (b, i) {
+      var el = document.createElement("i"); el.textContent = b.ic; el.title = b[lang][0];
+      el.style.animationDelay = (i * 0.08) + "s"; el.style.zIndex = 3 - i; el.style.position = "relative";
+      mini.appendChild(el);
+    });
+    if (mine.length > 3) { var more = document.createElement("i"); more.className = "more"; more.textContent = "+" + (mine.length - 3); mini.appendChild(more); }
     if (announce && fresh.length) {
       setTimeout(function () { toast(t().unlocked.replace("{b}", fresh[0][lang][0])); confetti(innerWidth / 2, innerHeight * .75, 70); }, 700);
     }
