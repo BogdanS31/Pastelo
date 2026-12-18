@@ -1,0 +1,68 @@
+# Pastelo – fișă de context
+
+Platformă web de jocuri minimaliste în culori pale, cu o provocare zilnică pentru fiecare joc.
+Planul complet: documentul „Platforma Pastelo – plan de început” de pe claude.ai.
+
+## Structura folderului
+
+```
+pastelo/
+  index.html            pagina principală (lista jocurilor, streak, record, RO/EN)
+  shared/pastelo.css    stilul comun: culori, fonturi, colțuri, butoane (.card, .big, .ico, .st)
+  shared/fonts.css      fontul Nunito
+  shared/fonts/         fișierele fontului (.woff2)
+  blocuri/index.html    jocul de blocuri (cod compilat, un singur fișier)
+  cuvinte/index.html    jocul de cuvinte (cod lizibil, comentat)
+  cuvinte/liste/        listele de cuvinte: ro-5.js … en-7.js
+  NOTE.md               această fișă
+```
+
+Fiecare joc nou primește folderul lui (de ex. `cuvinte/index.html`) și folosește `../shared/pastelo.css`.
+
+## Stil
+
+- Fundal `#fbf7f2`, text `#4a4458`, text secundar `#726b85`, carduri albe cu umbră moale.
+- Piese pastel: `--p0` … `--p6`; gradient curcubeu `--rb` doar pentru accente mici.
+- Font Nunito, titluri 800–900. Colțuri rotunjite 12–26px.
+- Mod întunecat automat după setarea telefonului.
+- Texte în română și engleză; limba se salvează în `pst_lang`.
+
+## Date salvate în browser
+
+Toate cheile au prefixul `pst_` și valori JSON:
+- `pst_best`: recordul la Blocuri
+- `pst_day`: `{ d, best, last, streak }` pentru provocarea zilei (date în format AAAA-LL-ZZ, ora locală)
+- `pst_lang`: `"ro"` sau `"en"`
+- `pst_w_ro5` … `pst_w_en7`: jocul de azi la Cuvinte `{ d, guesses, done, won }`
+- `pst_w_stats_ro5` …: statistici pe nivel; `pst_wday`: `{ last, streak }` pentru Cuvinte
+- Setări comune (butonul cu rotiță de pe pagina principală): `pst_lang`, `pst_uitheme` (`"auto"`/`"light"`/`"dark"`, aplicată în toate paginile), `pst_sfx`, `pst_mus`, `pst_vib`, `pst_lite` (aceleași chei ca în Blocuri).
+- Pagina principală arată streak-ul cel mai lung activ dintre jocuri.
+- Pagina principală mai salvează: `pst_hist` (zilele jucate, ultimele 60), `pst_maxStreak`, `pst_badges` (insigne deblocate), `pst_avatar` (culoarea mascotei), `pst_partyDay` (confetti o dată pe zi). Numele jucătorului e `pst_lbName`, același ca în Blocuri.
+- XP = jocuri Blocuri ×10 + linii șterse + cuvinte jucate ×10 + câștigate ×20 + cuvinte de 7 litere ×10 + cel mai lung streak ×15. Nivelul următor cere 100, apoi +50 XP la fiecare nivel.
+
+Pagina principală citește aceste valori ca să arate streak-ul și dacă provocarea zilei a fost jucată.
+
+## Stadiu
+
+- [x] Faza 1: pagina principală, stilul comun, Blocuri mutat pe site
+- [x] Faza 2: provocarea zilei (aceleași piese pentru toți, din data zilei), partajare text cu emoji, buton „Toate jocurile”
+- [x] Faza 3: jocul de cuvinte (5 ușor, 6 mediu, 7 greu; fără diacritice; RO și EN; 6 încercări)
+
+## Cuvinte – cum sunt făcute listele
+
+- Răspunsuri: ~400 de cuvinte pe nivel, dintre cele mai folosite (frecvență din subtitrări, verificate în dicționarul Hunspell ro_RO / lista engleză), fără nume proprii și cuvinte nepotrivite. Ordinea e amestecată fix, deci toată lumea are același cuvânt în aceeași zi.
+- Cuvântul zilei = lista[numărul de zile de la 1 dec 2026 % lungimea listei].
+- Încercări acceptate: toate formele din dicționar + lista de frecvență (zeci de mii pe nivel).
+- Răspunsurile includ și forme de verbe (de ex. „tragi”); se pot curăța manual în fișierele din `liste/`.
+- [ ] Faza 4: lansare beta (domeniu, statistici, test cu prieteni)
+
+## Modificări peste codul compilat din Blocuri
+
+Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găsit:
+- un `<style>` și un `<script>` marcate „Pastelo:” la finalul fișierului (legătura „Toate jocurile” și `window.pasteloShareDay`);
+- în codul jocului, butonul `#oSh` apelează `pasteloShareDay` când modul e `day`; în celelalte moduri trimite imaginea cu scorul, ca înainte.
+- Textul partajat conține un mozaic 4×4 din tabla finală, scorul, streak-ul și linkul site-ului (acum adresa paginii; se schimbă singur pe domeniul real).
+
+## De reținut
+
+- Clasamentul din Blocuri merge doar în versiunea de pe claude.ai. Pe site-ul propriu va avea nevoie de un backend (mai târziu).

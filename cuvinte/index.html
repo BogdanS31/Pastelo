@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pastelo – Cuvinte</title>
+<meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei din 6 încercări. Trei niveluri: 5, 6 și 7 litere, în română și engleză.">
+<meta name="theme-color" content="#fbf7f2">
+<link rel="stylesheet" href="../shared/pastelo.css">
+<style>
+  :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
+  :root[data-theme="dark"] { --no: #4a4558; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --no: #4a4558; } }
+
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  * { user-select: none; -webkit-user-select: none; }
+  .app { max-width: 480px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: 12px 12px 10px; }
+
+  /* sus */
+  .top { display: flex; align-items: center; gap: 10px; }
+  .top h1 { flex: 1; margin: 0; text-align: center; font-size: 26px; font-weight: 900; }
+  .top a.ico { text-decoration: none; font-size: 20px; }
+
+  /* nivelurile */
+  .levels { display: flex; gap: 8px; margin: 12px 0 6px; padding: 4px; border-radius: var(--r-pill); }
+  .levels button { flex: 1; padding: 8px 4px; border-radius: var(--r-pill); background: transparent; font-weight: 800; font-size: 14px; color: var(--mut); line-height: 1.15; }
+  .levels button small { display: block; font-size: 11px; font-weight: 700; }
+  .levels button.on { background: var(--p5); color: #3d3550; }
+  .levels button.on small { color: #5c5470; }
+  .levels button .dot { color: #3f9b6e; }
+
+  /* tabla */
+  .boardWrap { flex: 1; display: grid; place-items: center; min-height: 0; position: relative; }
+  .board { display: grid; gap: 6px; width: min(100%, calc(var(--n) * 62px)); }
+  .row { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px; }
+  .row.shake { animation: shake .45s; }
+  .tile {
+    display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; background: var(--card);
+    box-shadow: inset 0 0 0 2px var(--cell); font-weight: 900; font-size: clamp(18px, 6.5vw, 30px);
+    text-transform: uppercase; color: var(--ink);
+  }
+  .tile.filled { box-shadow: inset 0 0 0 2px var(--mut); animation: pop .12s; }
+  .row.cur .tile.filled { cursor: pointer; }
+  .tile.out { animation: out .14s ease-in forwards; }
+  @keyframes out { to { transform: scale(.6); opacity: 0; } }
+  .tile.ok, .tile.near, .tile.no { box-shadow: none; color: var(--tile-ink); }
+  .tile.ok { background: var(--ok); } .tile.near { background: var(--near); } .tile.no { background: var(--no); }
+  :root[data-theme="dark"] .tile.no { color: var(--ink); }
+  .tile.flip { animation: flip .5s ease both; }
+  .tile.win { animation: bounce .6s ease both; }
+
+  @keyframes pop { 50% { transform: scale(1.08); } }
+  @keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  @keyframes bounce { 30% { transform: translateY(-14px); } 55% { transform: translateY(2px); } 75% { transform: translateY(-4px); } }
+
+  /* mesaj scurt */
+  .toast { position: absolute; top: 4px; left: 50%; transform: translate(-50%, -8px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* tastatura */
+  .kb { display: grid; gap: 7px; margin-top: 10px; }
+  .kr { display: flex; gap: 5px; justify-content: center; }
+  .key { flex: 1; max-width: 44px; height: 54px; border-radius: 10px; background: var(--cell); font-weight: 800; font-size: 17px; text-transform: uppercase; box-shadow: 0 2px 0 rgba(0,0,0,.06); }
+  .key.wide { max-width: 68px; flex: 1.5; font-size: 13px; }
+  .key:active { transform: translateY(2px); }
+  .key.ok { background: var(--ok); color: var(--tile-ink); } .key.near { background: var(--near); color: var(--tile-ink); } .key.no { background: var(--no); opacity: .7; }
+
+  /* ferestre */
+  .mod { position: fixed; inset: 0; background: rgba(40, 30, 55, .35); display: none; place-items: center; padding: 20px; z-index: 10; }
+  .mod.on { display: grid; }
+  .mod .card { width: min(92vw, 360px); padding: 22px; text-align: center; animation: pop .2s; }
+  .mod h3 { margin: 0 0 8px; font-size: 24px; font-weight: 900; }
+  .mod p { margin: 6px 0; color: var(--mut); }
+  .mod .word { font-size: 28px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: var(--ink); margin: 8px 0 14px; }
+  .mod .big { margin-top: 10px; }
+  .mod .ghost { background: var(--cell); color: var(--ink); }
+  .stats { display: flex; gap: 8px; margin: 12px 0; }
+  .stats .st { background: var(--bg); border-radius: var(--r-sm); }
+  .ex { display: flex; gap: 5px; justify-content: center; margin: 10px 0 4px; }
+  .ex .tile { width: 38px; height: 38px; font-size: 18px; }
+  .help p { text-align: left; color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="ico" href="../index.html" id="back" aria-label="Toate jocurile">←</a>
+    <h1 id="title">Cuvinte</h1>
+    <button class="ico" id="helpBtn" aria-label="Cum se joacă">?</button>
+    <button class="ico" id="langBtn">EN</button>
+  </div>
+
+  <div class="levels card" id="levels">
+    <button data-n="5"><span>5</span><small></small></button>
+    <button data-n="6"><span>6</span><small></small></button>
+    <button data-n="7"><span>7</span><small></small></button>
+  </div>
+
+  <div class="boardWrap">
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="kb" id="kb"></div>
+</div>
+
+<div class="mod" id="endMod"><div class="card">
+  <h3 id="endT"></h3>
+  <p id="endP"></p>
+  <div class="word" id="endW"></div>
+  <div class="stats">
+    <div class="st"><small id="sPlayedL"></small><b id="sPlayed">0</b></div>
+    <div class="st"><small id="sWinL"></small><b id="sWin">0%</b></div>
+    <div class="st"><small id="sStrL"></small><b id="sStr">0</b></div>
+  </div>
+  <button class="big" id="shareBtn"></button>
+  <button class="big" id="nextBtn" style="background:var(--p2)"></button>
+  <button class="big ghost" id="closeBtn"></button>
+</div></div>
+
+<div class="mod" id="helpMod"><div class="card help">
+  <h3 id="hT"></h3>
+  <p id="h1"></p>
+  <div class="ex"><div class="tile ok">c</div><div class="tile">a</div><div class="tile">s</div><div class="tile">a</div><div class="tile">s</div></div>
+  <p id="h2"></p>
+  <div class="ex"><div class="tile">l</div><div class="tile near">u</div><div class="tile">m</div><div class="tile">e</div><div class="tile no">a</div></div>
+  <p id="h3"></p>
+  <p id="h4"></p>
+  <button class="big" id="helpClose"></button>
+</div></div>
+
+<script>
+(function () {
+  var ROWS = 6;
+
+  // ---------- texte ----------
+  var T = {
+    ro: {
+      title: "Cuvinte", back: "Toate jocurile", help: "Cum se joacă",
+      lv: { 5: "ușor", 6: "mediu", 7: "greu" },
+      enter: "Trimite", short: "Prea puține litere", unknown: "Nu e în listă",
+      win: ["Genial!", "Super!", "Excelent!", "Foarte bine!", "Bravo!", "Pe muchie!"],
+      lostT: "Data viitoare!", winP: "Ai ghicit din {k}/6 încercări.", lostP: "Cuvântul era:",
+      played: "Jucate", winPct: "Câștigate", streak: "Zile la rând",
+      share: "Trimite rezultatul", next: "Încearcă {n} litere", close: "Închide",
+      copied: "Rezultat copiat. Lipește-l unde vrei!", fail: "Nu am putut copia",
+      days: "zile la rând", day1: "zi la rând", game: "Cuvinte",
+      hT: "Cum se joacă",
+      h1: "Ghicește cuvântul zilei din 6 încercări. Fără diacritice: ă și â devin a, î devine i, ș devine s, ț devine t.",
+      h2: "Verde: litera e în cuvânt, exact pe locul ăsta.",
+      h3: "Galben: litera e în cuvânt, dar pe alt loc. Gri: litera nu apare.",
+      h4: "Atinge o literă din rândul tău ca s-o ștergi. Fiecare nivel are cuvântul lui, iar unul nou apare în fiecare zi la miezul nopții.",
+      ok: "Am înțeles", load: "Se încarcă…"
+    },
+    en: {
+      title: "Words", back: "All games", help: "How to play",
+      lv: { 5: "easy", 6: "medium", 7: "hard" },
+      enter: "Enter", short: "Not enough letters", unknown: "Not in word list",
+      win: ["Genius!", "Super!", "Excellent!", "Great!", "Well done!", "Phew!"],
+      lostT: "Next time!", winP: "You got it in {k}/6 tries.", lostP: "The word was:",
+      played: "Played", winPct: "Won", streak: "Day streak",
+      share: "Share result", next: "Try {n} letters", close: "Close",
+      copied: "Result copied. Paste it anywhere!", fail: "Could not copy",
+      days: "day streak", day1: "day streak", game: "Words",
+      hT: "How to play",
+      h1: "Guess the word of the day in 6 tries.",
+      h2: "Green: the letter is in the word, in this exact spot.",
+      h3: "Yellow: the letter is in the word, but in another spot. Grey: the letter is not in the word.",
+      h4: "Tap a letter in your row to delete it. Each level has its own word, and a new one appears every day at midnight.",
+      ok: "Got it", load: "Loading…"
+    }
+  };
+
+  // ---------- salvare în browser (prefix pst_, valori JSON, ca în celelalte jocuri) ----------
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
+
+  function dayKey(off, from) {
+    var d = new Date((from || Date.now()) - (off || 0) * 864e5);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  // numărul zilei: același pentru toți jucătorii, după data locală
+  function dayIndex() {
+    var now = new Date(), start = new Date(2026, 11, 1);
+    return Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 864e5);
+  }
+
+  // ---------- stare ----------
+  var th = get("uitheme", "auto"); if (th !== "auto") document.documentElement.setAttribute("data-theme", th);
+  var lang = get("lang", "ro") === "en" ? "en" : "ro";
+  var n = get("w_level", 5); if ([5, 6, 7].indexOf(n) < 0) n = 5;
+  var lists = {}, answer = "", valid = null;
+  var S = null;           // { d, guesses: [], done, won }
+  var cur = "", busy = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  function t() { return T[lang]; }
+  function stateKey() { return "w_" + lang + n; }
+
+  // ---------- liste de cuvinte ----------
+  function loadList(L, len) {
+    var k = L + "-" + len;
+    if (lists[k]) return Promise.resolve(lists[k]);
+    // fișierele .js merg și când pagina e deschisă direct de pe calculator
+    return new Promise(function (ok, fail) {
+      var sc = document.createElement("script");
+      sc.src = "liste/" + k + ".js"; sc.onload = ok; sc.onerror = fail;
+      document.head.appendChild(sc);
+    }).then(function () {
+      var j = window.PASTELO_WORDS[k];
+      var v = new Set(j.v.split(" ")); j.a.forEach(function (w) { v.add(w); });
+      return (lists[k] = { a: j.a, v: v });
+    });
+  }
+
+  // ---------- desen ----------
+  // tabla încape mereu: lățimea e limitată și de înălțimea liberă
+  function fitBoard() {
+    var b = $("board"), w = b.parentNode;
+    var size = Math.min(w.clientWidth, n * 62, (w.clientHeight - 6 * 5) / 6 * n + (n - 1) * 6);
+    b.style.width = Math.max(150, size) + "px";
+  }
+  window.addEventListener("resize", fitBoard);
+
+  function buildBoard() {
+    var b = $("board"); b.style.setProperty("--n", n); b.innerHTML = "";
+    for (var r = 0; r < ROWS; r++) {
+      var row = document.createElement("div"); row.className = "row";
+      for (var c = 0; c < n; c++) { var tl = document.createElement("div"); tl.className = "tile"; row.appendChild(tl); }
+      b.appendChild(row);
+    }
+    fitBoard();
+  }
+
+  var KB = ["qwertyuiop", "asdfghjkl", "<zxcvbnm>"];
+  function buildKb() {
+    var kb = $("kb"); kb.innerHTML = "";
+    KB.forEach(function (line) {
+      var r = document.createElement("div"); r.className = "kr";
+      line.split("").forEach(function (ch) {
+        var k = document.createElement("button"); k.className = "key";
+        if (ch === "<") { k.className += " wide"; k.textContent = t().enter; k.dataset.k = "Enter"; }
+        else if (ch === ">") { k.className += " wide"; k.textContent = "⌫"; k.dataset.k = "Backspace"; k.setAttribute("aria-label", "Backspace"); }
+        else { k.textContent = ch; k.dataset.k = ch; }
+        r.appendChild(k);
+      });
+      kb.appendChild(r);
+    });
+  }
+
+  function score(guess) {
+    var res = Array(n).fill("no"), left = {};
+    for (var i = 0; i < n; i++) {
+      if (guess[i] === answer[i]) res[i] = "ok"; else left[answer[i]] = (left[answer[i]] || 0) + 1;
+    }
+    for (i = 0; i < n; i++) {
+      if (res[i] !== "ok" && left[guess[i]] > 0) { res[i] = "near"; left[guess[i]]--; }
+    }
+    return res;
+  }
+
+  function paintRow(r, word, res, animate) {
+    var row = $("board").children[r];
+    [].forEach.call($("board").children, function (x) { x.classList.remove("cur"); });
+    if (!res && S && !S.done && r === S.guesses.length) row.classList.add("cur");
+    for (var i = 0; i < n; i++) {
+      (function (tl, ch, cls, i) {
+        tl.textContent = ch || "";
+        tl.className = "tile" + (ch ? " filled" : "");
+        if (!res) return;
+        if (animate) {
+          tl.style.animationDelay = (i * 0.22) + "s";
+          tl.classList.add("flip");
+          setTimeout(function () { tl.classList.remove("filled"); tl.classList.add(cls); }, i * 220 + 250);
+        } else { tl.classList.remove("filled"); tl.classList.add(cls); }
+      })(row.children[i], word[i], res && res[i], i);
+    }
+  }
+
+  function paintKeys() {
+    var rank = { no: 1, near: 2, ok: 3 }, st = {};
+    S.guesses.forEach(function (g) {
+      score(g).forEach(function (s, i) { if (!st[g[i]] || rank[s] > rank[st[g[i]]]) st[g[i]] = s; });
+    });
+    document.querySelectorAll(".key").forEach(function (k) {
+      k.classList.remove("ok", "near", "no");
+      if (st[k.dataset.k]) k.classList.add(st[k.dataset.k]);
+    });
+  }
+
+  function renderAll() {
+    buildBoard();
+    S.guesses.forEach(function (g, r) { paintRow(r, g, score(g), false); });
+    if (!S.done) paintRow(S.guesses.length, cur, null, false);
+    paintKeys();
+  }
+
+  function renderTexts() {
+    var x = t();
+    document.documentElement.lang = lang;
+    document.title = "Pastelo – " + x.title;
+    $("title").textContent = x.title;
+    $("back").setAttribute("aria-label", x.back);
+    $("helpBtn").setAttribute("aria-label", x.help);
+    $("langBtn").textContent = lang === "ro" ? "EN" : "RO";
+    document.querySelectorAll("#levels button").forEach(function (b) {
+      var len = +b.dataset.n, s = get("w_" + lang + len, null), today = s && s.d === dayKey(0) && s.done;
+      b.classList.toggle("on", len === n);
+      b.querySelector("small").innerHTML = x.lv[len] + (today ? (s.won ? ' <span class="dot">✓</span>' : " ·") : "");
+    });
+    ["hT", "h1", "h2", "h3", "h4"].forEach(function (id) { $(id).textContent = x[id]; });
+    $("helpClose").textContent = x.ok;
+    $("sPlayedL").textContent = x.played; $("sWinL").textContent = x.winPct; $("sStrL").textContent = x.streak;
+    $("shareBtn").textContent = x.share; $("closeBtn").textContent = x.close;
+  }
+
+  function toast(msg, ms) {
+    var el = $("toast"); el.textContent = msg; el.classList.add("on");
+    clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.remove("on"); }, ms || 1600);
+  }
+
+  // ---------- pornire nivel ----------
+  function start() {
+    busy = true; cur = "";
+    set("w_level", n);
+    renderTexts();
+    return loadList(lang, n).then(function (L) {
+      valid = L.v;
+      answer = L.a[((dayIndex() % L.a.length) + L.a.length) % L.a.length];
+      S = get(stateKey(), null);
+      if (!S || S.d !== dayKey(0)) S = { d: dayKey(0), guesses: [], done: false, won: false };
+      buildKb(); renderAll(); renderTexts();
+      busy = false;
+      if (S.done) setTimeout(showEnd, 300);
+    });
+  }
+
+  // ---------- jocul ----------
+  function press(k) {
+    if (busy || !S || S.done) return;
+    if (k === "Enter") return submit();
+    if (k === "Backspace") { cur = cur.slice(0, -1); }
+    else if (/^[a-z]$/.test(k) && cur.length < n) { cur += k; }
+    else return;
+    paintRow(S.guesses.length, cur, null, false);
+  }
+
+  function shakeRow(msg) {
+    var row = $("board").children[S.guesses.length];
+    row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake");
+    toast(msg);
+    try { if (get("vib", true)) navigator.vibrate && navigator.vibrate(60); } catch (e) {}
+  }
+
+  function submit() {
+    if (cur.length < n) return shakeRow(t().short);
+    if (!valid.has(cur)) return shakeRow(t().unknown);
+    var r = S.guesses.length, res = score(cur);
+    S.guesses.push(cur); cur = "";
+    var won = res.every(function (x) { return x === "ok"; });
+    if (won || S.guesses.length === ROWS) { S.done = true; S.won = won; recordResult(won); }
+    set(stateKey(), S);
+    busy = true;
+    paintRow(r, S.guesses[r], res, true);
+    setTimeout(function () {
+      paintKeys(); busy = false; renderTexts();
+      if (S.done) {
+        if (won) {
+          [].forEach.call($("board").children[r].children, function (tl, i) {
+            tl.style.animationDelay = (i * 0.09) + "s"; tl.classList.remove("flip"); tl.classList.add("win");
+          });
+          toast(t().win[r] || t().win[5], 1800);
+        }
+        setTimeout(showEnd, won ? 1500 : 700);
+      }
+    }, n * 220 + 450);
+  }
+
+  // statistici pe nivel + streak comun pentru jocul de cuvinte
+  function recordResult(won) {
+    var k = "w_stats_" + lang + n;
+    var st = get(k, { played: 0, won: 0, dist: [0, 0, 0, 0, 0, 0] });
+    st.played++; if (won) { st.won++; st.dist[S.guesses.length - 1]++; }
+    set(k, st);
+    var w = get("wday", { last: "", streak: 0 }), today = dayKey(0);
+    if (w.last !== today) { w.streak = w.last === dayKey(1) ? w.streak + 1 : 1; w.last = today; set("wday", w); }
+  }
+
+  function showEnd() {
+    var x = t(), st = get("w_stats_" + lang + n, { played: 0, won: 0 }), w = get("wday", { streak: 0 });
+    $("endT").textContent = S.won ? x.win[S.guesses.length - 1] : x.lostT;
+    $("endP").textContent = S.won ? x.winP.replace("{k}", S.guesses.length) : x.lostP;
+    $("endW").textContent = answer;
+    $("sPlayed").textContent = st.played;
+    $("sWin").textContent = st.played ? Math.round(st.won / st.played * 100) + "%" : "0%";
+    $("sStr").textContent = w.streak || 0;
+    var nextN = [5, 6, 7].filter(function (len) { var s = get("w_" + lang + len, null); return len !== n && !(s && s.d === dayKey(0) && s.done); })[0];
+    $("nextBtn").style.display = nextN ? "" : "none";
+    if (nextN) { $("nextBtn").textContent = x.next.replace("{n}", nextN); $("nextBtn").dataset.n = nextN; }
+    $("endMod").classList.add("on");
+  }
+
+  function share() {
+    var x = t(), loc = lang === "en" ? "en-GB" : "ro-RO";
+    var date = new Date().toLocaleDateString(loc, { day: "numeric", month: "short" }).replace(".", "");
+    var E = { ok: "🟩", near: "🟨", no: "⬜" };
+    var rows = S.guesses.map(function (g) { return score(g).map(function (s) { return E[s]; }).join(""); }).join("\n");
+    var w = get("wday", { streak: 1 }), d = w.streak || 1;
+    var text = "Pastelo " + x.game + " " + n + " · " + date + " · " + (S.won ? S.guesses.length : "X") + "/6\n" +
+      rows + "\n🔥 " + d + " " + (d === 1 ? x.day1 : x.days) + "\n" + new URL("../", location.href).href;
+    if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      navigator.share({ text: text }).catch(function () {}); return;
+    }
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+      .then(function () { toast(x.copied, 2400); }, function () { toast(x.fail); });
+  }
+
+  // ---------- evenimente ----------
+  $("kb").addEventListener("click", function (e) { var k = e.target.closest(".key"); if (k) press(k.dataset.k); });
+
+  // atingi o literă din rândul curent: litera dispare, cele de după se mută la stânga
+  $("board").addEventListener("click", function (e) {
+    var tl = e.target.closest(".tile"), row = tl && tl.parentNode;
+    if (!tl || busy || !S || S.done || !row.classList.contains("cur")) return;
+    var i = [].indexOf.call(row.children, tl);
+    if (i >= cur.length) return;
+    busy = true;
+    tl.classList.add("out");
+    setTimeout(function () {
+      cur = cur.slice(0, i) + cur.slice(i + 1);
+      busy = false;
+      paintRow(S.guesses.length, cur, null, false);
+    }, 140);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector(".mod.on")) { if (e.key === "Escape") document.querySelectorAll(".mod.on").forEach(function (m) { m.classList.remove("on"); }); return; }
+    var k = e.key === "Enter" || e.key === "Backspace" ? e.key : e.key.toLowerCase();
+    press(k);
+  });
+  $("levels").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || busy || +b.dataset.n === n) return;
+    n = +b.dataset.n; start();
+  });
+  $("langBtn").addEventListener("click", function () { if (busy) return; lang = lang === "ro" ? "en" : "ro"; set("lang", lang); start(); });
+  $("helpBtn").addEventListener("click", function () { $("helpMod").classList.add("on"); });
+  $("helpClose").addEventListener("click", function () { $("helpMod").classList.remove("on"); set("w_help", true); });
+  $("closeBtn").addEventListener("click", function () { $("endMod").classList.remove("on"); });
+  $("shareBtn").addEventListener("click", share);
+  $("nextBtn").addEventListener("click", function () { $("endMod").classList.remove("on"); n = +this.dataset.n; start(); });
+  document.querySelectorAll(".mod").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); }); });
+
+  start().then(function () { if (!get("w_help", false)) $("helpMod").classList.add("on"); });
+})();
+</script>
+</body>
+</html>

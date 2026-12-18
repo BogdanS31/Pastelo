@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pastelo – jocuri mici, în fiecare zi</title>
+<meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
+<meta name="theme-color" content="#fbf7f2">
+<link rel="stylesheet" href="shared/pastelo.css">
+<style>
+  body { overflow-x: hidden; }
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .wrap { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: 14px 16px 40px; }
+
+  /* ---------- bara de sus: profil + limbă ---------- */
+  .top { display: flex; align-items: center; gap: 10px; }
+  .me { flex: 1; display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: var(--r-pill); text-align: left; min-width: 0; }
+  .me .av { width: 40px; height: 40px; flex: none; }
+  .me .who { min-width: 0; flex: 1; }
+  .me .who b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .xpbar { display: block; height: 6px; border-radius: 6px; background: var(--cell); overflow: hidden; margin-top: 4px; }
+  .xpbar i { display: block; height: 100%; width: 0; background: var(--rb); background-size: 200% 100%; border-radius: 6px; transition: width .8s var(--ease-out); }
+  .lvl { display: block; font-size: 12px; color: var(--mut); font-weight: 800; white-space: nowrap; }
+
+  /* ---------- titlu ---------- */
+  .hero { text-align: center; margin: 22px 0 18px; }
+  h1 { margin: 0; font-size: 48px; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
+  h1 span { display: inline-block; animation: drop .6s var(--ease-out) both; }
+  h1 span.hop { animation: hop .5s ease; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-30px) scale(.6); } }
+  @keyframes hop { 40% { transform: translateY(-14px) rotate(-6deg); color: var(--p3); } }
+  .sub { margin: 4px 0 0; color: var(--mut); }
+
+  /* ---------- azi ---------- */
+  .today { padding: 16px; display: grid; grid-template-columns: 86px 1fr; gap: 14px; align-items: center; margin-bottom: 22px; }
+  .ring { width: 86px; height: 86px; position: relative; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring circle { fill: none; stroke-width: 9; }
+  .ring .bgc { stroke: var(--cell); }
+  .ring .fg { stroke: url(#rg); stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease-out); }
+  .ring .num { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 22px; }
+  .today h2 { margin: 0; font-size: 17px; }
+  .today .cd { color: var(--mut); font-size: 13px; margin: 2px 0 10px; }
+  .week { display: flex; gap: 5px; }
+  .week div { flex: 1; text-align: center; font-size: 11px; color: var(--mut); }
+  .week i { display: grid; place-items: center; height: 28px; border-radius: 9px; background: var(--cell); margin-bottom: 3px; font-style: normal; font-size: 14px; }
+  .week i.on { background: #ffe28a; animation: pop .4s var(--ease-out) both; }
+  .week .now i { box-shadow: inset 0 0 0 2px var(--p4); }
+  @keyframes pop { 0% { transform: scale(.4); } 70% { transform: scale(1.12); } }
+
+  /* ---------- jocuri ---------- */
+  h3.sec { font-size: 15px; font-weight: 800; color: var(--mut); margin: 0 4px 10px; display: flex; justify-content: space-between; }
+  .games { display: grid; gap: 14px; margin-bottom: 26px; }
+  .game { padding: 16px; display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; transition: transform var(--dur-2) var(--ease-out); }
+  .game:hover { transform: translateY(-3px); }
+  .game .info b { font-size: 19px; display: block; }
+  .game .info p { margin: 2px 0 0; color: var(--mut); font-size: 14px; }
+  .game .state { margin-top: 6px; font-size: 13px; font-weight: 800; }
+  .game .state.done { color: #3f9b6e; }
+  .game .big { grid-column: 1 / -1; }
+
+  .icon { width: 64px; height: 64px; border-radius: 16px; background: var(--cell); display: grid; gap: 3px; padding: 8px; }
+  .icon.blocks { grid-template-columns: repeat(3, 1fr); }
+  .icon.blocks i { border-radius: 4px; animation: blk 3.2s infinite; }
+  @keyframes blk { 0%, 8% { transform: scale(0); } 18%, 70% { transform: scale(1); } 80%, 100% { transform: scale(0); } }
+  .icon.words { grid-template-columns: repeat(2, 1fr); perspective: 200px; }
+  .icon.words i { border-radius: 6px; background: var(--card); display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 15px; animation: flp 3.2s infinite; }
+  @keyframes flp { 0%, 20% { transform: rotateX(0); } 30% { transform: rotateX(90deg); } 40%, 100% { transform: rotateX(0); } }
+
+  /* ---------- insigne ---------- */
+  .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px; }
+  .bd { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: 11px; color: var(--mut); background: none; padding: 0; line-height: 1.15; }
+  .bd .md { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: var(--cell); filter: grayscale(1); opacity: .5; transition: transform var(--dur-2); }
+  .bd.on .md { filter: none; opacity: 1; box-shadow: 0 3px 10px var(--sh); }
+  .bd.on { color: var(--ink); }
+  .bd.new .md { animation: shine 1.2s ease 2; }
+  .bd:active .md { transform: scale(.92); }
+  @keyframes shine { 50% { transform: scale(1.18) rotate(8deg); box-shadow: 0 0 0 8px rgba(255, 226, 138, .6); } }
+
+  footer { text-align: center; color: var(--mut); font-size: 13px; margin-top: 30px; }
+
+  /* ---------- ferestre ---------- */
+  .mod { position: fixed; inset: 0; background: rgba(40, 30, 55, .35); display: none; place-items: center; padding: 20px; z-index: 10; }
+  .mod.on { display: grid; }
+  .mod .card { width: min(92vw, 360px); padding: 22px; text-align: center; animation: pop .25s var(--ease-out); }
+  .mod h3 { margin: 0 0 10px; font-size: 22px; font-weight: 900; }
+  .mod p { color: var(--mut); margin: 6px 0; }
+  .mod .av { width: 96px; height: 96px; margin: 4px auto 6px; display: block; }
+  .mod input { width: 100%; font: inherit; font-weight: 800; text-align: center; padding: 12px; border-radius: var(--r-sm); border: 2px solid var(--cell); background: var(--bg); color: var(--ink); user-select: text; }
+  .swatches { display: flex; gap: 8px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+  .swatches button { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 2px 6px var(--sh); }
+  .swatches button.on { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); }
+  .pstats { display: flex; gap: 8px; margin: 10px 0; }
+  .pstats .st { background: var(--bg); border-radius: var(--r-sm); }
+  .mod .big { margin-top: 10px; }
+  .mod .ghost { background: var(--cell); color: var(--ink); }
+  .bdBig { font-size: 54px; margin: 4px 0; }
+
+  /* setări */
+  .gear { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .set .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--cell); text-align: left; font-weight: 700; }
+  .set .row:last-of-type { border-bottom: 0; }
+  .seg { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 3px; }
+  .seg button { padding: 6px 11px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 13px; color: var(--mut); }
+  .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px var(--sh); }
+  .tg { width: 50px; height: 30px; border-radius: 30px; background: var(--cell); position: relative; flex: none; transition: background var(--dur-2); }
+  .tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 4px var(--sh); transition: transform var(--dur-2) var(--ease-out); }
+  .tg.on { background: var(--p1); }
+  .tg.on::after { transform: translateX(20px); }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; transition: .3s; z-index: 20; pointer-events: none; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9de5c8"/><stop offset=".5" stop-color="#7ec8e3"/><stop offset="1" stop-color="#a6a1e8"/></linearGradient></defs>
+  <!-- mascota din Blocuri, folosită ca avatar -->
+  <symbol id="blob" viewBox="0 0 40 40">
+    <path fill="currentColor" d="M20 4c9 0 15 7 15 16 0 9-6 16-15 16S5 29 5 20C5 11 11 4 20 4z"/>
+    <ellipse cx="13" cy="10" rx="5" ry="2.8" fill="#fff" opacity=".35"/>
+    <ellipse cx="10" cy="25" rx="3" ry="2" fill="#fff" opacity=".3"/><ellipse cx="30" cy="25" rx="3" ry="2" fill="#fff" opacity=".3"/>
+    <ellipse cx="14" cy="19" rx="2.6" ry="3.3" fill="#4a4458"/><ellipse cx="26" cy="19" rx="2.6" ry="3.3" fill="#4a4458"/>
+    <circle cx="15" cy="17.8" r=".9" fill="#fff"/><circle cx="27" cy="17.8" r=".9" fill="#fff"/>
+    <path d="M16 26q4 4.5 8 0" stroke="#4a4458" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <div class="top">
+    <button class="me card" id="meBtn">
+      <svg class="av" id="meAv"><use href="#blob"/></svg>
+      <span class="who"><b id="meName"></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
+    </button>
+    <button class="ico" id="setBtn"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+
+  <header class="hero">
+    <h1 id="logo" aria-label="Pastelo"></h1>
+    <p class="sub" data-t="sub"></p>
+  </header>
+
+  <section class="today card">
+    <div class="ring">
+      <svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="37"/><circle class="fg" id="ringFg" cx="43" cy="43" r="37"/></svg>
+      <div class="num" id="ringNum">0/4</div>
+    </div>
+    <div>
+      <h2 data-t="todayT"></h2>
+      <div class="cd" id="cd"></div>
+      <div class="week" id="week"></div>
+    </div>
+  </section>
+
+  <h3 class="sec"><span data-t="daily"></span><span id="date"></span></h3>
+  <div class="games">
+    <article class="game card">
+      <div class="icon blocks" aria-hidden="true">
+        <i style="background:var(--p0);animation-delay:0s"></i><i style="background:var(--p1);animation-delay:.1s"></i><i style="animation:none"></i>
+        <i style="background:var(--p4);animation-delay:.2s"></i><i style="background:var(--p1);animation-delay:.3s"></i><i style="background:var(--p2);animation-delay:.4s"></i>
+        <i style="animation:none"></i><i style="background:var(--p5);animation-delay:.5s"></i><i style="background:var(--p3);animation-delay:.6s"></i>
+      </div>
+      <div class="info"><b data-t="blocks"></b><p data-t="blocksDesc"></p><div class="state" id="blocksState"></div></div>
+      <a class="big" href="blocuri/index.html" data-t="play"></a>
+    </article>
+    <article class="game card">
+      <div class="icon words" aria-hidden="true">
+        <i style="background:var(--p1)">P</i><i style="animation-delay:.15s">A</i><i style="background:#ffe28a;animation-delay:.3s">S</i><i style="animation-delay:.45s">T</i>
+      </div>
+      <div class="info"><b data-t="words"></b><p data-t="wordsDesc"></p><div class="state" id="wordsState"></div></div>
+      <a class="big" href="cuvinte/index.html" data-t="play" style="background:var(--p2)"></a>
+    </article>
+  </div>
+
+  <h3 class="sec"><span data-t="badgesT"></span><span id="bdCount"></span></h3>
+  <div class="badges card" id="badges"></div>
+
+  <footer data-t="footer"></footer>
+</div>
+
+<div class="mod" id="meMod"><div class="card">
+  <h3 data-t="profile"></h3>
+  <svg class="av" id="modAv"><use href="#blob"/></svg>
+  <input id="nameIn" maxlength="14" autocomplete="off">
+  <div class="swatches" id="sw"></div>
+  <div class="pstats">
+    <div class="st"><small data-t="level"></small><b id="pLvl">1</b></div>
+    <div class="st"><small>XP</small><b id="pXp">0</b></div>
+    <div class="st"><small data-t="gamesN"></small><b id="pGames">0</b></div>
+  </div>
+  <p id="pNext"></p>
+  <button class="big" id="saveMe" data-t="save"></button>
+</div></div>
+
+<div class="mod" id="bdMod"><div class="card">
+  <div class="bdBig" id="bdIc"></div>
+  <h3 id="bdT"></h3>
+  <p id="bdP"></p>
+  <p id="bdS" style="font-weight:800"></p>
+  <button class="big ghost" data-close data-t="close"></button>
+</div></div>
+
+<div class="mod" id="setMod"><div class="card set">
+  <h3 data-t="settings"></h3>
+  <div class="row"><span data-t="sLang"></span><div class="seg" id="segLang"><button data-v="ro">RO</button><button data-v="en">EN</button></div></div>
+  <div class="row"><span data-t="sTheme"></span><div class="seg" id="segTheme"><button data-v="auto" data-t="thAuto"></button><button data-v="light" data-t="thLight"></button><button data-v="dark" data-t="thDark"></button></div></div>
+  <div class="row"><span data-t="sSfx"></span><button class="tg" data-k="sfx" data-def="1"></button></div>
+  <div class="row"><span data-t="sMus"></span><button class="tg" data-k="mus" data-def="1"></button></div>
+  <div class="row"><span data-t="sVib"></span><button class="tg" data-k="vib" data-def="1"></button></div>
+  <div class="row"><span data-t="sLite"></span><button class="tg" data-k="lite" data-def="0"></button></div>
+  <p style="font-size:13px" data-t="sNote"></p>
+  <button class="big ghost" data-close data-t="close"></button>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- texte ----------
+  var T = {
+    ro: {
+      sub: "Jocuri mici, în fiecare zi.", todayT: "Provocările de azi",
+      next: "Provocări noi în {t}", allDone: "Gata pe azi! Revino peste {t}",
+      daily: "Joacă azi", blocks: "Blocuri", blocksDesc: "Pune piesele, completează linii, fă combo-uri.",
+      words: "Cuvinte", wordsDesc: "Ghicește cuvântul zilei: 5, 6 sau 7 litere.", play: "Joacă",
+      doneToday: "✓ Jucat azi · {n} puncte", notYet: "Provocarea de azi te așteaptă", wordsDone: "Azi: {k}/3 niveluri terminate",
+      badgesT: "Insigne", footer: "Pastelo · jocuri minimaliste",
+      profile: "Profilul tău", level: "Nivel", gamesN: "Jocuri", save: "Salvează", close: "Închide",
+      guest: "Jucător", lvl: "Nivel {n}", toNext: "Încă {x} XP până la nivelul {n}",
+      unlocked: "Insignă nouă: {b}!", locked: "Încă blocată", got: "Deblocată ✓", allDay: "Ai terminat toate provocările de azi!",
+      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Auto", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo."
+    },
+    en: {
+      sub: "Small games, every day.", todayT: "Today's challenges",
+      next: "New challenges in {t}", allDone: "All done today! Back in {t}",
+      daily: "Play today", blocks: "Blocks", blocksDesc: "Place pieces, clear lines, chain combos.",
+      words: "Words", wordsDesc: "Guess the word of the day: 5, 6 or 7 letters.", play: "Play",
+      doneToday: "✓ Played today · {n} points", notYet: "Today's challenge is waiting", wordsDone: "Today: {k}/3 levels finished",
+      badgesT: "Badges", footer: "Pastelo · minimalist games",
+      profile: "Your profile", level: "Level", gamesN: "Games", save: "Save", close: "Close",
+      guest: "Player", lvl: "Level {n}", toNext: "{x} XP to level {n}",
+      unlocked: "New badge: {b}!", locked: "Still locked", got: "Unlocked ✓", allDay: "You finished all of today's challenges!",
+      days: ["M", "T", "W", "T", "F", "S", "S"], settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games."
+    }
+  };
+
+  // ---------- date salvate de jocuri (prefix pst_, valori JSON) ----------
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
+  function dayKey(off) {
+    var d = new Date(Date.now() - (off || 0) * 864e5);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  var COLORS = ["#7ec8e3", "#9de5c8", "#a6a1e8", "#ffb2c8", "#ffe28a", "#ffc49a", "#c3d9ff"];
+  var lang = get("lang", "ro") === "en" ? "en" : "ro";
+  function t() { return T[lang]; }
+  function nf(x) { return (x || 0).toLocaleString(lang === "en" ? "en-GB" : "ro-RO"); }
+
+  // tot ce afișăm se calculează din datele jocurilor
+  function collect() {
+    var today = dayKey(0), y = dayKey(1);
+    var day = get("day", { d: "", best: 0, last: "", streak: 0 });
+    var wday = get("wday", { last: "", streak: 0 });
+    var D = {
+      today: today,
+      blocksToday: day.last === today, blocksScore: day.d === today ? day.best : 0,
+      bStreak: (day.last === today || day.last === y) ? (day.streak || 0) : 0,
+      wStreak: (wday.last === today || wday.last === y) ? (wday.streak || 0) : 0,
+      best: get("best", 0) || 0, combo: get("bs", 0) || 0, lines: get("life", 0) || 0, bGames: get("games", 0) || 0,
+      wDone: 0, wWonToday: 0, wPlayed: 0, wWon: 0, wQuick: 0, w7: 0
+    };
+    [5, 6, 7].forEach(function (n) {
+      var doneN = false;
+      ["ro", "en"].forEach(function (L) {
+        var s = get("w_" + L + n, null);
+        if (s && s.d === today && s.done) { doneN = true; if (s.won) D.wWonToday++; }
+        var st = get("w_stats_" + L + n, null);
+        if (st) {
+          D.wPlayed += st.played || 0; D.wWon += st.won || 0;
+          if (st.dist) D.wQuick += (st.dist[0] || 0) + (st.dist[1] || 0);
+          if (n === 7) D.w7 += st.won || 0;
+        }
+      });
+      if (doneN) D.wDone++;
+    });
+    D.streak = Math.max(D.bStreak, D.wStreak);
+    D.tasks = (D.blocksToday ? 1 : 0) + D.wDone;  // din 4: Blocuri + 3 niveluri de cuvinte
+
+    // istoricul zilelor jucate: ce am salvat + zilele din streak-urile active
+    var hist = get("hist", []);
+    function addStreak(last, n) { for (var i = 0; i < n; i++) { var k = dayKey((last === today ? 0 : 1) + i); if (hist.indexOf(k) < 0) hist.push(k); } }
+    if (D.bStreak) addStreak(day.last, D.bStreak);
+    if (D.wStreak) addStreak(wday.last, D.wStreak);
+    hist = hist.sort().slice(-60);
+    set("hist", hist);
+    D.hist = hist;
+
+    // XP și nivel
+    D.xp = D.bGames * 10 + D.lines + D.wPlayed * 10 + D.wWon * 20 + D.w7 * 10 + (get("maxStreak", 0) || 0) * 15;
+    var lv = 1, need = 100, left = D.xp;
+    while (left >= need) { left -= need; lv++; need = 100 + (lv - 1) * 50; }
+    D.level = lv; D.xpIn = left; D.xpNeed = need;
+    D.gamesTotal = D.bGames + D.wPlayed;
+
+    var ms = Math.max(get("maxStreak", 0) || 0, D.streak);
+    set("maxStreak", ms); D.maxStreak = ms;
+    return D;
+  }
+
+  // ---------- insigne ----------
+  var BADGES = [
+    { id: "first", ic: "🌱", ro: ["Primul pas", "Joacă prima provocare a zilei."], en: ["First step", "Play your first daily challenge."], ok: function (D) { return D.hist.length > 0; } },
+    { id: "s3", ic: "🔥", ro: ["3 zile la rând", "Joacă 3 zile la rând."], en: ["3-day streak", "Play 3 days in a row."], ok: function (D) { return D.maxStreak >= 3; } },
+    { id: "s7", ic: "🌈", ro: ["O săptămână", "Joacă 7 zile la rând."], en: ["One week", "Play 7 days in a row."], ok: function (D) { return D.maxStreak >= 7; } },
+    { id: "both", ic: "🎯", ro: ["Toate azi", "Termină toate cele 4 provocări într-o zi."], en: ["Full day", "Finish all 4 challenges in one day."], ok: function (D) { return D.tasks >= 4; } },
+    { id: "quick", ic: "⚡", ro: ["Fulger", "Ghicește un cuvânt din 1 sau 2 încercări."], en: ["Lightning", "Guess a word in 1 or 2 tries."], ok: function (D) { return D.wQuick > 0; } },
+    { id: "seven", ic: "🧠", ro: ["Expert", "Ghicește un cuvânt de 7 litere."], en: ["Expert", "Solve a 7-letter word."], ok: function (D) { return D.w7 > 0; } },
+    { id: "k1", ic: "⭐", ro: ["1.000 de puncte", "Fă 1.000 de puncte la Blocuri."], en: ["1,000 points", "Score 1,000 points in Blocks."], ok: function (D) { return D.best >= 1000; } },
+    { id: "combo", ic: "💥", ro: ["Combo ×5", "Fă un streak de 5 la Blocuri."], en: ["Combo ×5", "Get a 5 streak in Blocks."], ok: function (D) { return D.combo >= 5; } }
+  ];
+
+  function renderBadges(D, announce) {
+    var got = get("badges", []), fresh = [];
+    BADGES.forEach(function (b) { if (got.indexOf(b.id) < 0 && b.ok(D)) { got.push(b.id); fresh.push(b); } });
+    if (fresh.length) set("badges", got);
+    var box = $("badges"); box.innerHTML = "";
+    BADGES.forEach(function (b) {
+      var on = got.indexOf(b.id) >= 0, el = document.createElement("button");
+      el.className = "bd" + (on ? " on" : "") + (fresh.indexOf(b) >= 0 ? " new" : "");
+      el.innerHTML = '<span class="md">' + (on ? b.ic : "🔒") + "</span><span></span>";
+      el.lastChild.textContent = b[lang][0];
+      el.onclick = function () {
+        $("bdIc").textContent = on ? b.ic : "🔒"; $("bdT").textContent = b[lang][0];
+        $("bdP").textContent = b[lang][1]; $("bdS").textContent = on ? t().got : t().locked;
+        $("bdMod").classList.add("on");
+      };
+      box.appendChild(el);
+    });
+    $("bdCount").textContent = got.length + "/" + BADGES.length;
+    if (announce && fresh.length) {
+      setTimeout(function () { toast(t().unlocked.replace("{b}", fresh[0][lang][0])); confetti(innerWidth / 2, innerHeight * .75, 70); }, 700);
+    }
+  }
+
+  // ---------- desen ----------
+  function renderLogo() {
+    var h = $("logo"); h.innerHTML = "";
+    "Pastelo".split("").forEach(function (ch, i) {
+      var s = document.createElement("span"); s.textContent = ch; s.style.animationDelay = (i * 0.06) + "s";
+      s.setAttribute("aria-hidden", "true"); h.appendChild(s);
+    });
+  }
+
+  function render(announce) {
+    var x = t(), D = collect();
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = x[el.dataset.t]; });
+    $("setBtn").setAttribute("aria-label", x.settings);
+    renderSettings();
+    $("date").textContent = new Date().toLocaleDateString(lang === "en" ? "en-GB" : "ro-RO", { day: "numeric", month: "long" });
+
+    // profil
+    var color = COLORS[get("avatar", 0)] || COLORS[0];
+    $("meAv").style.color = color; $("modAv").style.color = color;
+    $("meName").textContent = get("lbName", "") || x.guest;
+    $("meLvl").textContent = x.lvl.replace("{n}", D.level) + " · " + nf(D.xpIn) + "/" + nf(D.xpNeed) + " XP";
+    requestAnimationFrame(function () { $("meXp").style.width = Math.round(D.xpIn / D.xpNeed * 100) + "%"; });
+    $("pLvl").textContent = D.level; $("pXp").textContent = nf(D.xp); $("pGames").textContent = nf(D.gamesTotal);
+    $("pNext").textContent = x.toNext.replace("{x}", nf(D.xpNeed - D.xpIn)).replace("{n}", D.level + 1);
+
+    // inelul zilei
+    var C = 2 * Math.PI * 37, fg = $("ringFg");
+    fg.style.strokeDasharray = C; fg.style.strokeDashoffset = C;
+    requestAnimationFrame(function () { fg.style.strokeDashoffset = C * (1 - D.tasks / 4); });
+    $("ringNum").textContent = D.tasks + "/4";
+
+    // ultimele 7 zile
+    var wk = $("week"); wk.innerHTML = "";
+    for (var i = 6; i >= 0; i--) {
+      var k = dayKey(i), dt = new Date(Date.now() - i * 864e5), on = D.hist.indexOf(k) >= 0;
+      var c = document.createElement("div"); if (i === 0) c.className = "now";
+      c.innerHTML = '<i class="' + (on ? "on" : "") + '" style="animation-delay:' + ((6 - i) * 0.07) + 's">' + (on ? "🔥" : "") + "</i>" + x.days[(dt.getDay() + 6) % 7];
+      wk.appendChild(c);
+    }
+    D.allDone = D.tasks >= 4;
+
+    // carduri
+    var bs = $("blocksState");
+    bs.textContent = D.blocksToday ? x.doneToday.replace("{n}", nf(D.blocksScore)) : x.notYet;
+    bs.className = "state" + (D.blocksToday ? " done" : "");
+    var ws = $("wordsState");
+    ws.textContent = D.wDone ? x.wordsDone.replace("{k}", D.wDone) : x.notYet;
+    ws.className = "state" + (D.wDone === 3 ? " done" : "");
+
+    renderBadges(D, announce);
+
+    // confetti o singură dată pe zi, când ai terminat tot
+    if (D.allDone && get("partyDay", "") !== D.today) {
+      set("partyDay", D.today);
+      setTimeout(function () { confetti(innerWidth / 2, 160, 120); toast(x.allDay); }, 600);
+    }
+    window.__allDone = D.allDone;
+    tick();
+  }
+
+  // numărătoare până la miezul nopții
+  function tick() {
+    var now = new Date(), mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    var s = Math.max(0, Math.floor((mid - now) / 1000));
+    var str = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(function (v) { return String(v).padStart(2, "0"); }).join(":");
+    $("cd").textContent = (window.__allDone ? t().allDone : t().next).replace("{t}", str);
+    if (s === 0) setTimeout(function () { render(true); }, 1500);
+  }
+  setInterval(tick, 1000);
+
+  function toast(msg) {
+    var el = $("toast"); el.textContent = msg; el.classList.add("on");
+    clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.remove("on"); }, 2800);
+  }
+
+  // ---------- fundal viu: blocuri și litere care plutesc și fug de deget ----------
+  var cv = $("bg"), cx = cv.getContext("2d"), W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
+  var parts = [], bits = [], ptr = { x: -999, y: -999 };
+  var PAL = ["#7ec8e3", "#9de5c8", "#c3d9ff", "#a6a1e8", "#e0f0a8", "#ffe28a", "#ffb2c8"];
+  function resize() {
+    W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (!parts.length) {
+      var count = Math.round(Math.min(22, W * H / 26000));
+      for (var i = 0; i < count; i++) {
+        parts.push({ x: Math.random() * W, y: Math.random() * H, s: 14 + Math.random() * 22, r: Math.random() * 6.28,
+          vr: (Math.random() - .5) * .006, vx: (Math.random() - .5) * .25, vy: -.15 - Math.random() * .25, ox: 0, oy: 0,
+          c: PAL[i % PAL.length], ch: Math.random() < .3 ? "PASTELO"[i % 7] : "" });
+      }
+    }
+  }
+  function rr(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
+  var get_lite = false;
+  function frame() {
+    get_lite = !!get("lite", RM);
+    cx.clearRect(0, 0, W, H);
+    parts.forEach(function (p) {
+      if (!RM && !get_lite) { p.x += p.vx; p.y += p.vy; p.r += p.vr; }
+      if (p.y < -40) { p.y = H + 40; p.x = Math.random() * W; }
+      if (p.x < -40) p.x = W + 40; if (p.x > W + 40) p.x = -40;
+      // fug de deget / mouse
+      var dx = p.x + p.ox - ptr.x, dy = p.y + p.oy - ptr.y, d = Math.hypot(dx, dy);
+      if (d < 110 && d > 0) { var f = (110 - d) / 110 * 6; p.ox += dx / d * f; p.oy += dy / d * f; }
+      p.ox *= .92; p.oy *= .92;
+      cx.save(); cx.translate(p.x + p.ox, p.y + p.oy); cx.rotate(p.r); cx.globalAlpha = .45;
+      cx.fillStyle = p.c; rr(-p.s / 2, -p.s / 2, p.s, p.s, p.s * .28); cx.fill();
+      if (p.ch) { cx.globalAlpha = .7; cx.fillStyle = "#4a4458"; cx.font = "900 " + (p.s * .6) + "px Nunito, sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(p.ch, 0, 1); }
+      cx.restore();
+    });
+    // confetti
+    for (var i = bits.length - 1; i >= 0; i--) {
+      var b = bits[i]; b.vy += .25; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.life--;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.globalAlpha = Math.min(1, b.life / 30);
+      cx.fillStyle = b.c; rr(-b.s / 2, -b.s / 3, b.s, b.s * .66, 2); cx.fill(); cx.restore();
+      if (b.life <= 0 || b.y > H + 30) bits.splice(i, 1);
+    }
+    requestAnimationFrame(frame);
+  }
+  function confetti(x, y, n) {
+    if (RM || get_lite) return;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8;
+      bits.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, s: 7 + Math.random() * 6, c: PAL[i % PAL.length], life: 110 + Math.random() * 40 });
+    }
+  }
+  addEventListener("resize", resize);
+  addEventListener("pointermove", function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
+  addEventListener("pointerdown", function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
+  addEventListener("pointerleave", function () { ptr.x = ptr.y = -999; });
+  document.addEventListener("touchend", function () { setTimeout(function () { ptr.x = ptr.y = -999; }, 300); });
+  resize(); requestAnimationFrame(frame);
+
+  // ---------- interacțiuni ----------
+  $("logo").addEventListener("click", function (e) {
+    var spans = this.children;
+    [].forEach.call(spans, function (s, i) { setTimeout(function () { s.classList.remove("hop"); void s.offsetWidth; s.classList.add("hop"); }, i * 60); });
+    confetti(e.clientX, e.clientY, 24);
+  });
+
+  // ---------- setări comune (aceleași chei ca în Blocuri) ----------
+  function applyTheme() {
+    var th = get("uitheme", "auto");
+    if (th === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", th);
+  }
+  function lite() { return !!get("lite", RM); }
+  function renderSettings() {
+    [].forEach.call($("segLang").children, function (b) { b.classList.toggle("on", b.dataset.v === lang); });
+    var th = get("uitheme", "auto");
+    [].forEach.call($("segTheme").children, function (b) { b.classList.toggle("on", b.dataset.v === th); });
+    document.querySelectorAll(".tg").forEach(function (b) {
+      var on = b.dataset.k === "lite" ? lite() : get(b.dataset.k, b.dataset.def === "1");
+      b.classList.toggle("on", !!on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", b.previousElementSibling.textContent);
+    });
+  }
+  $("setBtn").addEventListener("click", function () { renderSettings(); $("setMod").classList.add("on"); });
+  $("segLang").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    lang = b.dataset.v; set("lang", lang); render(false);
+  });
+  $("segTheme").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    set("uitheme", b.dataset.v); applyTheme(); renderSettings();
+  });
+  document.querySelectorAll(".tg").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.dataset.k, on = k === "lite" ? lite() : get(k, b.dataset.def === "1");
+      set(k, !on); renderSettings();
+      if (k === "vib" && !on) try { navigator.vibrate && navigator.vibrate(25); } catch (e) {}
+    });
+  });
+  applyTheme();
+
+  // profil
+  var pick = get("avatar", 0);
+  function buildSwatches() {
+    var sw = $("sw"); sw.innerHTML = "";
+    COLORS.forEach(function (c, i) {
+      var b = document.createElement("button"); b.style.background = c; b.className = i === pick ? "on" : "";
+      b.setAttribute("aria-label", c);
+      b.onclick = function () { pick = i; $("modAv").style.color = c; buildSwatches(); };
+      sw.appendChild(b);
+    });
+  }
+  $("meBtn").addEventListener("click", function () {
+    pick = get("avatar", 0); buildSwatches();
+    $("nameIn").value = get("lbName", ""); $("nameIn").placeholder = t().guest;
+    $("meMod").classList.add("on");
+  });
+  $("saveMe").addEventListener("click", function () {
+    var nm = $("nameIn").value.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 14);
+    set("lbName", nm); set("avatar", pick);
+    $("meMod").classList.remove("on"); render(false);
+  });
+
+  document.querySelectorAll(".mod").forEach(function (m) {
+    m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll(".mod.on").forEach(function (m) { m.classList.remove("on"); }); });
+
+  // când revii din joc, totul se recalculează și insignele noi sunt anunțate
+  addEventListener("pageshow", function () { render(true); });
+  renderLogo();
+  render(true);
+})();
+</script>
+</body>
+</html>
