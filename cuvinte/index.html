@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pastelo – Cuvinte</title>
-<meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei din 6 încercări. Trei niveluri: 5, 6 și 7 litere, în română și engleză.">
+<meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
 <link rel="stylesheet" href="../shared/pastelo.css">
 <script src="../shared/figurine.js"></script>
@@ -86,6 +86,39 @@
   .ex { display: flex; gap: 5px; justify-content: center; margin: 10px 0 4px; }
   .ex .tile { width: 38px; height: 38px; font-size: 18px; }
   .help p { text-align: left; color: var(--ink); font-weight: 600; }
+  /* Pastelo: meniul de intrare */
+  #menu { position: fixed; inset: 0; z-index: 5; background: var(--bg); overflow-y: auto; display: none; }
+  #menu.on { display: block; }
+  #menu .in { max-width: 480px; margin: 0 auto; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+  .mTop { display: flex; justify-content: space-between; align-items: center; }
+  .mTop a.ico { text-decoration: none; font-size: 20px; }
+  .hero { text-align: center; margin: 4px 0 2px; }
+  .hero .jel { width: 92px; height: 92px; margin: 0 auto; animation: jelBob 2.6s ease-in-out infinite; }
+  .hero .jel svg { width: 100%; height: 100%; overflow: visible; }
+  @keyframes jelBob { 0%, 100% { transform: translateY(0) scale(1, 1); } 45% { transform: translateY(-6px) scale(.97, 1.03); } 60% { transform: translateY(0) scale(1.04, .96); } }
+  .hero h2 { margin: 6px 0 0; font-size: 34px; font-weight: 900; letter-spacing: -.5px; }
+  .hero h2 i { font-style: normal; display: inline-block; animation: lIn .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+  @keyframes lIn { from { transform: translateY(14px) scale(.6); opacity: 0; } }
+  .hero p { margin: 2px 0 0; color: var(--mut); font-weight: 700; }
+  .mCard { padding: 18px; text-align: left; position: relative; overflow: hidden; }
+  .mCard h3 { margin: 0; font-size: 21px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+  .mCard p { margin: 4px 0 12px; color: var(--mut); font-weight: 600; font-size: 14px; }
+  .mCard .big { margin: 0; }
+  .mCard .badge { position: absolute; top: 16px; right: 16px; font-weight: 900; font-size: 13px; background: var(--bg); padding: 5px 10px; border-radius: 99px; }
+  .dots { display: flex; gap: 8px; margin: 2px 0 12px; }
+  .dots span { flex: 1; text-align: center; padding: 7px 0; border-radius: 12px; background: var(--bg); font-weight: 800; font-size: 13px; color: var(--mut); }
+  .dots span b { display: block; font-size: 17px; color: var(--ink); }
+  .dots span.won { background: var(--ok); color: #3d3550; } .dots span.won b { color: #3d3550; }
+  .dots span.lost { background: var(--no); }
+  .lvBar { height: 10px; background: var(--bg); border-radius: 99px; overflow: hidden; margin: 2px 0 6px; }
+  .lvBar i { display: block; height: 100%; background: linear-gradient(90deg, var(--p1), var(--p4)); border-radius: 99px; transition: width .6s; }
+  .lvMeta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--mut); margin-bottom: 12px; }
+  #mDay .big { background: var(--p5); color: #3d3550; } #mLv .big { background: var(--p4); color: #3d3550; }
+  .mHelp { align-self: center; background: none; color: var(--mut); font-weight: 800; padding: 8px 14px; }
+  /* bara de nivel din joc */
+  .lvInfo { display: none; margin: 12px 0 6px; padding: 10px 16px; border-radius: var(--r-pill); justify-content: space-between; align-items: center; font-weight: 900; }
+  .lvInfo small { font-weight: 800; color: var(--mut); font-size: 13px; }
+  body.lv .levels { display: none; } body.lv .lvInfo { display: flex; }
 </style>
 </head>
 <body>
@@ -102,6 +135,7 @@
     <button data-n="6"><span>6</span><small></small></button>
     <button data-n="7"><span>7</span><small></small></button>
   </div>
+  <div class="lvInfo card" id="lvInfo"><span id="lvNum"></span><small id="lvSub"></small></div>
 
   <div class="boardWrap">
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -110,6 +144,28 @@
 
   <div class="kb" id="kb"></div>
 </div>
+
+<div id="menu"><div class="in">
+  <div class="mTop">
+    <a class="ico" href="../index.html" id="mBack" aria-label="Toate jocurile">←</a>
+    <button class="ico" id="mSet" aria-label="Setări"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <div class="hero"><div class="jel" id="mJel"></div><h2 id="mTitle"></h2><p id="mSub"></p></div>
+  <div class="card mCard" id="mDay">
+    <span class="badge" id="mStreak"></span>
+    <h3 id="mDayT"></h3><p id="mDayP"></p>
+    <div class="dots" id="mDots"></div>
+    <button class="big" id="mDayGo"></button>
+  </div>
+  <div class="card mCard" id="mLv">
+    <span class="badge" id="mBest"></span>
+    <h3 id="mLvT"></h3><p id="mLvP"></p>
+    <div class="lvBar"><i id="mLvBar"></i></div>
+    <div class="lvMeta"><span id="mLvA"></span><span id="mLvB"></span></div>
+    <button class="big" id="mLvGo"></button>
+  </div>
+  <button class="mHelp" id="mHelp"></button>
+</div></div>
 
 <div class="mod" id="endMod"><div class="card">
   <h3 id="endT"></h3>
@@ -143,6 +199,7 @@
 <script>
 (function () {
   var ROWS = 6;
+  var mode = "day";      // "day" = cuvântul zilei, "lv" = niveluri fără sfârșit
 
   // ---------- texte ----------
   var T = {
@@ -161,7 +218,14 @@
       h2: "Verde: litera e în cuvânt, exact pe locul ăsta.",
       h3: "Galben: litera e în cuvânt, dar pe alt loc. Gri: litera nu apare.",
       h4: "Atinge o literă din rândul tău ca s-o ștergi. Fiecare nivel are cuvântul lui, iar unul nou apare în fiecare zi la miezul nopții.",
-      ok: "Am înțeles", load: "Se încarcă…"
+      ok: "Am înțeles", load: "Se încarcă…",
+      mSub: "Ghicește cuvântul, literă cu literă", dayT: "Cuvântul zilei", dayP: "Câte un cuvânt nou la 5, 6 și 7 litere, același pentru toți.",
+      play: "Joacă", again: "Vezi rezultatele", lvT: "Niveluri", lvP: "Cuvinte fără sfârșit. Începi cu cele ușoare, apoi devin treptat mai lungi și mai rare.",
+      start: "Începe", cont: "Continuă · nivelul {l}", level: "Nivelul {l}", best: "Record: {l}", letters: "{n} litere",
+      tiers: ["foarte ușor", "ușor", "mediu", "greu", "expert"], nextMs: "Următoarea treaptă: nivelul {l}",
+      nextLv: "Nivelul {l} →", other: "Încearcă alt cuvânt", lvWin: "Ai trecut nivelul {l} din {k} încercări.", lvWin1: "Ai trecut nivelul {l} din prima încercare!", lvLost: "Nivelul rămâne {l}. Cuvântul era:",
+      sLv: "Nivel", sBest: "Record", sLen: "Litere", help7: "Bonus: 7 încercări la început",
+      newLen: "Cuvinte de {n} litere de acum!"
     },
     en: {
       title: "Words", back: "All games", help: "How to play",
@@ -178,7 +242,14 @@
       h2: "Green: the letter is in the word, in this exact spot.",
       h3: "Yellow: the letter is in the word, but in another spot. Grey: the letter is not in the word.",
       h4: "Tap a letter in your row to delete it. Each level has its own word, and a new one appears every day at midnight.",
-      ok: "Got it", load: "Loading…"
+      ok: "Got it", load: "Loading…",
+      mSub: "Guess the word, letter by letter", dayT: "Word of the day", dayP: "A new 5, 6 and 7-letter word every day, the same for everyone.",
+      play: "Play", again: "See results", lvT: "Levels", lvP: "Endless words. You start with easy ones, then they slowly get longer and rarer.",
+      start: "Start", cont: "Continue · level {l}", level: "Level {l}", best: "Best: {l}", letters: "{n} letters",
+      tiers: ["very easy", "easy", "medium", "hard", "expert"], nextMs: "Next step: level {l}",
+      nextLv: "Level {l} →", other: "Try another word", lvWin: "You passed level {l} in {k} tries.", lvWin1: "You passed level {l} on the first try!", lvLost: "You stay on level {l}. The word was:",
+      sLv: "Level", sBest: "Best", sLen: "Letters", help7: "Bonus: 7 tries at the start",
+      newLen: "{n}-letter words from now on!"
     }
   };
 
@@ -206,7 +277,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   function t() { return T[lang]; }
-  function stateKey() { return "w_" + lang + n; }
+  function stateKey() { return mode === "lv" ? "wlv_" + lang : "w_" + lang + n; }
 
   // ---------- liste de cuvinte ----------
   function loadList(L, len) {
@@ -228,7 +299,7 @@
   // tabla încape mereu: lățimea e limitată și de înălțimea liberă
   function fitBoard() {
     var b = $("board"), w = b.parentNode;
-    var size = Math.min(w.clientWidth, n * 62, (w.clientHeight - 6 * 5) / 6 * n + (n - 1) * 6);
+    var size = Math.min(w.clientWidth, n * 62, (w.clientHeight - ROWS * 5) / ROWS * n + (n - 1) * 6);
     b.style.width = Math.max(150, size) + "px";
   }
   window.addEventListener("resize", fitBoard);
@@ -315,6 +386,10 @@
     $("helpBtn").setAttribute("aria-label", x.help);
     $("setBtn").setAttribute("aria-label", lang === "ro" ? "Setări" : "Settings");
     if (window.PSHOP) PSHOP.paintAvatar();
+    if (mode === "lv" && S && S.lv) {
+      $("lvNum").textContent = x.level.replace("{l}", S.lv);
+      $("lvSub").textContent = x.letters.replace("{n}", n) + " · " + x.tiers[tierOf(hardness(S.lv, n))] + (ROWS === 7 ? " · 7 ✦" : "");
+    }
     document.querySelectorAll("#levels button").forEach(function (b) {
       var len = +b.dataset.n, s = get("w_" + lang + len, null), today = s && s.d === dayKey(0) && s.done;
       b.classList.toggle("on", len === n);
@@ -335,6 +410,9 @@
   // ---------- pornire nivel ----------
   function start() {
     busy = true; cur = "";
+    document.body.classList.toggle("lv", mode === "lv");
+    if (mode === "lv") return startLevel();
+    ROWS = 6;
     set("w_level", n);
     renderTexts();
     return loadList(lang, n).then(function (L) {
@@ -346,6 +424,116 @@
       busy = false;
       if (S.done) setTimeout(showEnd, 300);
     });
+  }
+
+  // ---------- niveluri fără sfârșit ----------
+  // Urcare lină: primele 19 niveluri au 5 litere; cuvintele de 6 litere apar întâi o dată la 3 niveluri,
+  // apoi devin majoritare; la fel apoi cele de 7. În fiecare lungime, cuvintele merg de la ușoare la rare
+  // (litere frecvente, fără repetări → litere rare, cu repetări). La fiecare lungime nouă, primele 3 cuvinte au 7 încercări.
+  function lenFor(L) {
+    if (L < 20) return 5;
+    if (L < 40) return L % 3 === 0 ? 6 : 5;
+    if (L < 60) return L % 3 === 0 ? 5 : 6;
+    if (L < 80) return L % 3 === 0 ? 7 : 6;
+    if (L < 100) return L % 2 === 0 ? 7 : 6;
+    return L % 3 === 0 ? 6 : 7;
+  }
+  function seenAt(L, len) { var k = 0; for (var i = 1; i <= L; i++) if (lenFor(i) === len) k++; return k; }
+  function hardness(L, len) { var k = seenAt(L, len); return k / (k + 60); }   // 0 → 1, crește tot mai încet
+  function tierOf(f) { return f < 0.12 ? 0 : f < 0.25 ? 1 : f < 0.4 ? 2 : f < 0.55 ? 3 : 4; }
+  function rowsFor(L) { return L <= 5 || seenAt(L, lenFor(L)) <= 3 ? 7 : 6; }
+  // cuvintele sortate de la ușor la greu, după cât de des apar literele lor în listă
+  function sorted(Lst) {
+    if (Lst.sorted) return Lst.sorted;
+    var fr = {}, tot = 0;
+    Lst.a.forEach(function (w) { for (var i = 0; i < w.length; i++) { fr[w[i]] = (fr[w[i]] || 0) + 1; tot++; } });
+    function sc(w) {
+      var u = {}, s = 0, q = 0;
+      for (var i = 0; i < w.length; i++) { if (u[w[i]]) q++; u[w[i]] = 1; }
+      Object.keys(u).forEach(function (c) { s += -Math.log(fr[c] / tot); });
+      return s / w.length + 0.9 * q;
+    }
+    return (Lst.sorted = Lst.a.slice().sort(function (a, b) { return sc(a) - sc(b); }));
+  }
+  function pickWord(st, Lst) {
+    var all = sorted(Lst), N = all.length, f = hardness(st.lv, st.len);
+    var lo = Math.floor(f * 0.85 * N), hi = Math.min(N, lo + Math.max(25, Math.floor(N * 0.15)));
+    var used = st.used || [];
+    var c = all.slice(lo, hi).filter(function (w) { return used.indexOf(w) < 0 && w !== st.word; });
+    if (!c.length) c = all.filter(function (w) { return used.indexOf(w) < 0; });
+    if (!c.length) { used = []; c = all.slice(lo, hi); }
+    var w = c[Math.floor(Math.random() * c.length)];
+    used.push(w); if (used.length > 600) used = used.slice(-600);
+    st.used = used; st.word = w;
+  }
+  function lvState() {
+    var st = get("wlv_" + lang, null);
+    if (!st || !st.lv) st = { lv: 1, best: 0, used: [], guesses: [], done: false, won: false };
+    return st;
+  }
+  function startLevel(fresh) {
+    var st = lvState();
+    if (fresh) { st.word = ""; st.guesses = []; st.done = false; st.won = false; }
+    st.len = lenFor(st.lv); n = st.len; ROWS = rowsFor(st.lv);
+    S = st;
+    renderTexts();
+    return loadList(lang, n).then(function (L) {
+      valid = L.v;
+      if (!st.word || st.word.length !== n) { pickWord(st, L); st.guesses = []; st.done = false; st.won = false; }
+      answer = st.word; S = st; set(stateKey(), S);
+      buildKb(); renderAll(); renderTexts();
+      busy = false;
+      if (fresh && st.lv > 1 && lenFor(st.lv) !== lenFor(st.lv - 1) && seenAt(st.lv, n) === 1) toast(t().newLen.replace("{n}", n), 2400);
+      else if (fresh && ROWS === 7 && st.lv > 1) toast(t().help7, 1800);
+      if (S.done) setTimeout(showEnd, 300);
+    });
+  }
+  function nextLevel(won) {
+    var st = lvState();
+    if (won) st.lv++;
+    st.word = ""; set("wlv_" + lang, st);
+    $("endMod").classList.remove("on");
+    mode = "lv"; busy = true; cur = "";
+    startLevel(true);
+  }
+
+  // ---------- meniul de intrare ----------
+  function renderMenu() {
+    var x = t(), st = lvState(), w = get("wday", { last: "", streak: 0 });
+    $("mTitle").innerHTML = x.title.split("").map(function (c, i) { return '<i style="animation-delay:' + (i * 0.05) + 's">' + c + "</i>"; }).join("");
+    $("mSub").textContent = x.mSub;
+    if (window.PFIG) $("mJel").innerHTML = PFIG.svg(PFIG.selected().id, getComputedStyle(document.documentElement).getPropertyValue("--p0").trim() || "#7ec8e3");
+    $("mDayT").textContent = "☀️ " + x.dayT; $("mDayP").textContent = x.dayP;
+    var streak = w.last === dayKey(0) || w.last === dayKey(1) ? w.streak : 0;
+    $("mStreak").textContent = "🔥 " + (streak || 0);
+    var all = true;
+    $("mDots").innerHTML = [5, 6, 7].map(function (len) {
+      var s = get("w_" + lang + len, null), d = s && s.d === dayKey(0) && s.done;
+      if (!d) all = false;
+      return '<span class="' + (d ? (s.won ? "won" : "lost") : "") + '"><b>' + len + "</b>" + (d ? (s.won ? "✓" : "✗") : x.lv[len]) + "</span>";
+    }).join("");
+    $("mDayGo").textContent = all ? x.again : x.play;
+    $("mLvT").textContent = "🧗 " + x.lvT; $("mLvP").textContent = x.lvP;
+    $("mBest").textContent = st.best ? x.best.replace("{l}", st.best) : x.letters.replace("{n}", lenFor(st.lv));
+    var f = hardness(st.lv, lenFor(st.lv)), tier = tierOf(f);
+    // bara: progresul spre următoarea treaptă (greutate nouă sau lungime nouă)
+    var nx = st.lv + 1; while (nx < st.lv + 400 && tierOf(hardness(nx, lenFor(nx))) === tier && lenFor(nx) === lenFor(st.lv)) nx++;
+    var from = st.lv; while (from > 1 && tierOf(hardness(from - 1, lenFor(from - 1))) === tier && lenFor(from - 1) === lenFor(st.lv)) from--;
+    $("mLvBar").style.width = Math.max(6, Math.round((st.lv - from + 0.5) / (nx - from) * 100)) + "%";
+    $("mLvA").textContent = x.level.replace("{l}", st.lv) + " · " + x.tiers[tier];
+    $("mLvB").textContent = x.nextMs.replace("{l}", nx);
+    $("mLvGo").textContent = st.lv > 1 || (st.guesses && st.guesses.length) ? x.cont.replace("{l}", st.lv) : x.start;
+    $("mHelp").textContent = "? " + x.help;
+    $("mBack").setAttribute("aria-label", x.back);
+  }
+  function showMenu() {
+    $("endMod").classList.remove("on");
+    renderMenu(); $("menu").classList.add("on");
+  }
+  function play(m) {
+    mode = m; $("menu").classList.remove("on");
+    if (m === "day") { var nd = [5, 6, 7].filter(function (len) { var s = get("w_" + lang + len, null); return !(s && s.d === dayKey(0) && s.done); })[0]; if (nd) n = nd; }
+    start().then(function () { if (!get("w_help", false)) $("helpMod").classList.add("on"); });
   }
 
   // ---------- jocul ----------
@@ -371,7 +559,11 @@
     var r = S.guesses.length, res = score(cur);
     S.guesses.push(cur); cur = "";
     var won = res.every(function (x) { return x === "ok"; });
-    if (won || S.guesses.length === ROWS) { S.done = true; S.won = won; if (!S.rec) { S.rec = true; recordResult(won); } }
+    if (won || S.guesses.length === ROWS) {
+      S.done = true; S.won = won;
+      if (mode === "lv") { if (won) S.best = Math.max(S.best || 0, S.lv); }
+      else if (!S.rec) { S.rec = true; recordResult(won); }
+    }
     set(stateKey(), S);
     busy = true;
     paintRow(r, S.guesses[r], res, true);
@@ -400,6 +592,9 @@
   }
 
   function showEnd() {
+    if (mode === "lv") return showEndLv();
+    $("sPlayedL").textContent = t().played; $("sWinL").textContent = t().winPct; $("sStrL").textContent = t().streak;
+    $("nextBtn").dataset.lv = "";
     var x = t(), st = get("w_stats_" + lang + n, { played: 0, won: 0 }), w = get("wday", { streak: 0 });
     $("endT").textContent = S.won ? x.win[S.guesses.length - 1] : x.lostT;
     $("endP").textContent = S.won ? x.winP.replace("{k}", S.guesses.length) : x.lostP;
@@ -413,14 +608,29 @@
     $("endMod").classList.add("on");
   }
 
+  function showEndLv() {
+    var x = t();
+    $("endT").textContent = S.won ? x.win[Math.min(S.guesses.length, 6) - 1] : x.lostT;
+    $("endP").textContent = S.won ? (S.guesses.length === 1 ? x.lvWin1 : x.lvWin).replace("{l}", S.lv).replace("{k}", S.guesses.length) : x.lvLost.replace("{l}", S.lv);
+    $("endW").textContent = answer;
+    $("sPlayedL").textContent = x.sLv; $("sPlayed").textContent = S.lv;
+    $("sWinL").textContent = x.sBest; $("sWin").textContent = S.best || 0;
+    $("sStrL").textContent = x.sLen; $("sStr").textContent = n;
+    $("nextBtn").style.display = ""; $("nextBtn").dataset.lv = S.won ? "win" : "lose";
+    $("nextBtn").textContent = S.won ? x.nextLv.replace("{l}", S.lv + 1) : x.other;
+    $("endMod").classList.add("on");
+  }
+
   function share() {
     var x = t(), loc = lang === "en" ? "en-GB" : "ro-RO";
     var date = new Date().toLocaleDateString(loc, { day: "numeric", month: "short" }).replace(".", "");
     var E = { ok: "🟩", near: "🟨", no: "⬜" };
     var rows = S.guesses.map(function (g) { return score(g).map(function (s) { return E[s]; }).join(""); }).join("\n");
     var w = get("wday", { streak: 1 }), d = w.streak || 1;
-    var text = "Pastelo " + x.game + " " + n + " · " + date + " · " + (S.won ? S.guesses.length : "X") + "/6\n" +
-      rows + "\n🔥 " + d + " " + (d === 1 ? x.day1 : x.days) + "\n" + new URL("../", location.href).href;
+    if (mode === "lv") d = 0;
+    var head = mode === "lv" ? x.level.replace("{l}", S.lv) + " · " + n : n + " · " + date;
+    var text = "Pastelo " + x.game + " " + head + " · " + (S.won ? S.guesses.length : "X") + "/" + ROWS + "\n" +
+      rows + (d ? "\n🔥 " + d + " " + (d === 1 ? x.day1 : x.days) : "") + "\n" + new URL("../", location.href).href;
     if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
       navigator.share({ text: text }).catch(function () {}); return;
     }
@@ -565,17 +775,19 @@
   // Pastelo: setări, teme și magazin comune cu Blocuri (shared/shop.js)
   PSHOP.init({
     getLang: function () { return lang; },
-    setLang: function (v) { if (busy || v === lang) return; lang = v; set("lang", lang); start(); },
+    setLang: function (v) { if (busy || v === lang) return; lang = v; set("lang", lang); if ($("menu").classList.contains("on")) renderMenu(); else start(); },
     toast: function (m, ms) { toast(m, ms); },
     audio: true,
     home: "../index.html",
     // restart: o iei de la capăt cu același cuvânt al zilei; statisticile se numără o singură dată pe zi
     onRestart: function () { restartWord(); },
+    canRestart: function () { return !$("menu").classList.contains("on"); },
     onAudio: function (k) { if (k === "mus") SND.music(); else SND.levels(); }
   });
   function restartWord() {
       if (busy || !S) return;
-      S.rec = S.rec || S.done; S.guesses = []; S.done = false; S.won = false; cur = "";
+      if (mode === "day") S.rec = S.rec || S.done;
+      S.guesses = []; S.done = false; S.won = false; cur = "";
       set(stateKey(), S);
       ["endMod"].forEach(function (id) { $(id).classList.remove("on"); });
       renderAll(); renderTexts(); SND.del();
@@ -588,10 +800,21 @@
   $("endHome").addEventListener("click", function () { location.href = "../index.html"; });
   $("endRe").addEventListener("click", function () { restartWord(); });
   $("shareBtn").addEventListener("click", share);
-  $("nextBtn").addEventListener("click", function () { $("endMod").classList.remove("on"); n = +this.dataset.n; start(); });
+  $("nextBtn").addEventListener("click", function () {
+    if (this.dataset.lv) return nextLevel(this.dataset.lv === "win");
+    $("endMod").classList.remove("on"); n = +this.dataset.n; start();
+  });
+  // meniul: ← din joc te duce în meniu; din meniu, la toate jocurile
+  $("back").addEventListener("click", function (e) { e.preventDefault(); if (!busy) showMenu(); });
+  $("mSet").addEventListener("click", function () { PSHOP.openSettings(); });
+  $("mHelp").addEventListener("click", function () { $("helpMod").classList.add("on"); });
+  $("mDayGo").addEventListener("click", function () { play("day"); });
+  $("mLvGo").addEventListener("click", function () { play("lv"); });
   document.querySelectorAll(".mod").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); }); });
 
-  start().then(function () { if (!get("w_help", false)) $("helpMod").classList.add("on"); });
+  // la intrare: meniul (sau direct un mod, cu ?m=day / ?m=lv)
+  var qm = new URLSearchParams(location.search).get("m");
+  if (qm === "day" || qm === "lv") play(qm); else showMenu();
 })();
 </script>
 </body>

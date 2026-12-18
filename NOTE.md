@@ -96,6 +96,24 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - Restart reia cuvântul zilei de la zero.
   - Statisticile se numără o singură dată pe zi (`S.rec`).
 
+## Cuvinte: meniu și niveluri
+
+- La intrare apare meniul `#menu` cu „Cuvântul zilei” (5/6/7, cu bife pentru azi) și „Niveluri”. Linkul `?m=day` sau `?m=lv` sare direct într-un mod.
+- Săgeata ← din joc duce înapoi în meniu.
+- Nivelurile fără sfârșit se salvează în `pst_wlv_{lang}`: `{lv, best, used, word, len, guesses, done, won}`.
+- Lungimea cuvântului, prin `lenFor(L)`:
+  - nivelurile 1–19 au 5 litere;
+  - 20–39: 6 litere la fiecare al treilea nivel;
+  - 40–59: mai ales 6 litere;
+  - 60–79: 7 litere la fiecare al treilea nivel;
+  - 80–99: jumătate cu 7 litere;
+  - 100+: mai ales 7 litere.
+- Greutatea în cadrul unei lungimi: `k/(k+60)`, unde k e numărul de niveluri jucate la lungimea aceea.
+  - Cuvintele sunt sortate după raritatea literelor și după literele repetate.
+  - Se alege dintr-o fereastră care se mută spre cuvintele rare.
+- Încercările: 7 la nivelurile 1–5 și la primele 3 cuvinte dintr-o lungime nouă; în rest, 6.
+- La pierdere rămâi la același nivel, cu alt cuvânt. Statisticile zilei nu se schimbă.
+
 ## Insigne
 
 - 8 insigne desenate în SVG (medalii pastel, fără emoji), în `index.html` → `BADGE_ART`, plus un lăcăt desenat pentru cele blocate. Toate desenele sunt originale, fără drepturi de autor ale altora.

@@ -159,6 +159,7 @@
     });
     $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›"; $("psThPick").querySelector("b").textContent = tname(th);
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
+    $("psAct").style.display = opt.onRestart && (!opt.canRestart || opt.canRestart()) ? "" : "none";
     $("psAds").textContent = (plus() || get("noads", false) === true ? t.on : "2,99 €") + " ›";
   }
 
