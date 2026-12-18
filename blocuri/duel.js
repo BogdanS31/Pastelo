@@ -62,6 +62,22 @@
       pts: "points", you: "you", duelTag: "Duel", chBtn: "⚔️ Challenge a friend"
     }
   };
+  // semnul duelului, desenat pentru Pastelo: două săbii încrucișate în X, cu lamele din blocuri pastel (ca piesele din joc)
+  function sword(cols, ang) {
+    var g = "";
+    for (var i = 0; i < 5; i++) g += '<rect x="20.6" y="' + (1 + i * 5.6) + '" width="6.8" height="5.2" rx="1.7" fill="' + cols[i] + '"/>';
+    g += '<rect x="21.8" y="2" width="2" height="25" rx="1" fill="#fff" opacity=".35"/>';             // luciu pe lamă
+    g += '<rect x="15" y="29.4" width="18" height="3.8" rx="1.9" fill="#a6a1e8"/>';                   // gardă
+    g += '<rect x="22.3" y="33" width="3.4" height="6.6" rx="1.4" fill="#4a4458"/>';                  // mâner
+    g += '<circle cx="24" cy="41.6" r="2.5" fill="#ffd36b"/>';                                        // măr
+    // săbiile se încrucișează pe la mijlocul lamelor (punctul 24,16), apoi tot desenul coboară puțin
+    return '<g transform="translate(0 5) rotate(' + ang + ' 24 16)">' + g + "</g>";
+  }
+  var DUEL_ICON = '<svg class="duelIc" viewBox="0 0 48 48" aria-hidden="true">' +
+    sword(["#7ec8e3", "#9de5c8", "#c3d9ff", "#e0f0a8", "#9de5c8"], -40) +
+    sword(["#f6a9bd", "#ffc285", "#cbb5f2", "#ffe28a", "#f6a9bd"], 40) +
+    '<path d="M24 2.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#ffd36b"/></svg>';
+  function noSwords(t) { return String(t).replace(/^⚔️\s*/, ""); }
   function x() { return window.PL ? PL.t(TX, "duel") : TX[L()]; }
   function f(str, o) { return str.replace(/\{(\w+)\}/g, function (_, k) { return o[k] !== undefined ? o[k] : ""; }); }
 
@@ -101,6 +117,8 @@
     "#duelMod .card{width:min(92vw,370px);text-align:center;padding:22px 20px}" +
     "#duelMod h3{margin:4px 0 6px;font-size:24px;font-weight:900}#duelMod p{margin:4px 0 10px;color:var(--mut,#8a8398);font-weight:600}" +
     "#duelMod .dIc{font-size:42px;line-height:1;animation:dPop .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes dPop{from{transform:scale(0) rotate(-30deg)}}" +
+    "#duelMod .dIc .duelIc{width:64px;height:64px;display:block;margin:0 auto;filter:drop-shadow(0 3px 4px rgba(60,40,90,.18))}" +
+    "#oDuel{display:flex;align-items:center;justify-content:center;gap:8px}#oDuel .duelIc{width:26px;height:26px;flex:0 0 auto}" +
     "#duelMod .vs{display:flex;align-items:stretch;gap:8px;margin:12px 0}" +
     "#duelMod .pl{flex:1;background:var(--bg,#fbf7f2);border-radius:18px;padding:12px 8px;border:3px solid transparent;transition:transform .3s}" +
     "#duelMod .pl.w{border-color:var(--p1);transform:scale(1.04)}#duelMod .pl small{display:block;font-weight:800;color:var(--mut,#8a8398);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
@@ -180,7 +198,7 @@
   };
   function hostDone(seed, score) {
     var t = x(), o = challenge(seed, score);
-    show('<div class="dIc">⚔️</div><h3>' + esc(f(t.hostT, { s: pts(score) })) + "</h3><p>" + esc(t.hostP) + "</p>", [
+    show('<div class="dIc">' + DUEL_ICON + '</div><h3>' + esc(f(t.hostT, { s: pts(score) })) + "</h3><p>" + esc(t.hostP) + "</p>", [
       { t: t.sendCh, cls: "dGo", keep: true, fn: function () { share(f(t.shCh, { s: pts(score) }), link(o)); } },
       { t: t.home, cls: "ghost", fn: home }
     ]);
@@ -189,7 +207,7 @@
   function result(o, mine) {
     var t = x(), a = o.as, b = o.bs, myS = mine === "a" ? a : mine === "b" ? b : null, oth = mine === "a" ? b : a;
     var title = mine ? (myS > oth ? t.win : myS < oth ? t.lose : t.draw) : (a === b ? t.draw : f(t.winOf, { w: esc(a > b ? o.a : o.b) }));
-    var ico = mine ? (myS > oth ? "🏆" : myS < oth ? "😅" : "🤝") : "⚔️";
+    var ico = mine ? (myS > oth ? "🏆" : myS < oth ? "😅" : "🤝") : DUEL_ICON;
     var nameA = esc(o.a) + (mine === "a" ? " (" + t.you + ")" : ""), nameB = esc(o.b) + (mine === "b" ? " (" + t.you + ")" : "");
     var html = '<div class="dIc">' + ico + "</div><h3>" + (mine ? esc(title) : title) + "</h3>" +
       '<div class="vs"><div class="pl' + (b > a ? " w" : "") + '"><small>' + nameB + "</small><b>" + fmt(b) + "</b>" + (b > a ? "<i>👑</i>" : "") + "</div>" +
@@ -209,7 +227,7 @@
     var b = document.getElementById("oDuel"); if (!b) return;
     var ok = g && g.mode === "cls" && !g.duel && g.plog && g.plog.p.length > 0 && g.score > 0;
     b.style.display = ok ? "" : "none"; if (!ok) return;
-    var t = x(); b.textContent = t.chBtn;
+    var t = x(); b.innerHTML = DUEL_ICON + "<span></span>"; b.lastChild.textContent = noSwords(t.chBtn);
     b.onclick = function () {
       var id = newSeed(), score = g.score;
       saveDuel(id, { role: "host", st: 1, done: 1, sc: score, t: Date.now() });
@@ -225,7 +243,7 @@
       return result(o, mine);
     }
     if (d && d.role === "host") {
-      return show('<div class="dIc">⚔️</div><h3>' + esc(t.ownT) + "</h3><p>" + esc(f(t.ownP, { s: pts(o.as) })) + "</p><p>" + esc(t.waitP) + "</p>", [
+      return show('<div class="dIc">' + DUEL_ICON + '</div><h3>' + esc(t.ownT) + "</h3><p>" + esc(f(t.ownP, { s: pts(o.as) })) + "</p><p>" + esc(t.waitP) + "</p>", [
         { t: t.sendCh, cls: "dGo", keep: true, fn: function () { share(f(t.shCh, { s: pts(o.as) }), link(o)); } },
         { t: t.close, cls: "ghost" }
       ]);
@@ -234,7 +252,7 @@
       if (!d.done) saveDuel(o.s, { done: 1 });
       return result({ s: o.s, a: o.a, as: o.as, b: me(), bs: d.sc || 0 }, "b");
     }
-    show('<div class="dIc">⚔️</div><h3>' + esc(f(t.chT, { a: o.a })) + "</h3><p>" + esc(f(t.chP, { a: o.a })) + "</p>" +
+    show('<div class="dIc">' + DUEL_ICON + '</div><h3>' + esc(f(t.chT, { a: o.a })) + "</h3><p>" + esc(f(t.chP, { a: o.a })) + "</p>" +
       '<div class="beat"><small>' + esc(t.toBeat) + "</small><b>" + fmt(o.as) + "</b></div>" + (isNew() ? "<p>" + esc(t.learnP) + "</p>" : ""),
       (isNew() ? [{ t: t.learn, cls: "dGo", fn: function () { learn(o); } }, { t: t.accept, fn: function () { accept(o); } }]
                : [{ t: t.accept, cls: "dGo", fn: function () { accept(o); } }]).concat([{ t: t.later, cls: "ghost" }]));
