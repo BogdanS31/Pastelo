@@ -28,7 +28,7 @@
 
   var TX = {
     ro: { set: "Setări", lang: "Limbă", look: "Aspect", auto: "Auto", light: "Luminos", dark: "Întunecat", colors: "Temă culori", fig: "Figurină",
-          vib: "Vibrații", noads: "Fără reclame", close: "Închide", apply: "Aplică", applied: "Aplicată ✓",
+          vib: "Vibrații", sfx: "Sunete", mus: "Muzică", vol: "Volum", home: "Acasă", restart: "Restart", noads: "Fără reclame", close: "Închide", apply: "Aplică", applied: "Aplicată ✓",
           thT: "Teme", thP: "Alege culorile cu care joci. Temele noi: 0,99 € fiecare, sau toate cu Pastelo Plus.",
           mine: "Temele tale", lockS: "Se deblochează jucând Blocuri (linii șterse)", more: "Mai multe teme",
           unlock: "Se deblochează la {u} linii șterse în Blocuri ({l}/{u})", plusAll: "Toate temele cu Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus activ ✓",
@@ -40,7 +40,7 @@
           o2T: "Pastelo Plus", o2Tag: "Cea mai bună", o2P: "Tot ce e la „Fără reclame”, plus: toate temele deblocate, inclusiv cele 8 teme noi (Retro, Clasic, Sakura și altele), toate cele 14 figurine, +2 rotiri la începutul fiecărei partide de Blocuri (nu în Provocarea zilei) și insigna ✨ Plus pe profil.",
           buy: "Cumpără", on: "Activat ✓", inc: "Inclus ✓" },
     en: { set: "Settings", lang: "Language", look: "Appearance", auto: "Auto", light: "Light", dark: "Dark", colors: "Color theme", fig: "Figurine",
-          vib: "Vibration", noads: "No ads", close: "Close", apply: "Apply", applied: "Applied ✓",
+          vib: "Vibration", sfx: "Sounds", mus: "Music", vol: "Volume", home: "Home", restart: "Restart", noads: "No ads", close: "Close", apply: "Apply", applied: "Applied ✓",
           thT: "Themes", thP: "Pick the colors you play with. New themes: 0,99 € each, or all of them with Pastelo Plus.",
           mine: "Your themes", lockS: "Unlock by playing Blocks (lines cleared)", more: "More themes",
           unlock: "Unlocks at {u} lines cleared in Blocks ({l}/{u})", plusAll: "All themes with Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus active ✓",
@@ -102,6 +102,13 @@
     ".psOpt.best{border-color:var(--p4)}.psOpt .tag{position:absolute;top:-10px;right:12px;background:var(--p4);color:#3d3550;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px}" +
     ".psOpt .h{display:flex;justify-content:space-between;font-weight:900}.psOpt p{font-size:13px;margin:6px 0 10px}" +
     "#psAv{width:34px;height:34px;display:grid;place-items:center}#psAv svg{width:34px;height:34px;overflow:visible}" +
+    ".psSet .row:has(+ .vrow){border-bottom:0}.psSet .vrow{padding-top:0;gap:10px}.psSet .vrow .vl{font-size:13px;color:var(--mut);min-width:48px}.psSet .vrow b{font-size:13px;min-width:40px;text-align:right}" +
+    ".psVol{flex:1;-webkit-appearance:none;appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--p4) var(--v,100%),var(--cell) var(--v,100%));outline:none}" +
+    ".psVol::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}" +
+    ".psVol::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}" +
+    ".psVol.off{opacity:.4}" +
+    ".psAct{display:flex;gap:10px;margin-top:12px}.psAct .big{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0!important}" +
+    "#psRestart{background:var(--p1);color:#3d3550}#psHome{background:var(--p2);color:#3d3550}" +
     ".psMod .ghost{background:var(--cell);color:var(--ink)}";
 
   var HTML =
@@ -110,8 +117,14 @@
     '<div class="row"><span data-ps="colors"></span><button class="psPick" id="psThPick"></button></div>' +
     '<div class="row"><span data-ps="fig"></span><button class="psPick" id="psFigPick"></button></div>' +
     '<div class="row"><span data-ps="look"></span><div class="psSeg" id="psLook"><button data-v="auto" data-ps="auto"></button><button data-v="light" data-ps="light"></button><button data-v="dark" data-ps="dark"></button></div></div>' +
+    '<div class="row psA"><span data-ps="sfx"></span><button class="psTg" id="psSfx"></button></div>' +
+    '<div class="row vrow psA"><span class="vl" data-ps="vol"></span><input type="range" class="psVol" data-k="sfxVol" data-t="sfx" min="0" max="100" step="5"><b></b></div>' +
+    '<div class="row psA"><span data-ps="mus"></span><button class="psTg" id="psMus"></button></div>' +
+    '<div class="row vrow psA"><span class="vl" data-ps="vol"></span><input type="range" class="psVol" data-k="musVol" data-t="mus" min="0" max="100" step="5"><b></b></div>' +
     '<div class="row"><span data-ps="vib"></span><button class="psTg" id="psVib"></button></div>' +
     '<div class="row"><span data-ps="noads"></span><button class="psPick" id="psAds"></button></div>' +
+    '<div class="psAct" id="psAct"><button class="big" id="psRestart"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span data-ps="restart"></span></button>' +
+    '<button class="big" id="psHome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span data-ps="home"></span></button></div>' +
     '<button class="big ghost" id="psSetX" data-ps="close"></button></div></div>' +
     '<div class="mod psMod" id="psTh"><div class="card"><h3 data-ps="thT"></h3><p data-ps="thP"></p><div id="psThG"></div>' +
     '<button class="big" id="psThPlus"></button><button class="big ghost" data-close="psTh" data-ps="close"></button></div></div>' +
@@ -134,6 +147,15 @@
     var look = get("uitheme", "auto");
     document.querySelectorAll("#psLook button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === look); });
     $("psVib").classList.toggle("on", get("vib", true) !== false);
+    $("psSfx").classList.toggle("on", get("sfx", true) !== false);
+    $("psMus").classList.toggle("on", get("mus", true) !== false);
+    document.querySelectorAll(".psA").forEach(function (r) { r.style.display = opt.audio ? "" : "none"; });
+    document.querySelectorAll(".psVol").forEach(function (r) {
+      var v = get(r.dataset.k, 1); v = Math.round((typeof v === "number" ? v : 1) * 100);
+      r.value = v; r.style.setProperty("--v", v + "%"); r.nextElementSibling.textContent = v + "%";
+      r.classList.toggle("off", get(r.dataset.t, true) === false);
+      r.setAttribute("aria-label", t.vol + " " + t[r.dataset.t].toLowerCase());
+    });
     $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›"; $("psThPick").querySelector("b").textContent = tname(th);
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
     $("psAds").textContent = (plus() || get("noads", false) === true ? t.on : "2,99 €") + " ›";
@@ -216,6 +238,9 @@
     document.querySelectorAll(".psMod").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); }); });
     document.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { close(b.getAttribute("data-close")); }; });
     $("psSetX").onclick = function () { close("psSet"); };
+    $("psAct").style.display = opt.onRestart ? "" : "none";
+    $("psHome").onclick = function () { location.href = opt.home || "../index.html"; };
+    $("psRestart").onclick = function () { close("psSet"); opt.onRestart && opt.onRestart(); };
     document.querySelectorAll("#psLang button").forEach(function (b) { b.onclick = function () { if (opt.setLang) opt.setLang(b.dataset.v); paintSet(); paintAvatar(); }; });
     document.querySelectorAll("#psLook button").forEach(function (b) {
       b.onclick = function () {
@@ -225,6 +250,16 @@
       };
     });
     $("psVib").onclick = function () { set("vib", !(get("vib", true) !== false)); paintSet(); };
+    ["sfx", "mus"].forEach(function (k) {
+      $(k === "sfx" ? "psSfx" : "psMus").onclick = function () { set(k, !(get(k, true) !== false)); paintSet(); opt.onAudio && opt.onAudio(k); };
+    });
+    document.querySelectorAll(".psVol").forEach(function (r) {
+      r.addEventListener("input", function () {
+        var v = +r.value; set(r.dataset.k, v / 100); r.style.setProperty("--v", v + "%"); r.nextElementSibling.textContent = v + "%";
+        if (v > 0 && get(r.dataset.t, true) === false) { set(r.dataset.t, true); paintSet(); }
+        opt.onAudio && opt.onAudio(r.dataset.t, true);
+      });
+    });
     $("psThPick").onclick = function () { paintTh(); open("psTh"); };
     $("psFigPick").onclick = function () { paintFig(); open("psFig"); };
     $("psAds").onclick = function () { paintShop(); open("psShop"); };

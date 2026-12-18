@@ -89,6 +89,12 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Folosește aceleași chei ca Blocuri (`pst_theme`, `pst_themes`, `pst_plus`, `pst_noads`, `pst_life`, `pst_fig`, `pst_figs`), deci cumpărările sunt comune.
 - Lista `THEMES` trebuie ținută în aceeași ordine ca `ce` din Blocuri. Fiecare temă are și `ok`/`near` (culorile literelor).
 - Figurina aleasă apare lângă titlul „Cuvinte” (`#psAv`).
+- Sunete și muzică în Cuvinte: `SND` în `cuvinte/index.html`, generate cu Web Audio. Folosesc aceleași chei ca Blocuri: `pst_sfx`, `pst_mus`, `pst_sfxVol`, `pst_musVol` (0–1).
+  - Sunete: clic de plăcuță la tastare; note de marimbă la întoarcerea literelor (sus = corect, mijloc = în alt loc, surd = lipsă); arpegiu la câștig.
+  - Muzică: acorduri liniștite (Fmaj7–Em7–Dm7–Cmaj7) și celestă rară.
+- Butoanele Restart și Acasă din setări (`opt.onRestart`, `opt.home`).
+  - Restart reia cuvântul zilei de la zero.
+  - Statisticile se numără o singură dată pe zi (`S.rec`).
 
 ## Insigne
 
