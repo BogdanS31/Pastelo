@@ -6,7 +6,7 @@
 <meta name="description" content="Pastelo este un joc puzzle de blocuri în stil Block Blast, cu design minimalist și culori pale. Tragi piese pe o tablă 8×8 și completezi linii pentru puncte, combo-uri și streak. Are modurile Clasic, Aventură, Provocarea zilei și Zen, tablouri de colecționat, teme, clasament, sunet și muzică.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="../shared/nozoom.js"></script>
-<script src="../shared/update.js" data-v="36"></script>
+<script src="../shared/update.js" data-v="37"></script>
 <link rel="stylesheet" href="../shared/fonts.css">
 <script src="../shared/figurine.js"></script>
 <script src="../shared/plus.js"></script>
@@ -1076,6 +1076,23 @@ void main(){
   ["lRO", "lEN"].forEach(function (id) {
     var b = document.getElementById(id);
     if (b) b.addEventListener("click", function () { setTimeout(hubLabel, 50); });
+  });
+})();
+</script>
+<script>
+/* Pastelo: o atingere pe fundalul întunecat (în afara ferestrei) închide ferestrele de meniu,
+   la fel ca butonul lor „Închide”. Ecranul de final, numele și reclama rămân cu butoanele lor. */
+(function () {
+  var M = { mod: "mClose", lb: "lbX", cred: "credX", gal: "galx", galv: "galvX", shop: "sClose", thShop: "tsX", figShop: "fsX", nw: "nwX", rotm: "rotX" };
+  Object.keys(M).forEach(function (id) {
+    var m = document.getElementById(id); if (!m) return;
+    var down = null;
+    // închide doar dacă și apăsarea a început pe fundal (nu când tragi din fereastră în afara ei)
+    m.addEventListener("pointerdown", function (e) { down = e.target === m; });
+    m.addEventListener("click", function (e) {
+      if (e.target !== m || !down) return;
+      var b = document.getElementById(M[id]); if (b) b.click(); else m.classList.remove("on");
+    });
   });
 })();
 </script>
