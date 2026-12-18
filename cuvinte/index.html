@@ -77,6 +77,10 @@
   .mod .word { font-size: 28px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: var(--ink); margin: 8px 0 14px; }
   .mod .big { margin-top: 10px; }
   .mod .ghost { background: var(--cell); color: var(--ink); }
+  .erow { display: flex; gap: 10px; margin-top: 10px; }
+  .erow .big { flex: 1; margin: 0 !important; display: grid; place-items: center; color: #3d3550; }
+  #endRe { background: var(--p1); } #endHome { background: var(--p4); }
+  .mod .smallX { margin-top: 12px; padding: 8px 22px; border-radius: var(--r-pill); font-weight: 800; font-size: 14px; color: var(--mut); }
   .stats { display: flex; gap: 8px; margin: 12px 0; }
   .stats .st { background: var(--bg); border-radius: var(--r-sm); }
   .ex { display: flex; gap: 5px; justify-content: center; margin: 10px 0 4px; }
@@ -118,7 +122,11 @@
   </div>
   <button class="big" id="shareBtn"></button>
   <button class="big" id="nextBtn" style="background:var(--p2)"></button>
-  <button class="big ghost" id="closeBtn"></button>
+  <div class="erow">
+    <button class="big" id="endRe" aria-label="Restart"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+    <button class="big" id="endHome" aria-label="Acasă"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg></button>
+  </div>
+  <button class="ghost smallX" id="closeBtn"></button>
 </div></div>
 
 <div class="mod" id="helpMod"><div class="card help">
@@ -316,6 +324,7 @@
     $("helpClose").textContent = x.ok;
     $("sPlayedL").textContent = x.played; $("sWinL").textContent = x.winPct; $("sStrL").textContent = x.streak;
     $("shareBtn").textContent = x.share; $("closeBtn").textContent = x.close;
+    $("endHome").setAttribute("aria-label", lang === "ro" ? "Acasă" : "Home");
   }
 
   function toast(msg, ms) {
@@ -561,20 +570,23 @@
     audio: true,
     home: "../index.html",
     // restart: o iei de la capăt cu același cuvânt al zilei; statisticile se numără o singură dată pe zi
-    onRestart: function () {
+    onRestart: function () { restartWord(); },
+    onAudio: function (k) { if (k === "mus") SND.music(); else SND.levels(); }
+  });
+  function restartWord() {
       if (busy || !S) return;
       S.rec = S.rec || S.done; S.guesses = []; S.done = false; S.won = false; cur = "";
       set(stateKey(), S);
       ["endMod"].forEach(function (id) { $(id).classList.remove("on"); });
       renderAll(); renderTexts(); SND.del();
       toast(lang === "ro" ? "O luăm de la capăt" : "Starting over");
-    },
-    onAudio: function (k) { if (k === "mus") SND.music(); else SND.levels(); }
-  });
+  }
   $("setBtn").addEventListener("click", function () { if (!busy) PSHOP.openSettings(); });
   $("helpBtn").addEventListener("click", function () { $("helpMod").classList.add("on"); });
   $("helpClose").addEventListener("click", function () { $("helpMod").classList.remove("on"); set("w_help", true); });
   $("closeBtn").addEventListener("click", function () { $("endMod").classList.remove("on"); });
+  $("endHome").addEventListener("click", function () { location.href = "../index.html"; });
+  $("endRe").addEventListener("click", function () { restartWord(); });
   $("shareBtn").addEventListener("click", share);
   $("nextBtn").addEventListener("click", function () { $("endMod").classList.remove("on"); n = +this.dataset.n; start(); });
   document.querySelectorAll(".mod").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); }); });
