@@ -33,6 +33,9 @@
   .pins button.on::after { content: "✓"; position: absolute; right: -3px; top: -3px; width: 18px; height: 18px; border-radius: 50%; background: var(--p4); color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
   .pins button:active { transform: scale(.92); }
   .pinNote { font-size: 13px; }
+  .plusTag { font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: linear-gradient(135deg, #ffe28a, #ffb2c8, #a6a1e8); color: #3d3550; vertical-align: 2px; }
+  .plusTag[hidden] { display: none; }
+  .me.plus .av { filter: drop-shadow(0 0 0 #ffe28a) drop-shadow(0 0 3px #ffd36b); }
   .lvl { display: block; font-size: 12px; color: var(--mut); font-weight: 800; white-space: nowrap; }
 
   /* ---------- titlu ---------- */
@@ -152,7 +155,7 @@
   <div class="top">
     <button class="me card" id="meBtn">
       <svg class="av" id="meAv"><use href="#blob"/></svg>
-      <span class="who"><b id="meName"></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
+      <span class="who"><b><span id="meName"></span> <span class="plusTag" id="plusTag" hidden>✨ Plus</span></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
       <span class="mini" id="meBd" aria-hidden="true"></span>
     </button>
     <button class="ico" id="setBtn"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -437,6 +440,9 @@
     $("meAv").style.color = color; $("modAv").style.color = color;
     $("meName").textContent = get("lbName", "") || x.guest;
     $("meLvl").textContent = x.lvl.replace("{n}", D.level) + " · " + nf(D.xpIn) + "/" + nf(D.xpNeed) + " XP";
+    var plus = get("plus", false) === true || get("free", false) === true;
+    $("meBtn").classList.toggle("plus", plus);
+    $("plusTag").hidden = !plus;
     requestAnimationFrame(function () { $("meXp").style.width = Math.round(D.xpIn / D.xpNeed * 100) + "%"; });
     $("pLvl").textContent = D.level; $("pXp").textContent = nf(D.xp); $("pGames").textContent = nf(D.gamesTotal);
     $("pNext").textContent = x.toNext.replace("{x}", nf(D.xpNeed - D.xpIn)).replace("{n}", D.level + 1);

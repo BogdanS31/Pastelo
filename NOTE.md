@@ -63,11 +63,12 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - în codul jocului, butonul `#oSh` apelează `pasteloShareDay` când modul e `day`; în celelalte moduri trimite imaginea cu scorul, ca înainte.
 - Textul partajat conține un mozaic 4×4 din tabla finală, scorul, streak-ul și linkul site-ului (acum adresa paginii; se schimbă singur pe domeniul real).
 
-## Fără reclame (Blocuri)
+## Fără reclame și Pastelo Plus (Blocuri)
 
-- Opțiunea 1, 4,99 €: `pst_noads` = fără reclame.
-- Opțiunea 2, 8,99 €: `pst_noads` + `pst_free` = fără reclame și rotiri nelimitate (∞) în Clasic, Aventură și Zen; în Provocarea zilei rotirile rămân limitate, ca să fie corect pentru toți.
-- Plata e încă demonstrativă: butoanele activează direct opțiunea.
+- „Fără reclame”, 2,99 €: `pst_noads`. Scoate reclamele între partide (de pus după ce site-ul are jucători care revin). Reclamele opționale pentru rotiri rămân, doar la alegerea jucătorului.
+- „Pastelo Plus”, 4,99 €: `pst_plus` + `pst_noads`. Toate temele deblocate, +2 rotiri la începutul fiecărei partide (nu în Provocarea zilei, ca scorurile zilei să fie comparabile) și insigna ✨ Plus pe profil.
+- Fără „pay-to-win”: nimic din Plus nu schimbă Provocarea zilei.
+- Plata e încă demonstrativă. Pentru plata reală: conturi + verificare pe server + Stripe / Lemon Squeezy.
 
 ## De reținut
 
