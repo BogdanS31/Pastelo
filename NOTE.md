@@ -162,6 +162,19 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - se apelează `PPLUS.seen()`.
 - Cu Plus nu mai apar notificări de „temă nouă deblocată jucând” (`Na` iese imediat, iar `pn` golește `thnew`).
 
+## Actualizare automată (telefon)
+
+- `shared/update.js` e inclus cu `data-v="N"` în toate cele 3 pagini.
+- La deschidere citește `version.json` fără cache. Dacă versiunea de pe site e alta:
+  - reîmprospătează scripturile și stilurile cu `cache: "reload"`;
+  - reîncarcă pagina cu `?v=N`, o singură dată pe sesiune.
+- **La fiecare publicare:** rulează `/home/claude/bump.sh N` (N = următorul număr), care actualizează `version.json` și cele 3 pagini.
+- Ultima versiune: vezi `version.json`.
+
+## Blocuri: final după rotire
+
+- `Io` (rotirea) verifică acum dacă mai e vreo mutare posibilă. Dacă ultima rotire lasă jocul fără mutări, apare „Fără mutări”.
+
 ## Fără zoom accidental
 
 - `shared/nozoom.js` e inclus în toate cele 3 pagini.
