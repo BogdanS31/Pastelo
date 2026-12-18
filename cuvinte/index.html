@@ -47,6 +47,7 @@
   @keyframes out { to { transform: scale(.6); opacity: 0; } }
   .tile.ok, .tile.near, .tile.no { box-shadow: none; color: var(--tile-ink); }
   .tile.ok { background: var(--ok); } .tile.near { background: var(--near); } .tile.no { background: var(--no); }
+  .tile.no { color: var(--ink); }
   :root[data-theme="dark"] .tile.no { color: var(--ink); }
   .tile.flip { animation: flip .5s ease both; }
   .tile.win { animation: bounce .6s ease both; }
@@ -86,6 +87,9 @@
   .ex { display: flex; gap: 5px; justify-content: center; margin: 10px 0 4px; }
   .ex .tile { width: 38px; height: 38px; font-size: 18px; }
   .help p { text-align: left; color: var(--ink); font-weight: 600; }
+  .help .chip { display: inline-block; width: 18px; height: 18px; border-radius: 5px; vertical-align: -3px; margin-right: 6px; }
+  .chip.ok { background: var(--ok); } .chip.near { background: var(--near); } .chip.no { background: var(--no); }
+  .hTh { font-size: 13px; font-weight: 800; color: var(--mut); margin: -4px 0 6px; }
   /* Pastelo: meniul de intrare */
   #menu { position: fixed; inset: 0; z-index: 5; background: var(--bg); overflow-y: auto; display: none; }
   #menu.on { display: block; }
@@ -194,6 +198,7 @@
 
 <div class="mod" id="helpMod"><div class="card help">
   <h3 id="hT"></h3>
+  <div class="hTh" id="hTh"></div>
   <p id="h1"></p>
   <div class="ex"><div class="tile ok">c</div><div class="tile">a</div><div class="tile">s</div><div class="tile">a</div><div class="tile">s</div></div>
   <p id="h2"></p>
@@ -226,10 +231,10 @@
       invGo: "Joacă acum:", fail: "Nu am putut copia",
       days: "zile la rând", day1: "zi la rând", game: "Cuvinte",
       hT: "Cum se joacă",
-      h1: "Ghicește cuvântul zilei din 6 încercări. Fără diacritice: ă și â devin a, î devine i, ș devine s, ț devine t.",
-      h2: "Verde: litera e în cuvânt, exact pe locul ăsta.",
-      h3: "Galben: litera e în cuvânt, dar pe alt loc. Gri: litera nu apare.",
-      h4: "Atinge o literă din rândul tău ca s-o ștergi. Fiecare nivel are cuvântul lui, iar unul nou apare în fiecare zi la miezul nopții.",
+      h1: "Ghicește cuvântul din 6 încercări. Fără diacritice: ă și â devin a, î devine i, ș devine s, ț devine t.",
+      h2: "{ok} Litera e în cuvânt, exact pe locul ăsta.",
+      h3: "{near} Litera e în cuvânt, dar pe alt loc.<br>{no} Litera nu apare în cuvânt.", hTh: "Culorile temei {t}",
+      h4: "Atinge o literă din rândul tău ca s-o ștergi. Cuvântul zilei se schimbă la miezul nopții, iar la Niveluri cuvintele devin treptat mai lungi și mai grele.",
       ok: "Am înțeles", load: "Se încarcă…",
       mSub: "Ghicește cuvântul, literă cu literă", dayT: "Cuvântul zilei", dayP: "Câte un cuvânt nou la 5, 6 și 7 litere, același pentru toți.",
       play: "Joacă", again: "Vezi rezultatele", lvT: "Niveluri", lvP: "Cuvinte fără sfârșit. Începi cu cele ușoare, apoi devin treptat mai lungi și mai rare.",
@@ -254,10 +259,10 @@
       invGo: "Play now:", fail: "Could not copy",
       days: "day streak", day1: "day streak", game: "Words",
       hT: "How to play",
-      h1: "Guess the word of the day in 6 tries.",
-      h2: "Green: the letter is in the word, in this exact spot.",
-      h3: "Yellow: the letter is in the word, but in another spot. Grey: the letter is not in the word.",
-      h4: "Tap a letter in your row to delete it. Each level has its own word, and a new one appears every day at midnight.",
+      h1: "Guess the word in 6 tries.",
+      h2: "{ok} The letter is in the word, in this exact spot.",
+      h3: "{near} The letter is in the word, but in another spot.<br>{no} The letter is not in the word.", hTh: "Colors of the {t} theme",
+      h4: "Tap a letter in your row to delete it. The word of the day changes at midnight, and in Levels the words slowly get longer and harder.",
       ok: "Got it", load: "Loading…",
       mSub: "Guess the word, letter by letter", dayT: "Word of the day", dayP: "A new 5, 6 and 7-letter word every day, the same for everyone.",
       play: "Play", again: "See results", lvT: "Levels", lvP: "Endless words. You start with easy ones, then they slowly get longer and rarer.",
@@ -411,11 +416,20 @@
       b.classList.toggle("on", len === n);
       b.querySelector("small").innerHTML = x.lv[len] + (today ? (s.won ? ' <span class="dot">✓</span>' : " ·") : "");
     });
-    ["hT", "h1", "h2", "h3", "h4"].forEach(function (id) { $(id).textContent = x[id]; });
+    ["hT", "h1", "h4"].forEach(function (id) { $(id).textContent = x[id]; });
+    paintHelpColors();
     $("helpClose").textContent = x.ok;
     $("sPlayedL").textContent = x.played; $("sWinL").textContent = x.winPct; $("sStrL").textContent = x.streak;
     $("shareBtn").textContent = x.share; $("closeBtn").textContent = x.close;
     $("endHome").setAttribute("aria-label", lang === "ro" ? "Acasă" : "Home");
+  }
+
+  // instrucțiunile arată culorile exacte ale temei active (pătrățele colorate, nu nume de culori)
+  function paintHelpColors() {
+    var x = t(), chip = function (c) { return '<i class="chip ' + c + '"></i>'; };
+    ["h2", "h3"].forEach(function (id) { $(id).innerHTML = x[id].replace("{ok}", chip("ok")).replace("{near}", chip("near")).replace("{no}", chip("no")); });
+    var th = window.PSHOP && PSHOP.themes[+get("theme", 0)] || null;
+    $("hTh").textContent = th ? x.hTh.replace("{t}", th[lang] || th.ro) : "";
   }
 
   function toast(msg, ms) {
@@ -888,7 +902,7 @@
       toast(lang === "ro" ? "O luăm de la capăt" : "Starting over");
   }
   $("setBtn").addEventListener("click", function () { if (!busy) PSHOP.openSettings(); });
-  $("helpBtn").addEventListener("click", function () { $("helpMod").classList.add("on"); });
+  $("helpBtn").addEventListener("click", function () { paintHelpColors(); $("helpMod").classList.add("on"); });
   $("helpClose").addEventListener("click", function () { $("helpMod").classList.remove("on"); set("w_help", true); });
   $("closeBtn").addEventListener("click", function () { $("endMod").classList.remove("on"); });
   $("endHome").addEventListener("click", function () { location.href = "../index.html"; });
@@ -902,7 +916,7 @@
   // meniul: ← din joc te duce în meniu; din meniu, la toate jocurile
   $("back").addEventListener("click", function (e) { e.preventDefault(); if (!busy) showMenu(); });
   $("mSet").addEventListener("click", function () { PSHOP.openSettings(); });
-  $("mHelp").addEventListener("click", function () { $("helpMod").classList.add("on"); });
+  $("mHelp").addEventListener("click", function () { paintHelpColors(); $("helpMod").classList.add("on"); });
   $("mDayGo").addEventListener("click", function () { play("day"); });
   $("mLvGo").addEventListener("click", function () { play("lv"); });
   document.querySelectorAll(".mod").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); }); });
