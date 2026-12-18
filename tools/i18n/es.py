@@ -49,7 +49,7 @@ L = {
 "hub": {
 "sub": "Juegos pequeños, cada día.", "todayT": "Retos de hoy", "next": "Nuevos retos en {t}", "allDone": "¡Todo hecho hoy! Vuelve en {t}",
 "daily": "Juega hoy", "blocks": "Bloques", "blocksDesc": "Coloca piezas, borra líneas, encadena combos.",
-"words": "Palabras", "wordsDesc": "Adivina la palabra del día (por ahora en inglés): 5, 6 o 7 letras.", "play": "Jugar",
+"words": "Palabras", "wordsDesc": "Adivina la palabra del día: 5, 6 o 7 letras.", "wordsNote": "Por ahora, solo en inglés", "play": "Jugar",
 "doneToday": "✓ Jugado hoy · {n} puntos", "notYet": "El reto de hoy te espera", "wordsDone": "Hoy: {k}/3 niveles terminados",
 "badgesT": "Insignias", "footer": "Pastelo · juegos minimalistas", "profile": "Tu perfil", "level": "Nivel", "gamesN": "Partidas",
 "save": "Guardar", "close": "Cerrar", "guest": "Jugador", "lvl": "Nivel {n}", "toNext": "{x} XP para el nivel {n}",

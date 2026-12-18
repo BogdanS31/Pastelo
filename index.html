@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="shared/lang.js"></script>
 <script src="shared/nozoom.js"></script>
-<script src="shared/update.js" data-v="41"></script>
+<script src="shared/update.js" data-v="42"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
@@ -128,6 +128,7 @@
   .gear { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .set .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--cell); text-align: left; font-weight: 700; }
   .set .row:last-of-type { border-bottom: 0; }
+  .langNote { display: inline-block; margin: 6px 0 2px; padding: 4px 10px; border-radius: 99px; background: var(--p5); color: #3d3550; font-weight: 900; font-size: 13px; }
   .lsel { appearance: none; -webkit-appearance: none; border: 0; border-radius: 99px; padding: 7px 32px 7px 13px; font: inherit; font-weight: 800; font-size: 13px; color: var(--ink);
     background: var(--cell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center; cursor: pointer; }
   .seg { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 3px; }
@@ -207,7 +208,7 @@
       <div class="icon words" aria-hidden="true">
         <i style="background:var(--p1)">P</i><i style="animation-delay:.15s">A</i><i style="background:#ffe28a;animation-delay:.3s">S</i><i style="animation-delay:.45s">T</i>
       </div>
-      <div class="info"><b data-t="words"></b><p data-t="wordsDesc"></p><div class="state" id="wordsState"></div></div>
+      <div class="info"><b data-t="words"></b><p data-t="wordsDesc"></p><p class="langNote" id="wordsNote" hidden></p><div class="state" id="wordsState"></div></div>
       <a class="big" href="cuvinte/index.html" data-t="play" style="background:var(--p2)"></a>
     </article>
   </div>
@@ -464,6 +465,8 @@
     var x = t(), D = collect();
     document.documentElement.lang = window.PL ? PL.code : lang;
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = x[el.dataset.t]; });
+    // Cuvinte are deocamdată doar română și engleză: în celelalte limbi, un avertisment bine vizibil pe card
+    var wn = $("wordsNote"); if (wn) { wn.hidden = !x.wordsNote; wn.textContent = x.wordsNote ? "⚠️ " + x.wordsNote : ""; }
     $("setBtn").setAttribute("aria-label", x.settings);
     document.title = "Pastelo – " + t().sub.replace(/\.$/, "").replace(/^./, function (c) { return c.toLowerCase(); }); document.documentElement.lang = window.PL ? PL.code : lang;
     renderSettings();
