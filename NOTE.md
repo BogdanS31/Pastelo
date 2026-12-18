@@ -118,6 +118,9 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 
 - Codul e în `blocuri/duel.js`. Nu mai există butonul separat din meniu: duelul pornește doar din butonul „⚔️ Provoacă un prieten” de la finalul jocului Clasic.
 - Revanșa pornește o partidă Clasică nouă.
+- **Jucător nou care primește un link de duel** (fără `tutDone` și fără nicio partidă jucată): vede întâi butonul „🎓 Învață jocul întâi (30 s)”.
+  - Butonul pornește tutorialul obișnuit.
+  - La final, `To()` apelează `window.__tutEnd`, care arată fereastra „Gata, știi să joci!”, cu butonul „Începe duelul”.
 - Cine acceptă un duel are tutorialul marcat ca terminat, prin `__py`, cache-ul `y` din joc.
 - Un duel e o partidă clasică cu piese din seed. Se pornește cu `window.__duelSeed = cod`, apoi `__pstart("cls", 1)`.
   - RNG-ul e `or("duel" + seed)`.

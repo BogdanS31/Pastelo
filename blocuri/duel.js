@@ -35,6 +35,8 @@
       shCh: "⚔️ Te provoc la un duel la Blocuri pe Pastelo! Am făcut {s}. Primești exact aceleași piese. Mă poți întrece?",
       shRes: "⚔️ Duel la Blocuri pe Pastelo: {b} {bs} – {a} {as}. {w} Revanșă?",
       shResW: "{n} câștigă!", shResD: "Egalitate!", bad: "Linkul de duel nu e valid.",
+      learn: "🎓 Învață jocul întâi (30 s)", learnP: "E prima ta partidă? Învață jocul în 30 de secunde, apoi începe duelul.",
+      readyT: "Gata, știi să joci!", readyP: "Acum e rândul duelului cu {a}. Scor de bătut: {s}.", go: "Începe duelul",
       pts: "puncte", you: "tu", duelTag: "Duel", chBtn: "⚔️ Provoacă un prieten"
     },
     en: {
@@ -53,6 +55,8 @@
       shCh: "⚔️ I challenge you to a duel in Blocks on Pastelo! I scored {s}. You get exactly the same pieces. Can you beat me?",
       shRes: "⚔️ Blocks duel on Pastelo: {b} {bs} – {a} {as}. {w} Rematch?",
       shResW: "{n} wins!", shResD: "Draw!", bad: "This duel link is not valid.",
+      learn: "🎓 Learn the game first (30 s)", learnP: "First time playing? Learn the game in 30 seconds, then start the duel.",
+      readyT: "Done, you know how to play!", readyP: "Now it's time for the duel with {a}. Score to beat: {s}.", go: "Start the duel",
       pts: "points", you: "you", duelTag: "Duel", chBtn: "⚔️ Challenge a friend"
     }
   };
@@ -142,6 +146,22 @@
   }
   // revanșa: o partidă Clasică nouă; la final, butonul „Provoacă un prieten” trimite provocarea înapoi
   function startNew() { hide(); try { window.__pLe && window.__pLe(); } catch (e) {} window.__pstart("cls", 1); }
+  // jucător nou: n-a făcut tutorialul și n-a jucat nicio partidă
+  function isNew() { try { var y = window.__py; return y ? !y.get("tutDone", false) && !(y.get("games", 0) > 0) : !get("tutDone", false); } catch (e) { return false; } }
+  // tutorialul obișnuit (o partidă Clasică ghidată); la final se revine la duel
+  function learn(o) {
+    hide(); try { window.__pLe && window.__pLe(); } catch (e) {}
+    window.__tutEnd = function () {
+      window.__tutEnd = null;
+      setTimeout(function () {
+        var t = x();
+        show('<div class="dIc">🎓</div><h3>' + esc(t.readyT) + "</h3><p>" + esc(f(t.readyP, { a: o.a, s: pts(o.as) })) + "</p>", [
+          { t: t.go, cls: "dGo", fn: function () { accept(o); } }, { t: t.later, cls: "ghost" }
+        ]);
+      }, 1400);
+    };
+    window.__pstart("cls", 1);
+  }
   function accept(o) { try { window.__py ? window.__py.set("tutDone", true) : set("tutDone", true); } catch (e) {} saveDuel(o.s, { role: "guest", st: 1, a: o.a, as: o.as, t: Date.now() }); window.__duelReplay = unpack(o); play(o.s); }
 
   // scorul se salvează pe parcurs: o reîncărcare nu dă o încercare nouă
@@ -213,10 +233,9 @@
       return result({ s: o.s, a: o.a, as: o.as, b: me(), bs: d.sc || 0 }, "b");
     }
     show('<div class="dIc">⚔️</div><h3>' + esc(f(t.chT, { a: o.a })) + "</h3><p>" + esc(f(t.chP, { a: o.a })) + "</p>" +
-      '<div class="beat"><small>' + esc(t.toBeat) + "</small><b>" + fmt(o.as) + "</b></div>", [
-      { t: t.accept, cls: "dGo", fn: function () { accept(o); } },
-      { t: t.later, cls: "ghost" }
-    ]);
+      '<div class="beat"><small>' + esc(t.toBeat) + "</small><b>" + fmt(o.as) + "</b></div>" + (isNew() ? "<p>" + esc(t.learnP) + "</p>" : ""),
+      (isNew() ? [{ t: t.learn, cls: "dGo", fn: function () { learn(o); } }, { t: t.accept, fn: function () { accept(o); } }]
+               : [{ t: t.accept, cls: "dGo", fn: function () { accept(o); } }]).concat([{ t: t.later, cls: "ghost" }]));
   }
 
   function init() {
