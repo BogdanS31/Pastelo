@@ -118,6 +118,12 @@
   /* bara de nivel din joc */
   .lvInfo { display: none; margin: 12px 0 6px; padding: 10px 16px; border-radius: var(--r-pill); justify-content: space-between; align-items: center; font-weight: 900; }
   .lvInfo small { font-weight: 800; color: var(--mut); font-size: 13px; }
+  /* previzualizare: rezultatele de azi, doar de privit */
+  .rvBar { display: none; margin-top: 10px; padding: 14px 16px; align-items: center; gap: 12px; }
+  .rvBar div { flex: 1; } .rvBar b { display: block; font-weight: 900; } .rvBar small { color: var(--mut); font-weight: 700; font-size: 13px; }
+  .rvBar .big { width: auto; margin: 0; padding: 12px 18px; background: var(--p5); color: #3d3550; }
+  body.rv .kb { display: none; } body.rv .rvBar { display: flex; }
+  body.rv .row.cur .tile { cursor: default; }
   body.lv .levels { display: none; } body.lv .lvInfo { display: flex; }
 </style>
 </head>
@@ -143,6 +149,7 @@
   </div>
 
   <div class="kb" id="kb"></div>
+  <div class="rvBar card" id="rvBar"><div><b id="rvT"></b><small id="rvC"></small></div><button class="big" id="rvShare"></button></div>
 </div>
 
 <div id="menu"><div class="in">
@@ -199,6 +206,7 @@
 <script>
 (function () {
   var ROWS = 6;
+  var review = false;    // rezultatele de azi: doar de privit, fără modificări
   var mode = "day";      // "day" = cuvântul zilei, "lv" = niveluri fără sfârșit
 
   // ---------- texte ----------
@@ -208,7 +216,7 @@
       lv: { 5: "ușor", 6: "mediu", 7: "greu" },
       enter: "Trimite", short: "Prea puține litere", unknown: "Nu e în listă",
       win: ["Genial!", "Super!", "Excelent!", "Foarte bine!", "Bravo!", "Pe muchie!"],
-      lostT: "Data viitoare!", winP: "Ai ghicit din {k}/6 încercări.", lostP: "Cuvântul era:",
+      lostT: "Data viitoare!", winP: "Ai ghicit din {k}/6 încercări.", winP1: "Ai ghicit din prima încercare!", rvT: "Rezultatele de azi", rvC: "Cuvinte noi în {t}", lostP: "Cuvântul era:",
       played: "Jucate", winPct: "Câștigate", streak: "Zile la rând",
       share: "Trimite rezultatul", next: "Încearcă {n} litere", close: "Închide",
       copied: "Rezultat copiat. Lipește-l unde vrei!", fail: "Nu am putut copia",
@@ -232,7 +240,7 @@
       lv: { 5: "easy", 6: "medium", 7: "hard" },
       enter: "Enter", short: "Not enough letters", unknown: "Not in word list",
       win: ["Genius!", "Super!", "Excellent!", "Great!", "Well done!", "Phew!"],
-      lostT: "Next time!", winP: "You got it in {k}/6 tries.", lostP: "The word was:",
+      lostT: "Next time!", winP: "You got it in {k}/6 tries.", winP1: "You got it on the first try!", rvT: "Today's results", rvC: "New words in {t}", lostP: "The word was:",
       played: "Played", winPct: "Won", streak: "Day streak",
       share: "Share result", next: "Try {n} letters", close: "Close",
       copied: "Result copied. Paste it anywhere!", fail: "Could not copy",
@@ -411,6 +419,8 @@
   function start() {
     busy = true; cur = "";
     document.body.classList.toggle("lv", mode === "lv");
+    if (mode === "lv") review = false;
+    document.body.classList.toggle("rv", review);
     if (mode === "lv") return startLevel();
     ROWS = 6;
     set("w_level", n);
@@ -422,8 +432,19 @@
       if (!S || S.d !== dayKey(0)) S = { d: dayKey(0), guesses: [], done: false, won: false };
       buildKb(); renderAll(); renderTexts();
       busy = false;
-      if (S.done) setTimeout(showEnd, 300);
+      paintReview();
+      if (S.done && !review) setTimeout(showEnd, 300);
     });
+  }
+
+  function paintReview() {
+    document.body.classList.toggle("rv", review);
+    if (!review) return;
+    var x = t(), now = new Date(), mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1), d = Math.max(0, mid - now);
+    var hh = Math.floor(d / 36e5), mm = Math.floor(d / 6e4) % 60;
+    $("rvT").textContent = x.rvT;
+    $("rvC").textContent = x.rvC.replace("{t}", hh + "h " + String(mm).padStart(2, "0") + "m");
+    $("rvShare").textContent = x.share;
   }
 
   // ---------- niveluri fără sfârșit ----------
@@ -532,7 +553,9 @@
   }
   function play(m) {
     mode = m; $("menu").classList.remove("on");
-    if (m === "day") { var nd = [5, 6, 7].filter(function (len) { var s = get("w_" + lang + len, null); return !(s && s.d === dayKey(0) && s.done); })[0]; if (nd) n = nd; }
+    review = false;
+    if (m === "day") { [5, 6, 7].forEach(function (len) { loadList(lang, len).catch(function () {}); }); }
+    if (m === "day") { var nd = [5, 6, 7].filter(function (len) { var s = get("w_" + lang + len, null); return !(s && s.d === dayKey(0) && s.done); })[0]; if (nd) n = nd; else { review = true; n = 5; } }
     start().then(function () { if (!get("w_help", false)) $("helpMod").classList.add("on"); });
   }
 
@@ -597,7 +620,7 @@
     $("nextBtn").dataset.lv = "";
     var x = t(), st = get("w_stats_" + lang + n, { played: 0, won: 0 }), w = get("wday", { streak: 0 });
     $("endT").textContent = S.won ? x.win[S.guesses.length - 1] : x.lostT;
-    $("endP").textContent = S.won ? x.winP.replace("{k}", S.guesses.length) : x.lostP;
+    $("endP").textContent = S.won ? (S.guesses.length === 1 ? x.winP1 : x.winP).replace("{k}", S.guesses.length) : x.lostP;
     $("endW").textContent = answer;
     $("sPlayed").textContent = st.played;
     $("sWin").textContent = st.played ? Math.round(st.won / st.played * 100) + "%" : "0%";
@@ -626,6 +649,21 @@
     var date = new Date().toLocaleDateString(loc, { day: "numeric", month: "short" }).replace(".", "");
     var E = { ok: "🟩", near: "🟨", no: "⬜" };
     var rows = S.guesses.map(function (g) { return score(g).map(function (s) { return E[s]; }).join(""); }).join("\n");
+    if (review) {
+      // previzualizare: toate cuvintele zilei într-un singur mesaj
+      var w0 = get("wday", { streak: 1 }), d0 = w0.streak || 1, parts = [];
+      [5, 6, 7].forEach(function (len) {
+        var st = get("w_" + lang + len, null); if (!st || st.d !== dayKey(0) || !st.done) return;
+        var ans = lists[lang + "-" + len] ? lists[lang + "-" + len].a[((dayIndex() % lists[lang + "-" + len].a.length) + lists[lang + "-" + len].a.length) % lists[lang + "-" + len].a.length] : "";
+        var sc2 = function (g) { var res = [], left = {}, i; for (i = 0; i < len; i++) { if (g[i] === ans[i]) res[i] = "ok"; else left[ans[i]] = (left[ans[i]] || 0) + 1; }
+          for (i = 0; i < len; i++) if (!res[i]) { if (left[g[i]]) { res[i] = "near"; left[g[i]]--; } else res[i] = "no"; } return res; };
+        parts.push(len + " · " + (st.won ? st.guesses.length : "X") + "/6\n" + st.guesses.map(function (g) { return ans ? sc2(g).map(function (q) { return E[q]; }).join("") : ""; }).join("\n"));
+      });
+      var txt = "Pastelo " + x.game + " · " + date + "\n\n" + parts.join("\n\n") + "\n\n🔥 " + d0 + " " + (d0 === 1 ? x.day1 : x.days) + "\n" + new URL("../", location.href).href;
+      if (navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { navigator.share({ text: txt }).catch(function () {}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(x.copied, 2400); }, function () { toast(x.fail); });
+      return;
+    }
     var w = get("wday", { streak: 1 }), d = w.streak || 1;
     if (mode === "lv") d = 0;
     var head = mode === "lv" ? x.level.replace("{l}", S.lv) + " · " + n : n + " · " + date;
@@ -781,11 +819,11 @@
     home: "../index.html",
     // restart: o iei de la capăt cu același cuvânt al zilei; statisticile se numără o singură dată pe zi
     onRestart: function () { restartWord(); },
-    canRestart: function () { return !$("menu").classList.contains("on"); },
+    canRestart: function () { return !$("menu").classList.contains("on") && !review; },
     onAudio: function (k) { if (k === "mus") SND.music(); else SND.levels(); }
   });
   function restartWord() {
-      if (busy || !S) return;
+      if (busy || !S || review) return;
       if (mode === "day") S.rec = S.rec || S.done;
       S.guesses = []; S.done = false; S.won = false; cur = "";
       set(stateKey(), S);
@@ -800,6 +838,7 @@
   $("endHome").addEventListener("click", function () { location.href = "../index.html"; });
   $("endRe").addEventListener("click", function () { restartWord(); });
   $("shareBtn").addEventListener("click", share);
+  $("rvShare").addEventListener("click", share);
   $("nextBtn").addEventListener("click", function () {
     if (this.dataset.lv) return nextLevel(this.dataset.lv === "win");
     $("endMod").classList.remove("on"); n = +this.dataset.n; start();
