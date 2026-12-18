@@ -44,11 +44,11 @@
     "#ppW .cf{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:ppCf 1.8s ease-in forwards;pointer-events:none}" +
     "@keyframes ppCf{to{transform:translateY(520px) rotate(540deg);opacity:0}}";
 
-  function lang() { return get("lang", "ro") === "en" ? "en" : "ro"; }
+  function lang() { return window.PL ? PL.base : get("lang", "ro") === "en" ? "en" : "ro"; }
 
   function welcome(o) {
     o = o || {};
-    var x = TX[o.lang || lang()];
+    var x = window.PL ? PL.t(TX, "plus") : TX[o.lang || lang()];
     if (!document.getElementById("ppW")) {
       var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
       var d = document.createElement("div"); d.id = "ppW"; d.setAttribute("role", "dialog"); document.body.appendChild(d);

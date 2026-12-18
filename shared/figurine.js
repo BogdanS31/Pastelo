@@ -108,6 +108,10 @@
     choose: function (id) { if (owned(id)) set("fig", id); },
     buy: function (id) { var L = get("figs", []) || []; if (L.indexOf(id) < 0) L.push(id); set("figs", L); set("fig", id); },
     forTheme: function (themeId) { for (var i = 0; i < FIGS.length; i++) if (FIGS[i].theme === themeId) return FIGS[i]; return null; },
-    name: function (f, lang) { return f[lang === "en" ? "en" : "ro"]; }
+    name: function (f, lang) {
+      var P = window.PL, T = P && P.sec("figs");
+      if (T && T[f.id] && P.code !== "ro" && P.code !== "en") return T[f.id];
+      return f[(P ? P.base : lang) === "en" ? "en" : "ro"];
+    }
   };
 })();

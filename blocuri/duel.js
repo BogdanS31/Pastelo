@@ -9,10 +9,12 @@
 (function () {
   function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
-  function L() { return get("lang", "ro") === "en" ? "en" : "ro"; }
-  function fmt(n) { return (n || 0).toLocaleString(L() === "en" ? "en-GB" : "ro-RO"); }
+  function L() { return window.PL ? PL.base : get("lang", "ro") === "en" ? "en" : "ro"; }
+  function fmt(n) { return (n || 0).toLocaleString(window.PL ? PL.loc : L() === "en" ? "en-GB" : "ro-RO"); }
   // „2.340 de puncte”, „15 puncte”, „1 punct” (ro) / „2,340 points” (en)
   function pts(n) {
+    if (window.PL && PL.code === "ru") { var m10 = n % 10, m100 = n % 100; return fmt(n) + " " + (m10 === 1 && m100 !== 11 ? "очко" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? "очка" : "очков"); }
+    if (window.PL && PL.code !== "ro" && PL.code !== "en") return fmt(n) + " " + (n === 1 && x().point ? x().point : x().pts);
     if (L() === "en") return fmt(n) + (n === 1 ? " point" : " points");
     var r = n % 100; return fmt(n) + (n === 1 ? " punct" : n === 0 || (r >= 1 && r <= 19) ? " puncte" : " de puncte");
   }
@@ -60,7 +62,7 @@
       pts: "points", you: "you", duelTag: "Duel", chBtn: "⚔️ Challenge a friend"
     }
   };
-  function x() { return TX[L()]; }
+  function x() { return window.PL ? PL.t(TX, "duel") : TX[L()]; }
   function f(str, o) { return str.replace(/\{(\w+)\}/g, function (_, k) { return o[k] !== undefined ? o[k] : ""; }); }
 
   // ---------- link ----------

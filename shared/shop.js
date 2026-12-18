@@ -55,7 +55,7 @@
   };
 
   var opt = {};
-  function L() { return opt.getLang ? opt.getLang() : (get("lang", "ro") === "en" ? "en" : "ro"); }
+  function L() { return opt.getLang ? opt.getLang() : window.PL ? PL.base : (get("lang", "ro") === "en" ? "en" : "ro"); }
   function x() { return TX[L()]; }
   function toast(m) { opt.toast && opt.toast(m, 2200); }
   function plus() { return get("plus", false) === true || get("free", false) === true; }

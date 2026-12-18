@@ -162,11 +162,26 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - se apelează `PPLUS.seen()`.
 - Cu Plus nu mai apar notificări de „temă nouă deblocată jucând” (`Na` iese imediat, iar `pn` golește `thnew`).
 
-## Limba de pornire
+## Limbi (8): ro, en, ru, es, pt, fr, de, it
 
-- `shared/lang.js` e încărcat primul în toate paginile.
-- Dacă `pst_lang` lipsește, se ia prima limbă din `navigator.languages` care e `ro`/`mo` sau `en`. Altfel, engleză.
-- Alegerea manuală din setări nu se schimbă.
+- `shared/lang.js` se încarcă primul în toate paginile.
+  - Alege limba: `pst_lang` sau prima limbă potrivită din `navigator.languages`; altfel, engleză.
+  - Pentru ru/es/pt/fr/de/it încarcă sincron `shared/i18n/<cod>.js`, care definește `window.PI18N`.
+- Ajutorul comun e `window.PL`:
+  - `code` = limba curentă; `base` = ro/en, cu care lucrează intern jocurile; `loc` = formatul pentru numere și date;
+  - `t(D, secțiune)` = dicționar `{ro, en}` peste care se pune traducerea;
+  - `x(en, ro)` = texte scrise direct în cod, căutate în `PI18N.x` după textul englez;
+  - `sec(nume)`, `list`, `set(cod)` (schimbă limba și reîncarcă pagina).
+- **Secțiuni în PI18N:**
+  - `blk` = dicționarul jocului Blocuri (`Xo[cod]`, cu engleza ca rezervă);
+  - `hub` = pagina principală;
+  - restul: `badges`, `share`, `shop`, `figui`, `plus`, `duel`, `figs`, `themes`, `x`.
+- **Sursele traducerilor** sunt în `tools/i18n/<cod>.py`; textele englezești de referință sunt în `tools/i18n/en_all.json`.
+  - Fișierele `shared/i18n/*.js` se generează din ele (vezi scriptul din istoric).
+  - Verificarea cere aceleași chei și aceleași locuri pentru valori (`{n}`, `{s}`…).
+- **Selectorul de limbă** e o listă (`select`) în setările din Blocuri (`#lSel`) și de pe pagina principală (`#segLang`).
+- **Cuvinte** are încă doar ro/en: celelalte limbi joacă în engleză (`lang = PL.base`). Descrierea de pe pagina principală spune asta.
+- Rusa are pluralul corect pentru „очко/очка/очков” în duel.
 
 ## Actualizare automată (telefon)
 

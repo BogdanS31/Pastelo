@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="../shared/lang.js"></script>
 <script src="../shared/nozoom.js"></script>
-<script src="../shared/update.js" data-v="39"></script>
+<script src="../shared/update.js" data-v="40"></script>
 <title>Pastelo – Cuvinte</title>
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
@@ -295,7 +295,8 @@
 
   // ---------- stare ----------
   var th = get("uitheme", "auto"); if (th !== "auto") document.documentElement.setAttribute("data-theme", th);
-  var lang = get("lang", "ro") === "en" ? "en" : "ro";
+  // Cuvinte are deocamdată liste doar în română și engleză; celelalte limbi joacă în engleză
+  var lang = window.PL ? PL.base : get("lang", "ro") === "en" ? "en" : "ro";
   var n = get("w_level", 5); if ([5, 6, 7].indexOf(n) < 0) n = 5;
   var lists = {}, answer = "", valid = null;
   var S = null;           // { d, guesses: [], done, won }
