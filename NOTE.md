@@ -330,3 +330,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Blocuri (v113): reclama pentru +3 rotiri apare doar când ai 0 rotiri (altfel un mesaj explică). Cu Pastelo Plus, butonul „+3 rotiri” e mereu disponibil și dă rotirile direct, fără reclamă.
 - Blocuri (v114): buton rotund de reclamă (play) în colțul rotirilor; pulsează la 0 rotiri; cu Plus arată „+”. „Serie” 16px și rotirile 15px.
 - Blocuri (v115): butonul play de la rotiri se poate apăsa (zonă de atingere mărită) și deschide fereastra de rotiri.
+- Blocuri (v116): rotirea unei piese salvează jocul imediat (și la ieșirea din pagină), ca rotirile folosite să nu revină după ieșire/reintrare.
