@@ -9,7 +9,7 @@ Actualizat: 19 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
   - Varianta recomandată: domeniu propriu (~10–15 €/an) + Resend sau Brevo (plan gratuit).
   - Varianta rapidă, temporară: Brevo cu o adresă Gmail verificată (ajunge mai des în Spam).
   - După SMTP: în Supabase → Authentication → Email Templates, la **Magic Link** și **Confirm signup**, subiect `Codul tău Pastelo: {{ .Token }}` și textul cu codul (textul e în conversația din 19 dec). Pe proiectele gratuite noi, textele se pot modifica doar după ce e conectat SMTP-ul propriu.
-  - Site-ul are deja pasul cu codul (versiunea 48). Până atunci, linkul din e-mail se copiază și se lipește în browserul dorit.
+  - Site-ul are deja pasul cu codul (v48); din v62 căsuța acceptă și linkul din e-mail lipit (verifyOtp cu token_hash), deci merge și fără SMTP propriu.
 - [ ] **Pagină de confidențialitate (GDPR)**: ce păstrăm (e-mail + progres), de ce, cât timp, cum se șterge contul (butonul există), vârsta minimă pentru cont (16 ani), contact.
 
 ## 2. Conturi — conectări în plus
