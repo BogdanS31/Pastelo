@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=88"></script>
-<script src="../shared/icons.js?v=88"></script>
-<script src="../shared/account.js?v=88"></script>
-<script src="../shared/nozoom.js?v=88"></script>
-<script src="../shared/update.js?v=88" data-v="88"></script>
+<script src="../shared/lang.js?v=89"></script>
+<script src="../shared/icons.js?v=89"></script>
+<script src="../shared/account.js?v=89"></script>
+<script src="../shared/nozoom.js?v=89"></script>
+<script src="../shared/update.js?v=89" data-v="89"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=88">
-<script src="../shared/figurine.js?v=88"></script>
-<script src="../shared/plus.js?v=88"></script>
-<script src="../shared/shop.js?v=88"></script>
-<script src="../shared/share.js?v=88"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=89">
+<script src="../shared/figurine.js?v=89"></script>
+<script src="../shared/plus.js?v=89"></script>
+<script src="../shared/shop.js?v=89"></script>
+<script src="../shared/share.js?v=89"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -104,6 +104,31 @@
   .help ol { text-align: left; color: var(--ink); padding-left: 22px; margin: 8px 0; }
   .help li { margin: 6px 0; }
 
+  /* meniul de intrare (ca la Blocuri / Cuvinte): provocarea zilei sau joc liber */
+  #menu { position: fixed; inset: 0; z-index: 15; background: var(--bg); overflow-y: auto; display: none; }
+  #menu.on { display: block; }
+  #menu .in { max-width: 480px; margin: 0 auto; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+  .mTop { display: flex; justify-content: space-between; align-items: center; }
+  .hero { text-align: center; margin: 2px 0 0; }
+  .hgrid { display: grid; grid-template-columns: repeat(5, 18px); gap: 4px; justify-content: center; margin: 6px auto 8px; }
+  .hgrid i { width: 18px; height: 18px; border-radius: 5px; animation: hIn .5s var(--ease-out) both; }
+  @keyframes hIn { from { transform: scale(.3); opacity: 0; } }
+  .hero h2 { margin: 2px 0 0; font-size: 34px; font-weight: 900; letter-spacing: -.5px; }
+  .hero h2 span { background: linear-gradient(90deg, #f2a7c3, #f7c99b, #c9e6a6, #9fd8e8, #b3a9ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin: 2px 0 0; color: var(--mut); font-weight: 700; }
+  .mCard { padding: 18px; text-align: left; position: relative; overflow: hidden; }
+  .mCard h3 { margin: 0; font-size: 21px; font-weight: 900; }
+  .mCard p { margin: 4px 0 12px; color: var(--mut); font-weight: 600; font-size: 14px; }
+  .mCard .big { margin: 0; }
+  .mCard .badge { position: absolute; top: 16px; right: 16px; font-weight: 900; font-size: 13px; background: var(--bg); padding: 5px 10px; border-radius: 99px; }
+  .mStats { display: flex; gap: 8px; margin: 2px 0 12px; }
+  .mStats span { flex: 1; text-align: center; padding: 7px 0; border-radius: 12px; background: var(--bg); font-weight: 800; font-size: 12px; color: var(--mut); }
+  .mStats span b { display: block; font-size: 17px; color: var(--ink); }
+  #mDay .big { background: var(--p5); color: #3d3550; } #mFree .big { background: var(--p4); color: #3d3550; }
+  #mFree .lvls { margin: 2px 0 12px; justify-content: stretch; } #mFree .lvls button { flex: 1; padding: 8px 6px; }
+  .mHelp { align-self: center; background: none; color: var(--mut); font-weight: 800; padding: 8px 14px; }
+  .seg#modeSeg { display: none; }   /* alegerea se face acum din meniu */
+
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; transition: .3s; z-index: 30; pointer-events: none; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .pic { width: 1.15em; height: 1.15em; vertical-align: -.22em; }
@@ -129,13 +154,34 @@
   <div class="hint" id="hint"></div>
 </div>
 
+<div id="menu"><div class="in">
+  <div class="mTop">
+    <a class="ico" href="../index.html" id="mBack" aria-label="Toate jocurile"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <button class="ico" id="mSet" aria-label="Setări"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <div class="hero"><div class="hgrid" id="mGrid"></div><h2><span id="mTitle"></span></h2><p id="mSub"></p></div>
+  <div class="card mCard" id="mDay">
+    <span class="badge" id="mDayB"></span>
+    <h3 id="mDayT"></h3><p id="mDayP"></p>
+    <div class="mStats" id="mDayS"></div>
+    <button class="big" id="mDayGo"></button>
+  </div>
+  <div class="card mCard" id="mFree">
+    <span class="badge" id="mFreeB"></span>
+    <h3 id="mFreeT"></h3><p id="mFreeP"></p>
+    <div class="lvls" id="mLv"><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button></div>
+    <button class="big" id="mFreeGo"></button>
+  </div>
+  <button class="mHelp" id="mHelp"></button>
+</div></div>
+
 <div class="mod" id="winMod"><div class="card">
   <h3 id="winT"></h3>
   <p id="winP"></p>
   <div class="stats"><div><small id="sMovesL"></small><b id="sMoves">0</b></div><div><small id="sTimeL"></small><b id="sTime">0:00</b></div></div>
   <button class="big" id="shareBtn"></button>
   <button class="big ghost" id="againBtn"></button>
-  <a class="big ghost" href="../index.html" id="homeBtn2"></a>
+  <button class="big ghost" id="homeBtn2"></button>
 </div></div>
 
 <div class="mod" id="helpMod"><div class="card help">
@@ -165,7 +211,7 @@
 
   // ---------- texte (română + engleză; celelalte limbi folosesc engleza deocamdată) ----------
   var T = {
-    ro: { day: "Provocarea zilei", free: "Joc liber", lv: ["Ușor", "Mediu", "Greu"], fresh: "Altul nou", lvl: "Nivel", moves: "Mutări", time: "Timp",
+    ro: { day: "Provocarea zilei", free: "Joc liber", lv: ["Ușor", "Mediu", "Greu"], fresh: "Altul nou", lvl: "Nivel", mSub: "Aranjează culorile într-un degradeu perfect.", mDayP: "Aceleași culori pentru toată lumea, o grilă pe zi. Crește treptat cu experiența ta.", mDayDone: "Rezolvată azi în {m} mutări și {t}. Revino mâine!", mDayCur: "Ai început-o: {m} mutări până acum.", play: "Joacă", cont: "Continuă", seeRes: "Vezi rezultatul", mFreeP: "Grile fără limită. Alege cât de mari să fie.", start: "Începe", solved: "Rezolvate", bestLv: "Nivel maxim", today: "Azi", menu: "Meniu", helpL: "Cum se joacă", moves: "Mutări", time: "Timp",
       memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", peekNo: "Ai folosit toate privirile", adBtn: "Reclamă · +2", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "Recompensa în {s}", adGet: "Primește +2 priviri", adClose: "Închide", adOk: "+2 priviri",
       doneDay: "Ai terminat provocarea de azi. Revino mâine pentru una nouă!",
       winT: "Degradeu perfect!", winDay: "Ai rezolvat nuanțele zilei.", winFree: "Ai rezolvat grila.",
@@ -174,7 +220,7 @@
       copied: "Linkul a fost copiat", helpT: "Cum se joacă", h1: "Pătrățelele formează un degradeu: culorile trec lin de la un colț la altul.",
       h2: "Trage un pătrățel peste altul, sau atinge-le pe rând, ca să le schimbi între ele.", h3: "Cele cu punct sunt fixe și te ajută să te orientezi. Termină în cât mai puține mutări! Provocarea zilei crește treptat, pe măsura experienței tale.",
       ok: "Am înțeles", homeA: "Acasă", helpA: "Cum se joacă" },
-    en: { day: "Daily challenge", free: "Free play", lv: ["Easy", "Medium", "Hard"], fresh: "New one", lvl: "Level", moves: "Moves", time: "Time",
+    en: { day: "Daily challenge", free: "Free play", lv: ["Easy", "Medium", "Hard"], fresh: "New one", lvl: "Level", mSub: "Sort the colors into a perfect gradient.", mDayP: "The same colors for everyone, one grid a day. It grows with your experience.", mDayDone: "Solved today in {m} moves and {t}. Come back tomorrow!", mDayCur: "In progress: {m} moves so far.", play: "Play", cont: "Continue", seeRes: "See the result", mFreeP: "Endless grids. Pick how big they are.", start: "Start", solved: "Solved", bestLv: "Top level", today: "Today", menu: "Menu", helpL: "How to play", moves: "Moves", time: "Time",
       memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", peekNo: "You used all peeks", adBtn: "Ad · +2", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "Reward in {s}", adGet: "Get +2 peeks", adClose: "Close", adOk: "+2 peeks",
       doneDay: "You finished today's challenge. Come back tomorrow for a new one!",
       winT: "Perfect gradient!", winDay: "You solved today's shades.", winFree: "You solved the grid.",
@@ -610,14 +656,14 @@
   document.querySelector('[data-m="day"]').textContent = L.day; document.querySelector('[data-m="free"]').textContent = L.free;
   document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; });
   $("newT").textContent = L.fresh; $("peekT").textContent = L.peek; $("sMovesL").textContent = L.moves; $("sTimeL").textContent = L.time;
-  $("shareBtn").textContent = L.share; $("homeBtn2").textContent = L.home;
+  $("shareBtn").textContent = L.share; $("homeBtn2").textContent = L.menu;
   $("helpT").textContent = L.helpT; $("h1").textContent = L.h1; $("h2").textContent = L.h2; $("h3").textContent = L.h3; $("helpOk").textContent = L.ok;
-  $("home").setAttribute("aria-label", L.homeA); $("setBtn").setAttribute("aria-label", window.PL && PL.base === "en" ? "Settings" : "Setări"); $("helpBtn").setAttribute("aria-label", L.helpA);
+  $("home").setAttribute("aria-label", L.menu); $("setBtn").setAttribute("aria-label", window.PL && PL.base === "en" ? "Settings" : "Setări"); $("helpBtn").setAttribute("aria-label", L.helpA);
 
   // ---------- setări (comune, shared/shop.js) + pauză ----------
   // cât e deschis un meniu (setări, teme, figurine, magazin, ajutor, reclamă), timpul stă pe loc și grila nu se atinge
   var paused = false;
-  function anyMenu() { return !!document.querySelector('.psMod.on, .mod.on:not(#winMod), .plMod.on'); }
+  function anyMenu() { return !!document.querySelector('.psMod.on, .mod.on:not(#winMod), .plMod.on, #menu.on'); }
   function syncPause() {
     var p = anyMenu() && G && !G.done && !G.intro;
     if (p && !paused) { paused = true; if (G.t0) { G.el = elapsed(); G.t0 = 0; save(); } status(); }
@@ -637,13 +683,42 @@
       setLang: function (v) { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } },
       toast: function (m) { toast(m); },
       audio: false,
-      dots: ["setBtn"],
+      dots: ["setBtn", "mSet"],
       home: "../index.html",
       onRestart: restartGrid,
       canRestart: function () { return G && !G.intro && !(mode === "day" && G.done); }
     });
     $("setBtn").onclick = function () { PSHOP.openSettings(); };
   } else $("setBtn").style.display = "none";
+
+  // ---------- meniul jocului ----------
+  function showMenu() {
+    if (G && G.t0 && !G.done) { G.el = elapsed(); G.t0 = 0; save(); }
+    clearInterval(timerH); $("winMod").classList.remove("on");
+    var dk = dayKey(), sk = skill(), done = get("nu_day", null), cur = get("nu_cur", null), lvN = sk.tt + 1;
+    var isDone = done && done.d === dk, isCur = !isDone && cur && cur.d === dk && cur.moves > 0;
+    $("mTitle").textContent = NAME; $("mSub").textContent = L.mSub;
+    $("mDayT").textContent = L.day; $("mDayB").textContent = L.lvl + " " + lvN;
+    $("mDayP").textContent = isDone ? L.mDayDone.replace("{m}", done.m).replace("{t}", fmtT(done.t || 0)) : isCur ? L.mDayCur.replace("{m}", cur.moves) : L.mDayP;
+    $("mDayS").innerHTML = "";
+    [[L.today, L.lvl + " " + lvN], [L.solved, get("nu_games", 0) || 0], [L.bestLv, get("nu_maxlv", 0) || "–"]].forEach(function (q) { var sp = document.createElement("span"); sp.textContent = q[0]; var b = document.createElement("b"); b.textContent = q[1]; sp.insertBefore(b, sp.firstChild); $("mDayS").appendChild(sp); });
+    $("mDayGo").textContent = isDone ? L.seeRes : isCur ? L.cont : L.play;
+    $("mFreeT").textContent = L.free; $("mFreeP").textContent = L.mFreeP; $("mFreeB").textContent = L.lv[level];
+    document.querySelectorAll("#mLv [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; b.classList.toggle("on", +b.dataset.l === level); });
+    $("mFreeGo").textContent = L.start; $("mHelp").textContent = "? " + L.helpL;
+    // mica grilă-degradeu de sus, în culorile temei
+    var C = corners(rng(hash("nuante-" + dk))), gEl = $("mGrid"); gEl.innerHTML = "";
+    for (var i = 0; i < 15; i++) { var t = document.createElement("i"); t.style.background = colorAt(C, (i % 5) / 4, Math.floor(i / 5) / 2); t.style.animationDelay = (i * 25) + "ms"; gEl.appendChild(t); }
+    $("menu").classList.add("on"); $("menu").scrollTop = 0;
+  }
+  function hideMenu() { $("menu").classList.remove("on"); }
+  $("mDayGo").onclick = function () { hideMenu(); start("day"); };
+  $("mFreeGo").onclick = function () { hideMenu(); start("free", true); };
+  $("mLv").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (!b) return; level = +b.dataset.l; set("nu_lv", level); showMenu(); });
+  $("mHelp").onclick = openHelp;
+  $("mSet").onclick = function () { if (window.PSHOP) PSHOP.openSettings(); };
+  $("home").onclick = function (e) { e.preventDefault(); showMenu(); };
+  $("homeBtn2").onclick = function () { showMenu(); };
 
   addEventListener("resize", function () { if (G) layout(); });
   // grila își recalculează mărimea când se schimbă spațiul (apare „Vezi grila”, bara browserului, rotirea ecranului)
@@ -653,7 +728,8 @@
     if (document.visibilityState === "hidden" && G.t0) { G.el = elapsed(); G.t0 = 0; save(); }
     else if (document.visibilityState === "visible" && G.moves && !G.t0) G.t0 = Date.now();
   });
-  start("day");
+  var qm = (location.search.match(/[?&]m=(day|free)\b/) || [])[1];
+  if (qm || /[?&]test\b/.test(location.search)) start(qm || "day"); else showMenu();
   if (!get("nu_help", false)) { set("nu_help", true); setTimeout(openHelp, 400); }
 
   // pentru teste: ?test expune starea
