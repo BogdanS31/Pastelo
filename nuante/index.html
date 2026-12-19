@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=69"></script>
-<script src="../shared/icons.js?v=69"></script>
-<script src="../shared/account.js?v=69"></script>
-<script src="../shared/nozoom.js?v=69"></script>
-<script src="../shared/update.js?v=69" data-v="69"></script>
+<script src="../shared/lang.js?v=70"></script>
+<script src="../shared/icons.js?v=70"></script>
+<script src="../shared/account.js?v=70"></script>
+<script src="../shared/nozoom.js?v=70"></script>
+<script src="../shared/update.js?v=70" data-v="70"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=69">
+<link rel="stylesheet" href="../shared/pastelo.css?v=70">
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -50,6 +50,12 @@
   .peekBtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .peekBtn b { min-width: 20px; height: 20px; border-radius: 10px; background: var(--p4); color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
   .peekBtn[disabled] { opacity: .45; pointer-events: none; }
+  .peekBtn.ad { background: linear-gradient(135deg, #ffcf6b, #ff9db3); color: #3d2a2a; }
+  .peekBtn b[hidden] { display: none; }
+  /* reclama demonstrativă */
+  .adScreen { height: 150px; border-radius: 16px; margin: 10px 0; background: linear-gradient(120deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb, #ffd1e0); background-size: 300% 100%; animation: adMove 4s linear infinite; display: grid; place-items: center; }
+  .adScreen svg { width: 54px; height: 54px; fill: rgba(61, 53, 80, .55); }
+  @keyframes adMove { to { background-position: 300% 0; } }
   .stage { position: relative; }
   .peek { position: absolute; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease-out); z-index: 8; }
   .peek.on { opacity: 1; }
@@ -111,7 +117,7 @@
     <button class="new" id="newBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.3"/><path d="M20.4 4.2v4.6h-4.6"/></svg><span id="newT"></span></button>
   </div>
   <div class="status" id="status"></div>
-  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="peekBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="peekT"></span><b id="peekN"></b></button></div>
+  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="peekBtn"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="peekT"></span><b id="peekN"></b></button></div>
   <div class="stage" id="stage"><div class="board" id="board"></div><div class="peek" id="peek" aria-hidden="true"></div></div>
   <div class="memo"><i id="memo"></i></div>
   <div class="hint" id="hint"></div>
@@ -133,6 +139,14 @@
   <button class="big" data-close id="helpOk"></button>
 </div></div>
 
+<div class="mod" id="adMod"><div class="card">
+  <h3 id="adT"></h3>
+  <div class="adScreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
+  <p id="adP"></p>
+  <button class="big" id="adGet"></button>
+  <button class="big ghost" id="adX"></button>
+</div></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -146,7 +160,7 @@
   // ---------- texte (română + engleză; celelalte limbi folosesc engleza deocamdată) ----------
   var T = {
     ro: { day: "Provocarea zilei", free: "Joc liber", lv: ["Ușor", "Mediu", "Greu"], fresh: "Altul nou", moves: "Mutări", time: "Timp",
-      memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", peekNo: "Ai folosit ambele priviri",
+      memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", peekNo: "Ai folosit toate privirile", adBtn: "Reclamă · +2", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "Recompensa în {s}", adGet: "Primește +2 priviri", adClose: "Închide", adOk: "+2 priviri",
       doneDay: "Ai terminat provocarea de azi. Revino mâine pentru una nouă!",
       winT: "Degradeu perfect!", winDay: "Ai rezolvat nuanțele zilei.", winFree: "Ai rezolvat grila.",
       share: "Trimite unui prieten", again: "Joacă liber", againFree: "Încă una", home: "Acasă",
@@ -155,7 +169,7 @@
       h2: "Trage un pătrățel peste altul, sau atinge-le pe rând, ca să le schimbi între ele.", h3: "Cele cu punct sunt fixe și te ajută să te orientezi. Termină în cât mai puține mutări!",
       ok: "Am înțeles", homeA: "Acasă", helpA: "Cum se joacă" },
     en: { day: "Daily challenge", free: "Free play", lv: ["Easy", "Medium", "Hard"], fresh: "New one", moves: "Moves", time: "Time",
-      memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", peekNo: "You used both peeks",
+      memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", peekNo: "You used all peeks", adBtn: "Ad · +2", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "Reward in {s}", adGet: "Get +2 peeks", adClose: "Close", adOk: "+2 peeks",
       doneDay: "You finished today's challenge. Come back tomorrow for a new one!",
       winT: "Perfect gradient!", winDay: "You solved today's shades.", winFree: "You solved the grid.",
       share: "Send to a friend", again: "Free play", againFree: "Another one", home: "Home",
@@ -280,18 +294,23 @@
     }
     G.lines = now;
   }
-  // „Vezi grila”: grila completă apare 2 s peste cea amestecată; de 2 ori la provocarea zilei
-  var PEEKS = 2, peeking = false;
+  // „Vezi grila”: grila completă apare 2 s peste cea amestecată.
+  // De 2 ori la provocarea zilei, de 3 ori pe grilă în jocul liber; la 0, o reclamă dă +2.
+  var peeking = false;
+  function peeksLeft() { return (mode === "day" ? 2 : 3) + (G.bonus || 0) - (G.peeks || 0); }
   function peekUI() {
-    var show = mode === "day" && G && !G.done && !G.intro;
+    var show = G && !G.done && !G.intro;
     $("peekRow").hidden = !show;
     if (!show) return;
-    var left = PEEKS - (G.peeks || 0);
-    $("peekN").textContent = left; $("peekBtn").disabled = left <= 0 || peeking;
-    $("peekBtn").title = left <= 0 ? L.peekNo : "";
+    var left = peeksLeft(), b = $("peekBtn");
+    b.classList.toggle("ad", left <= 0); b.disabled = peeking;
+    $("peekT").textContent = left <= 0 ? L.adBtn : L.peek;
+    $("peekN").textContent = left; $("peekN").hidden = left <= 0;
+    b.querySelector(".eye").style.display = left <= 0 ? "none" : ""; b.querySelector(".play").style.display = left <= 0 ? "" : "none";
   }
   function peek() {
-    if (peeking || !G || G.done || G.intro || (G.peeks || 0) >= PEEKS) return;
+    if (peeking || !G || G.done || G.intro) return;
+    if (peeksLeft() <= 0) { showAd(); return; }
     G.peeks = (G.peeks || 0) + 1; save(); peeking = true; clearSel(); peekUI();
     var pk = $("peek"), br = board.getBoundingClientRect(), sr = $("stage").getBoundingClientRect(), r = Math.round(S * .22);
     pk.style.left = (br.left - sr.left) + "px"; pk.style.top = (br.top - sr.top) + "px"; pk.style.width = br.width + "px"; pk.style.height = br.height + "px";
@@ -301,6 +320,23 @@
     var g = G;
     introH.push(setTimeout(function () { pk.classList.remove("on"); setTimeout(function () { peeking = false; if (g === G) peekUI(); }, 350); }, 2000));
   }
+  // reclama demonstrativă (5 s) pentru +2 priviri
+  var adH = null;
+  function showAd() {
+    var g = G, n = 5, m = $("adMod"), btn = $("adGet");
+    $("adT").textContent = L.adT; $("adP").textContent = L.adP; $("adX").textContent = L.adClose;
+    btn.disabled = true; btn.textContent = L.adWait.replace("{s}", n); m.classList.add("on");
+    clearInterval(adH);
+    adH = setInterval(function () {
+      n--; if (n > 0) { btn.textContent = L.adWait.replace("{s}", n); return; }
+      clearInterval(adH); btn.disabled = false; btn.textContent = L.adGet;
+    }, 1000);
+    btn.onclick = function () {
+      m.classList.remove("on"); if (g !== G || G.done) return;
+      G.bonus = (G.bonus || 0) + 2; save(); peekUI(); toast(L.adOk);
+    };
+  }
+  $("adX").onclick = function () { clearInterval(adH); $("adMod").classList.remove("on"); };
   $("peekBtn").onclick = peek; window.peekUI = peekUI;
   function tick() { clearInterval(timerH); timerH = setInterval(function () { if (G && G.t0 && !G.done) status(); }, 500); }
   function clearSel() { if (sel !== null) { tiles[G.pos[sel]].classList.remove("sel"); sel = null; } }
@@ -350,10 +386,10 @@
   board.addEventListener("pointercancel", function (e) { if (drag) { drag.moved = true; drag.over = -1; endDrag(e); } });
 
   // ---------- pornire, salvare ----------
-  function save() { if (mode === "day" && G) set("nu_cur", { d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0 }); }
+  function save() { if (mode === "day" && G) set("nu_cur", { d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0, bonus: G.bonus || 0 }); }
   function start(m, fresh) {
     gen++; introH.forEach(clearTimeout); introH = []; drag = null;   // un joc nou anulează tot ce rămăsese din cel vechi
-    mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on"); peeking = false; $("peek").classList.remove("on"); $("peekRow").hidden = true;
+    mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on"); peeking = false; $("peek").classList.remove("on"); $("peekRow").hidden = true; clearInterval(adH); $("adMod").classList.remove("on");
     document.querySelectorAll("#modeSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.m === m); });
     $("levels").hidden = m !== "free";
     document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
@@ -361,7 +397,7 @@
       var dk = dayKey(); G = build(hash("nuante-" + dk), 1);
       var done = get("nu_day", null), cur = get("nu_cur", null);
       if (done && done.d === dk) { G.pos = G.pos.map(function (_, c) { return c; }); G.done = true; G.moves = done.m; G.el = done.t; render(); hint(L.doneDay); return; }
-      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.peeks = cur.peeks || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
+      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.peeks = cur.peeks || 0; G.bonus = cur.bonus || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
       intro();
     } else {
       G = build(fresh ? (Math.random() * 4294967296) >>> 0 : get("nu_free_seed", 7) + level * 1013, level);
@@ -428,7 +464,7 @@
     else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { toast(L.copied); });
   };
   function toast(s) { var t = $("toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2200); }
-  document.querySelectorAll(".mod").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });
+  document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod") return; m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });
   $("helpBtn").onclick = openHelp;
   function openHelp() {
     var R = rng(5), C = corners(R), d = $("demo"); d.innerHTML = "";
