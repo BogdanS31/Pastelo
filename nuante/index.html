@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=92"></script>
-<script src="../shared/icons.js?v=92"></script>
-<script src="../shared/account.js?v=92"></script>
-<script src="../shared/nozoom.js?v=92"></script>
-<script src="../shared/update.js?v=92" data-v="92"></script>
+<script src="../shared/lang.js?v=93"></script>
+<script src="../shared/icons.js?v=93"></script>
+<script src="../shared/account.js?v=93"></script>
+<script src="../shared/nozoom.js?v=93"></script>
+<script src="../shared/update.js?v=93" data-v="93"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=92">
-<script src="../shared/figurine.js?v=92"></script>
-<script src="../shared/plus.js?v=92"></script>
-<script src="../shared/shop.js?v=92"></script>
-<script src="../shared/share.js?v=92"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=93">
+<script src="../shared/figurine.js?v=93"></script>
+<script src="../shared/plus.js?v=93"></script>
+<script src="../shared/shop.js?v=93"></script>
+<script src="../shared/share.js?v=93"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -526,6 +526,7 @@
   // ---------- pornire, salvare ----------
   function save() { if (mode === "day" && G) set("nu_cur", { v: 3, tier: G.lv, d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0, bonus: G.bonus || 0 }); }
   function start(m, fresh) {
+    try { sessionStorage.setItem("pst_scr_nu", JSON.stringify({ m: m, d: dayKey() })); } catch (e) {}   // pentru reîncărcare
     gen++; introH.forEach(clearTimeout); introH = []; drag = null;   // un joc nou anulează tot ce rămăsese din cel vechi
     mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on"); peeking = false; $("peek").classList.remove("on"); $("peekRow").hidden = true; clearInterval(adH); $("adMod").classList.remove("on");
     document.querySelectorAll("#modeSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.m === m); });
@@ -693,6 +694,7 @@
 
   // ---------- meniul jocului ----------
   function showMenu() {
+    try { sessionStorage.removeItem("pst_scr_nu"); } catch (e) {}
     if (G && G.t0 && !G.done) { G.el = elapsed(); G.t0 = 0; save(); }
     clearInterval(timerH); $("winMod").classList.remove("on");
     var dk = dayKey(), sk = skill(), done = get("nu_day", null), cur = get("nu_cur", null), lvN = sk.tt + 1;
@@ -729,7 +731,12 @@
     else if (document.visibilityState === "visible" && G.moves && !G.t0) G.t0 = Date.now();
   });
   var qm = (location.search.match(/[?&]m=(day|free)\b/) || [])[1];
-  if (qm || /[?&]test\b/.test(location.search)) start(qm || "day"); else showMenu();
+  // la reîncărcarea paginii: înapoi în joc (provocarea zilei continuă de unde ai rămas; jocul liber, aceeași grilă)
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type, scr = null;
+  try { scr = JSON.parse(sessionStorage.getItem("pst_scr_nu") || "null"); } catch (e) {}
+  if (qm || /[?&]test\b/.test(location.search)) start(qm || "day");
+  else if (nav === "reload" && scr && (scr.m === "free" || (scr.m === "day" && scr.d === dayKey()))) start(scr.m);
+  else showMenu();
   if (!get("nu_help", false)) { set("nu_help", true); setTimeout(openHelp, 400); }
 
   // pentru teste: ?test expune starea

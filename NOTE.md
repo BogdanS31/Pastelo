@@ -301,3 +301,8 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Meniurile de intrare (v90): în toate jocurile, stânga sus e căsuța (aceeași pictogramă), care duce la pagina principală. Nu mai există „← Toate jocurile” / „←”. La Blocuri trofeul s-a mutat lângă setări. Și în jocul Cuvinte căsuța duce la meniul jocului, ca la Nuanțe.
 - Butonul spre meniul jocului (v91): în setările comune (shared/shop.js), căsuța a devenit săgeata înapoi („Meniul jocului”, opt.onMenu / opt.inGame) și apare mereu în joc, chiar și când „Reîncepe” nu se poate. Blocuri: #mHome are săgeată. În joc, la Cuvinte și Nuanțe, stânga sus e tot săgeata spre meniul jocului. Căsuța rămâne doar în meniurile de intrare, unde duce la pagina principală.
 - Setări în joc (v92): rămâne doar „Reîncepe”, un buton mic (54×44), centrat, doar cu pictograma (textul e păstrat pentru cititoarele de ecran), la fel în toate jocurile. Săgeata „Meniul jocului” nu mai apare în setări (#psHome și #mHome sunt ascunse); spre meniu se ajunge din săgeata din joc sau de la final.
+- Reîncărcarea paginii (v93): la reîncărcare (performance navigation „reload”) jocul se redeschide unde erai, în același tab. Locul se ține în sessionStorage și se șterge la întoarcerea în meniu sau la finalul partidei:
+  - Blocuri: pst_scr_blk {m, lv, d, rc}; partida zilei se salvează acum și ea (sv_day), iar rc = câte valori a dat generatorul zilei, ca piesele să continue la fel (__cnt);
+  - Cuvinte: pst_scr_w {m, n, rv, d};
+  - Nuanțe: pst_scr_nu {m, d}.
+  Intrarea normală (de pe pagina principală sau un tab nou) arată tot meniul.

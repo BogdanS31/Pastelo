@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=92"></script>
-<script src="../shared/icons.js?v=92"></script>
-<script src="../shared/account.js?v=92"></script>
-<script src="../shared/nozoom.js?v=92"></script>
-<script src="../shared/update.js?v=92" data-v="92"></script>
+<script src="../shared/lang.js?v=93"></script>
+<script src="../shared/icons.js?v=93"></script>
+<script src="../shared/account.js?v=93"></script>
+<script src="../shared/nozoom.js?v=93"></script>
+<script src="../shared/update.js?v=93" data-v="93"></script>
 <title>Pastelo – Cuvinte</title>
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=92">
-<script src="../shared/figurine.js?v=92"></script>
-<script src="../shared/plus.js?v=92"></script>
-<script src="../shared/shop.js?v=92"></script>
-<script src="../shared/share.js?v=92"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=93">
+<script src="../shared/figurine.js?v=93"></script>
+<script src="../shared/plus.js?v=93"></script>
+<script src="../shared/shop.js?v=93"></script>
+<script src="../shared/share.js?v=93"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -450,6 +450,7 @@
   // ---------- pornire nivel ----------
   function start() {
     busy = true; cur = "";
+    try { sessionStorage.setItem("pst_scr_w", JSON.stringify({ m: mode, n: n, rv: review, d: dayKey(0) })); } catch (e) {}   // pentru reîncărcare
     document.body.classList.toggle("lv", mode === "lv");
     if (mode === "lv") review = false;
     document.body.classList.toggle("rv", review);
@@ -581,6 +582,7 @@
     $("mBack").setAttribute("aria-label", x.hubL);
   }
   function showMenu() {
+    try { sessionStorage.removeItem("pst_scr_w"); } catch (e) {}
     $("endMod").classList.remove("on");
     renderMenu(); $("menu").classList.add("on");
   }
@@ -927,7 +929,13 @@
 
   // la intrare: meniul (sau direct un mod, cu ?m=day / ?m=lv)
   var qm = new URLSearchParams(location.search).get("m");
-  if (qm === "day" || qm === "lv") play(qm); else showMenu();
+  // la reîncărcarea paginii: înapoi la cuvântul / nivelul la care erai (în același tab)
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type, scr = null;
+  try { scr = JSON.parse(sessionStorage.getItem("pst_scr_w") || "null"); } catch (e) {}
+  if (!qm && nav === "reload" && scr && (scr.m === "day" || scr.m === "lv") && (scr.m === "lv" || scr.d === dayKey(0))) {
+    mode = scr.m; review = !!scr.rv; if (scr.m === "day") n = scr.n || 5; $("menu").classList.remove("on"); start();
+  }
+  else if (qm === "day" || qm === "lv") play(qm); else showMenu();
 })();
 </script>
 </body>
