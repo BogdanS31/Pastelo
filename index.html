@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=79"></script>
-<script src="shared/icons.js?v=79"></script>
-<script src="shared/account.js?v=79" data-hub></script>
-<script src="shared/nozoom.js?v=79"></script>
-<script src="shared/update.js?v=79" data-v="79"></script>
+<script src="shared/lang.js?v=80"></script>
+<script src="shared/icons.js?v=80"></script>
+<script src="shared/account.js?v=80" data-hub></script>
+<script src="shared/nozoom.js?v=80"></script>
+<script src="shared/update.js?v=80" data-v="80"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=79">
-<script src="shared/figurine.js?v=79"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=80">
+<script src="shared/figurine.js?v=80"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -117,9 +117,9 @@
   /* ---------- insigne ---------- */
   /* insignele: pagini de câte 8 (2 rânduri × 4), care se derulează lateral */
   .badgesWrap { padding: 12px 0 10px; }
-  .badges { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .badges { display: flex; overflow-x: auto; will-change: scroll-position; transform: translateZ(0); contain: layout paint; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
   .badges::-webkit-scrollbar { display: none; }
-  .bdPage { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, auto); gap: 8px 6px; padding: 0 10px; align-content: start; }
+  .bdPage { flex: 0 0 100%; scroll-snap-align: start; contain: layout paint; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, auto); gap: 8px 6px; padding: 0 10px; align-content: start; }
   .bdDots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
   .bdDots button { width: 7px; height: 7px; padding: 0; border-radius: 4px; background: var(--mut); opacity: .3; transition: width var(--dur-2), opacity var(--dur-2); }
   .bdDots button.on { width: 18px; opacity: .8; background: var(--p4, var(--ink)); }
@@ -129,7 +129,7 @@
   .bd .md { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; transition: transform var(--dur-2); }
   .bd .md svg, .mini i svg, .pins button svg, .bdBig svg { width: 100%; height: 100%; display: block; }
   .bd:not(.on) .md { opacity: .75; }
-  .bd.on .md { box-shadow: 0 3px 10px var(--sh); }
+  .bd .md { transform: translateZ(0); }   /* fiecare insignă: desenată o dată, apoi doar mutată la derulare */
   .bd.on { color: var(--ink); }
   .bd.new .md { animation: shine 1.2s ease 2; }
   .bd:active .md { transform: scale(.92); }
@@ -592,8 +592,11 @@
     // punctele de sub pagini (și salt la pagina apăsată)
     var n = box.children.length;
     if (n > 1) for (var di = 0; di < n; di++) (function (i) { var d = document.createElement("button"); d.setAttribute("aria-label", (i + 1) + "/" + n); d.onclick = function () { box.scrollTo({ left: i * box.clientWidth, behavior: "smooth" }); }; dots.appendChild(d); })(di);
-    function dotsOn() { var i = box.clientWidth ? Math.round(box.scrollLeft / box.clientWidth) : 0; [].forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === i); }); }
-    box.onscroll = dotsOn; if (keep) box.scrollLeft = keep * box.clientWidth; dotsOn();
+    var curDot = -1, dotRaf = 0;
+    function dotsOn() { dotRaf = 0; var i = box.clientWidth ? Math.round(box.scrollLeft / box.clientWidth) : 0; if (i === curDot) return; curDot = i; [].forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === i); }); }
+    // la derulare: fundalul animat stă pe loc o clipă, ca toată puterea să meargă la mișcarea paginilor
+    box.onscroll = function () { bgHold = Date.now() + 300; if (!dotRaf) dotRaf = requestAnimationFrame(dotsOn); };
+    box.ontouchstart = function () { bgHold = Date.now() + 600; }; if (keep) box.scrollLeft = keep * box.clientWidth; dotsOn();
     // cu mouse-ul: tragere și rotiță verticală mută paginile
     if (!box.dragOk) {
       box.dragOk = 1; var dr = null;
@@ -732,8 +735,9 @@
   // „Animații reduse”: citită o dată pe secundă, nu la fiecare cadru
   var get_lite = !!get("lite", RM);
   setInterval(function () { get_lite = !!get("lite", RM); }, 1000);
-  var lastT = 0;
+  var lastT = 0, bgHold = 0;
   function frame(t) {
+    if (Date.now() < bgHold) { lastT = 0; requestAnimationFrame(frame); return; }
     // pas după timpul real (la fel de lin pe ecrane de 60 Hz și de 120 Hz, fără salturi când browserul sare un cadru)
     var dt = lastT ? Math.min(3, (t - lastT) / 16.667) : 1; lastT = t;
     var still = RM || get_lite, ease = 1 - Math.pow(.88, dt);

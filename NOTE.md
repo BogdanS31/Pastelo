@@ -281,3 +281,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - Ascunse: owl / early (pst_owl / pst_early, setate în shared/update.js la intrarea într-un joc), comeback (pauză ≥ 7 zile în pst_hist), collector (5 figurine).
   - Progresul („12/30”) apare ca bară sub insignă și în fereastra ei. Toate desenele sunt SVG proprii.
 - Insigne (v79): afișate pe pagini de câte 8 (2×4), derulare laterală cu scroll-snap, puncte de navigare, tragere cu mouse-ul; „Din prima” are desen nou.
+- Insigne (v80): mai fluide la derulare — fundalul animat se oprește cât timp se derulează paginile (bgHold), fiecare insignă pe strat propriu, fără umbre, punctele actualizate o dată pe cadru.
