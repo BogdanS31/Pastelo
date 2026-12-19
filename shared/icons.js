@@ -56,7 +56,11 @@
             '<path d="M20.6 3.4v5.6H15z" fill="#7ec8e3"/>',
     // blocat
     lock: '<path d="M8 10.6V8a4 4 0 0 1 8 0v2.6" stroke="#a9a2b6" stroke-width="2.3" fill="none"/>' +
-          '<rect x="5" y="10" width="14" height="10.6" rx="3" fill="#b9b2c6"/><circle cx="12" cy="14.6" r="1.5" fill="#f1edf3"/><path d="M12 15.4v2.2" stroke="#f1edf3" stroke-width="1.4" stroke-linecap="round"/>'
+          '<rect x="5" y="10" width="14" height="10.6" rx="3" fill="#b9b2c6"/><circle cx="12" cy="14.6" r="1.5" fill="#f1edf3"/><path d="M12 15.4v2.2" stroke="#f1edf3" stroke-width="1.4" stroke-linecap="round"/>',
+    // editează (creion)
+    pencil: '<path d="M15.6 4.2l4.2 4.2L9 19.2l-5.2 1 1-5.2z" fill="#ffe28a" stroke="#3d3550" stroke-width="1.6" stroke-linejoin="round"/>' +
+            '<path d="M13.6 6.2l4.2 4.2" stroke="#3d3550" stroke-width="1.6"/><path d="M15.6 4.2l1.6-1.6a1.4 1.4 0 0 1 2 0l2.2 2.2a1.4 1.4 0 0 1 0 2l-1.6 1.6z" fill="#ffb2c8" stroke="#3d3550" stroke-width="1.6" stroke-linejoin="round"/>' +
+            '<path d="M4.8 15l4.2 4.2-5.2 1z" fill="#f6dcc0" stroke="#3d3550" stroke-width="1.6" stroke-linejoin="round"/>'
   };
   var CSS = ".pic{width:1.15em;height:1.15em;display:inline-block;vertical-align:-.22em;flex:0 0 auto}";
   function css() { if (document.getElementById("picCss")) return; var s = document.createElement("style"); s.id = "picCss"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
