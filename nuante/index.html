@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=84"></script>
-<script src="../shared/icons.js?v=84"></script>
-<script src="../shared/account.js?v=84"></script>
-<script src="../shared/nozoom.js?v=84"></script>
-<script src="../shared/update.js?v=84" data-v="84"></script>
+<script src="../shared/lang.js?v=85"></script>
+<script src="../shared/icons.js?v=85"></script>
+<script src="../shared/account.js?v=85"></script>
+<script src="../shared/nozoom.js?v=85"></script>
+<script src="../shared/update.js?v=85" data-v="85"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=84">
-<script src="../shared/figurine.js?v=84"></script>
-<script src="../shared/plus.js?v=84"></script>
-<script src="../shared/shop.js?v=84"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=85">
+<script src="../shared/figurine.js?v=85"></script>
+<script src="../shared/plus.js?v=85"></script>
+<script src="../shared/shop.js?v=85"></script>
+<script src="../shared/share.js?v=85"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -169,7 +170,7 @@
       doneDay: "Ai terminat provocarea de azi. Revino mâine pentru una nouă!",
       winT: "Degradeu perfect!", winDay: "Ai rezolvat nuanțele zilei.", winFree: "Ai rezolvat grila.",
       share: "Trimite unui prieten", again: "Joacă liber", againFree: "Încă una", home: "Acasă",
-      invite: "Am aranjat nuanțele zilei pe Pastelo (nivelul {l}) în {n} mutări. Poți mai puțin?", harder: "Mâine te așteaptă o grilă puțin mai mare: nivelul {l}.", same: "Mâine rămâi la nivelul {l}.", inviteFree: "Joacă Nuanțe pe Pastelo: aranjează culorile într-un degradeu perfect.",
+      invite: "Am aranjat nuanțele zilei pe Pastelo (nivelul {l}) în {n} mutări și {t}. Azi toată lumea primește aceleași culori. Mă poți întrece?", inviteFree2: "Am aranjat o grilă de {w}×{h} la Nuanțe pe Pastelo în {n} mutări. Mă poți întrece?", q: "Mă poți întrece?", unit: "mutări", lvlW: "Nivelul {l}", harder: "Mâine te așteaptă o grilă puțin mai mare: nivelul {l}.", same: "Mâine rămâi la nivelul {l}.", inviteFree: "Joacă Nuanțe pe Pastelo: aranjează culorile într-un degradeu perfect.",
       copied: "Linkul a fost copiat", helpT: "Cum se joacă", h1: "Pătrățelele formează un degradeu: culorile trec lin de la un colț la altul.",
       h2: "Trage un pătrățel peste altul, sau atinge-le pe rând, ca să le schimbi între ele.", h3: "Cele cu punct sunt fixe și te ajută să te orientezi. Termină în cât mai puține mutări! Provocarea zilei crește treptat, pe măsura experienței tale.",
       ok: "Am înțeles", homeA: "Acasă", helpA: "Cum se joacă" },
@@ -178,7 +179,7 @@
       doneDay: "You finished today's challenge. Come back tomorrow for a new one!",
       winT: "Perfect gradient!", winDay: "You solved today's shades.", winFree: "You solved the grid.",
       share: "Send to a friend", again: "Free play", againFree: "Another one", home: "Home",
-      invite: "I sorted today's shades on Pastelo (level {l}) in {n} moves. Can you beat that?", harder: "Tomorrow brings a slightly bigger grid: level {l}.", same: "Tomorrow you stay at level {l}.", inviteFree: "Play Shades on Pastelo: sort the colors into a perfect gradient.",
+      invite: "I sorted today's shades on Pastelo (level {l}) in {n} moves and {t}. Everyone gets the same colors today. Can you beat me?", inviteFree2: "I sorted a {w}×{h} Shades grid on Pastelo in {n} moves. Can you beat me?", q: "Can you beat me?", unit: "moves", lvlW: "Level {l}", harder: "Tomorrow brings a slightly bigger grid: level {l}.", same: "Tomorrow you stay at level {l}.", inviteFree: "Play Shades on Pastelo: sort the colors into a perfect gradient.",
       copied: "Link copied", helpT: "How to play", h1: "The tiles form a gradient: colors flow smoothly from one corner to another.",
       h2: "Drag a tile onto another, or tap them one after the other, to swap them.", h3: "Tiles with a dot are fixed and help you find your way. Finish in as few moves as you can! The daily challenge grows step by step with your experience.",
       ok: "Got it", homeA: "Home", helpA: "How to play" }
@@ -555,6 +556,7 @@
     $("sMoves").textContent = G.moves; $("sTime").textContent = fmtT(G.el);
     $("againBtn").textContent = mode === "day" ? L.again : L.againFree;
     $("winMod").classList.add("on");
+    shareP = shareBlob = null; try { prepShare(); } catch (e) {}
   }
 
   // ---------- butoane ----------
@@ -566,11 +568,34 @@
     level = +b.dataset.l; set("nu_lv", level); start("free", true);
   });
   $("againBtn").onclick = function () { $("winMod").classList.remove("on"); start("free", true); };
+  // „Trimite”: imaginea cu degradeul rezolvat + mesajul de provocare (shared/share.js); imaginea se pregătește la final
+  var shareP = null, shareBlob = null;
+  function shareText() {
+    var url = new URL("./", location.href).href.replace(/index\.html$/, "");
+    var text = mode === "day" ? L.invite.replace("{n}", G.moves).replace("{l}", G.lv + 1).replace("{t}", fmtT(G.el)) : L.inviteFree2.replace("{w}", G.W).replace("{h}", G.H).replace("{n}", G.moves);
+    return text + "\n" + url;
+  }
+  function prepShare() {
+    if (!window.PSHARE || !G) return null;
+    var g0 = G, loc = window.PL ? PL.loc : "ro-RO", date = new Date().toLocaleDateString(loc, { day: "numeric", month: "long" });
+    var cols = g0.cols.slice(), W = g0.W, H = g0.H;
+    var cellMax = Math.min(64, Math.floor(420 / H)), bodyH = H * cellMax;
+    shareP = PSHARE.card({
+      sub: NAME + " · " + (mode === "day" ? L.day + " · " + L.lvlW.replace("{l}", g0.lv + 1) + " · " + date : L.free + " · " + L.lv[g0.lv]),
+      bodyH: bodyH + 20,
+      draw: function (g, x, y, w, h, u) {
+        var gap = 6, cell = cellMax - gap, gw = W * cellMax - gap, ox = x + (w - gw) / 2;
+        for (var i = 0; i < W * H; i++) { var cx = ox + (i % W) * cellMax, cy = y + 10 + Math.floor(i / W) * cellMax; u.rr(g, cx, cy, cell, cell, 10); g.fillStyle = cols[i]; g.fill(); }
+      },
+      big: g0.moves, unit: L.unit + " · " + fmtT(g0.el), q: L.q
+    });
+    shareP.then(function (b) { if (shareP) shareBlob = b; });
+    return shareP;
+  }
   $("shareBtn").onclick = function () {
-    var url = new URL("../nuante/index.html", location.href).href.replace(/index\.html$/, "");
-    var text = mode === "day" ? L.invite.replace("{n}", G.moves).replace("{l}", G.lv + 1) : L.inviteFree;
-    if (navigator.share) navigator.share({ text: text, url: url }).catch(function () {});
-    else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { toast(L.copied); });
+    var text = shareText();
+    if (window.PSHARE) { PSHARE.send({ blob: shareBlob || shareP || prepShare(), text: text, name: "pastelo-nuante.png" }); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast(L.copied); });
   };
   function toast(s) { var t = $("toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2200); }
   document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod" || m.id === "winMod") return; /* reclama și fereastra de final se închid doar din butoane */ m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });

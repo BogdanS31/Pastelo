@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=84"></script>
-<script src="../shared/icons.js?v=84"></script>
-<script src="../shared/account.js?v=84"></script>
-<script src="../shared/nozoom.js?v=84"></script>
-<script src="../shared/update.js?v=84" data-v="84"></script>
+<script src="../shared/lang.js?v=85"></script>
+<script src="../shared/icons.js?v=85"></script>
+<script src="../shared/account.js?v=85"></script>
+<script src="../shared/nozoom.js?v=85"></script>
+<script src="../shared/update.js?v=85" data-v="85"></script>
 <title>Pastelo – Cuvinte</title>
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=84">
-<script src="../shared/figurine.js?v=84"></script>
-<script src="../shared/plus.js?v=84"></script>
-<script src="../shared/shop.js?v=84"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=85">
+<script src="../shared/figurine.js?v=85"></script>
+<script src="../shared/plus.js?v=85"></script>
+<script src="../shared/shop.js?v=85"></script>
+<script src="../shared/share.js?v=85"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -232,8 +233,8 @@
       played: "Jucate", winPct: "Câștigate", streak: "Zile la rând",
       share: "Trimite rezultatul", next: "Încearcă {n} litere", close: "Închide",
       copied: "Invitația cu linkul spre joc e copiată.", saved: "Imaginea s-a descărcat, iar invitația cu linkul e copiată.",
-      invWon: "Am ghicit cuvântul zilei de {n} litere pe Pastelo! 🌈 Tu poți?", invLost: "Cuvântul zilei de {n} litere m-a învins azi pe Pastelo. 😅 Tu îl ghicești?",
-      invAll: "Am ghicit toate cuvintele zilei pe Pastelo! 🌈 Te provoc și pe tine.", invMix: "Am jucat cuvintele zilei pe Pastelo. 🌈 Vezi dacă le ghicești pe toate!",
+      invWon: "Am ghicit cuvântul zilei de {n} litere din {k} încercări pe Pastelo! Azi toată lumea are același cuvânt. Tu din câte încercări îl ghicești?", invLost: "Cuvântul zilei de {n} litere m-a învins azi pe Pastelo. Azi toată lumea are același cuvânt. Tu îl ghicești?", q: "Mă poți întrece?", qL: "Tu îl ghicești?",
+      invAll: "Am ghicit toate cuvintele zilei pe Pastelo, în {k} încercări în total! Azi toată lumea are aceleași cuvinte. Mă poți întrece?", invMix: "Am jucat cuvintele zilei pe Pastelo. 🌈 Vezi dacă le ghicești pe toate!",
       invLv: "Am trecut de nivelul {l} la Cuvinte pe Pastelo! 🧗 Mă poți întrece?", invLvL: "Sunt la nivelul {l} la Cuvinte pe Pastelo. 🧗 Hai să vedem cât de sus ajungi!",
       invGo: "Joacă acum:", fail: "Nu am putut copia",
       days: "zile la rând", day1: "zi la rând", game: "Cuvinte",
@@ -260,8 +261,8 @@
       played: "Played", winPct: "Won", streak: "Day streak",
       share: "Share result", next: "Try {n} letters", close: "Close",
       copied: "Invite with the game link copied.", saved: "Image downloaded and invite with the link copied.",
-      invWon: "I guessed today's {n}-letter word on Pastelo! 🌈 Can you?", invLost: "Today's {n}-letter word beat me on Pastelo. 😅 Can you get it?",
-      invAll: "I guessed all of today's words on Pastelo! 🌈 I dare you.", invMix: "I played today's words on Pastelo. 🌈 See if you can get them all!",
+      invWon: "I guessed today's {n}-letter word in {k} tries on Pastelo! Everyone gets the same word today. How many tries do you need?", invLost: "Today's {n}-letter word beat me on Pastelo. Everyone gets the same word today. Can you get it?", q: "Can you beat me?", qL: "Can you get it?",
+      invAll: "I guessed all of today's words on Pastelo, in {k} tries in total! Everyone gets the same words today. Can you beat me?", invMix: "I played today's words on Pastelo. 🌈 See if you can get them all!",
       invLv: "I passed level {l} in Words on Pastelo! 🧗 Can you beat me?", invLvL: "I'm on level {l} in Words on Pastelo. 🧗 Let's see how high you get!",
       invGo: "Play now:", fail: "Could not copy",
       days: "day streak", day1: "day streak", game: "Words",
@@ -701,8 +702,8 @@
     // se trimit imaginea și o invitație scurtă cu linkul spre joc (fără litere sau pătrățele, ca să nu dezvăluie cuvântul)
     var won = review ? blocks.every(function (b) { return b.head.indexOf("X/") < 0; }) : S.won, msg;
     if (mode === "lv" && !review) msg = (won ? x.invLv : x.invLvL).replace("{l}", S.lv);
-    else if (review) msg = won ? x.invAll : x.invMix;
-    else msg = won ? x.invWon.replace("{n}", n) : x.invLost.replace("{n}", n);
+    else if (review) msg = won ? x.invAll.replace("{k}", blocks.reduce(function (a, b) { return a + b.rows.length; }, 0)) : x.invMix;
+    else msg = won ? x.invWon.replace("{n}", n).replace("{k}", S.guesses.length) : x.invLost.replace("{n}", n);
     shareOut(msg + "\n" + x.invGo + " " + link, shareImage(blocks, title, d));
   }
 
@@ -715,7 +716,7 @@
     var colW = Math.max.apply(null, blocks.map(function (b) { return b.len; })) * (cell + gap) - gap;
     if (many) colW = Math.max(colW, 260);
     var maxRows = Math.max.apply(null, blocks.map(function (b) { return Math.max(1, b.rows.length); }));
-    var H = 300 + 70 + maxRows * (cell + gap) + 180;
+    var H = 300 + 70 + maxRows * (cell + gap) + 250;
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var g = cv.getContext("2d"), F = "Nunito, system-ui, sans-serif";
     function rr(px, py, w, h, r, col) { g.fillStyle = col; g.beginPath(); g.moveTo(px + r, py); g.arcTo(px + w, py, px + w, py + h, r); g.arcTo(px + w, py + h, px, py + h, r); g.arcTo(px, py + h, px, py, r); g.arcTo(px, py, px + w, py, r); g.fill(); }
@@ -732,6 +733,7 @@
         res.forEach(function (q, i) { rr(bx + off + i * (cell + gap), 340 + r * (cell + gap), cell, cell, 12, C[q]); });
       });
     });
+    if (x.q) { var allW = blocks.every(function (b) { return b.head.indexOf("X/") < 0; }); g.fillStyle = "#4a4458"; g.font = "900 44px " + F; g.fillText(allW ? x.q : x.qL, W / 2, H - 175); }
     g.fillStyle = "#8a8398"; g.font = "800 32px " + F;
     var foot = (d ? d + " " + (d === 1 ? x.day1 : x.days) + "   ·   " : "") + new URL("../", location.href).href.replace(/^https?:\/\//, "").replace(/\/$/, "");
     var fw = g.measureText(foot).width, fx = W / 2 - fw / 2 + (d ? 22 : 0);
@@ -742,24 +744,9 @@
 
   // pe telefon și pe calculator: meniul de partajare cu imaginea; dacă nu există, imaginea se descarcă și textul se copiază
   function shareOut(text, cv) {
-    var x = t();
-    function copy(msg) {
-      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-        .then(function () { toast(msg || x.copied, 2600); }, function () { toast(x.fail); });
-    }
-    cv.toBlob(function (blob) {
-      var file = blob && new File([blob], "pastelo-cuvinte.png", { type: "image/png" });
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        navigator.share({ files: [file], text: text }).catch(function (e) { if (!e || e.name !== "AbortError") copy(); });
-        return;
-      }
-      if (navigator.share && !file) { navigator.share({ text: text }).catch(function () {}); return; }
-      if (blob) {
-        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pastelo-cuvinte.png";
-        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      }
-      copy(blob ? x.saved : x.copied);
-    }, "image/png");
+    var blob = new Promise(function (res) { cv.toBlob(res, "image/png"); });
+    if (window.PSHARE) { PSHARE.send({ blob: blob, text: text, name: "pastelo-cuvinte.png" }); return; }
+    var x = t(); (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast(x.copied, 2600); }, function () { toast(x.fail); });
   }
 
   // ---------- evenimente ----------
