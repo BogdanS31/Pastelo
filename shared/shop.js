@@ -108,7 +108,7 @@
     ".psVol::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}" +
     ".psVol::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}" +
     ".psVol.off{opacity:.4}" +
-    ".psAct{display:flex;gap:10px;margin-top:12px}.psAct .big{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0!important}" +
+    ".psAct{display:flex;gap:10px;margin-top:12px;justify-content:center}.psAct .big{flex:0 0 auto;width:54px;height:44px;padding:0;display:grid;place-items:center;margin:0!important;border-radius:15px}.psAct .big svg{width:22px;height:22px}.psAct .big span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#psHome{display:none!important}" +
     "#psRestart{background:var(--p1);color:#3d3550}#psHome{background:var(--p2);color:#3d3550}" +
     ".psAdsRow{display:flex;justify-content:center;padding:12px 0 4px}" +
     ".psAdsPill{padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.08);transition:transform .1s;background:linear-gradient(135deg,#ffcf6b,#ff9db3);color:#3d2a2a}" +
@@ -169,8 +169,9 @@
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
     // „Reîncepe” doar când se poate; săgeata spre meniul jocului apare mereu în joc (nu și când setările sunt deschise din meniu)
     var canR = !!opt.onRestart && (!opt.canRestart || opt.canRestart()), canM = !!opt.onMenu && (!opt.inGame || opt.inGame());
-    $("psRestart").style.display = canR ? "" : "none"; $("psHome").style.display = canR || canM ? "" : "none";
-    $("psAct").style.display = canR || canM ? "" : "none";
+    // în setări rămâne doar „Reîncepe” (mic, centrat); întoarcerea la meniu se face din săgeata din joc
+    $("psRestart").style.display = canR ? "" : "none";
+    $("psAct").style.display = canR ? "" : "none";
     // după cumpărare (Fără reclame sau Plus), butonul dispare
     var noAds = plus() || get("noads", false) === true;
     $("psAdok").textContent = noAds ? " ✓" : "";
