@@ -1,10 +1,14 @@
 /* Pastelo – fără zoom accidental în joc + bare de derulare în culorile temei.
    - telefon: dublu-tap și „ciupit” (iOS Safari ignoră user-scalable=no, deci oprim gesturile din JS);
    - calculator: dublu-click și ciupitul pe trackpad (Ctrl + rotiță) nu mai măresc pagina; Ctrl/Cmd + plus/minus rămân, pentru accesibilitate.
+   - textul nu se mai selectează la apăsare lungă (doar câmpurile de scris).
    Textul rămâne lizibil: jocurile au setarea „Mărime text”, iar sistemul (Accesibilitate) funcționează în continuare. */
 (function () {
   var st = document.createElement("style");
   st.textContent = "html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}" +
+    // fără selecție / meniul „Copiază” la apăsare lungă; câmpurile de scris rămân selectabile
+    "*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}" +
+    "input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}" +
     // bare de derulare în culorile temei active (--p0 … --p5 se schimbă odată cu tema)
     "::-webkit-scrollbar{width:10px;height:10px;background:transparent}" +
     "::-webkit-scrollbar-track{background:transparent;margin:18px 0}" +
