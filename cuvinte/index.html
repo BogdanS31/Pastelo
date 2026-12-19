@@ -6,7 +6,7 @@
 <script src="../shared/lang.js"></script>
 <script src="../shared/icons.js"></script>
 <script src="../shared/nozoom.js"></script>
-<script src="../shared/update.js" data-v="45"></script>
+<script src="../shared/update.js" data-v="46"></script>
 <title>Pastelo – Cuvinte</title>
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
@@ -643,6 +643,8 @@
     set(k, st);
     var w = get("wday", { last: "", streak: 0 }), today = dayKey(0);
     if (w.last !== today) { w.streak = w.last === dayKey(1) ? w.streak + 1 : 1; w.last = today; set("wday", w); }
+    // ziua jucată se notează direct în istoricul comun (calendarul de pe pagina principală)
+    var hh = get("hist", []); if (!Array.isArray(hh)) hh = []; if (hh.indexOf(today) < 0) { hh.push(today); set("hist", hh.sort().slice(-60)); }
   }
 
   function showEnd() {

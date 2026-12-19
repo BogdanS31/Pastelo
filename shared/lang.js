@@ -13,16 +13,26 @@
   var codes = LIST.map(function (l) { return l.c; });
   var code = null;
   try {
+    // corecție unică (19 dec): aseară limba s-a ales automat și pentru jucătorii vechi; ei revin la română
+    if (localStorage.getItem("pst_langFix") === null) {
+      localStorage.setItem("pst_langFix", "1");
+      var hadData = localStorage.getItem("pst_games") !== null || localStorage.getItem("pst_hist") !== null || localStorage.getItem("pst_wday") !== null || localStorage.getItem("pst_day") !== null;
+      if (hadData && localStorage.getItem("pst_lang") !== null && localStorage.getItem("pst_lang") !== '"ro"') localStorage.setItem("pst_lang", '"ro"');
+    }
     var saved = localStorage.getItem("pst_lang");
     if (saved !== null) { var v = JSON.parse(saved); if (codes.indexOf(v) >= 0) code = v; }
     if (!code) {
       var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
       code = "en";
-      for (var i = 0; i < list.length; i++) {
+      // jucător care juca deja (are progres salvat): până acum jocul era doar în română → rămâne în română
+      var old = false;
+      for (var k = 0; k < localStorage.length; k++) { var kk = localStorage.key(k); if (kk && kk.indexOf("pst_") === 0 && kk !== "pst_lang" && kk !== "pst_langFix") { old = true; break; } }
+      for (var i = 0; !old && i < list.length; i++) {
         var l = String(list[i] || "").toLowerCase().slice(0, 2);
         if (l === "mo") l = "ro";
         if (codes.indexOf(l) >= 0) { code = l; break; }
       }
+      if (old) code = "ro";
       localStorage.setItem("pst_lang", JSON.stringify(code));
     }
   } catch (e) { code = code || "en"; }

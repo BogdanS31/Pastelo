@@ -195,6 +195,17 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - **Cuvinte** are încă doar ro/en: celelalte limbi joacă în engleză (`lang = PL.base`). Descrierea de pe pagina principală spune asta.
 - Rusa are pluralul corect pentru „очко/очка/очков” în duel.
 
+## Calendarul zilelor jucate (pst_hist)
+
+- Blocuri (`Ba()`) și Cuvinte (`recordResult`) scriu direct ziua de azi în `pst_hist` când termini o provocare a zilei.
+- Pagina principală adaugă și ea ziua de azi, plus zilele deduse din seriile active.
+- **Progresul e salvat separat în fiecare browser.** Safari, browserul din Telegram și calculatorul nu își împart datele.
+
+## Limba pentru jucătorii vechi
+
+- Dacă `pst_lang` lipsește, dar există alte date `pst_`, jucătorul primește română: până pe 18 decembrie site-ul era doar în română.
+- **Corecție unică** (`pst_langFix`): jucătorii vechi cărora le-a ieșit automat altă limbă pe 18–19 decembrie revin o dată la română.
+
 ## Actualizare automată (telefon)
 
 - `shared/update.js` e inclus cu `data-v="N"` în toate cele 3 pagini.
