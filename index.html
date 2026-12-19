@@ -7,7 +7,7 @@
 <script src="shared/icons.js"></script>
 <script src="shared/account.js" data-hub></script>
 <script src="shared/nozoom.js"></script>
-<script src="shared/update.js" data-v="49"></script>
+<script src="shared/update.js" data-v="50"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
@@ -47,6 +47,9 @@
   .pins.figs button { flex: 0 0 auto; width: 46px; height: 52px; border-radius: 14px; padding: 3px; scroll-snap-align: start; }
   .pins.figs button svg { width: 100%; height: 100%; }
   .pins.figs button.on::after { content: "✓"; }
+  .pins.figs button.lk > svg:first-child { opacity: .38; filter: grayscale(.7); }
+  .pins.figs button .lock { position: absolute; right: 2px; bottom: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--card); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  .pins.figs button .lock .pic { width: 13px; height: 13px; vertical-align: 0; }
   .plusTag { font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: linear-gradient(135deg, #ffe28a, #ffb2c8, #a6a1e8); color: #3d3550; vertical-align: 2px; }
   .plusTag[hidden] { display: none; }
   .me.plus .av { filter: drop-shadow(0 0 0 #ffe28a) drop-shadow(0 0 3px #ffd36b); }
@@ -678,13 +681,15 @@
     var box = $("figPick"), color = COLORS[pick] || COLORS[0], keep = box.scrollLeft, sel = null;
     if (!window.PFIG) return;
     box.innerHTML = "";
-    PFIG.list.forEach(function (f) {
-      if (!PFIG.owned(f.id)) return;
-      var b = document.createElement("button");
-      b.innerHTML = PFIG.svg(f.id, color); b.title = PFIG.name(f, lang); b.setAttribute("aria-label", PFIG.name(f, lang));
-      b.className = f.id === pickFig ? "on" : "";
-      b.onclick = function () { pickFig = f.id; drawAvatars(color, f.id, true); buildFigs(true); };
-      if (f.id === pickFig) sel = b;
+    // întâi figurinele tale, apoi cele blocate (estompate, cu lacăt): arată ce mai poți obține
+    var mine = PFIG.list.filter(function (f) { return PFIG.owned(f.id); }), locked = PFIG.list.filter(function (f) { return !PFIG.owned(f.id); });
+    mine.concat(locked).forEach(function (f) {
+      var own = PFIG.owned(f.id), b = document.createElement("button");
+      b.innerHTML = PFIG.svg(f.id, color) + (own ? "" : '<span class="lock">' + (window.PIC ? PIC("lock") : "") + "</span>");
+      b.title = PFIG.name(f, lang); b.setAttribute("aria-label", PFIG.name(f, lang));
+      b.className = !own ? "lk" : f.id === pickFig ? "on" : "";
+      b.onclick = own ? function () { pickFig = f.id; drawAvatars(color, f.id, true); buildFigs(true); } : function () { toast(t().figNote); };
+      if (own && f.id === pickFig) sel = b;
       box.appendChild(b);
     });
     // la clic păstrăm poziția; la deschidere aducem figurina aleasă la vedere
