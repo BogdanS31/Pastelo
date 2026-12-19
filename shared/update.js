@@ -3,6 +3,37 @@
    din pagină (data-v), reîmprospătează fișierele din memoria browserului și reîncarcă pagina o singură dată.
    Util mai ales pe telefon (Safari, browserul din Telegram/Instagram), care păstrează pagini vechi.
    În plus: după o ieșire de peste 3 minute, o intrare nouă într-un joc duce la pagina principală. */
+/* Fâșia de jos pe iPhone (Safari 26): bara de jos își ia culoarea de la un element fix lipit de marginea de jos.
+   Fără el, Safari colorează golul cu culoarea unui buton din pagină (roz, albastru). Punem o fâșie fixă
+   în culoarea fundalului paginii, care se schimbă odată cu tema. */
+(function () {
+  function bg() {
+    var b = document.body, h = document.documentElement, c = "";
+    [b, h].some(function (el) { if (!el) return; var v = getComputedStyle(el).backgroundColor; if (v && v !== "transparent" && !/rgba\(.*,\s*0\)$/.test(v)) { c = v; return true; } });
+    return c || getComputedStyle(h).getPropertyValue("--bg").trim() || "#fbf7f2";
+  }
+  function go() {
+    var d = document.getElementById("pstBot");
+    if (!d) {
+      d = document.createElement("div"); d.id = "pstBot"; d.setAttribute("aria-hidden", "true");
+      d.style.cssText = "position:fixed;left:0;right:0;bottom:0;height:4px;pointer-events:none;z-index:1";
+      document.body.appendChild(d);
+    }
+    d.style.background = bg();
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
+    m.content = d.style.background;
+  }
+  function start() {
+    go();
+    var t; var f = function () { clearTimeout(t); t = setTimeout(go, 60); };
+    new MutationObserver(f).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    new MutationObserver(f).observe(document.body, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", f); } catch (e) {}
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
 (function () {
   var me = document.currentScript, cur = me && me.getAttribute("data-v");
   if (!cur || !window.fetch) return;

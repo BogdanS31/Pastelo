@@ -332,3 +332,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Blocuri (v115): butonul play de la rotiri se poate apăsa (zonă de atingere mărită) și deschide fereastra de rotiri.
 - Blocuri (v116): rotirea unei piese salvează jocul imediat (și la ieșirea din pagină), ca rotirile folosite să nu revină după ieșire/reintrare.
 - Blocuri (v117): și cu Pastelo Plus rotirile în plus se iau doar prin reclamă (fără restricția de 0 rotiri); cercul de la rotiri arată mereu play.
+- Toate paginile (v118): fâșie fixă jos (#pstBot, din update.js) în culoarea fundalului + theme-color actualizat cu tema, ca Safari pe iPhone să nu coloreze golul de jos cu culoarea unui buton.
