@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="shared/lang.js"></script>
 <script src="shared/icons.js"></script>
+<script src="shared/account.js" data-hub></script>
 <script src="shared/nozoom.js"></script>
-<script src="shared/update.js" data-v="46"></script>
+<script src="shared/update.js" data-v="47"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
@@ -123,6 +124,7 @@
   .pstats .st { background: var(--bg); border-radius: var(--r-sm); }
   .mod .big { margin-top: 10px; }
   .mod .ghost { background: var(--cell); color: var(--ink); }
+  .mod .accBtn { font-size: 15px; }
   .bdBig { width: 96px; height: 96px; margin: 4px auto; }
 
   /* setări */
@@ -239,6 +241,7 @@
   </div>
   <p id="pNext"></p>
   <button class="big" id="saveMe" data-t="save"></button>
+  <button class="big ghost accBtn" id="accBtn1"></button>
 </div></div>
 
 <div class="mod" id="bdMod"><div class="card">
@@ -259,6 +262,7 @@
   <div class="row vrow"><span class="vl" data-t="vol"></span><input type="range" class="vol" data-k="musVol" min="0" max="100" step="5"><b class="vp"></b></div>
   <div class="row"><span data-t="sVib"></span><button class="tg" data-k="vib" data-def="1"></button></div>
   <div class="row"><span data-t="sLite"></span><button class="tg" data-k="lite" data-def="0"></button></div>
+  <button class="big accBtn" id="accBtn2"></button>
   <p style="font-size:13px" data-t="sNote"></p>
   <button class="big ghost" data-close data-t="close"></button>
 </div></div>
@@ -625,6 +629,12 @@
     });
   }
   $("setBtn").addEventListener("click", function () { renderSettings(); $("setMod").classList.add("on"); });
+  // cont (shared/account.js)
+  function accLabels() { if (!window.PACC) return; document.querySelectorAll(".accBtn").forEach(function (b) { b.textContent = PACC.label(); }); }
+  if (window.PACC) {
+    accLabels(); PACC.onChange(accLabels);
+    document.querySelectorAll(".accBtn").forEach(function (b) { b.addEventListener("click", function () { var m = b.closest(".mod"); if (m) m.classList.remove("on"); PACC.open(); }); });
+  } else document.querySelectorAll(".accBtn").forEach(function (b) { b.hidden = true; });
   // limba: alegerea reîncarcă pagina, ca toate textele să se reia în noua limbă
   $("segLang").addEventListener("change", function () { if (window.PL) PL.set(this.value); });
   $("segTheme").addEventListener("click", function (e) {

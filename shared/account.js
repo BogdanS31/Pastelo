@@ -1,0 +1,263 @@
+/* Pastelo – conturi (Supabase).
+   - Conectare: link pe e-mail (merge acum); Google și Apple apar doar după ce sunt activate (CFG).
+   - Progresul = toate cheile pst_* din localStorage, salvate ca un singur rând în tabelul public.progress.
+   - Biblioteca Supabase (shared/vendor/supabase.js) se încarcă doar când e nevoie: dacă jucătorul e conectat, vine dintr-un link de conectare
+     sau deschide fereastra de cont. Vizitatorii fără cont nu descarcă nimic în plus.
+   - Pe pagina principală se rezolvă conflictele (progres și aici, și în cont); în jocuri doar salvăm.
+   - Cheia de mai jos e cheia PUBLICĂ (publishable): e făcută să stea în site. Securitatea vine din regulile RLS.
+   Regula Pastelo: fără emoji în interfață. */
+(function () {
+  var SB_URL = "https://mauemhmteazflyitiwzg.supabase.co";
+  var SB_KEY = "sb_publishable_KUwR9UJUxF6gGnphZAk5vA_hm0ABMyX";
+  var CFG = { google: false, apple: false }; // se pun pe true după configurarea în Supabase
+  var AUTH_KEY = "pastelo_sb_auth", META_KEY = "pastelo_acc";
+  var SKIP = { pst_langFix: 1 };
+
+  var me = document.currentScript;
+  var HUB = new URL("../", me ? me.src : location.href).href; // adresa paginii principale
+  var IS_HUB = !!(me && me.hasAttribute("data-hub"));
+  var CDN = new URL("vendor/supabase.js?v=2.120.1", me ? me.src : location.href).href; // biblioteca Supabase, păstrată în site
+
+  // ---------- texte ----------
+  var TX = {
+    ro: { title: "Contul tău", pitch: "Salvează progresul și continuă pe orice dispozitiv.", google: "Continuă cu Google", apple: "Continuă cu Apple", or: "sau cu e-mailul", email: "adresa@exemplu.com", send: "Trimite linkul de conectare", sent: "Gata! Ți-am trimis un link la {e}. Deschide-l pe acest dispozitiv.", bad: "Scrie o adresă de e-mail validă.", err: "Ceva n-a mers. Încearcă din nou peste un minut.", privacy: "Păstrăm doar e-mailul și progresul tău din jocuri.", inAs: "Conectat ca", saved: "Progres salvat", savedAt: "Salvat {t}", now: "acum", saveNow: "Salvează acum", out: "Deconectează-te", del: "Șterge contul", delQ: "Ștergi contul și progresul salvat în el? Progresul de pe acest dispozitiv rămâne.", delOk: "Contul a fost șters.", close: "Închide", btnOut: "Conectează-te și salvează progresul", btnIn: "Cont: {e}", pickT: "Ai progres în două locuri", pickP: "Pe acest dispozitiv și în cont există progres diferit. Pe care îl păstrezi?", pickCloud: "Din cont", pickLocal: "De pe acest dispozitiv", games: "{n} jocuri jucate", welcome: "Te-ai conectat. Progresul e salvat.", loaded: "Progresul din cont a fost încărcat.", offline: "Fără internet. Salvăm când revii online.", busy: "Se încarcă..." },
+    en: { title: "Your account", pitch: "Save your progress and continue on any device.", google: "Continue with Google", apple: "Continue with Apple", or: "or with email", email: "you@example.com", send: "Send sign-in link", sent: "Done! We sent a link to {e}. Open it on this device.", bad: "Enter a valid email address.", err: "Something went wrong. Try again in a minute.", privacy: "We only keep your email and your game progress.", inAs: "Signed in as", saved: "Progress saved", savedAt: "Saved {t}", now: "just now", saveNow: "Save now", out: "Sign out", del: "Delete account", delQ: "Delete your account and the progress saved in it? Progress on this device stays.", delOk: "Your account was deleted.", close: "Close", btnOut: "Sign in and save your progress", btnIn: "Account: {e}", pickT: "Progress in two places", pickP: "This device and your account have different progress. Which one do you keep?", pickCloud: "From account", pickLocal: "From this device", games: "{n} games played", welcome: "You're signed in. Progress saved.", loaded: "Progress loaded from your account.", offline: "No internet. We'll save when you're back online.", busy: "Loading..." },
+    ru: { title: "Ваш аккаунт", pitch: "Сохраняйте прогресс и продолжайте на любом устройстве.", google: "Продолжить с Google", apple: "Продолжить с Apple", or: "или по эл. почте", email: "vy@primer.ru", send: "Отправить ссылку для входа", sent: "Готово! Мы отправили ссылку на {e}. Откройте её на этом устройстве.", bad: "Введите правильный адрес эл. почты.", err: "Что-то пошло не так. Попробуйте через минуту.", privacy: "Мы храним только вашу почту и прогресс в играх.", inAs: "Вы вошли как", saved: "Прогресс сохранён", savedAt: "Сохранено {t}", now: "только что", saveNow: "Сохранить сейчас", out: "Выйти", del: "Удалить аккаунт", delQ: "Удалить аккаунт и сохранённый в нём прогресс? Прогресс на этом устройстве останется.", delOk: "Аккаунт удалён.", close: "Закрыть", btnOut: "Войдите и сохраните прогресс", btnIn: "Аккаунт: {e}", pickT: "Прогресс в двух местах", pickP: "На этом устройстве и в аккаунте разный прогресс. Какой оставить?", pickCloud: "Из аккаунта", pickLocal: "С этого устройства", games: "Сыграно игр: {n}", welcome: "Вы вошли. Прогресс сохранён.", loaded: "Прогресс из аккаунта загружен.", offline: "Нет интернета. Сохраним, когда связь вернётся.", busy: "Загрузка..." },
+    es: { title: "Tu cuenta", pitch: "Guarda tu progreso y sigue en cualquier dispositivo.", google: "Continuar con Google", apple: "Continuar con Apple", or: "o con tu correo", email: "tu@ejemplo.com", send: "Enviar enlace de acceso", sent: "¡Listo! Enviamos un enlace a {e}. Ábrelo en este dispositivo.", bad: "Escribe un correo válido.", err: "Algo salió mal. Inténtalo de nuevo en un minuto.", privacy: "Solo guardamos tu correo y tu progreso en los juegos.", inAs: "Sesión iniciada como", saved: "Progreso guardado", savedAt: "Guardado {t}", now: "ahora", saveNow: "Guardar ahora", out: "Cerrar sesión", del: "Eliminar cuenta", delQ: "¿Eliminar tu cuenta y el progreso guardado en ella? El progreso de este dispositivo se queda.", delOk: "Tu cuenta se eliminó.", close: "Cerrar", btnOut: "Inicia sesión y guarda tu progreso", btnIn: "Cuenta: {e}", pickT: "Progreso en dos lugares", pickP: "Este dispositivo y tu cuenta tienen progresos distintos. ¿Cuál conservas?", pickCloud: "De la cuenta", pickLocal: "De este dispositivo", games: "{n} partidas jugadas", welcome: "Sesión iniciada. Progreso guardado.", loaded: "Progreso cargado desde tu cuenta.", offline: "Sin internet. Guardaremos cuando vuelvas a estar en línea.", busy: "Cargando..." },
+    pt: { title: "Sua conta", pitch: "Salve seu progresso e continue em qualquer dispositivo.", google: "Continuar com Google", apple: "Continuar com Apple", or: "ou com seu e-mail", email: "voce@exemplo.com", send: "Enviar link de acesso", sent: "Pronto! Enviamos um link para {e}. Abra-o neste dispositivo.", bad: "Digite um e-mail válido.", err: "Algo deu errado. Tente de novo em um minuto.", privacy: "Guardamos só seu e-mail e seu progresso nos jogos.", inAs: "Conectado como", saved: "Progresso salvo", savedAt: "Salvo {t}", now: "agora", saveNow: "Salvar agora", out: "Sair", del: "Excluir conta", delQ: "Excluir sua conta e o progresso salvo nela? O progresso deste dispositivo continua.", delOk: "Sua conta foi excluída.", close: "Fechar", btnOut: "Entre e salve seu progresso", btnIn: "Conta: {e}", pickT: "Progresso em dois lugares", pickP: "Este dispositivo e sua conta têm progressos diferentes. Qual você mantém?", pickCloud: "Da conta", pickLocal: "Deste dispositivo", games: "{n} partidas jogadas", welcome: "Você entrou. Progresso salvo.", loaded: "Progresso carregado da sua conta.", offline: "Sem internet. Salvaremos quando você voltar.", busy: "Carregando..." },
+    fr: { title: "Ton compte", pitch: "Sauvegarde ta progression et continue sur n'importe quel appareil.", google: "Continuer avec Google", apple: "Continuer avec Apple", or: "ou par e-mail", email: "toi@exemple.fr", send: "Envoyer le lien de connexion", sent: "C'est fait ! Lien envoyé à {e}. Ouvre-le sur cet appareil.", bad: "Écris une adresse e-mail valide.", err: "Un problème est survenu. Réessaie dans une minute.", privacy: "Nous gardons seulement ton e-mail et ta progression.", inAs: "Connecté en tant que", saved: "Progression sauvegardée", savedAt: "Sauvegardé {t}", now: "à l'instant", saveNow: "Sauvegarder", out: "Se déconnecter", del: "Supprimer le compte", delQ: "Supprimer ton compte et la progression qu'il contient ? La progression sur cet appareil reste.", delOk: "Ton compte a été supprimé.", close: "Fermer", btnOut: "Connecte-toi pour sauvegarder", btnIn: "Compte : {e}", pickT: "Progression à deux endroits", pickP: "Cet appareil et ton compte ont des progressions différentes. Laquelle gardes-tu ?", pickCloud: "Du compte", pickLocal: "De cet appareil", games: "{n} parties jouées", welcome: "Tu es connecté. Progression sauvegardée.", loaded: "Progression chargée depuis ton compte.", offline: "Pas d'internet. Nous sauvegarderons à ton retour.", busy: "Chargement..." },
+    de: { title: "Dein Konto", pitch: "Speichere deinen Fortschritt und spiel auf jedem Gerät weiter.", google: "Weiter mit Google", apple: "Weiter mit Apple", or: "oder per E-Mail", email: "du@beispiel.de", send: "Anmeldelink senden", sent: "Fertig! Wir haben einen Link an {e} geschickt. Öffne ihn auf diesem Gerät.", bad: "Gib eine gültige E-Mail-Adresse ein.", err: "Etwas ist schiefgelaufen. Versuch es in einer Minute erneut.", privacy: "Wir speichern nur deine E-Mail und deinen Spielfortschritt.", inAs: "Angemeldet als", saved: "Fortschritt gespeichert", savedAt: "Gespeichert {t}", now: "gerade eben", saveNow: "Jetzt speichern", out: "Abmelden", del: "Konto löschen", delQ: "Konto und den darin gespeicherten Fortschritt löschen? Der Fortschritt auf diesem Gerät bleibt.", delOk: "Dein Konto wurde gelöscht.", close: "Schließen", btnOut: "Anmelden und Fortschritt speichern", btnIn: "Konto: {e}", pickT: "Fortschritt an zwei Orten", pickP: "Dieses Gerät und dein Konto haben unterschiedlichen Fortschritt. Welchen behältst du?", pickCloud: "Aus dem Konto", pickLocal: "Von diesem Gerät", games: "{n} Spiele gespielt", welcome: "Du bist angemeldet. Fortschritt gespeichert.", loaded: "Fortschritt aus deinem Konto geladen.", offline: "Kein Internet. Wir speichern, sobald du wieder online bist.", busy: "Wird geladen..." },
+    it: { title: "Il tuo account", pitch: "Salva i progressi e continua su qualsiasi dispositivo.", google: "Continua con Google", apple: "Continua con Apple", or: "oppure con l'e-mail", email: "tu@esempio.it", send: "Invia link di accesso", sent: "Fatto! Abbiamo inviato un link a {e}. Aprilo su questo dispositivo.", bad: "Scrivi un indirizzo e-mail valido.", err: "Qualcosa è andato storto. Riprova tra un minuto.", privacy: "Conserviamo solo la tua e-mail e i progressi nei giochi.", inAs: "Accesso come", saved: "Progressi salvati", savedAt: "Salvato {t}", now: "adesso", saveNow: "Salva ora", out: "Esci", del: "Elimina account", delQ: "Eliminare l'account e i progressi salvati? I progressi su questo dispositivo restano.", delOk: "Il tuo account è stato eliminato.", close: "Chiudi", btnOut: "Accedi e salva i progressi", btnIn: "Account: {e}", pickT: "Progressi in due posti", pickP: "Questo dispositivo e il tuo account hanno progressi diversi. Quali tieni?", pickCloud: "Dall'account", pickLocal: "Da questo dispositivo", games: "{n} partite giocate", welcome: "Accesso effettuato. Progressi salvati.", loaded: "Progressi caricati dal tuo account.", offline: "Niente internet. Salveremo quando tornerai online.", busy: "Caricamento..." }
+  };
+  function L() { var c = (window.PL && PL.code) || "en"; return TX[c] || TX.en; }
+
+  // ---------- date locale ----------
+  function meta() { try { return JSON.parse(localStorage.getItem(META_KEY)) || {}; } catch (e) { return {}; } }
+  function setMeta(m) { try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch (e) {} }
+  function snapshot() {
+    var o = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf("pst_") === 0 && !SKIP[k]) o[k] = localStorage.getItem(k);
+    }
+    return o;
+  }
+  function hashOf(o) {
+    var s = JSON.stringify(Object.keys(o).sort().map(function (k) { return [k, o[k]]; })), h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return String(h);
+  }
+  // progres adevărat (pagina principală scrie singură chei goale, de ex. pst_hist = [])
+  function hasProgress(o) {
+    if (gamesIn(o) > 0) return true;
+    for (var k in o) {
+      if (/^pst_(w_|wlv_|wday|day$|duels)/.test(k)) return true;
+      if (/^pst_(hist|badges)$/.test(k)) { try { if ((JSON.parse(o[k]) || []).length) return true; } catch (e) {} }
+    }
+    return false;
+  }
+  function gamesIn(o) { try { var g = JSON.parse(o.pst_games); return typeof g === "number" ? g : 0; } catch (e) { return 0; } }
+  function applyData(d) {
+    var rm = [];
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("pst_") === 0 && !SKIP[k]) rm.push(k); }
+    rm.forEach(function (k) { localStorage.removeItem(k); });
+    for (var k2 in d) if (k2.indexOf("pst_") === 0 && typeof d[k2] === "string") localStorage.setItem(k2, d[k2]);
+  }
+
+  // ---------- Supabase (încărcat la nevoie) ----------
+  var sb = null, loading = null, user = null, listeners = [];
+  function lib() {
+    if (sb) return Promise.resolve(sb);
+    if (loading) return loading;
+    loading = new Promise(function (res, rej) {
+      var s = document.createElement("script");
+      s.src = CDN; s.async = true;
+      s.onload = function () {
+        try {
+          sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: AUTH_KEY, persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit" } });
+          res(sb);
+        } catch (e) { rej(e); }
+      };
+      s.onerror = function () { loading = null; rej(new Error("cdn")); };
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+  function emit() { listeners.forEach(function (f) { try { f(user); } catch (e) {} }); }
+
+  function fetchRow() {
+    return sb.from("progress").select("data, updated_at").eq("user_id", user.id).maybeSingle()
+      .then(function (r) { if (r.error) throw r.error; return r.data; });
+  }
+  var pushing = false;
+  function push(force) {
+    if (!sb || !user || pushing) return Promise.resolve(false);
+    var snap = snapshot(), h = hashOf(snap), m = meta();
+    if (!force && m.uid === user.id && m.hash === h) return Promise.resolve(false);
+    pushing = true;
+    var at = new Date().toISOString();
+    return sb.from("progress").upsert({ user_id: user.id, data: snap, updated_at: at })
+      .then(function (r) {
+        pushing = false;
+        if (r.error) throw r.error;
+        setMeta({ uid: user.id, hash: h, at: at, email: user.email });
+        emit();
+        return true;
+      }, function (e) { pushing = false; throw e; });
+  }
+
+  // după conectare / la pornire: potrivim progresul de aici cu cel din cont
+  function reconcile() {
+    var m = meta(), snap = snapshot(), h = hashOf(snap);
+    return fetchRow().then(function (row) {
+      var cloud = row && row.data;
+      var localChanged = m.uid !== user.id || m.hash !== h;
+      var cloudNewer = row && (!m.at || m.uid !== user.id || new Date(row.updated_at) > new Date(m.at));
+      if (!cloud) return push(true).then(function () { if (m.uid !== user.id) toast(L().welcome); });
+      if (!cloudNewer) return localChanged ? push() : null;
+      // în cont e ceva mai nou
+      if (!IS_HUB) return null; // în jocuri nu suprascriem nimic; rezolvăm pe pagina principală
+      if (!localChanged || !hasProgress(snap)) return useCloud(row);
+      if (hashOf(cloud) === h) { setMeta({ uid: user.id, hash: h, at: row.updated_at, email: user.email }); return null; }
+      return choose(cloud, snap).then(function (which) { return which === "cloud" ? useCloud(row) : push(true); });
+    });
+  }
+  function useCloud(row) {
+    applyData(row.data);
+    setMeta({ uid: user.id, hash: hashOf(snapshot()), at: row.updated_at, email: user.email });
+    try { sessionStorage.setItem("pastelo_acc_msg", "loaded"); } catch (e) {}
+    location.reload();
+    return new Promise(function () {});
+  }
+
+  function start() {
+    return lib().then(function () {
+      sb.auth.onAuthStateChange(function (ev, session) {
+        var was = user && user.id;
+        user = session ? session.user : null;
+        emit();
+        if (user && user.id !== was && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION")) {
+          reconcile().catch(function () {});
+          // linkul de conectare lasă #access_token=... în adresă; îl curățăm
+          if (/access_token=|error_description=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+        }
+      });
+    });
+  }
+
+  // salvare automată: la ieșirea din pagină și periodic
+  function autosave() { if (user && navigator.onLine !== false) push().catch(function () {}); }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") autosave(); });
+  addEventListener("pagehide", autosave);
+  setInterval(autosave, 30000);
+
+  // ---------- interfață (doar pe pagina principală) ----------
+  var css = ".accM{position:fixed;inset:0;background:rgba(40,30,55,.35);display:none;place-items:center;padding:20px;z-index:30}.accM.on{display:grid}.accM .card{width:min(92vw,370px);padding:22px;text-align:center;animation:pop .25s var(--ease-out,ease)}.accM h3{margin:0 0 6px;font-size:22px;font-weight:900}.accM p{color:var(--mut);margin:6px 0;font-size:14px}.accM .accIc{width:64px;height:64px;margin:0 auto 8px;display:block}.accM input{width:100%;font:inherit;font-weight:800;text-align:center;padding:12px;border-radius:var(--r-sm,14px);border:2px solid var(--cell);background:var(--bg);color:var(--ink);user-select:text;margin-top:6px}.accM .big{margin-top:10px;width:100%}.accM .ghost{background:var(--cell);color:var(--ink)}.accM .prov{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--bg);color:var(--ink);border:2px solid var(--cell)}.accM .prov svg{width:20px;height:20px}.accM .or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--mut);font-size:13px;font-weight:800}.accM .or:before,.accM .or:after{content:'';flex:1;height:2px;background:var(--cell);border-radius:2px}.accM .msg{min-height:20px;font-weight:800}.accM .msg.ok{color:var(--ink)}.accM .tiny{font-size:12px;opacity:.85}.accM .lnk{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;font-weight:800;text-decoration:underline;margin-top:12px;cursor:pointer}.accM .who{font-weight:900;word-break:break-all;color:var(--ink)}.accM .two{display:grid;gap:8px;margin-top:10px}.accM .two .big{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}.accM .two small{font-size:12px;opacity:.75;font-weight:800}";
+  // pictograme desenate (fără emoji)
+  var IC_CLOUD = '<svg class="accIc" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 46h28a10 10 0 0 0 1-19.9A14 14 0 0 0 20 24a11 11 0 0 0-2 22z" fill="var(--p0,#7ec8e3)"/><circle cx="27" cy="35" r="2.6" fill="var(--ink,#3a3047)"/><circle cx="39" cy="35" r="2.6" fill="var(--ink,#3a3047)"/><path d="M29 40q4 3 8 0" stroke="var(--ink,#3a3047)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M48 14l1.6 3.4L53 19l-3.4 1.6L48 24l-1.6-3.4L43 19l3.4-1.6z" fill="var(--p4,#ffe28a)"/></svg>';
+  var IC_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+  var IC_A = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.9 4.5 7.9 3.6 9.5c-1.8 3.2-.5 7.9 1.3 10.5.9 1.3 1.9 2.7 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1.1-2.8-4.4zM14 5.1c.7-.9 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.4z"/></svg>';
+
+  var box = null, msgTimer = null;
+  function el(h) { var d = document.createElement("div"); d.innerHTML = h; return d.firstChild; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function ensureBox() {
+    if (box) return box;
+    var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+    box = el('<div class="accM" role="dialog" aria-modal="true"><div class="card"></div></div>');
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.body.appendChild(box);
+    return box;
+  }
+  function close() { if (box) box.classList.remove("on"); }
+  function toast(s) {
+    var t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = s; t.classList.add("on");
+    clearTimeout(msgTimer); msgTimer = setTimeout(function () { t.classList.remove("on"); }, 2600);
+  }
+  function ago(iso) {
+    var x = L(); if (!iso) return "";
+    var s = (Date.now() - new Date(iso)) / 1000;
+    if (s < 60) return x.savedAt.replace("{t}", x.now);
+    try { return x.savedAt.replace("{t}", new Intl.RelativeTimeFormat((window.PL && PL.loc) || "en", { numeric: "auto" }).format(-Math.round(s < 3600 ? s / 60 : s < 86400 ? s / 3600 : s / 86400), s < 3600 ? "minute" : s < 86400 ? "hour" : "day")); }
+    catch (e) { return x.saved; }
+  }
+
+  function render() {
+    var x = L(), c = ensureBox().firstChild, h;
+    if (user) {
+      h = IC_CLOUD + "<h3>" + x.title + "</h3><p>" + x.inAs + '</p><p class="who">' + esc(user.email || "") + '</p><p class="msg ok" id="accMsg">' + esc(ago(meta().at)) + "</p>" +
+        '<button class="big" id="accSave">' + x.saveNow + '</button><button class="big ghost" id="accOut">' + x.out + '</button><button class="big ghost" id="accClose">' + x.close + '</button><br><button class="lnk" id="accDel">' + x.del + "</button>";
+    } else {
+      h = IC_CLOUD + "<h3>" + x.title + "</h3><p>" + x.pitch + "</p>" +
+        (CFG.google ? '<button class="big prov" id="accG">' + IC_G + x.google + "</button>" : "") +
+        (CFG.apple ? '<button class="big prov" id="accA">' + IC_A + x.apple + "</button>" : "") +
+        (CFG.google || CFG.apple ? '<div class="or">' + x.or + "</div>" : "") +
+        '<input id="accMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="' + x.email + '">' +
+        '<button class="big" id="accSend">' + x.send + '</button><p class="msg" id="accMsg"></p><p class="tiny">' + x.privacy + '</p><button class="big ghost" id="accClose">' + x.close + "</button>";
+    }
+    c.innerHTML = h;
+    var $ = function (id) { return document.getElementById(id); }, say = function (s) { $("accMsg").textContent = s; };
+    $("accClose").onclick = close;
+    if (user) {
+      $("accSave").onclick = function () { say(x.busy); push(true).then(function () { say(ago(meta().at)); }, function () { say(navigator.onLine === false ? x.offline : x.err); }); };
+      $("accOut").onclick = function () { push().catch(function () {}).then(function () { return sb.auth.signOut(); }).then(function () { setMeta({}); user = null; emit(); render(); }); };
+      $("accDel").onclick = function () {
+        if (!confirm(x.delQ)) return;
+        sb.rpc("delete_my_account").then(function (r) {
+          if (r.error) return sb.from("progress").delete().eq("user_id", user.id);
+        }).then(function () { return sb.auth.signOut(); }).then(function () { setMeta({}); user = null; emit(); render(); toast(x.delOk); }, function () { say(x.err); });
+      };
+    } else {
+      var send = function () {
+        var e = $("accMail").value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { say(x.bad); return; }
+        $("accSend").disabled = true; say(x.busy);
+        sb.auth.signInWithOtp({ email: e, options: { emailRedirectTo: HUB, shouldCreateUser: true } }).then(function (r) {
+          $("accSend").disabled = false;
+          if (r.error) { say(navigator.onLine === false ? x.offline : x.err); return; }
+          say(x.sent.replace("{e}", e));
+        });
+      };
+      $("accSend").onclick = send;
+      $("accMail").onkeydown = function (ev) { if (ev.key === "Enter") send(); };
+      if ($("accG")) $("accG").onclick = function () { sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HUB } }); };
+      if ($("accA")) $("accA").onclick = function () { sb.auth.signInWithOAuth({ provider: "apple", options: { redirectTo: HUB } }); };
+    }
+  }
+  function open() {
+    var b = ensureBox(); b.classList.add("on");
+    b.firstChild.innerHTML = "<p>" + L().busy + "</p>";
+    start().then(render, function () { b.firstChild.innerHTML = "<p>" + L().err + '</p><button class="big ghost" id="accClose">' + L().close + "</button>"; document.getElementById("accClose").onclick = close; });
+  }
+  function choose(cloud, local) {
+    var x = L();
+    return new Promise(function (res) {
+      var b = ensureBox(); b.classList.add("on");
+      b.firstChild.innerHTML = IC_CLOUD + "<h3>" + x.pickT + "</h3><p>" + x.pickP + '</p><div class="two"><button class="big" id="accPc">' + x.pickCloud + "<small>" + x.games.replace("{n}", gamesIn(cloud)) + '</small></button><button class="big ghost" id="accPl">' + x.pickLocal + "<small>" + x.games.replace("{n}", gamesIn(local)) + "</small></button></div>";
+      document.getElementById("accPc").onclick = function () { close(); res("cloud"); };
+      document.getElementById("accPl").onclick = function () { close(); res("local"); toast(x.welcome); };
+    });
+  }
+
+  // ---------- pornire ----------
+  var signedBefore = false;
+  try { signedBefore = !!localStorage.getItem(AUTH_KEY); } catch (e) {}
+  var fromLink = /access_token=|error_description=/.test(location.hash);
+  if (signedBefore || fromLink) start().catch(function () {});
+  if (IS_HUB) {
+    try {
+      var msg = sessionStorage.getItem("pastelo_acc_msg");
+      if (msg) { sessionStorage.removeItem("pastelo_acc_msg"); addEventListener("load", function () { setTimeout(function () { toast(L()[msg] || ""); }, 400); }); }
+    } catch (e) {}
+  }
+
+  window.PACC = {
+    open: open,
+    user: function () { return user; },
+    // eticheta butonului de cont (fără să încarce biblioteca dacă nu e cazul)
+    label: function () { var x = L(), m = meta(), u = user || (signedBefore && m.email ? { email: m.email } : null); return u ? x.btnIn.replace("{e}", u.email || "") : x.btnOut; },
+    onChange: function (f) { listeners.push(f); }
+  };
+})();
