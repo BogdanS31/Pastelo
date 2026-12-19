@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=73"></script>
-<script src="../shared/icons.js?v=73"></script>
-<script src="../shared/account.js?v=73"></script>
-<script src="../shared/nozoom.js?v=73"></script>
-<script src="../shared/update.js?v=73" data-v="73"></script>
+<script src="../shared/lang.js?v=74"></script>
+<script src="../shared/icons.js?v=74"></script>
+<script src="../shared/account.js?v=74"></script>
+<script src="../shared/nozoom.js?v=74"></script>
+<script src="../shared/update.js?v=74" data-v="74"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=73">
-<script src="../shared/figurine.js?v=73"></script>
-<script src="../shared/plus.js?v=73"></script>
-<script src="../shared/shop.js?v=73"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=74">
+<script src="../shared/figurine.js?v=74"></script>
+<script src="../shared/plus.js?v=74"></script>
+<script src="../shared/shop.js?v=74"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -268,7 +268,8 @@
   var board = $("board"), tiles = [], S = 40, GAP = 4;
   function layout() {
     var st = $("stage").getBoundingClientRect();
-    S = Math.floor(Math.min((st.width - GAP * (G.W - 1)) / G.W, (st.height - GAP * (G.H - 1)) / G.H, 74));
+    // 12 px rezervă: inelul de selecție și mărirea la tragere nu ies din spațiul grilei
+    S = Math.floor(Math.min((st.width - 12 - GAP * (G.W - 1)) / G.W, (st.height - 12 - GAP * (G.H - 1)) / G.H, 74));
     GAP = S > 50 ? 5 : 4;
     board.style.width = (G.W * S + (G.W - 1) * GAP) + "px"; board.style.height = (G.H * S + (G.H - 1) * GAP) + "px";
     tiles.forEach(function (t) { t.style.width = t.style.height = S + "px"; t.style.borderRadius = Math.round(S * .22) + "px"; });
@@ -550,6 +551,8 @@
   } else $("setBtn").style.display = "none";
 
   addEventListener("resize", function () { if (G) layout(); });
+  // grila își recalculează mărimea când se schimbă spațiul (apare „Vezi grila”, bara browserului, rotirea ecranului)
+  if (window.ResizeObserver) { var lastWH = ""; new ResizeObserver(function () { var r = $("stage").getBoundingClientRect(), k = Math.round(r.width) + "x" + Math.round(r.height); if (k !== lastWH && G) { lastWH = k; layout(); } }).observe($("stage")); }
   document.addEventListener("visibilitychange", function () {   // pauză la ieșire, ca timpul să nu curgă
     if (!G || G.done) return;
     if (document.visibilityState === "hidden" && G.t0) { G.el = elapsed(); G.t0 = 0; save(); }
