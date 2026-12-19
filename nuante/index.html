@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=71"></script>
-<script src="../shared/icons.js?v=71"></script>
-<script src="../shared/account.js?v=71"></script>
-<script src="../shared/nozoom.js?v=71"></script>
-<script src="../shared/update.js?v=71" data-v="71"></script>
+<script src="../shared/lang.js?v=72"></script>
+<script src="../shared/icons.js?v=72"></script>
+<script src="../shared/account.js?v=72"></script>
+<script src="../shared/nozoom.js?v=72"></script>
+<script src="../shared/update.js?v=72" data-v="72"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=71">
+<link rel="stylesheet" href="../shared/pastelo.css?v=72">
+<script src="../shared/figurine.js?v=72"></script>
+<script src="../shared/plus.js?v=72"></script>
+<script src="../shared/shop.js?v=72"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -20,6 +23,7 @@
   .top { display: flex; align-items: center; gap: 10px; }
   .top h1 { flex: 1; margin: 0; text-align: center; font-size: 26px; font-weight: 900; letter-spacing: .2px; }
   .top h1 span { background: linear-gradient(90deg, #f2a7c3, #f7c99b, #c9e6a6, #9fd8e8, #b3a9ea); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .top .ico + .ico { margin-left: -4px; }
   .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
   .seg { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 4px; gap: 4px; }
@@ -110,6 +114,7 @@
     <a class="ico" href="../index.html" id="home" aria-label="Acasă"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></a>
     <h1><span>Nuanțe</span></h1>
     <button class="ico" id="helpBtn" aria-label="Cum se joacă"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
+    <button class="ico" id="setBtn" aria-label="Setări"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
   <div class="seg" id="modeSeg"><button data-m="day" class="on"></button><button data-m="free"></button></div>
   <div class="levels" id="levels" hidden>
@@ -349,7 +354,7 @@
   }
   board.addEventListener("pointerdown", function (e) {
     if (G && G.intro && G.go) { G.go(); return; }   // atingere în timpul memorării: amestecă imediat
-    if (peeking) return;
+    if (peeking || paused) return;
     if (!G || G.done || G.intro || board.classList.contains("shuffling")) return;
     var t = e.target.closest(".tile"); if (!t) return;
     var cell = +t.dataset.cell; if (G.fixed[cell]) return;
@@ -478,7 +483,38 @@
   $("newT").textContent = L.fresh; $("peekT").textContent = L.peek; $("sMovesL").textContent = L.moves; $("sTimeL").textContent = L.time;
   $("shareBtn").textContent = L.share; $("homeBtn2").textContent = L.home;
   $("helpT").textContent = L.helpT; $("h1").textContent = L.h1; $("h2").textContent = L.h2; $("h3").textContent = L.h3; $("helpOk").textContent = L.ok;
-  $("home").setAttribute("aria-label", L.homeA); $("helpBtn").setAttribute("aria-label", L.helpA);
+  $("home").setAttribute("aria-label", L.homeA); $("setBtn").setAttribute("aria-label", window.PL && PL.base === "en" ? "Settings" : "Setări"); $("helpBtn").setAttribute("aria-label", L.helpA);
+
+  // ---------- setări (comune, shared/shop.js) + pauză ----------
+  // cât e deschis un meniu (setări, teme, figurine, magazin, ajutor, reclamă), timpul stă pe loc și grila nu se atinge
+  var paused = false;
+  function anyMenu() { return !!document.querySelector('.psMod.on, .mod.on:not(#winMod), .plMod.on'); }
+  function syncPause() {
+    var p = anyMenu() && G && !G.done && !G.intro;
+    if (p && !paused) { paused = true; if (G.t0) { G.el = elapsed(); G.t0 = 0; save(); } status(); }
+    else if (!p && paused) { paused = false; if (G && G.moves && !G.done && !G.t0) G.t0 = Date.now(); }
+  }
+  new MutationObserver(syncPause).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  // „Reîncepe”: aceeași grilă, amestecată ca la început, cu mutările și timpul de la zero
+  function restartGrid() {
+    if (!G || G.intro || (mode === "day" && G.done)) return;
+    gen++; introH.forEach(clearTimeout); introH = []; clearSel(); clearInterval(timerH);
+    G.pos = G.start.slice(); G.moves = 0; G.el = 0; G.t0 = 0; G.done = false; G.lines = null;
+    $("winMod").classList.remove("on"); render(); hint(L.go); save();
+  }
+  if (window.PSHOP) {
+    PSHOP.init({
+      getLang: function () { return window.PL ? PL.base : "ro"; },
+      setLang: function (v) { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } },
+      toast: function (m) { toast(m); },
+      audio: false,
+      dots: ["setBtn"],
+      home: "../index.html",
+      onRestart: restartGrid,
+      canRestart: function () { return G && !G.intro && !(mode === "day" && G.done); }
+    });
+    $("setBtn").onclick = function () { PSHOP.openSettings(); };
+  } else $("setBtn").style.display = "none";
 
   addEventListener("resize", function () { if (G) layout(); });
   document.addEventListener("visibilitychange", function () {   // pauză la ieșire, ca timpul să nu curgă
