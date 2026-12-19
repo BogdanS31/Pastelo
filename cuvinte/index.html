@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=108"></script>
-<script src="../shared/icons.js?v=108"></script>
-<script src="../shared/account.js?v=108"></script>
-<script src="../shared/nozoom.js?v=108"></script>
-<script src="../shared/update.js?v=108" data-v="108"></script>
+<script src="../shared/lang.js?v=109"></script>
+<script src="../shared/icons.js?v=109"></script>
+<script src="../shared/account.js?v=109"></script>
+<script src="../shared/nozoom.js?v=109"></script>
+<script src="../shared/update.js?v=109" data-v="109"></script>
 <title>Pastelo – Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/cuvinte.jpg">
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=108">
-<script src="../shared/figurine.js?v=108"></script>
-<script src="../shared/plus.js?v=108"></script>
-<script src="../shared/shop.js?v=108"></script>
-<script src="../shared/share.js?v=108"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=109">
+<script src="../shared/figurine.js?v=109"></script>
+<script src="../shared/plus.js?v=109"></script>
+<script src="../shared/shop.js?v=109"></script>
+<script src="../shared/share.js?v=109"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -420,6 +420,7 @@
     if (!res && S && !S.done && r === S.guesses.length) row.classList.add("cur");
     for (var i = 0; i < n; i++) {
       (function (tl, ch, cls, i) {
+        if (ch === " ") ch = "";
         tl.textContent = ch || "";
         tl.className = "tile" + (ch ? " filled" : "");
         if (!res) return;
@@ -700,8 +701,9 @@
   function press(k) {
     if (busy || !S || S.done) return;
     if (k === "Enter") return submit();
-    if (k === "Backspace") { if (!cur) return; cur = cur.slice(0, -1); SND.del(); }
+    if (k === "Backspace") { if (!cur) return; cur = cur.slice(0, -1).replace(/ +$/, ""); SND.del(); }
     else if (/^[a-z]$/.test(k) && S.hint && (S.hint.ex || []).indexOf(k) >= 0) { toast(t().hDead.replace("{c}", k.toUpperCase())); return; }   // literă scoasă de indiciu: nu se mai poate pune
+    else if (/^[a-z]$/.test(k) && cur.indexOf(" ") >= 0) { cur = cur.replace(" ", k); SND.key(); }   // întâi se umple primul loc gol
     else if (/^[a-z]$/.test(k) && cur.length < n) { cur += k; SND.key(); }
     else return;
     S.cur = cur; set(stateKey(), S);
@@ -716,7 +718,7 @@
   }
 
   function submit() {
-    if (cur.length < n) return shakeRow(t().short);
+    if (cur.length < n || cur.indexOf(" ") >= 0) return shakeRow(t().short);
     if (!valid.has(cur)) return shakeRow(t().unknown);
     var r = S.guesses.length, res = score(cur);
     S.guesses.push(cur); cur = ""; S.cur = "";
@@ -859,17 +861,17 @@
   // ---------- evenimente ----------
   $("kb").addEventListener("click", function (e) { var k = e.target.closest(".key"); if (k) press(k.dataset.k); });
 
-  // atingi o literă din rândul curent: litera dispare, cele de după se mută la stânga
+  // atingi o literă din rândul curent: litera dispare, iar celelalte rămân la locul lor (locul gol se umple la următoarea literă)
   $("board").addEventListener("click", function (e) {
     var tl = e.target.closest(".tile"), row = tl && tl.parentNode;
     if (!tl || busy || !S || S.done || !row.classList.contains("cur")) return;
     var i = [].indexOf.call(row.children, tl);
-    if (i >= cur.length) return;
+    if (i >= cur.length || cur[i] === " ") return;
     busy = true;
     tl.classList.add("out"); SND.del();
     setTimeout(function () {
-      cur = cur.slice(0, i) + cur.slice(i + 1);
-      busy = false;
+      cur = (cur.slice(0, i) + " " + cur.slice(i + 1)).replace(/ +$/, "");
+      busy = false; S.cur = cur; set(stateKey(), S);
       paintRow(S.guesses.length, cur, null, false);
     }, 140);
   });
