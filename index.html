@@ -7,7 +7,7 @@
 <script src="shared/icons.js"></script>
 <script src="shared/account.js" data-hub></script>
 <script src="shared/nozoom.js"></script>
-<script src="shared/update.js" data-v="50"></script>
+<script src="shared/update.js" data-v="51"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
@@ -122,9 +122,10 @@
   .mod p { color: var(--mut); margin: 6px 0; }
   .mod .av { width: 96px; height: 96px; margin: 4px auto 6px; display: block; }
   .mod input:not([type="range"]) { width: 100%; font: inherit; font-weight: 800; text-align: center; padding: 12px; border-radius: var(--r-sm); border: 2px solid var(--cell); background: var(--bg); color: var(--ink); user-select: text; }
-  .swatches { display: flex; gap: 8px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
-  .swatches button { width: 34px; height: 34px; border-radius: 50%; box-shadow: 0 2px 6px var(--sh); }
-  .swatches button.on { box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); }
+  .swatches { display: flex; gap: 9px; justify-content: center; margin: 12px 0; flex-wrap: wrap; }
+  .swatches button { width: 26px; height: 26px; border-radius: 8px; box-shadow: 0 2px 5px var(--sh); transition: transform var(--dur-1); }
+  .swatches button:active { transform: scale(.9); }
+  .swatches button.on { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--ink); transform: scale(1.08); }
   .pstats { display: flex; gap: 8px; margin: 10px 0; }
   .pstats .st { background: var(--bg); border-radius: var(--r-sm); }
   .mod .big { margin-top: 10px; }
