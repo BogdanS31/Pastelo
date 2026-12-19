@@ -249,3 +249,7 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Conectare: cod pe e-mail (verifyOtp), scris în același browser; linkul din e-mail merge și el (implicit flow). Pasul cu codul e ținut minte o oră (`pastelo_acc_pending`). Șabloanele de e-mail din Supabase trebuie să conțină {{ .Token }}. Google/Apple: `CFG` în account.js, pe true după configurare.
 - Conflicte: doar pe pagina principală (`data-hub`). În jocuri doar se salvează (la ieșire și la 30 s), și numai dacă în cont nu e ceva mai nou.
 - Ștergerea contului cheamă funcția SQL `delete_my_account()`; dacă lipsește, șterge doar progresul.
+
+## Actualizare pe telefon (19 dec, v55)
+- Toate fișierele din `shared/` sunt incluse cu `?v=N` (pus de bump.sh), iar `lang.js` dă același `?v=` și traducerilor din `i18n/`.
+- Motiv: browserul din Telegram/Safari păstra `nozoom.js` etc. vechi chiar după reîncărcarea făcută de update.js.

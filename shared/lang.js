@@ -143,6 +143,6 @@
   if (base !== code) {
     var me = document.currentScript, src = me ? me.getAttribute("src") : "shared/lang.js";
     // încărcat sincron, înainte de jocuri, ca textele să fie gata de la început
-    document.write('<script src="' + src.replace(/lang\.js.*$/, "i18n/" + code + ".js") + '"><\/script>');
+    document.write('<script src="' + src.replace(/lang\.js(\?[^"]*)?$/, "i18n/" + code + ".js$1") + '"><\/script>');
   }
 })();
