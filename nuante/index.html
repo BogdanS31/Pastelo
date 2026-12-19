@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=72"></script>
-<script src="../shared/icons.js?v=72"></script>
-<script src="../shared/account.js?v=72"></script>
-<script src="../shared/nozoom.js?v=72"></script>
-<script src="../shared/update.js?v=72" data-v="72"></script>
+<script src="../shared/lang.js?v=73"></script>
+<script src="../shared/icons.js?v=73"></script>
+<script src="../shared/account.js?v=73"></script>
+<script src="../shared/nozoom.js?v=73"></script>
+<script src="../shared/update.js?v=73" data-v="73"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=72">
-<script src="../shared/figurine.js?v=72"></script>
-<script src="../shared/plus.js?v=72"></script>
-<script src="../shared/shop.js?v=72"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=73">
+<script src="../shared/figurine.js?v=73"></script>
+<script src="../shared/plus.js?v=73"></script>
+<script src="../shared/shop.js?v=73"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -197,11 +197,33 @@
     var r = 4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, g = -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, b = -.0041960863 * l - .7034186147 * m + 1.7076147010 * s;
     return [r, g, b].map(function (x) { x = x <= .0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - .055; return Math.round(Math.max(0, Math.min(1, x)) * 255); });
   }
-  // colțurile în LCh (luminozitate, intensitate, nuanță); nuanțele merg în același sens, fără salt de 360°
+  // culorile temei active (shared/shop.js le pune în --p0 … --p5)
+  function hex2lch(hex) {
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex).trim()); if (!m) return null;
+    var v = [m[1], m[2], m[3]].map(function (h) { var x = parseInt(h, 16) / 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); });
+    var l = Math.cbrt(.4122214708 * v[0] + .5363325363 * v[1] + .0514459929 * v[2]), mm = Math.cbrt(.2119034982 * v[0] + .6806995451 * v[1] + .1073969566 * v[2]), ss = Math.cbrt(.0883024619 * v[0] + .2817188376 * v[1] + .6299787005 * v[2]);
+    var A = 1.9779984951 * l - 2.4285922050 * mm + .4505937099 * ss, B = .0259040371 * l + .7827717662 * mm - .8086757660 * ss;
+    return [.2104542553 * l + .7936177850 * mm - .0040720468 * ss, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+  }
+  function themePal() {
+    var cs = getComputedStyle(document.documentElement), out = [];
+    for (var i = 0; i < 6; i++) { var c = hex2lch(cs.getPropertyValue("--p" + i)); if (c) out.push(c); }
+    return out.length >= 4 ? out : null;
+  }
+  // colțurile în LCh (luminozitate, intensitate, nuanță). Numărul de trageri din R e mereu același,
+  // ca provocarea zilei să fie amestecată la fel pentru toți, oricare ar fi tema.
   function corners(R) {
     var h = R() * 360, step = 55 + R() * 35, dir = R() < .5 ? 1 : -1;
     var Ls = [.94, .89, .85, .79].sort(function () { return R() - .5; });   // luminoase: pastel, nu maroniu
-    return [0, 1, 2, 3].map(function (i) { return [Ls[i], .075 + R() * .04, h + dir * step * [0, 1, 3, 2][i]]; }); // TL, TR, BL, BR
+    var Cs = [R(), R(), R(), R()], pal = themePal();
+    if (pal) {
+      // patru culori din temă, pe rând (colțurile TL → TR → BR → BL); nuanța fiecăruia e „despăturită” față de vecin, ca trecerea să fie lină
+      var k = Math.floor(h / 60) % pal.length, path = [0, 1, 2, 3].map(function (j) { return pal[(k + dir * j + pal.length * 4) % pal.length]; });
+      var hues = [path[0][2]]; for (var j = 1; j < 4; j++) { var d = path[j][2] - hues[j - 1]; d = ((d + 540) % 360) - 180; hues.push(hues[j - 1] + d); }
+      var byPath = [0, 1, 2, 3].map(function (j) { return [Ls[j], Math.max(.06, Math.min(.13, path[j][1] * .9 + .015)) , hues[j]]; });
+      return [byPath[0], byPath[1], byPath[3], byPath[2]];   // TL, TR, BL, BR
+    }
+    return [0, 1, 2, 3].map(function (i) { return [Ls[i], .075 + Cs[i] * .04, h + dir * step * [0, 1, 3, 2][i]]; }); // TL, TR, BL, BR
   }
   // fiecare componentă se amestecă separat: trecerea e mereu lină și nu trece prin gri
   function colorAt(C, x, y) { // x, y în [0,1]
@@ -219,9 +241,20 @@
 
   // ---------- starea jocului ----------
   var G = null, mode = "day", level = get("nu_lv", 1), sel = null, timerH = null, gen = 0, introH = [];
+  function colsFor(C, W, H) { var out = []; for (var i = 0; i < W * H; i++) out.push(colorAt(C, (i % W) / (W - 1), Math.floor(i / W) / (H - 1))); return out; }
+  // tema s-a schimbat: aceeași grilă, aceleași locuri, culori noi
+  function recolor() {
+    if (!G) return;
+    var C = corners(rng(G.seed)); G.cols = colsFor(C, G.W, G.H);
+    tiles.forEach(function (t, i) { t.style.transition = "background .5s"; t.style.background = G.cols[i]; setTimeout(function () { t.style.transition = ""; }, 520); });
+    var pk = $("peek"); if (pk.classList.contains("on")) [].forEach.call(pk.children, function (e, c) { e.style.background = G.cols[c]; });
+  }
+  var lastPal = "";
+  new MutationObserver(function () { var p = JSON.stringify(themePal()); if (p !== lastPal) { lastPal = p; recolor(); } })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme"] });
   function build(seed, lv) {
-    var R = rng(seed), C = corners(R), Lv = LEVELS[lv], W = Lv.w, H = Lv.h, n = W * H, cols = [], fixed = [];
-    for (var i = 0; i < n; i++) { var r = Math.floor(i / W), c = i % W; cols.push(colorAt(C, c / (W - 1), r / (H - 1))); fixed.push(!!Lv.fixed(r, c, W, H)); }
+    var R = rng(seed), C = corners(R), Lv = LEVELS[lv], W = Lv.w, H = Lv.h, n = W * H, cols = colsFor(C, W, H), fixed = [];
+    for (var i = 0; i < n; i++) { var r = Math.floor(i / W), c = i % W; fixed.push(!!Lv.fixed(r, c, W, H)); }
     var mov = []; for (i = 0; i < n; i++) if (!fixed[i]) mov.push(i);
     var pos = []; for (i = 0; i < n; i++) pos.push(i);   // pos[celulă] = piesa care stă acolo
     var sh = mov.slice(), tries = 0;
@@ -472,7 +505,7 @@
   document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod" || m.id === "winMod") return; /* reclama și fereastra de final se închid doar din butoane */ m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });
   $("helpBtn").onclick = openHelp;
   function openHelp() {
-    var R = rng(5), C = corners(R), d = $("demo"); d.innerHTML = "";
+    var R = rng(5), C = corners(R), d = $("demo"); d.innerHTML = "";   // în culorile temei
     for (var i = 0; i < 16; i++) { var r = Math.floor(i / 4), c = i % 4, el = document.createElement("i"); el.style.background = colorAt(C, c / 3, r / 3); if ((r === 0 || r === 3) && (c === 0 || c === 3)) el.className = "f"; d.appendChild(el); }
     $("helpMod").classList.add("on");
   }
