@@ -7,7 +7,7 @@
 <script src="shared/icons.js"></script>
 <script src="shared/account.js" data-hub></script>
 <script src="shared/nozoom.js"></script>
-<script src="shared/update.js" data-v="51"></script>
+<script src="shared/update.js" data-v="52"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
@@ -50,8 +50,11 @@
   .pins.figs button.lk > svg:first-child { opacity: .38; filter: grayscale(.7); }
   .pins.figs button .lock { position: absolute; right: 2px; bottom: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--card); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
   .pins.figs button .lock .pic { width: 13px; height: 13px; vertical-align: 0; }
-  .plusTag { font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 99px; background: linear-gradient(135deg, #ffe28a, #ffb2c8, #a6a1e8); color: #3d3550; vertical-align: 2px; }
+  .plusTag { font-size: 11px; font-weight: 900; padding: 2px 8px 2px 6px; display: inline-flex; align-items: center; gap: 3px; border-radius: 99px; background: linear-gradient(135deg, #ffe28a, #ffb2c8, #a6a1e8); color: #3d3550; vertical-align: 2px; }
   .plusTag[hidden] { display: none; }
+  /* steluța: albă cu contur închis, ca să se vadă pe fundalul galben-roz */
+  .plusTag .pic { width: 12px; height: 12px; vertical-align: -1px; overflow: visible; }
+  .plusTag .pic path, .plusTag .pic circle { fill: #fff; stroke: #3d3550; stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; }
   .me.plus .av { filter: drop-shadow(0 0 0 #ffe28a) drop-shadow(0 0 3px #ffd36b); }
   .lvl { display: block; font-size: 12px; color: var(--mut); font-weight: 800; white-space: nowrap; }
 
@@ -492,7 +495,7 @@
     $("meLvl").textContent = x.lvl.replace("{n}", D.level) + " · " + nf(D.xpIn) + "/" + nf(D.xpNeed) + " " + (x.xp || "XP");
     var plus = get("plus", false) === true || get("free", false) === true;
     $("meBtn").classList.toggle("plus", plus);
-    $("plusTag").hidden = !plus; if (window.PIC && !$("plusTag").querySelector("svg")) $("plusTag").insertAdjacentHTML("afterbegin", PIC("sparkle") + " ");
+    $("plusTag").hidden = !plus; if (window.PIC && !$("plusTag").querySelector("svg")) $("plusTag").insertAdjacentHTML("afterbegin", PIC("sparkle"));
     requestAnimationFrame(function () { $("meXp").style.width = Math.round(D.xpIn / D.xpNeed * 100) + "%"; });
     $("pLvl").textContent = D.level; $("pXp").textContent = nf(D.xp); $("pGames").textContent = nf(D.gamesTotal);
     $("pNext").textContent = x.toNext.replace("{x}", nf(D.xpNeed - D.xpIn)).replace("{n}", D.level + 1);
