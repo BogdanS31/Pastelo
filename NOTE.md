@@ -318,3 +318,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Indicii (v103):
   - Cuvinte: butonul „Indiciu” e deasupra tastaturii, 3 pe cuvânt; apoi reclamă de probă pentru +2. Primul indiciu scoate de pe tastatură până la 6 litere care nu sunt în cuvânt. Următoarele dezvăluie câte o literă la locul ei (banda de lângă buton); ultima literă nu se dă. Se salvează în S.hint {u, b, ex, rv}. Finalul spune câte indicii ai folosit.
   - Nuanțe: butonul „Indiciu” e lângă „Vezi grila”, 3 pe grilă, apoi reclamă pentru +2. Pătrățelul de mutat pulsează, locul lui e încercuit, iar o săgeată galbenă arată direcția, timp de 4 s. Alege întâi perechile care, schimbate, ajung amândouă la locul lor. Se salvează în G.hints / G.hb (și în nu_cur).
+- Cuvinte (v104): literele scoase de indiciu nu se mai pot pune, nici de pe tastatura de pe ecran, nici de pe cea fizică. Tasta e tăiată și estompată (.key.dead), iar la apăsare apare „Litera X nu e în cuvânt”.
