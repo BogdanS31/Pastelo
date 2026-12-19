@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=85"></script>
-<script src="../shared/icons.js?v=85"></script>
-<script src="../shared/account.js?v=85"></script>
-<script src="../shared/nozoom.js?v=85"></script>
-<script src="../shared/update.js?v=85" data-v="85"></script>
+<script src="../shared/lang.js?v=86"></script>
+<script src="../shared/icons.js?v=86"></script>
+<script src="../shared/account.js?v=86"></script>
+<script src="../shared/nozoom.js?v=86"></script>
+<script src="../shared/update.js?v=86" data-v="86"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=85">
-<script src="../shared/figurine.js?v=85"></script>
-<script src="../shared/plus.js?v=85"></script>
-<script src="../shared/shop.js?v=85"></script>
-<script src="../shared/share.js?v=85"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=86">
+<script src="../shared/figurine.js?v=86"></script>
+<script src="../shared/plus.js?v=86"></script>
+<script src="../shared/shop.js?v=86"></script>
+<script src="../shared/share.js?v=86"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -587,7 +587,7 @@
         var gap = 6, cell = cellMax - gap, gw = W * cellMax - gap, ox = x + (w - gw) / 2;
         for (var i = 0; i < W * H; i++) { var cx = ox + (i % W) * cellMax, cy = y + 10 + Math.floor(i / W) * cellMax; u.rr(g, cx, cy, cell, cell, 10); g.fillStyle = cols[i]; g.fill(); }
       },
-      big: g0.moves, unit: L.unit + " · " + fmtT(g0.el), q: L.q
+      big: g0.moves, unit: L.unit + " · " + fmtT(g0.el), q: L.q, link: new URL("./", location.href).href.replace(/index\.html$/, "")
     });
     shareP.then(function (b) { if (shareP) shareBlob = b; });
     return shareP;

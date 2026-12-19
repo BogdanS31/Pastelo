@@ -294,3 +294,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - Telefon: meniul de trimitere cu imagine și text. Calculator: imagine și text împreună în clipboard; altfel textul se copiază și imaginea se descarcă.
   - Mesajele zilei spun că toată lumea are azi aceleași piese / cuvinte / culori.
   - Folosesc: Cuvinte (imaginea ei cu tablele + „Mă poți întrece?” / „Tu îl ghicești?”), Nuanțe (degradeul rezolvat, mutări, timp, nivel). Blocuri are aceeași logică în blocuri/index.html (window.pasteloShare).
+- Trimitere pe calculator (v86): clipboard cu imagine + text + HTML (imaginea și mesajul cu link clicabil, pentru Gmail / Outlook / Slack). Linkul e al jocului de unde se trimite (blocuri/, cuvinte/, nuante/), iar adresa e scrisă și pe imagine. Mesajul de după copiere are butonul „Copiază și linkul”, pentru aplicațiile care lipesc doar imaginea (WhatsApp, Telegram, Discord). Blocuri folosește acum și el PSHARE.send.

@@ -10,26 +10,36 @@
   // adresa site-ului (pagina principală), din locul acestui fișier: …/shared/share.js → …/
   var me = document.currentScript, ROOT = me ? new URL(me.getAttribute("src").replace(/shared\/share\.js.*$/, ""), location.href).href : new URL(".", location.href).href;
   var TX = {
-    ro: { copied: "Imaginea și mesajul au fost copiate. Lipește-le în conversație!", saved: "Mesajul a fost copiat, iar imaginea s-a descărcat.", fail: "Nu s-a putut trimite aici" },
-    en: { copied: "Image and message copied. Paste them into your chat!", saved: "Message copied and the image was downloaded.", fail: "Sharing isn't available here" },
-    ru: { copied: "Картинка и сообщение скопированы. Вставьте их в чат!", saved: "Сообщение скопировано, картинка скачана.", fail: "Здесь нельзя поделиться" },
-    es: { copied: "Imagen y mensaje copiados. ¡Pégalos en el chat!", saved: "Mensaje copiado; la imagen se descargó.", fail: "Aquí no se puede compartir" },
-    pt: { copied: "Imagem e mensagem copiadas. Cole-as na conversa!", saved: "Mensagem copiada; a imagem foi baixada.", fail: "Não é possível compartilhar aqui" },
-    fr: { copied: "Image et message copiés. Colle-les dans la discussion !", saved: "Message copié ; l'image a été téléchargée.", fail: "Partage impossible ici" },
-    de: { copied: "Bild und Nachricht kopiert. Füge sie im Chat ein!", saved: "Nachricht kopiert, das Bild wurde heruntergeladen.", fail: "Teilen ist hier nicht möglich" },
-    it: { copied: "Immagine e messaggio copiati. Incollali nella chat!", saved: "Messaggio copiato; l'immagine è stata scaricata.", fail: "Qui non si può condividere" }
+    ro: { linkBtn: "Copiază și linkul", copied: "Imaginea și mesajul cu linkul au fost copiate. Lipește-le în conversație!", saved: "Mesajul a fost copiat, iar imaginea s-a descărcat.", fail: "Nu s-a putut trimite aici" },
+    en: { linkBtn: "Copy the link too", copied: "Image and message with the link copied. Paste them into your chat!", saved: "Message copied and the image was downloaded.", fail: "Sharing isn't available here" },
+    ru: { linkBtn: "Скопировать и ссылку", copied: "Картинка и сообщение со ссылкой скопированы. Вставьте их в чат!", saved: "Сообщение скопировано, картинка скачана.", fail: "Здесь нельзя поделиться" },
+    es: { linkBtn: "Copiar también el enlace", copied: "Imagen y mensaje con el enlace copiados. ¡Pégalos en el chat!", saved: "Mensaje copiado; la imagen se descargó.", fail: "Aquí no se puede compartir" },
+    pt: { linkBtn: "Copiar também o link", copied: "Imagem e mensagem com o link copiadas. Cole-as na conversa!", saved: "Mensagem copiada; a imagem foi baixada.", fail: "Não é possível compartilhar aqui" },
+    fr: { linkBtn: "Copier aussi le lien", copied: "Image et message avec le lien copiés. Colle-les dans la discussion !", saved: "Message copié ; l'image a été téléchargée.", fail: "Partage impossible ici" },
+    de: { linkBtn: "Auch den Link kopieren", copied: "Bild und Nachricht mit Link kopiert. Füge sie im Chat ein!", saved: "Nachricht kopiert, das Bild wurde heruntergeladen.", fail: "Teilen ist hier nicht möglich" },
+    it: { linkBtn: "Copia anche il link", copied: "Immagine e messaggio con il link copiati. Incollali nella chat!", saved: "Messaggio copiato; l'immagine è stata scaricata.", fail: "Qui non si può condividere" }
   };
   function tx() { var c = window.PL ? PL.code : "ro"; return TX[c] || (window.PL && PL.base === "ro" ? TX.ro : TX.en); }
-  function toast(msg) {
+  // mesaj jos pe ecran; opțional cu un buton (de ex. „Copiază și linkul”)
+  function toast(msg, btn, onBtn, ms) {
     var t = document.getElementById("pshToast");
     if (!t) {
       t = document.createElement("div"); t.id = "pshToast";
-      t.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);max-width:min(90vw,420px);background:#4a4458;color:#fff;padding:12px 18px;border-radius:18px;font:800 14px Nunito,system-ui,sans-serif;text-align:center;opacity:0;transition:.3s;z-index:99999;pointer-events:none";
+      t.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);max-width:min(92vw,440px);background:#4a4458;color:#fff;padding:12px 16px;border-radius:18px;font:800 14px Nunito,system-ui,sans-serif;text-align:center;opacity:0;transition:.3s;z-index:99999;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.25)";
       document.body.appendChild(t);
     }
-    t.textContent = msg; t.style.opacity = "1"; t.style.transform = "translate(-50%,0)";
-    clearTimeout(toast.h); toast.h = setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translate(-50%,16px)"; }, 2800);
+    t.innerHTML = ""; var p = document.createElement("div"); p.textContent = msg; t.appendChild(p);
+    if (btn) {
+      var b = document.createElement("button"); b.textContent = btn; b.type = "button";
+      b.style.cssText = "margin-top:9px;background:#fff;color:#4a4458;border:0;border-radius:12px;padding:8px 14px;font:900 14px Nunito,system-ui,sans-serif;cursor:pointer";
+      b.onclick = onBtn; t.appendChild(b);
+    }
+    t.style.pointerEvents = btn ? "auto" : "none";
+    t.style.opacity = "1"; t.style.transform = "translate(-50%,0)";
+    clearTimeout(toast.h); toast.h = setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translate(-50%,16px)"; t.style.pointerEvents = "none"; }, ms || 2800);
   }
+  function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function b64(blob) { return new Promise(function (res) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { res(""); }; r.readAsDataURL(blob); }); }
   var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && "ontouchend" in document);
 
   function send(o) {
@@ -52,8 +62,17 @@
     }
     try {
       if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
-        var item = new ClipboardItem({ "image/png": blobP, "text/plain": Promise.resolve(new Blob([text], { type: "text/plain" })) });
-        navigator.clipboard.write([item]).then(function () { toast(t.copied); }, function () { blobP.then(fallback, function () { fallback(null); }); });
+        var html = blobP.then(b64).then(function (src) {
+          var body = esc(text).replace(/(https?:\/\/\S+)/g, '<a href="$1">$1</a>').replace(/\n/g, "<br>");
+          return new Blob([(src ? '<img src="' + src + '" alt="Pastelo"><br>' : "") + "<p>" + body + "</p>"], { type: "text/html" });
+        });
+        var parts = { "image/png": blobP, "text/plain": Promise.resolve(new Blob([text], { type: "text/plain" })) };
+        if (!window.ClipboardItem.supports || ClipboardItem.supports("text/html")) parts["text/html"] = html;
+        var item = new ClipboardItem(parts);
+        navigator.clipboard.write([item]).then(function () {
+          // unele aplicații (WhatsApp, Telegram, Discord) lipesc doar imaginea: butonul pune în clipboard mesajul cu linkul
+          toast(t.copied, t.linkBtn, function () { navigator.clipboard.writeText(text).then(function () { toast(t.saved.split(/[,;.]/)[0] + " ✓"); }); }, 9000);
+        }, function () { blobP.then(fallback, function () { fallback(null); }); });
         return;
       }
     } catch (e) {}
@@ -79,7 +98,7 @@
       if (o.big != null) { y += 100; g.fillStyle = "#4a4458"; g.font = "900 88px " + F; g.fillText(String(o.big), W / 2, y); if (o.unit) { g.fillStyle = "#8f88a3"; g.font = "800 28px " + F; g.fillText(o.unit, W / 2, y + 38); } y += 50; }
       if (o.stars != null && o.stars >= 0) { y += 50; for (var k = 0; k < 3; k++) { starPath(g, W / 2 + (k - 1) * 62, y, 24); g.fillStyle = k < o.stars ? "#ffc94d" : "#e3dcd4"; g.fill(); if (k < o.stars) { g.strokeStyle = "#e8a92a"; g.lineWidth = 3; g.lineJoin = "round"; g.stroke(); } } y += 30; }
       if (o.q) { y += 56; g.fillStyle = "#4a4458"; g.font = "900 34px " + F; g.fillText(o.q, W / 2, y); }
-      var root = ROOT;
+      var root = o.link || ROOT;
       g.fillStyle = "#a09aae"; g.font = "700 22px " + F; g.fillText(root.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H - 26);
       return new Promise(function (res) { cv.toBlob(res, "image/png"); });
     });

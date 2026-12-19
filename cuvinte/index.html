@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=85"></script>
-<script src="../shared/icons.js?v=85"></script>
-<script src="../shared/account.js?v=85"></script>
-<script src="../shared/nozoom.js?v=85"></script>
-<script src="../shared/update.js?v=85" data-v="85"></script>
+<script src="../shared/lang.js?v=86"></script>
+<script src="../shared/icons.js?v=86"></script>
+<script src="../shared/account.js?v=86"></script>
+<script src="../shared/nozoom.js?v=86"></script>
+<script src="../shared/update.js?v=86" data-v="86"></script>
 <title>Pastelo – Cuvinte</title>
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=85">
-<script src="../shared/figurine.js?v=85"></script>
-<script src="../shared/plus.js?v=85"></script>
-<script src="../shared/shop.js?v=85"></script>
-<script src="../shared/share.js?v=85"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=86">
+<script src="../shared/figurine.js?v=86"></script>
+<script src="../shared/plus.js?v=86"></script>
+<script src="../shared/shop.js?v=86"></script>
+<script src="../shared/share.js?v=86"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -698,7 +698,7 @@
       title = mode === "lv" ? x.level.replace("{l}", S.lv) : date;
       d = mode === "lv" ? 0 : (get("wday", { streak: 1 }).streak || 1);
     }
-    var link = new URL("../", location.href).href;
+    var link = new URL("./", location.href).href.replace(/index\.html$/, "");   // linkul jocului de unde se trimite
     // se trimit imaginea și o invitație scurtă cu linkul spre joc (fără litere sau pătrățele, ca să nu dezvăluie cuvântul)
     var won = review ? blocks.every(function (b) { return b.head.indexOf("X/") < 0; }) : S.won, msg;
     if (mode === "lv" && !review) msg = (won ? x.invLv : x.invLvL).replace("{l}", S.lv);
@@ -735,7 +735,7 @@
     });
     if (x.q) { var allW = blocks.every(function (b) { return b.head.indexOf("X/") < 0; }); g.fillStyle = "#4a4458"; g.font = "900 44px " + F; g.fillText(allW ? x.q : x.qL, W / 2, H - 175); }
     g.fillStyle = "#8a8398"; g.font = "800 32px " + F;
-    var foot = (d ? d + " " + (d === 1 ? x.day1 : x.days) + "   ·   " : "") + new URL("../", location.href).href.replace(/^https?:\/\//, "").replace(/\/$/, "");
+    var foot = (d ? d + " " + (d === 1 ? x.day1 : x.days) + "   ·   " : "") + new URL("./", location.href).href.replace(/index\.html$/, "").replace(/^https?:\/\//, "").replace(/\/$/, "");
     var fw = g.measureText(foot).width, fx = W / 2 - fw / 2 + (d ? 22 : 0);
     if (d && FIRE.complete) g.drawImage(FIRE, fx - 46, H - 132, 40, 40);
     g.fillText(foot, d ? fx + fw / 2 : W / 2, H - 100);

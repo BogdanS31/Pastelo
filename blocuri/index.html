@@ -5,14 +5,14 @@
 <title>Pastelo – Blocuri</title>
 <meta name="description" content="Pastelo este un joc puzzle de blocuri în stil Block Blast, cu design minimalist și culori pale. Tragi piese pe o tablă 8×8 și completezi linii pentru puncte, combo-uri și streak. Are modurile Clasic, Aventură, Provocarea zilei și Zen, tablouri de colecționat, teme, clasament, sunet și muzică.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=85"></script>
-<script src="../shared/icons.js?v=85"></script>
-<script src="../shared/account.js?v=85"></script>
-<script src="../shared/nozoom.js?v=85"></script>
-<script src="../shared/update.js?v=85" data-v="85"></script>
-<link rel="stylesheet" href="../shared/fonts.css?v=85">
-<script src="../shared/figurine.js?v=85"></script>
-<script src="../shared/plus.js?v=85"></script>
+<script src="../shared/lang.js?v=86"></script>
+<script src="../shared/icons.js?v=86"></script>
+<script src="../shared/account.js?v=86"></script>
+<script src="../shared/nozoom.js?v=86"></script>
+<script src="../shared/update.js?v=86" data-v="86"></script>
+<link rel="stylesheet" href="../shared/fonts.css?v=86">
+<script src="../shared/figurine.js?v=86"></script>
+<script src="../shared/plus.js?v=86"></script>
 <style>
 
 :root{--bg:#fbf7f2;--card:#fff;--ink:#4a4458;--mut:#726b85;--cell:#eee8e0;--sh:rgba(120,100,140,.16);
@@ -1011,7 +1011,7 @@ void main(){
     g.fillStyle = "#8f88a3"; g.font = "800 28px " + F; g.fillText(t.pts, W / 2, y0 + 38);
     if (st >= 0) for (var k = 0; k < 3; k++) { starPath(g, W / 2 + (k - 1) * 62, y0 + 92, 24); g.fillStyle = k < st ? "#ffc94d" : "#e3dcd4"; g.fill(); if (k < st) { g.strokeStyle = "#e8a92a"; g.lineWidth = 3; g.lineJoin = "round"; g.stroke(); } }
     g.fillStyle = "#4a4458"; g.font = "900 34px " + F; g.fillText(t.q, W / 2, st >= 0 ? y0 + 166 : y0 + 120);
-    g.fillStyle = "#a09aae"; g.font = "700 22px " + F; g.fillText(new URL("../", location.href).host + new URL("../", location.href).pathname.replace(/\/$/, ""), W / 2, H - 28);
+    g.fillStyle = "#a09aae"; g.font = "700 22px " + F; g.fillText(new URL("./", location.href).href.replace(/^https?:\/\//, "").replace(/\/$/, ""), W / 2, H - 28);
     return { canvas: cv, stars: st, text: (isDay ? t.dayTxt : t.clsTxt).replace("{s}", G.score.toLocaleString(loc)).replace("{st}", st > 0 ? t.stars.replace("{n}", st) : "") };
   }
   // imaginea se pregătește chiar la finalul partidei, ca la apăsare să fie gata
@@ -1021,10 +1021,11 @@ void main(){
     var key = G.mode + ":" + G.score + ":" + G.moves, t = shT();
     if (pre && pre.key === key) return pre;
     var link = new URL("./", location.href).href;
-    pre = { key: key, ready: false };
+    var loc0 = window.PL ? PL.loc : "ro-RO", st0 = G.mode === "day" ? dayStarsFor(G.score) : -1;
+    pre = { key: key, ready: false, link: link, msg: (G.mode === "day" ? t.dayTxt : t.clsTxt).replace("{s}", G.score.toLocaleString(loc0)).replace("{st}", st0 > 0 ? t.stars.replace("{n}", st0) : "") + "\n" + link };
     pre.p = shareCard(G).then(function (card) {
       return new Promise(function (r) { card.canvas.toBlob(r, "image/png"); }).then(function (blob) {
-        pre.blob = blob; pre.msg = card.text + "\n" + link;
+        pre.blob = blob;
         pre.file = blob ? new File([blob], "pastelo-blocuri.png", { type: "image/png" }) : null; pre.ready = !!blob; return pre;
       });
     });
@@ -1042,7 +1043,8 @@ void main(){
       if (P.ready) go(); else P.p.then(go);
       return;
     }
-    // calculator: imaginea și mesajul în clipboard deodată (se lipesc împreună în Messenger, WhatsApp, Telegram etc.)
+    // calculator: aceeași trimitere ca în celelalte jocuri (shared/share.js)
+    if (window.PSHARE) { PSHARE.send({ blob: P.ready ? P.blob : P.p.then(function (x) { return x.blob; }), text: P.msg, name: "pastelo-blocuri.png" }); return; }
     var fallback = function () {
       P.p.then(function () {
         (navigator.clipboard ? navigator.clipboard.writeText(P.msg) : Promise.reject()).catch(function () {}).then(function () {
@@ -1251,7 +1253,8 @@ void main(){
   });
 })();
 </script>
-<script src="duel.js?v=85"></script>
-<script src="goal.js?v=85"></script>
+<script src="duel.js?v=86"></script>
+<script src="goal.js?v=86"></script>
+<script src="../shared/share.js?v=86"></script>
 </body>
 </html>
