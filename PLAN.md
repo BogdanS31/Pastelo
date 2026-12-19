@@ -25,6 +25,8 @@ Actualizat: 19 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [ ] Următoarele jocuri posibile: Fire, Pictograme.
 - [ ] **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
 
+- [ ] Blocuri: comparația cu ceilalți jucători la provocarea zilei (scorurile în Supabase, „mai mult decât X% dintre jucătorii de azi”, clasamentul zilei). Ținta cu stele e gata (v82).
+
 ## 4. Mai spre final (înainte de lansarea mare / magazinele de aplicații)
 
 - [ ] **Numele organizației** — nedecis.

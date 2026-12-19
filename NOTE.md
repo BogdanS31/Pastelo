@@ -283,3 +283,7 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Insigne (v79): afișate pe pagini de câte 8 (2×4), derulare laterală cu scroll-snap, puncte de navigare, tragere cu mouse-ul; „Din prima” are desen nou.
 - Insigne (v80): mai fluide la derulare — fundalul animat se oprește cât timp se derulează paginile (bgHold), fiecare insignă pe strat propriu, fără umbre, punctele actualizate o dată pe cadru.
 - Calendarul provocărilor (v81): 5 provocări pe zi (Blocuri, Cuvinte 5/6/7, Nuanțe). pst_dayN {zi: câte} — 1 = mugure (verde), 2–4 = flacără (galben), toate = coroană (roz-lila); sub pictogramă „n/5”. Zilele vechi fără număr: doar flacără.
+- Blocuri, ținta zilei (v82): `blocuri/goal.js`. În codul compilat s-au adăugat `window.__pbot(zi, {at, max})` (un robot care joacă partida zilei cu aceleași piese; căutare pe 3 piese, câte 8 variante pe nivel) și apelurile `window.__dayOver(c)` (în finalul partidei) / `window.__dayMenu(el)` (în rândul „Azi:” din meniu).
+  - Pragurile pentru 1 / 2 / 3 stele = scorul robotului după 25 / 40 / 60 de mutări (rotunjit), în `pst_dGoal {d, v:1, s:[a,b,c]}`. Calibrat după scoruri reale (~5.000 = 2 stele).
+  - Stelele câștigate azi: `pst_dayStars {d, n}` (cel mai bun rezultat al zilei), afișate în joc, la final, în meniul Blocuri și pe cardul Blocuri de pe pagina principală.
+  - Pasul următor (când sunt jucători): scorurile zilei în Supabase și „ai făcut mai mult decât X% dintre jucători”.

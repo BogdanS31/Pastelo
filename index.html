@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=81"></script>
-<script src="shared/icons.js?v=81"></script>
-<script src="shared/account.js?v=81" data-hub></script>
-<script src="shared/nozoom.js?v=81"></script>
-<script src="shared/update.js?v=81" data-v="81"></script>
+<script src="shared/lang.js?v=82"></script>
+<script src="shared/icons.js?v=82"></script>
+<script src="shared/account.js?v=82" data-hub></script>
+<script src="shared/nozoom.js?v=82"></script>
+<script src="shared/update.js?v=82" data-v="82"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=81">
-<script src="shared/figurine.js?v=81"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=82">
+<script src="shared/figurine.js?v=82"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -685,6 +685,13 @@
     var bs = $("blocksState");
     bs.textContent = D.blocksToday ? x.doneToday.replace("{n}", nf(D.blocksScore)) : x.notYet;
     bs.className = "state" + (D.blocksToday ? " done" : "");
+    // stelele câștigate azi la provocarea zilei (blocuri/goal.js)
+    var dst = get("dayStars", null);
+    if (D.blocksToday && dst && dst.d === D.today) {
+      var sp = document.createElement("span"); sp.style.cssText = "display:inline-flex;gap:1px;margin-left:6px;vertical-align:-2px";
+      for (var si = 0; si < 3; si++) sp.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.35 1.05 6.12L12 16.9l-5.5 2.87 1.05-6.12L3.1 9.3l6.15-.9z" fill="' + (dst.n > si ? "#ffc94d" : "rgba(140,130,160,.3)") + '"/></svg>');
+      bs.appendChild(sp);
+    }
     var ws = $("wordsState");
     ws.textContent = D.wDone ? x.wordsDone.replace("{k}", D.wDone) : x.notYet;
     ws.className = "state" + (D.wDone === 3 ? " done" : "");
