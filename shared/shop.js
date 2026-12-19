@@ -168,7 +168,10 @@
     $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›" + (window.PPLUS && PPLUS.isNew() ? '<em class="psNew">' + (L() === "en" ? "New" : "Nou") + "</em>" : ""); $("psThPick").querySelector("b").textContent = tname(th);
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
     $("psAct").style.display = opt.onRestart && (!opt.canRestart || opt.canRestart()) ? "" : "none";
-    $("psAdok").textContent = plus() || get("noads", false) === true ? " ✓" : "";
+    // după cumpărare (Fără reclame sau Plus), butonul dispare
+    var noAds = plus() || get("noads", false) === true;
+    $("psAdok").textContent = noAds ? " ✓" : "";
+    document.querySelector("#psSet .psAdsRow, .psAdsRow").style.display = noAds ? "none" : "";
   }
 
   function card(n) {
