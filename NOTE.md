@@ -253,3 +253,8 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 ## Actualizare pe telefon (19 dec, v55)
 - Toate fișierele din `shared/` sunt incluse cu `?v=N` (pus de bump.sh), iar `lang.js` dă același `?v=` și traducerilor din `i18n/`.
 - Motiv: browserul din Telegram/Safari păstra `nozoom.js` etc. vechi chiar după reîncărcarea făcută de update.js.
+
+## Revenire la pagina principală (19 dec, v57–58)
+- `shared/update.js`: dacă jucătorul a lipsit peste 3 minute (`pastelo_seen`), o intrare nouă într-un joc duce la pagina principală.
+- Excepții: reîncărcare, adresă cu parametri (`?duel=`, `?m=`), duel în curs (`pastelo_duel`, 2 ore; îl pune `blocuri/duel.js` la joc și la trimiterea provocării, îl șterge la Acasă / Revanșă / Mai târziu / Închide).
+- Linkul `?duel=` rămâne în adresă cât ești în duel (înainte era șters imediat).

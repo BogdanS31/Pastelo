@@ -13,7 +13,11 @@
   var hubPath = new URL(root).pathname, onHub = location.pathname === hubPath || location.pathname === hubPath + "index.html";
   function seen() { try { localStorage.setItem(SEEN, String(Date.now())); } catch (e) {} }
   function last() { try { return +localStorage.getItem(SEEN) || 0; } catch (e) { return 0; } }
-  function special() { var q = new URLSearchParams(location.search); q.delete("v"); return !!(q.toString() || location.hash); }
+  function special() {
+    var q = new URLSearchParams(location.search); q.delete("v");
+    var duel = 0; try { duel = +localStorage.getItem("pastelo_duel") || 0; } catch (e) {}
+    return !!(q.toString() || location.hash) || Date.now() - duel < 2 * 36e5;   // în duel (setat de blocuri/duel.js): rămâi în joc
+  }
   function goHome() { location.replace(root); }
   var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
   if (!onHub && nav !== "reload" && !special() && last() && Date.now() - last() > GAP) { goHome(); return; }

@@ -140,15 +140,22 @@
     c.innerHTML = html;
     btns.forEach(function (b) {
       var el = document.createElement("button"); el.className = "big" + (b.cls ? " " + b.cls : ""); el.textContent = b.t; if (b.ic && window.PIC) el.insertAdjacentHTML("afterbegin", PIC(b.ic) + " ");
-      el.onclick = function () { if (!b.keep) hide(); b.fn && b.fn(); }; c.appendChild(el);
+      el.onclick = function () { if (!b.keep) hide(); if (b.fn) b.fn(); else leave(); }; c.appendChild(el);
     });
     m.classList.add("on");
   }
   function hide() { var m = document.getElementById("duelMod"); if (m) m.classList.remove("on"); }
+  // „în duel”: update.js nu te mai trimite la pagina principală la revenire (2 ore)
+  function live() { try { localStorage.setItem("pastelo_duel", String(Date.now())); } catch (e) {} }
+  function leave() {
+    try { localStorage.removeItem("pastelo_duel"); } catch (e) {}
+    try { if (/[?&]duel=/.test(location.search)) history.replaceState(null, "", location.pathname + location.search.replace(/([?&])duel=[^&]*&?/, "$1").replace(/[?&]$/, "")); } catch (e) {}
+  }
   function esc(t) { var d = document.createElement("i"); d.textContent = t; return d.innerHTML; }
   function toast(t) { var el = document.getElementById("toast"); if (!el) return; el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.remove("on"); }, 2600); }
 
   function share(text, url) {
+    live();
     var full = text + "\n" + url;
     if (navigator.share) { navigator.share({ text: full }).catch(function (e) { if (!e || e.name !== "AbortError") copy(full); }); return; }
     copy(full);
@@ -159,13 +166,13 @@
 
   // ---------- pornire ----------
   function play(seed) {
-    hide();
+    hide(); live();
     try { window.__pLe && window.__pLe(); } catch (e) {}
     window.__duelSeed = seed;
     window.__pstart("cls", 1);
   }
   // revanșa: o partidă Clasică nouă; la final, butonul „Provoacă un prieten” trimite provocarea înapoi
-  function startNew() { hide(); try { window.__pLe && window.__pLe(); } catch (e) {} window.__pstart("cls", 1); }
+  function startNew() { leave(); hide(); try { window.__pLe && window.__pLe(); } catch (e) {} window.__pstart("cls", 1); }
   // jucător nou: n-a făcut tutorialul și n-a jucat nicio partidă
   function isNew() { try { var y = window.__py; return y ? !y.get("tutDone", false) && !(y.get("games", 0) > 0) : !get("tutDone", false); } catch (e) { return false; } }
   // tutorialul obișnuit (o partidă Clasică ghidată); la final se revine la duel
@@ -220,7 +227,7 @@
     btns.push({ t: t.home, cls: "ghost", fn: home });
     show(html, btns);
   }
-  function home() { try { window.__pshow && window.__pshow("menu"); } catch (e) {} }
+  function home() { leave(); try { window.__pshow && window.__pshow("menu"); } catch (e) {} }
 
   // ---------- butonul „Provoacă un prieten” de pe ecranul de final al jocului Clasic ----------
   window.__duelOver = function (g) {
@@ -262,9 +269,9 @@
     ensure();
     var q = new URLSearchParams(location.search).get("duel");
     if (q) {
-      try { history.replaceState(null, "", location.pathname + location.search.replace(/([?&])duel=[^&]*&?/, "$1").replace(/[?&]$/, "")); } catch (e) {}
+      live();   // linkul rămâne în adresă cât timp ești în duel: la revenire se redeschide duelul
       var o = dec(q);
-      setTimeout(function () { if (o) openLink(o); else toast(x().bad); }, 700);
+      setTimeout(function () { if (o) openLink(o); else { leave(); toast(x().bad); } }, 700);
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
