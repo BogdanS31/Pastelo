@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=110"></script>
-<script src="../shared/icons.js?v=110"></script>
-<script src="../shared/account.js?v=110"></script>
-<script src="../shared/nozoom.js?v=110"></script>
-<script src="../shared/update.js?v=110" data-v="110"></script>
+<script src="../shared/lang.js?v=111"></script>
+<script src="../shared/icons.js?v=111"></script>
+<script src="../shared/account.js?v=111"></script>
+<script src="../shared/nozoom.js?v=111"></script>
+<script src="../shared/update.js?v=111" data-v="111"></script>
 <title>Pastelo – Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/cuvinte.jpg">
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=110">
-<script src="../shared/figurine.js?v=110"></script>
-<script src="../shared/plus.js?v=110"></script>
-<script src="../shared/shop.js?v=110"></script>
-<script src="../shared/share.js?v=110"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=111">
+<script src="../shared/figurine.js?v=111"></script>
+<script src="../shared/plus.js?v=111"></script>
+<script src="../shared/shop.js?v=111"></script>
+<script src="../shared/share.js?v=111"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -100,6 +100,9 @@
   .hintStrip { display: flex; gap: 3px; }
   .hintStrip i { width: 22px; height: 26px; border-radius: 6px; background: var(--cell); font-style: normal; font-weight: 900; font-size: 14px; display: grid; place-items: center; text-transform: uppercase; color: var(--tile-ink); }
   .hintStrip i.ok { background: var(--ok); }
+  .hintStrip i.adSlot { background: linear-gradient(135deg, #ffcf6b, #ff9db3); color: #3d2a2a; cursor: pointer; animation: adSlot 1.6s ease-in-out infinite; }
+  .hintStrip i.adSlot svg { width: 16px; height: 16px; }
+  @keyframes adSlot { 50% { transform: scale(1.08); } }
   .big.adCount[disabled] { opacity: 1; background: var(--cell); color: var(--mut); pointer-events: none; }
   .adScreen { height: 140px; border-radius: 16px; margin: 10px 0; background: linear-gradient(120deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb, #ffd1e0); background-size: 300% 100%; animation: adMove 4s linear infinite; display: grid; place-items: center; }
   .adScreen svg { width: 50px; height: 50px; fill: rgba(61, 53, 80, .55); }
@@ -221,6 +224,13 @@
   <button class="mHelp" id="mHelp"></button>
 </div></div>
 
+<div class="mod" id="lastMod"><div class="card">
+  <h3 id="lastT"></h3>
+  <p id="lastP"></p>
+  <button class="big" id="lastGo" style="background:linear-gradient(135deg,#ffcf6b,#ff9db3);color:#3d2a2a"></button>
+  <button class="big ghost" id="lastX"></button>
+</div></div>
+
 <div class="mod" id="adMod"><div class="card">
   <h3 id="adT"></h3>
   <div class="adScreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
@@ -270,7 +280,7 @@
     ro: {
       title: "Cuvinte", back: "Meniul jocului", hubL: "Toate jocurile", help: "Cum se joacă",
       lv: { 5: "ușor", 6: "mediu", 7: "greu" },
-      enter: "Trimite", hint: "Indiciu", hintAd: "Reclamă · +2", hEx: "Am scos {k} litere care nu sunt în cuvânt", hRv: "Litera {p} este „{c}”", hNone: "Nu mai am ce să-ți arăt", seeRes: "Vezi rezultatul", hDead: "Litera {c} nu e în cuvânt", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "+2 indicii în {s} s", adGet: "Primește +2 indicii", adClose: "Închide", adOk: "+2 indicii", withH: " Ai folosit {k} indicii.", withH1: " Ai folosit un indiciu.", short: "Prea puține litere", unknown: "Nu e în listă",
+      enter: "Trimite", hint: "Indiciu", hintAd: "Reclamă · +2", hEx: "Am scos {k} litere care nu sunt în cuvânt", hRv: "Litera {p} este „{c}”", hNone: "Nu mai am ce să-ți arăt", lastT: "Ultima literă", lastP: "Ultima literă se arată doar după o reclamă. Pentru ea nu primești +2 indicii.", lastGo: "Vezi reclama", lastOk: "Ultima literă este „{c}”", adWaitL: "Litera apare în {s} s", seeRes: "Vezi rezultatul", hDead: "Litera {c} nu e în cuvânt", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "+2 indicii în {s} s", adGet: "Primește +2 indicii", adClose: "Închide", adOk: "+2 indicii", withH: " Ai folosit {k} indicii.", withH1: " Ai folosit un indiciu.", short: "Prea puține litere", unknown: "Nu e în listă",
       win: ["Genial!", "Grozav!", "Excelent!", "Foarte bine!", "Bravo!", "Pe muchie!"],
       lostT: "Data viitoare!", winP: "Ai ghicit din {k}/6 încercări.", winP1: "Ai ghicit din prima încercare!", rvT: "Rezultatele de azi", rvC: "Cuvinte noi în {t}", lostP: "Cuvântul era:",
       played: "Jucate", winPct: "Câștigate", streak: "Zile la rând",
@@ -298,7 +308,7 @@
     en: {
       title: "Words", back: "Game menu", hubL: "All games", help: "How to play",
       lv: { 5: "easy", 6: "medium", 7: "hard" },
-      enter: "Enter", hint: "Hint", hintAd: "Ad · +2", hEx: "Removed {k} letters that are not in the word", hRv: "Letter {p} is “{c}”", hNone: "Nothing more to show", seeRes: "See the result", hDead: "{c} is not in the word", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "+2 hints in {s} s", adGet: "Get +2 hints", adClose: "Close", adOk: "+2 hints", withH: " You used {k} hints.", withH1: " You used one hint.", short: "Not enough letters", unknown: "Not in word list",
+      enter: "Enter", hint: "Hint", hintAd: "Ad · +2", hEx: "Removed {k} letters that are not in the word", hRv: "Letter {p} is “{c}”", hNone: "Nothing more to show", lastT: "Last letter", lastP: "The last letter is shown only after an ad. It does not give you +2 hints.", lastGo: "Watch the ad", lastOk: "The last letter is “{c}”", adWaitL: "Letter in {s} s", seeRes: "See the result", hDead: "{c} is not in the word", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "+2 hints in {s} s", adGet: "Get +2 hints", adClose: "Close", adOk: "+2 hints", withH: " You used {k} hints.", withH1: " You used one hint.", short: "Not enough letters", unknown: "Not in word list",
       win: ["Genius!", "Super!", "Excellent!", "Great!", "Well done!", "Phew!"],
       lostT: "Next time!", winP: "You got it in {k}/6 tries.", winP1: "You got it on the first try!", rvT: "Today's results", rvC: "New words in {t}", lostP: "The word was:",
       played: "Played", winPct: "Won", streak: "Day streak",
@@ -457,22 +467,38 @@
     H.ex = (H.ex || []).filter(function (c) { return answer.indexOf(c) < 0; });   // niciodată o literă care e în cuvânt
     H.rv = (H.rv || []).filter(function (i) { return i >= 0 && i < n; });
   }
+  function unknownPos() {
+    var H = S && S.hint || {}, rv = H.rv || [], out = [];
+    for (var i = 0; i < n; i++) { var g = S.guesses.some(function (w) { return w[i] === answer[i]; }); if (!g && rv.indexOf(i) < 0) out.push(i); }
+    return out;
+  }
+  function openLast() {
+    var x = t(); $("lastT").textContent = x.lastT; $("lastP").textContent = x.lastP; $("lastGo").textContent = x.lastGo; $("lastX").textContent = x.close;
+    $("lastMod").classList.add("on");
+  }
   function hintsLeft() { var H = S && S.hint || {}; return 3 + (H.b || 0) - (H.u || 0); }
   function hintUI() {
     var x = t(), b = $("hintBtn"); if (!b || !S) return;
     var H = S.hint || {}, left = hintsLeft();
     var fin = S.done && !review;
     $("hintRow").style.visibility = review ? "hidden" : "";
-    b.hidden = fin; $("hintStrip").hidden = fin; $("doneBtn").hidden = !fin;
+    b.hidden = fin || !!((H.rv || []).length && !unknownPos().length);   // toate literele știute: nu mai e nevoie de indicii
+    $("hintStrip").hidden = fin; $("doneBtn").hidden = !fin;
     if (fin) { var nb = $("nextBtn"), go = nb.style.display !== "none" && nb.textContent; $("doneT").textContent = go ? nb.textContent.replace(/\s*→\s*$/, "") : x.seeRes; }
     b.classList.toggle("ad", left <= 0);
     $("hintT").textContent = left <= 0 ? x.hintAd : x.hint; $("hintN").textContent = left; $("hintN").hidden = left <= 0;
     var st = $("hintStrip"); st.innerHTML = "";
-    if ((H.rv || []).length) for (var i = 0; i < n; i++) { var e = document.createElement("i"); if (H.rv.indexOf(i) >= 0) { e.className = "ok"; e.textContent = answer[i]; } st.appendChild(e); }
+    var unk = !fin && (H.rv || []).length ? unknownPos() : [];
+    if ((H.rv || []).length) for (var i = 0; i < n; i++) {
+      var e = document.createElement("i");
+      if (H.rv.indexOf(i) >= 0) { e.className = "ok"; e.textContent = answer[i]; }
+      else if (unk.length === 1 && unk[0] === i) { e.className = "adSlot"; e.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg>'; e.title = x.lastT; e.onclick = openLast; }
+      st.appendChild(e);
+    }
   }
   function useHint() {
     if (busy || !S || S.done || review) return;
-    if (hintsLeft() <= 0) return showAd();
+    if (hintsLeft() <= 0) { if (S.hint && (S.hint.rv || []).length && unknownPos().length === 1) return openLast(); return showAd(); }
     var x = t(), H = S.hint = S.hint || { u: 0, b: 0, ex: [], rv: [] }; H.w = answer;
     H.ex = H.ex || []; H.rv = H.rv || [];
     var known = {}; S.guesses.forEach(function (g) { for (var i = 0; i < n; i++) known[g[i]] = 1; });
@@ -486,7 +512,7 @@
     }
     if (!msg) {
       var cand = []; for (var i = 0; i < n; i++) if (!greens[i] && H.rv.indexOf(i) < 0) cand.push(i);
-      if (cand.length <= 1) { toast(x.hNone); return; }   // ultima literă rămâne de ghicit
+      if (cand.length <= 1) { if (cand.length === 1 && H.rv.length) openLast(); else toast(x.hNone); return; }   // ultima literă: doar cu reclamă
       var p = cand[Math.floor(Math.random() * cand.length)]; H.rv.push(p);
       msg = x.hRv.replace("{p}", p + 1).replace("{c}", answer[p].toUpperCase());
     }
@@ -495,16 +521,21 @@
   }
   var adH = null;
   // reclama de probă: după 5 secunde se închide singură și primești +2 indicii (fără alt buton)
-  function showAd() {
-    var x = t(), k = 5, m = $("adMod"), btn = $("adGet"), s0 = S;
+  function showAd(kind) {
+    var x = t(), k = 5, m = $("adMod"), btn = $("adGet"), s0 = S, last = kind === "last", W = last ? x.adWaitL : x.adWait;
     $("adT").textContent = x.adT; $("adP").textContent = x.adP; $("adX").textContent = x.adClose;
-    btn.disabled = true; btn.textContent = x.adWait.replace("{s}", k); btn.onclick = null; m.classList.add("on");
+    btn.disabled = true; btn.textContent = W.replace("{s}", k); btn.onclick = null; m.classList.add("on");
     clearInterval(adH);
     adH = setInterval(function () {
-      k--; if (k > 0) { btn.textContent = x.adWait.replace("{s}", k); return; }
+      k--; if (k > 0) { btn.textContent = W.replace("{s}", k); return; }
       clearInterval(adH); m.classList.remove("on");
       if (s0 !== S || S.done) return;
-      S.hint = S.hint || { u: 0, b: 0, ex: [], rv: [] }; S.hint.b = (S.hint.b || 0) + 2; set(stateKey(), S); hintUI(); toast(x.adOk);
+      S.hint = S.hint || { u: 0, b: 0, ex: [], rv: [] };
+      if (last) {   // doar ultima literă, fără indicii în plus
+        var u = unknownPos(); if (u.length !== 1) return;
+        S.hint.rv = (S.hint.rv || []).concat(u); S.hint.last = 1; set(stateKey(), S); paintKeys(); toast(x.lastOk.replace("{c}", answer[u[0]].toUpperCase()), 2400); return;
+      }
+      S.hint.b = (S.hint.b || 0) + 2; set(stateKey(), S); hintUI(); toast(x.adOk);
     }, 1000);
   }
 
@@ -1039,6 +1070,8 @@
   $("back").addEventListener("click", function (e) { e.preventDefault(); if (!busy) showMenu(); });
   $("mSet").addEventListener("click", function () { PSHOP.openSettings(); });
   $("hintBtn").addEventListener("click", useHint);
+  $("lastGo").addEventListener("click", function () { $("lastMod").classList.remove("on"); showAd("last"); });
+  $("lastX").addEventListener("click", function () { $("lastMod").classList.remove("on"); });
   // după final, dacă ai închis fereastra: săgeata duce mai departe (sau redeschide rezultatul)
   $("doneBtn").addEventListener("click", function () { var nb = $("nextBtn"); if (nb.style.display !== "none" && nb.textContent) nb.click(); else if (mode === "lv") showEndLv(); else showEnd(); });
   $("adX").addEventListener("click", function () { clearInterval(adH); $("adMod").classList.remove("on"); });
