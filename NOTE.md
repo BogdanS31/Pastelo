@@ -287,3 +287,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - Pragurile pentru 1 / 2 / 3 stele = scorul robotului după 25 / 40 / 60 de mutări (rotunjit), în `pst_dGoal {d, v:1, s:[a,b,c]}`. Calibrat după scoruri reale (~5.000 = 2 stele).
   - Stelele câștigate azi: `pst_dayStars {d, n}` (cel mai bun rezultat al zilei), afișate în joc, la final, în meniul Blocuri și pe cardul Blocuri de pe pagina principală.
   - Pasul următor (când sunt jucători): scorurile zilei în Supabase și „ai făcut mai mult decât X% dintre jucători”.
+- Blocuri, tragerea pieselor (v83): piesa ridicată pornește din locul ei din tavă și alunecă lin 150 ms spre poziția de deasupra degetului (__tf/__gl în codul compilat; fără efect cu „Mai puține efecte”); se poate ridica altă piesă cât timp o mutare așteaptă în coadă (__q blochează doar aceeași piesă); magnetul preferă căsuța de sub piesă (Ki 0.2 → 0.06).
