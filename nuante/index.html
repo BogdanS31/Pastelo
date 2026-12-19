@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=68"></script>
-<script src="../shared/icons.js?v=68"></script>
-<script src="../shared/account.js?v=68"></script>
-<script src="../shared/nozoom.js?v=68"></script>
-<script src="../shared/update.js?v=68" data-v="68"></script>
+<script src="../shared/lang.js?v=69"></script>
+<script src="../shared/icons.js?v=69"></script>
+<script src="../shared/account.js?v=69"></script>
+<script src="../shared/nozoom.js?v=69"></script>
+<script src="../shared/update.js?v=69" data-v="69"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=68">
+<link rel="stylesheet" href="../shared/pastelo.css?v=69">
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -42,6 +42,18 @@
   .status b { color: var(--ink); }
   .memo { height: 4px; margin: 0 auto; width: min(220px, 60%); border-radius: 4px; overflow: hidden; }
   .memo i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); transform-origin: left; transform: scaleX(0); opacity: 0; transition: opacity .3s; }
+  /* „Vezi grila” (doar la provocarea zilei, de 2 ori) */
+  .peekRow { display: flex; justify-content: center; }
+  .peekRow[hidden] { display: none; }
+  .peekBtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font-weight: 800; font-size: 13px; box-shadow: 0 2px 6px var(--sh); transition: transform var(--dur-1), opacity var(--dur-2); }
+  .peekBtn:active { transform: translateY(1px); }
+  .peekBtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .peekBtn b { min-width: 20px; height: 20px; border-radius: 10px; background: var(--p4); color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
+  .peekBtn[disabled] { opacity: .45; pointer-events: none; }
+  .stage { position: relative; }
+  .peek { position: absolute; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease-out); z-index: 8; }
+  .peek.on { opacity: 1; }
+  .peek i { position: absolute; display: block; }
   .hint { text-align: center; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; transition: opacity var(--dur-3); }
 
   .stage { flex: 1; min-height: 0; display: grid; place-items: center; }
@@ -99,7 +111,8 @@
     <button class="new" id="newBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.3"/><path d="M20.4 4.2v4.6h-4.6"/></svg><span id="newT"></span></button>
   </div>
   <div class="status" id="status"></div>
-  <div class="stage" id="stage"><div class="board" id="board"></div></div>
+  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="peekBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="peekT"></span><b id="peekN"></b></button></div>
+  <div class="stage" id="stage"><div class="board" id="board"></div><div class="peek" id="peek" aria-hidden="true"></div></div>
   <div class="memo"><i id="memo"></i></div>
   <div class="hint" id="hint"></div>
 </div>
@@ -133,7 +146,7 @@
   // ---------- texte (română + engleză; celelalte limbi folosesc engleza deocamdată) ----------
   var T = {
     ro: { day: "Provocarea zilei", free: "Joc liber", lv: ["Ușor", "Mediu", "Greu"], fresh: "Altul nou", moves: "Mutări", time: "Timp",
-      memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc",
+      memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", peekNo: "Ai folosit ambele priviri",
       doneDay: "Ai terminat provocarea de azi. Revino mâine pentru una nouă!",
       winT: "Degradeu perfect!", winDay: "Ai rezolvat nuanțele zilei.", winFree: "Ai rezolvat grila.",
       share: "Trimite unui prieten", again: "Joacă liber", againFree: "Încă una", home: "Acasă",
@@ -142,7 +155,7 @@
       h2: "Trage un pătrățel peste altul, sau atinge-le pe rând, ca să le schimbi între ele.", h3: "Cele cu punct sunt fixe și te ajută să te orientezi. Termină în cât mai puține mutări!",
       ok: "Am înțeles", homeA: "Acasă", helpA: "Cum se joacă" },
     en: { day: "Daily challenge", free: "Free play", lv: ["Easy", "Medium", "Hard"], fresh: "New one", moves: "Moves", time: "Time",
-      memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place",
+      memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", peekNo: "You used both peeks",
       doneDay: "You finished today's challenge. Come back tomorrow for a new one!",
       winT: "Perfect gradient!", winDay: "You solved today's shades.", winFree: "You solved the grid.",
       share: "Send to a friend", again: "Free play", againFree: "Another one", home: "Home",
@@ -229,7 +242,7 @@
   }
   function fmtT(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function elapsed() { return G.el + (G.t0 ? (Date.now() - G.t0) / 1000 : 0); }
-  function status() { $("status").innerHTML = L.moves + ": <b>" + G.moves + "</b> · " + L.time + ": <b>" + fmtT(elapsed()) + "</b>"; }
+  function status() { $("status").innerHTML = L.moves + ": <b>" + G.moves + "</b> · " + L.time + ": <b>" + fmtT(elapsed()) + "</b>"; if (window.peekUI) peekUI(); }
   function hint(s) { $("hint").textContent = s || ""; }
 
   // ---------- mutări ----------
@@ -267,6 +280,28 @@
     }
     G.lines = now;
   }
+  // „Vezi grila”: grila completă apare 2 s peste cea amestecată; de 2 ori la provocarea zilei
+  var PEEKS = 2, peeking = false;
+  function peekUI() {
+    var show = mode === "day" && G && !G.done && !G.intro;
+    $("peekRow").hidden = !show;
+    if (!show) return;
+    var left = PEEKS - (G.peeks || 0);
+    $("peekN").textContent = left; $("peekBtn").disabled = left <= 0 || peeking;
+    $("peekBtn").title = left <= 0 ? L.peekNo : "";
+  }
+  function peek() {
+    if (peeking || !G || G.done || G.intro || (G.peeks || 0) >= PEEKS) return;
+    G.peeks = (G.peeks || 0) + 1; save(); peeking = true; clearSel(); peekUI();
+    var pk = $("peek"), br = board.getBoundingClientRect(), sr = $("stage").getBoundingClientRect(), r = Math.round(S * .22);
+    pk.style.left = (br.left - sr.left) + "px"; pk.style.top = (br.top - sr.top) + "px"; pk.style.width = br.width + "px"; pk.style.height = br.height + "px";
+    pk.innerHTML = "";
+    for (var c = 0; c < G.cols.length; c++) { var p = xy(c), i = document.createElement("i"); i.style.cssText = "left:" + p[0] + "px;top:" + p[1] + "px;width:" + S + "px;height:" + S + "px;border-radius:" + r + "px;background:" + G.cols[c]; pk.appendChild(i); }
+    requestAnimationFrame(function () { pk.classList.add("on"); });
+    var g = G;
+    introH.push(setTimeout(function () { pk.classList.remove("on"); setTimeout(function () { peeking = false; if (g === G) peekUI(); }, 350); }, 2000));
+  }
+  $("peekBtn").onclick = peek; window.peekUI = peekUI;
   function tick() { clearInterval(timerH); timerH = setInterval(function () { if (G && G.t0 && !G.done) status(); }, 500); }
   function clearSel() { if (sel !== null) { tiles[G.pos[sel]].classList.remove("sel"); sel = null; } }
 
@@ -278,6 +313,7 @@
   }
   board.addEventListener("pointerdown", function (e) {
     if (G && G.intro && G.go) { G.go(); return; }   // atingere în timpul memorării: amestecă imediat
+    if (peeking) return;
     if (!G || G.done || G.intro || board.classList.contains("shuffling")) return;
     var t = e.target.closest(".tile"); if (!t) return;
     var cell = +t.dataset.cell; if (G.fixed[cell]) return;
@@ -314,10 +350,10 @@
   board.addEventListener("pointercancel", function (e) { if (drag) { drag.moved = true; drag.over = -1; endDrag(e); } });
 
   // ---------- pornire, salvare ----------
-  function save() { if (mode === "day" && G) set("nu_cur", { d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed() }); }
+  function save() { if (mode === "day" && G) set("nu_cur", { d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0 }); }
   function start(m, fresh) {
     gen++; introH.forEach(clearTimeout); introH = []; drag = null;   // un joc nou anulează tot ce rămăsese din cel vechi
-    mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on");
+    mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on"); peeking = false; $("peek").classList.remove("on"); $("peekRow").hidden = true;
     document.querySelectorAll("#modeSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.m === m); });
     $("levels").hidden = m !== "free";
     document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
@@ -325,7 +361,7 @@
       var dk = dayKey(); G = build(hash("nuante-" + dk), 1);
       var done = get("nu_day", null), cur = get("nu_cur", null);
       if (done && done.d === dk) { G.pos = G.pos.map(function (_, c) { return c; }); G.done = true; G.moves = done.m; G.el = done.t; render(); hint(L.doneDay); return; }
-      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
+      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.peeks = cur.peeks || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
       intro();
     } else {
       G = build(fresh ? (Math.random() * 4294967296) >>> 0 : get("nu_free_seed", 7) + level * 1013, level);
@@ -348,7 +384,7 @@
         tiles.forEach(function (t) { t.style.transitionDelay = Math.round(Math.random() * 260) + "ms"; });
         introH.push(setTimeout(function () { board.classList.remove("shuffling"); tiles.forEach(function (t) { t.style.transitionDelay = ""; }); }, 1300));
       }
-      place();
+      place(); G.lines = null; markLines(false); peekUI();
       introH.push(setTimeout(function () { if (me === gen && !G.moves) hint(L.fixedTip); }, 3500));
     };
     introH.push(setTimeout(G.go, ms));
@@ -358,7 +394,7 @@
     if (ms) requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.transition = "transform " + ms + "ms linear"; b.style.transform = "scaleX(0)"; }); });
   }
   function win() {
-    G.done = true; var t = Math.round(elapsed()); G.el = t; G.t0 = 0; clearInterval(timerH); status();
+    G.done = true; peekUI(); var t = Math.round(elapsed()); G.el = t; G.t0 = 0; clearInterval(timerH); status();
     board.classList.add("solved");
     if (!RM) tiles.forEach(function (tl) { var c = +tl.dataset.cell, r = Math.floor(c / G.W), k = c % G.W; tl.style.animationDelay = ((r + k) * 40) + "ms"; tl.classList.add("wave"); });
     set("nu_games", get("nu_games", 0) + 1);
@@ -403,7 +439,7 @@
   // ---------- texte în pagină ----------
   document.querySelector('[data-m="day"]').textContent = L.day; document.querySelector('[data-m="free"]').textContent = L.free;
   document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; });
-  $("newT").textContent = L.fresh; $("sMovesL").textContent = L.moves; $("sTimeL").textContent = L.time;
+  $("newT").textContent = L.fresh; $("peekT").textContent = L.peek; $("sMovesL").textContent = L.moves; $("sTimeL").textContent = L.time;
   $("shareBtn").textContent = L.share; $("homeBtn2").textContent = L.home;
   $("helpT").textContent = L.helpT; $("h1").textContent = L.h1; $("h2").textContent = L.h2; $("h3").textContent = L.h3; $("helpOk").textContent = L.ok;
   $("home").setAttribute("aria-label", L.homeA); $("helpBtn").setAttribute("aria-label", L.helpA);
