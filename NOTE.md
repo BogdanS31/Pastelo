@@ -274,3 +274,9 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - joc liber: +0.08/0.15/0.25 (Ușor/Mediu/Greu), max +0.5 pe zi;
   - pauză > 7 zile: −0.5 pe săptămână; urcă cel mult o treaptă pe zi; treapta zilei se fixează la prima deschidere din zi.
   - jucător nou: joc liber implicit pe Ușor, memorare 3 s la primele 3 jocuri.
+- Insigne (din v78): 22 de insigne, 28 de trepte în total (index.html, BADGES).
+  - Pe trepte bronz / argint / aur: streak (7/30/100, pst_maxStreak), games (10/50/200: Blocuri + Cuvinte + Nuanțe), pts (1.000/10.000/100.000). Se salvează ca „id@1..3” în pst_badges; vechile s7 / k1 devin streak@1 / pts@1 (la fel și în pst_pinned).
+  - Nuanțe: nuFirst (pst_nu_games), nuEye (pst_nu_eye: zilnica fără priviri și fără reclamă), nuPrec (pst_nu_prec: mutări ≤ pătrățele mobile), nuLv5 / nuLv8 (pst_nu_maxlv).
+  - Altele: combo10, duel (pst_duels[..].won, setat în blocuri/duel.js), firstTry (dist[0]), vocab (30 de cuvinte).
+  - Ascunse: owl / early (pst_owl / pst_early, setate în shared/update.js la intrarea într-un joc), comeback (pauză ≥ 7 zile în pst_hist), collector (5 figurine).
+  - Progresul („12/30”) apare ca bară sub insignă și în fereastra ei. Toate desenele sunt SVG proprii.

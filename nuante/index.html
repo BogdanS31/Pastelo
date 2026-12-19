@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=77"></script>
-<script src="../shared/icons.js?v=77"></script>
-<script src="../shared/account.js?v=77"></script>
-<script src="../shared/nozoom.js?v=77"></script>
-<script src="../shared/update.js?v=77" data-v="77"></script>
+<script src="../shared/lang.js?v=78"></script>
+<script src="../shared/icons.js?v=78"></script>
+<script src="../shared/account.js?v=78"></script>
+<script src="../shared/nozoom.js?v=78"></script>
+<script src="../shared/update.js?v=78" data-v="78"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=77">
-<script src="../shared/figurine.js?v=77"></script>
-<script src="../shared/plus.js?v=77"></script>
-<script src="../shared/shop.js?v=77"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=78">
+<script src="../shared/figurine.js?v=78"></script>
+<script src="../shared/plus.js?v=78"></script>
+<script src="../shared/shop.js?v=78"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -526,6 +526,9 @@
     if (!RM) tiles.forEach(function (tl) { var c = +tl.dataset.cell, r = Math.floor(c / G.W), k = c % G.W; tl.style.animationDelay = ((r + k) * 40) + "ms"; tl.classList.add("wave"); });
     set("nu_games", get("nu_games", 0) + 1);
     G.nextTier = null;
+    // pentru insigne: precizie (cel mult atâtea mutări câte pătrățele se mișcă), fără „Vezi grila”, nivelul atins
+    if (G.moves <= G.mov) set("nu_prec", true);
+    if (mode === "day") { if (!G.peeks && !G.bonus) set("nu_eye", true); set("nu_maxlv", Math.max(get("nu_maxlv", 0) || 0, G.lv + 1)); }
     if (mode === "day") {
       // cât de bine a mers: mutări față de câte pătrățele erau de mutat, priviri folosite, reclamă, cât de des joci
       var eff = G.moves / Math.max(1, G.mov), pk = G.peeks || 0, sk0 = skill(), recent = (sk0.days || []).filter(function (d) { return daysBetween(d, dayKey()) < 7; }).length;

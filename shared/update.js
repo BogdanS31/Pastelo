@@ -22,6 +22,8 @@
   var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type;
   if (!onHub && nav !== "reload" && !special() && last() && Date.now() - last() > GAP) { goHome(); return; }
   seen();
+  // insignele ascunse „Bufniță” (după miezul nopții) și „Matinal” (înainte de 7): se notează când intri într-un joc
+  if (!onHub) try { var hr = new Date().getHours(); if (hr < 5) localStorage.setItem("pst_owl", "true"); else if (hr < 7) localStorage.setItem("pst_early", "true"); } catch (e) {}
   setInterval(function () { if (document.visibilityState === "visible") seen(); }, 20000);
   document.addEventListener("visibilitychange", seen);
   addEventListener("pagehide", seen);

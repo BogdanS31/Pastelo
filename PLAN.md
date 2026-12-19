@@ -21,7 +21,7 @@ Actualizat: 19 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## 3. Jocuri și conținut
 
 - [x] **Joc nou: Nuanțe** — demo publicat pe 19 dec (v64).
-- [ ] Nuanțe: traducerea textelor din joc în cele 6 limbi (acum ro + en), sunete, intrare în inelul „Provocările de azi”, insigne, partajare ca imagine.
+- [ ] Nuanțe: traducerea textelor din joc în cele 6 limbi (acum ro + en), sunete, intrare în inelul „Provocările de azi”,  partajare ca imagine.
 - [ ] Următoarele jocuri posibile: Fire, Pictograme.
 - [ ] **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
 

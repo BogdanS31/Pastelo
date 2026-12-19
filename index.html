@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=77"></script>
-<script src="shared/icons.js?v=77"></script>
-<script src="shared/account.js?v=77" data-hub></script>
-<script src="shared/nozoom.js?v=77"></script>
-<script src="shared/update.js?v=77" data-v="77"></script>
+<script src="shared/lang.js?v=78"></script>
+<script src="shared/icons.js?v=78"></script>
+<script src="shared/account.js?v=78" data-hub></script>
+<script src="shared/nozoom.js?v=78"></script>
+<script src="shared/update.js?v=78" data-v="78"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=77">
-<script src="shared/figurine.js?v=77"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=78">
+<script src="shared/figurine.js?v=78"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -124,6 +124,9 @@
   .bd.on { color: var(--ink); }
   .bd.new .md { animation: shine 1.2s ease 2; }
   .bd:active .md { transform: scale(.92); }
+  .bd { position: relative; }
+  .bd .pg { display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--line, rgba(120,110,140,.18)); overflow: hidden; margin-top: -1px; }
+  .bd .pg b { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--p3, #9de5c8), var(--p4, #a9c8ff)); }
   @keyframes shine { 50% { transform: scale(1.18) rotate(8deg); box-shadow: 0 0 0 8px rgba(255, 226, 138, .6); } }
 
   footer { text-align: center; color: var(--mut); font-size: 13px; margin-top: 30px; }
@@ -319,7 +322,7 @@
       badgesT: "Insigne", footer: "Pastelo · jocuri minimaliste",
       profile: "Profilul tău", level: "Nivel", gamesN: "Jocuri", save: "Salvează", close: "Închide",
       guest: "Jucător", lvl: "Nivel {n}", toNext: "Încă {x} puncte de experiență până la nivelul {n}",
-      unlocked: "Insignă nouă: {b}!", locked: "Încă blocată", got: "Deblocată ✓", allDay: "Ai terminat toate provocările de azi!",
+      unlocked: "Insignă nouă: {b}!", locked: "Încă blocată", got: "Deblocată ✓", tierN: ["Bronz", "Argint", "Aur"], nextT: "Următoarea treaptă: {t} · {p}", maxT: "Treapta maximă atinsă ✓", hidT: "Insignă ascunsă", hidP: "Continuă să joci ca s-o descoperi.", allDay: "Ai terminat toate provocările de azi!",
       days: ["L", "Ma", "Mi", "J", "V", "S", "D"], figT: "Figurina ta", figNote: "Mai multe figurine găsești în Blocuri → Setări → Figurină.", pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Automat", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo.", shades: "Nuanțe", shadesDesc: "Aranjează culorile într-un degradeu perfect.", newTag: "Nou", shadesDone: "✓ Rezolvat azi · {m} mutări", xp: "exp.", xpL: "Experiență"
     },
     en: {
@@ -331,7 +334,7 @@
       badgesT: "Badges", footer: "Pastelo · minimalist games",
       profile: "Your profile", level: "Level", gamesN: "Games", save: "Save", close: "Close",
       guest: "Player", lvl: "Level {n}", toNext: "{x} XP to level {n}",
-      unlocked: "New badge: {b}!", locked: "Still locked", got: "Unlocked ✓", allDay: "You finished all of today's challenges!",
+      unlocked: "New badge: {b}!", locked: "Still locked", got: "Unlocked ✓", tierN: ["Bronze", "Silver", "Gold"], nextT: "Next tier: {t} · {p}", maxT: "Top tier reached ✓", hidT: "Hidden badge", hidP: "Keep playing to discover it.", allDay: "You finished all of today's challenges!",
       days: ["M", "T", "W", "T", "F", "S", "S"], figT: "Your figurine", figNote: "Find more figurines in Blocks → Settings → Figurine.", pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games.", shades: "Shades", shadesDesc: "Sort the colors into a perfect gradient.", newTag: "New", shadesDone: "✓ Solved today · {m} moves", xp: "XP", xpL: "XP"
     }
   };
@@ -349,7 +352,6 @@
   function t() { return window.PL ? PL.t(T, "hub") : T[lang]; }
   function LOC() { return window.PL ? PL.loc : lang === "en" ? "en-GB" : "ro-RO"; }
   // numele și descrierea insignei în limba curentă
-  function bn(b) { var B = window.PL && PL.sec("badges"); return (B && B[b.id]) || b[lang]; }
   function nf(x) { return (x || 0).toLocaleString(LOC()); }
 
   // tot ce afișăm se calculează din datele jocurilor
@@ -363,7 +365,7 @@
       bStreak: (day.last === today || day.last === y) ? (day.streak || 0) : 0,
       wStreak: (wday.last === today || wday.last === y) ? (wday.streak || 0) : 0,
       best: get("best", 0) || 0, combo: get("bs", 0) || 0, lines: get("life", 0) || 0, bGames: get("games", 0) || 0,
-      wDone: 0, wWonToday: 0, wPlayed: 0, wWon: 0, wQuick: 0, w7: 0
+      wDone: 0, wWonToday: 0, wPlayed: 0, wWon: 0, wQuick: 0, wFirst: 0, w7: 0
     };
     [5, 6, 7].forEach(function (n) {
       var doneN = false;
@@ -373,7 +375,7 @@
         var st = get("w_stats_" + L + n, null);
         if (st) {
           D.wPlayed += st.played || 0; D.wWon += st.won || 0;
-          if (st.dist) D.wQuick += (st.dist[0] || 0) + (st.dist[1] || 0);
+          if (st.dist) { D.wQuick += (st.dist[0] || 0) + (st.dist[1] || 0); D.wFirst += st.dist[0] || 0; }
           if (n === 7) D.w7 += st.won || 0;
         }
       });
@@ -397,7 +399,15 @@
     var lv = 1, need = 100, left = D.xp;
     while (left >= need) { left -= need; lv++; need = 100 + (lv - 1) * 50; }
     D.level = lv; D.xpIn = left; D.xpNeed = need;
-    D.gamesTotal = D.bGames + D.wPlayed;
+    D.nuGames = get("nu_games", 0) || 0; D.nuEye = !!get("nu_eye", false); D.nuPrec = !!get("nu_prec", false); D.nuLv = get("nu_maxlv", 0) || 0;
+    D.gamesTotal = D.bGames + D.wPlayed + D.nuGames;
+    var dl = get("duels", {}) || {}; D.duelWin = Object.keys(dl).filter(function (k) { return dl[k] && dl[k].won; }).length;
+    D.owl = !!get("owl", false); D.early = !!get("early", false);
+    // revenire: între două zile jucate a fost o pauză de cel puțin 7 zile întregi
+    D.comeback = !!get("comeback", false);
+    for (var hi = 1; hi < hist.length && !D.comeback; hi++) if ((new Date(hist[hi] + "T12:00") - new Date(hist[hi - 1] + "T12:00")) / 864e5 >= 8) D.comeback = true;
+    if (D.comeback) set("comeback", true);
+    D.figs = window.PFIG ? PFIG.list.filter(function (f) { return f.id !== "none" && PFIG.owned(f.id); }).length : 0;
 
     var ms = Math.max(get("maxStreak", 0) || 0, D.streak);
     set("maxStreak", ms); D.maxStreak = ms;
@@ -405,37 +415,117 @@
   }
 
   // ---------- insigne ----------
+  // simple: ok(D) → deblocată; pe trepte (bronz, argint, aur): val(D) comparat cu tiers; ascunse: apar ca „?” până le iei
+  // prog(D) → [cât ai, cât trebuie], afișat pe insignele încă blocate
   var BADGES = [
     { id: "first", ro: ["Primul pas", "Joacă prima provocare a zilei."], en: ["First step", "Play your first daily challenge."], ok: function (D) { return D.hist.length > 0; } },
-    { id: "s3", ro: ["3 zile la rând", "Joacă 3 zile la rând."], en: ["3-day streak", "Play 3 days in a row."], ok: function (D) { return D.maxStreak >= 3; } },
-    { id: "s7", ro: ["O săptămână", "Joacă 7 zile la rând."], en: ["One week", "Play 7 days in a row."], ok: function (D) { return D.maxStreak >= 7; } },
+    { id: "s3", ro: ["3 zile la rând", "Joacă 3 zile la rând."], en: ["3-day streak", "Play 3 days in a row."], ok: function (D) { return D.maxStreak >= 3; }, prog: function (D) { return [D.maxStreak, 3]; } },
+    { id: "streak", tiers: [7, 30, 100], val: function (D) { return D.maxStreak; }, ro: ["Serie de zile", "Zile jucate la rând: {n}."], en: ["Day streak", "Days played in a row: {n}."] },
+    { id: "games", tiers: [10, 50, 200], val: function (D) { return D.gamesTotal; }, ro: ["Jucător", "Jocuri jucate în total: {n}."], en: ["Player", "Games played in total: {n}."] },
     { id: "both", ro: ["Toate azi", "Termină toate cele 4 provocări într-o zi."], en: ["Full day", "Finish all 4 challenges in one day."], ok: function (D) { return D.tasks >= 4; } },
+    { id: "pts", tiers: [1000, 10000, 100000], val: function (D) { return D.best; }, ro: ["Puncte", "Puncte la Blocuri într-o partidă: {n}."], en: ["Points", "Points in one Blocks game: {n}."] },
+    { id: "combo", ro: ["Serie ×5", "Fă o serie de 5 la Blocuri."], en: ["Combo ×5", "Get a 5 streak in Blocks."], ok: function (D) { return D.combo >= 5; }, prog: function (D) { return [D.combo, 5]; } },
+    { id: "combo10", ro: ["Serie ×10", "Fă o serie de 10 la Blocuri."], en: ["Combo ×10", "Get a 10 streak in Blocks."], ok: function (D) { return D.combo >= 10; }, prog: function (D) { return [D.combo, 10]; } },
+    { id: "duel", ro: ["Duelist", "Câștigă un duel la Blocuri."], en: ["Duelist", "Win a duel in Blocks."], ok: function (D) { return D.duelWin > 0; } },
     { id: "quick", ro: ["Fulger", "Ghicește un cuvânt din 1 sau 2 încercări."], en: ["Lightning", "Guess a word in 1 or 2 tries."], ok: function (D) { return D.wQuick > 0; } },
+    { id: "firstTry", ro: ["Din prima", "Ghicește un cuvânt din prima încercare."], en: ["First try", "Guess a word on your first try."], ok: function (D) { return D.wFirst > 0; } },
     { id: "seven", ro: ["Expert", "Ghicește un cuvânt de 7 litere."], en: ["Expert", "Solve a 7-letter word."], ok: function (D) { return D.w7 > 0; } },
-    { id: "k1", ro: ["1.000 de puncte", "Fă 1.000 de puncte la Blocuri."], en: ["1,000 points", "Score 1,000 points in Blocks."], ok: function (D) { return D.best >= 1000; } },
-    { id: "combo", ro: ["Serie ×5", "Fă o serie de 5 la Blocuri."], en: ["Combo ×5", "Get a 5 streak in Blocks."], ok: function (D) { return D.combo >= 5; } }
+    { id: "vocab", ro: ["Vocabular", "Ghicește 30 de cuvinte."], en: ["Vocabulary", "Guess 30 words."], ok: function (D) { return D.wWon >= 30; }, prog: function (D) { return [D.wWon, 30]; } },
+    { id: "nuFirst", ro: ["Primul degradeu", "Rezolvă prima grilă la Nuanțe."], en: ["First gradient", "Solve your first Shades grid."], ok: function (D) { return D.nuGames > 0; } },
+    { id: "nuEye", ro: ["Ochi de artist", "Rezolvă provocarea zilei la Nuanțe fără „Vezi grila”."], en: ["Artist's eye", "Solve the Shades daily challenge without peeking at the grid."], ok: function (D) { return D.nuEye; } },
+    { id: "nuPrec", ro: ["Precizie", "La Nuanțe, rezolvă o grilă din cel mult atâtea mutări câte pătrățele se mișcă."], en: ["Precision", "In Shades, solve a grid in no more moves than it has movable tiles."], ok: function (D) { return D.nuPrec; } },
+    { id: "nuLv5", ro: ["Nivelul 5", "Rezolvă provocarea zilei la Nuanțe pe nivelul 5."], en: ["Level 5", "Solve the Shades daily challenge at level 5."], ok: function (D) { return D.nuLv >= 5; }, prog: function (D) { return [D.nuLv, 5]; } },
+    { id: "nuLv8", ro: ["Maestrul nuanțelor", "Rezolvă provocarea zilei la Nuanțe pe nivelul 8."], en: ["Shade master", "Solve the Shades daily challenge at level 8."], ok: function (D) { return D.nuLv >= 8; }, prog: function (D) { return [D.nuLv, 8]; } },
+    { id: "owl", hidden: true, ro: ["Bufniță", "Ai jucat după miezul nopții."], en: ["Night owl", "You played after midnight."], ok: function (D) { return D.owl; } },
+    { id: "early", hidden: true, ro: ["Matinal", "Ai jucat înainte de ora 7 dimineața."], en: ["Early bird", "You played before 7 in the morning."], ok: function (D) { return D.early; } },
+    { id: "comeback", hidden: true, ro: ["Revenire", "Te-ai întors după o pauză de cel puțin o săptămână."], en: ["Comeback", "You came back after a break of at least a week."], ok: function (D) { return D.comeback; } },
+    { id: "collector", hidden: true, ro: ["Colecționar", "Ai 5 figurine."], en: ["Collector", "You own 5 figurines."], ok: function (D) { return D.figs >= 5; } }
   ];
+  // insignele vechi care au devenit trepte: „O săptămână” → Serie de zile (bronz), „1.000 de puncte” → Puncte (bronz)
+  var OLD = { s7: "streak@1", k1: "pts@1" };
+  function byId(id) { id = String(id).split("@")[0]; id = OLD[id] ? OLD[id].split("@")[0] : id; return BADGES.filter(function (b) { return b.id === id; })[0]; }
+  function tierOf(b, got) { var k = 0; if (b.tiers) for (var i = 1; i <= 3; i++) if (got.indexOf(b.id + "@" + i) >= 0) k = i; return k; }
+  function has(b, got) { return b.tiers ? tierOf(b, got) > 0 : got.indexOf(b.id) >= 0; }
+  function units() { return BADGES.reduce(function (s, b) { return s + (b.tiers ? b.tiers.length : 1); }, 0); }
+  function earned(got) { return BADGES.reduce(function (s, b) { return s + (b.tiers ? tierOf(b, got) : has(b, got) ? 1 : 0); }, 0); }
+  // nume și descriere în limba aleasă; la trepte, {n} = pragul treptei următoare (sau al celei atinse, la final)
+  function bText(b, got) {
+    var B = window.PL && PL.sec("badges"), x = (B && B[b.id]) || b[lang] || b.en;
+    if (!b.tiers) return x;
+    var k = tierOf(b, got || []), n = b.tiers[Math.min(k, b.tiers.length - 1)];
+    return [x[0] + (k ? " · " + t().tierN[k - 1] : ""), x[1].replace("{n}", nf(n))];
+  }
+  function bn(b) { return bText(b, get("badges", [])); }
+  function B_NAME(b) { var B = window.PL && PL.sec("badges"); return ((B && B[b.id]) || b[lang] || b.en)[0]; }
+  function progOf(b, D, got) {
+    if (!D) return null;
+    if (b.tiers) { var k = tierOf(b, got); if (k >= b.tiers.length) return null; return [Math.min(b.val(D) || 0, b.tiers[k]), b.tiers[k]]; }
+    if (has(b, got) || !b.prog) return null;
+    var p = b.prog(D); return [Math.min(p[0] || 0, p[1]), p[1]];
+  }
 
   // insignele desenate de mână, în stilul Pastelo (fără emoji)
+  function ring(o, i, body) { return '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="' + o + '"/><circle cx="24" cy="24" r="19" fill="' + i + '"/>' + body + "</svg>"; }
+  function spark(x, y, s, c) { return '<path d="M' + x + " " + (y - s) + "Q" + x + " " + y + " " + (x + s) + " " + y + "Q" + x + " " + y + " " + x + " " + (y + s) + "Q" + x + " " + y + " " + (x - s) + " " + y + "Q" + x + " " + y + " " + x + " " + (y - s) + 'z" fill="' + c + '"/>'; }
+  function jelly(x, y, s, c) { return '<path d="M' + (x - 5 * s) + " " + (y + 4 * s) + "v-" + (3 * s) + "a" + 5 * s + " " + 5 * s + " 0 0 1 " + 10 * s + " 0v" + 3 * s + "q-" + 1.7 * s + " " + 1.6 * s + " -" + 3.3 * s + " 0q-" + 1.7 * s + " " + 1.6 * s + " -" + 3.4 * s + " 0q-" + 1.6 * s + " " + 1.6 * s + " -" + 3.3 * s + ' 0z" fill="' + c + '"/><circle cx="' + (x - 1.8 * s) + '" cy="' + (y - .4 * s) + '" r="' + .9 * s + '" fill="#3d3550"/><circle cx="' + (x + 1.8 * s) + '" cy="' + (y - .4 * s) + '" r="' + .9 * s + '" fill="#3d3550"/>'; }
+  // desenul din interior al insignelor pe trepte (rama se colorează bronz / argint / aur)
+  var TIER_BODY = {
+    streak: '<path d="M18 12.5v4M30 12.5v4" stroke="#7a6a9a" stroke-width="2.4" stroke-linecap="round"/><rect x="12.5" y="14.5" width="23" height="21" rx="4.5" fill="#fff"/><path d="M12.5 19a4.5 4.5 0 0 1 4.5-4.5h14a4.5 4.5 0 0 1 4.5 4.5v1.5h-23z" fill="#ff9d82"/><path d="M24 22.5c1.3 3.4 5 4.8 5 8.6a5 5 0 0 1-10 0c0-2.2 1.2-3.4 2.3-4.5 0 1.6.8 2.5 1.6 2.8-.6-2.7 0-5 1.1-6.9z" fill="#ff8f6b"/><path d="M24 29.5c.6 1.3 2 1.9 2 3.3a2 2 0 0 1-4 0c0-1 .5-1.5 1-2 .1.5.3.8.6.9-.1-.8 0-1.5.4-2.2z" fill="#ffd36b"/>',
+    games: '<path d="M16.5 17.5h15a6.2 6.2 0 0 1 6 7.7l-1.5 6a3.7 3.7 0 0 1-6.4 1.5L27 30h-6l-2.6 2.7a3.7 3.7 0 0 1-6.4-1.5l-1.5-6a6.2 6.2 0 0 1 6-7.7z" fill="#fff" stroke="#9b8cc9" stroke-width="1.8" stroke-linejoin="round"/><path d="M17.5 21.5v6M14.5 24.5h6" stroke="#9b8cc9" stroke-width="2.4" stroke-linecap="round"/><circle cx="30" cy="22.5" r="1.9" fill="#ff9aa2"/><circle cx="33.5" cy="25.8" r="1.9" fill="#9de5c8"/><circle cx="26.6" cy="25.8" r="1.9" fill="#a9c8ff"/>',
+    pts: '<path d="M24 10l4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4L24 31.6l-8.4 4.5 1.6-9.4-6.9-6.7 9.5-1.4z" fill="#ffc94d" stroke="#e8a92a" stroke-width="1.4" stroke-linejoin="round"/><path d="M21 19.5l1.6-3.2" stroke="#fff3c4" stroke-width="2" stroke-linecap="round"/>'
+  };
+  var TIER_COL = [["#d9c9e8", "#f1eaf7"], ["#e2a878", "#f9e4d3"], ["#b4bed0", "#eef1f6"], ["#f2c03c", "#fff3c4"]];
+  function tierArt(id, k) {
+    var c = TIER_COL[k], dots = "", xs = [[24], [20.5, 27.5], [17.5, 24, 30.5]][k - 1] || [];
+    xs.forEach(function (x) { var y = 24 + Math.sqrt(441 - (x - 24) * (x - 24)); dots += '<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="1.6" fill="#fff"/>'; });
+    return ring(c[0], c[1], TIER_BODY[id] + dots);
+  }
   var BADGE_ART = {
     first: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#9de5c8"/><circle cx="24" cy="24" r="19" fill="#d4f5e7"/><path d="M14 33q10-5 20 0" stroke="#b08a6e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 33V22" stroke="#4c9a72" stroke-width="2.6" stroke-linecap="round"/><path d="M24 24c-6 .5-9-3-9-8 5 0 9 2.5 9 8z" fill="#6fcf9c"/><path d="M24 22c5.5.5 8.5-3 8.5-7.5-5 0-8.5 2.5-8.5 7.5z" fill="#4c9a72"/><path d="M9 15a17 17 0 0 1 9-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
     s3: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffc49a"/><circle cx="24" cy="24" r="19" fill="#ffe6d2"/><path d="M24 11c2 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1.5 4.5 3 5-1-5 0-10 2-14z" fill="#ff8f6b"/><path d="M24 23c1.2 3 4.5 4.5 4.5 7.5a4.5 4.5 0 0 1-9 0c0-2 1-3.5 2.5-4.5 0 1.5.8 2.2 1.6 2.4-.4-2 0-3.8.4-5.4z" fill="#ffe28a"/><g fill="#4a4458"><circle cx="18" cy="40" r="1.4"/><circle cx="24" cy="40" r="1.4"/><circle cx="30" cy="40" r="1.4"/></g><path d="M9 15a17 17 0 0 1 9-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
-    s7: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#c9b1f2"/><circle cx="24" cy="24" r="19" fill="#ebe1fb"/><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M11 31a13 13 0 0 1 26 0" stroke="#ff9aa2"/><path d="M14.5 31a9.5 9.5 0 0 1 19 0" stroke="#ffe28a"/><path d="M18 31a6 6 0 0 1 12 0" stroke="#9de5c8"/></g><text x="24" y="42" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="9" fill="#4a4458">7</text><path d="M9 15a17 17 0 0 1 9-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
     both: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffb2c8"/><circle cx="24" cy="24" r="19" fill="#ffe1ea"/><circle cx="24" cy="25" r="12" fill="#fff"/><circle cx="24" cy="25" r="8.5" fill="#ff9ecf"/><circle cx="24" cy="25" r="5" fill="#fff"/><circle cx="24" cy="25" r="2.2" fill="#ff7fbf"/><path d="M33 12l-7.5 11" stroke="#4a4458" stroke-width="1.8" stroke-linecap="round"/><path d="M33 12l1-4 2 3z" fill="#4a4458"/><path d="M9 15a17 17 0 0 1 9-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
     quick: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffe28a"/><circle cx="24" cy="24" r="19" fill="#fff3c4"/><path d="M27 9 15 27h8l-3 13 13-19h-8z" fill="#f2a93b" stroke="#e08a1e" stroke-width="1" stroke-linejoin="round"/><path d="M9 15a17 17 0 0 1 9-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
     seven: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#c3d9ff"/><circle cx="24" cy="24" r="19" fill="#e5efff"/><g font-family="Nunito,sans-serif" font-weight="900" font-size="7.5" text-anchor="middle"><rect x="12" y="14" width="10.5" height="10.5" rx="2.5" fill="#9de5c8"/><rect x="25.5" y="14" width="10.5" height="10.5" rx="2.5" fill="#ffe28a"/><rect x="12" y="27.5" width="10.5" height="10.5" rx="2.5" fill="#ffe28a"/><rect x="25.5" y="27.5" width="10.5" height="10.5" rx="2.5" fill="#9de5c8"/><text x="17.25" y="22" fill="#4a4458">A</text><text x="30.75" y="22" fill="#4a4458">B</text><text x="17.25" y="35.5" fill="#4a4458">C</text><text x="30.75" y="35.5" fill="#4a4458">7</text></g><path d="M9 15a17 17 0 0 1 9-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
-    k1: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ffd36b"/><circle cx="24" cy="24" r="19" fill="#fff0c2"/><path d="M24 10l4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4L24 31.6l-8.4 4.5 1.6-9.4-6.9-6.7 9.5-1.4z" fill="#f2b632" stroke="#e09a1c" stroke-width="1" stroke-linejoin="round"/><text x="24" y="27.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="7" fill="#fff">1K</text><path d="M9 15a17 17 0 0 1 9-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
     combo: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff9f8a"/><circle cx="24" cy="24" r="19" fill="#ffd9d0"/><path d="M24 9l3 8 7-5-2 8.5 8.5 1-7.5 4.5 6 6.5-8.5-1 .5 8.5L24 34l-6.5 5.5.5-8.5-8.5 1 6-6.5-7.5-4.5 8.5-1L14.5 12l7 5z" fill="#ff7a6b"/><text x="24" y="28.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="9" fill="#fff">×5</text><path d="M9 15a17 17 0 0 1 9-8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".7"/></svg>',
-    lock: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#e6e1ea"/><circle cx="24" cy="24" r="19" fill="#f1edf3"/><path d="M18.5 22v-3.5a5.5 5.5 0 0 1 11 0V22" stroke="#a9a2b6" stroke-width="2.6" fill="none"/><rect x="15.5" y="21.5" width="17" height="13" rx="3.5" fill="#b9b2c6"/><circle cx="24" cy="27" r="1.8" fill="#f1edf3"/><path d="M24 28v2.6" stroke="#f1edf3" stroke-width="1.6" stroke-linecap="round"/></svg>'
+    lock: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#e6e1ea"/><circle cx="24" cy="24" r="19" fill="#f1edf3"/><path d="M18.5 22v-3.5a5.5 5.5 0 0 1 11 0V22" stroke="#a9a2b6" stroke-width="2.6" fill="none"/><rect x="15.5" y="21.5" width="17" height="13" rx="3.5" fill="#b9b2c6"/><circle cx="24" cy="27" r="1.8" fill="#f1edf3"/><path d="M24 28v2.6" stroke="#f1edf3" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    combo10: ring("#ff9f8a", "#ffe1d9", '<text x="24" y="29.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="14" fill="#e0675a">×10</text>' + spark(13.5, 15, 3.2, "#ffc94d") + spark(35, 33.5, 2.6, "#ffc94d") + spark(34, 14, 1.8, "#fff")),
+    duel: ring("#9fdcc4", "#dcf4ea", '<path d="M16.5 15.5h-2.8a3.6 3.6 0 0 0 3.6 6.3M31.5 15.5h2.8a3.6 3.6 0 0 1-3.6 6.3" stroke="#e8a92a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M16 12.5h16v7.5a8 8 0 0 1-16 0z" fill="#ffc94d"/><rect x="22" y="27.5" width="4" height="4.5" fill="#e8a92a"/><rect x="17" y="31.5" width="14" height="4.5" rx="2.2" fill="#d9952a"/><path d="M19.6 15v4.5" stroke="#fff3c4" stroke-width="2" stroke-linecap="round"/>'),
+    firstTry: ring("#ffb3ba", "#ffe4e7", '<circle cx="23" cy="25" r="11" fill="#ff8a96"/><circle cx="23" cy="25" r="7.5" fill="#fff"/><circle cx="23" cy="25" r="4" fill="#ff8a96"/><path d="M23.5 24.5l11-11" stroke="#7a6a9a" stroke-width="2.4" stroke-linecap="round"/><path d="M32 10.5l3.6 2-.2 4.1M34.6 9.4v3.4h3.4" stroke="#7a6a9a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+    vocab: ring("#a9c8ff", "#e4eeff", '<path d="M24 16.5c-3.2-2-7.2-2.5-11-2.1v17.8c3.8-.4 7.8.1 11 2.1z" fill="#fff" stroke="#7d9be0" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 16.5c3.2-2 7.2-2.5 11-2.1v17.8c-3.8-.4-7.8.1-11 2.1z" fill="#fff" stroke="#7d9be0" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 19.5h5M16 23h5M16 26.5h3.5M27 19.5h5M27 23h5M27 26.5h3.5" stroke="#b9cbf2" stroke-width="1.6" stroke-linecap="round"/>'),
+    nuFirst: ring("#ffc4dd", "#fff0f6", '<rect x="13" y="13" width="10" height="10" rx="3" fill="#ffb3c7"/><rect x="25" y="13" width="10" height="10" rx="3" fill="#c9b1f2"/><rect x="13" y="25" width="10" height="10" rx="3" fill="#ffcf9e"/><rect x="25" y="25" width="10" height="10" rx="3" fill="#9de5c8"/>'),
+    nuEye: ring("#c9b1f2", "#eee6fc", '<path d="M12.5 22q11.5 10 23 0" stroke="#6d5a9e" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M16 26l-2 3.4M20.6 28.2l-.8 3.8M27.4 28.2l.8 3.8M32 26l2 3.4" stroke="#6d5a9e" stroke-width="2" stroke-linecap="round"/>' + spark(33, 14.5, 3.4, "#ff9ecf") + spark(15, 14, 2.2, "#a9c8ff")),
+    nuPrec: ring("#9fe3e8", "#ddf6f8", '<path d="M17.5 15.5h13l5.5 6.5L24 35.5 12 22z" fill="#7fd3e6"/><path d="M12 22h24M17.5 15.5l3.8 6.5 2.7-6.5 2.7 6.5 3.8-6.5M21.3 22 24 35.5 26.7 22" stroke="#fff" stroke-width="1.3" fill="none" stroke-linejoin="round" opacity=".85"/>' + spark(35, 13, 2.4, "#fff")),
+    nuLv5: ring("#ffe28a", "#fff5cf", '<rect x="11" y="28" width="7" height="7" rx="1.8" fill="#ffb3c7"/><rect x="18" y="24" width="7" height="11" rx="1.8" fill="#ffcf9e"/><rect x="25" y="20" width="7" height="15" rx="1.8" fill="#9de5c8"/><rect x="32" y="16" width="5" height="19" rx="1.8" fill="#a9c8ff"/><path d="M34.5 16V9.5" stroke="#7a6a9a" stroke-width="1.6" stroke-linecap="round"/><path d="M34.5 9.5l5 2-5 2z" fill="#ff8a96"/>'),
+    nuLv8: ring("#ffb2d0", "#ffe6f1", '<path d="M24 12c-7.5 0-13 5-13 11.5 0 6 5 10.5 11 10.5 2.5 0 3.1-1.6 2.2-3-.9-1.6.2-3.3 2.1-3.3h3.4c4 0 7.3-2.6 7.3-6.6C37 16 31 12 24 12z" fill="#fff" stroke="#e7a3c4" stroke-width="1.6"/><circle cx="18" cy="19.5" r="2.6" fill="#ff9aa2"/><circle cx="24.5" cy="17" r="2.6" fill="#ffcf6b"/><circle cx="30.5" cy="20" r="2.6" fill="#9de5c8"/><circle cx="16.8" cy="26" r="2.6" fill="#a9c8ff"/>'),
+    owl: ring("#5f6aa8", "#8890cc", '<path d="M33.5 10.5a5 5 0 1 0 4.2 7.8 4 4 0 1 1-4.2-7.8z" fill="#ffe28a"/>' + spark(14, 13, 1.6, "#fff") + '<path d="M14.5 21.5l.6-6.2 4.3 3.8M29.5 21.5l-.6-6.2-4.3 3.8" fill="#c9a27e"/><ellipse cx="22" cy="28" rx="9" ry="9.5" fill="#c9a27e"/><ellipse cx="22" cy="31" rx="5.3" ry="5.6" fill="#ecd6bd"/><circle cx="18.4" cy="24" r="3.5" fill="#fff"/><circle cx="25.6" cy="24" r="3.5" fill="#fff"/><circle cx="18.6" cy="24.2" r="1.7" fill="#3d3550"/><circle cx="25.4" cy="24.2" r="1.7" fill="#3d3550"/><path d="M20.8 27h2.4L22 29z" fill="#f2a93b"/>'),
+    early: ring("#ffcf9e", "#fff0dc", '<path d="M14 30a10 10 0 0 1 20 0z" fill="#ffb54d"/><path d="M24 13v3.6M13.6 17.6l2.5 2.5M34.4 17.6l-2.5 2.5M9.8 26.5h3.6M34.6 26.5h3.6" stroke="#ffb54d" stroke-width="2.4" stroke-linecap="round"/><path d="M10.5 32.5h27" stroke="#e8a66b" stroke-width="2.4" stroke-linecap="round"/><path d="M14 36h7M26 36h8" stroke="#f3c9a0" stroke-width="2.2" stroke-linecap="round"/>'),
+    comeback: ring("#b8e6a6", "#e6f7de", '<path d="M33.5 22.5a10 10 0 1 1-3.4-7.6" stroke="#6fbf73" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M31.5 9.8l-1 5.6 5.6.5" stroke="#6fbf73" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 29.5c-3.6-2.3-5.2-4.1-5.2-6a2.6 2.6 0 0 1 5.2-.7 2.6 2.6 0 0 1 5.2.7c0 1.9-1.6 3.7-5.2 6z" fill="#ff8a96"/>'),
+    collector: ring("#ffd99a", "#fff4dc", jelly(14.5, 28, .95, "#ff9ecf") + jelly(33.5, 28, .95, "#a9c8ff") + jelly(24, 25, 1.2, "#9de5c8") + spark(24, 11.5, 2.4, "#ffc94d")),
+    hidden: ring("#e6e1ea", "#f1edf3", '<text x="24" y="31.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="21" fill="#a9a2b6">?</text>')
   };
-  function bArt(b, on) { return on === false ? BADGE_ART.lock : (BADGE_ART[b.id] || BADGE_ART.lock); }
-  function byId(id) { return BADGES.filter(function (b) { return b.id === id; })[0]; }
-  function pinned(got) { return (get("pinned", []) || []).filter(function (id) { return got.indexOf(id) >= 0 && byId(id); }).slice(0, 3); }
+  function bArt(b, on, got) {
+    got = got || get("badges", []);
+    if (b.tiers) { var k = tierOf(b, got); return k ? tierArt(b.id, k) : (on === false ? BADGE_ART.lock : tierArt(b.id, 0)); }
+    if (on === false) return b.hidden ? BADGE_ART.hidden : BADGE_ART.lock;
+    return BADGE_ART[b.id] || BADGE_ART.lock;
+  }
+  function migrate(got) {
+    var ch = false;
+    Object.keys(OLD).forEach(function (o) { if (got.indexOf(o) >= 0 && got.indexOf(OLD[o]) < 0) { got.push(OLD[o]); ch = true; } });
+    var pins = get("pinned", []) || [], np = pins.map(function (id) { return OLD[id] ? OLD[id].split("@")[0] : id; });
+    if (JSON.stringify(np) !== JSON.stringify(pins)) set("pinned", np);
+    if (ch) set("badges", got);
+    return got;
+  }
+  function pinned(got) { return (get("pinned", []) || []).filter(function (id) { var b = byId(id); return b && b.id === id && has(b, got); }).slice(0, 3); }
   function shownBadges(got) {
     var p = pinned(got);
     if (p.length) return p.map(byId);
-    return got.slice().reverse().map(byId).filter(Boolean).slice(0, 3);
+    var out = [];
+    got.slice().reverse().forEach(function (id) { var b = byId(id); if (b && has(b, got) && out.indexOf(b) < 0) out.push(b); });
+    return out.slice(0, 3);
   }
+
 
   // alegerea insignelor fixate, în fereastra profilului
   var pickPins = [];
@@ -443,9 +533,9 @@
     var got = get("badges", []), box = $("pins"), x = t();
     box.innerHTML = "";
     BADGES.forEach(function (b) {
-      if (got.indexOf(b.id) < 0) return;
+      if (!has(b, got)) return;
       var el = document.createElement("button");
-      el.innerHTML = bArt(b); el.title = bn(b)[0]; el.setAttribute("aria-label", bn(b)[0]);
+      el.innerHTML = bArt(b, true, got); el.title = bn(b)[0]; el.setAttribute("aria-label", bn(b)[0]);
       var on = pickPins.indexOf(b.id) >= 0;
       el.className = on ? "on" : ""; el.setAttribute("aria-pressed", on ? "true" : "false");
       el.onclick = function () {
@@ -457,39 +547,50 @@
       };
       box.appendChild(el);
     });
-    $("pinNote").textContent = got.length ? x.pinHelp.replace("{k}", pickPins.length) : x.pinNone;
+    $("pinNote").textContent = earned(got) ? x.pinHelp.replace("{k}", pickPins.length) : x.pinNone;
   }
 
   function renderBadges(D, announce) {
-    var got = get("badges", []), fresh = [];
-    BADGES.forEach(function (b) { if (got.indexOf(b.id) < 0 && b.ok(D)) { got.push(b.id); fresh.push(b); } });
+    var got = migrate(get("badges", [])), fresh = [], x = t();
+    BADGES.forEach(function (b) {
+      if (b.tiers) {
+        var v = b.val(D) || 0;
+        b.tiers.forEach(function (n, i) { var id = b.id + "@" + (i + 1); if (v >= n && got.indexOf(id) < 0) { got.push(id); if (fresh.indexOf(b) < 0) fresh.push(b); } });
+      } else if (got.indexOf(b.id) < 0 && b.ok(D)) { got.push(b.id); fresh.push(b); }
+    });
     if (fresh.length) set("badges", got);
     var box = $("badges"); box.innerHTML = "";
     BADGES.forEach(function (b) {
-      var on = got.indexOf(b.id) >= 0, el = document.createElement("button");
-      el.className = "bd" + (on ? " on" : "") + (fresh.indexOf(b) >= 0 ? " new" : "");
-      el.innerHTML = '<span class="md">' + bArt(b, on) + "</span><span></span>";
-      el.lastChild.textContent = bn(b)[0];
+      var on = has(b, got), k = tierOf(b, got), el = document.createElement("button"), pr = progOf(b, D, got), hid = b.hidden && !on;
+      el.className = "bd" + (on ? " on" : "") + (fresh.indexOf(b) >= 0 ? " new" : "") + (k ? " t" + k : "");
+      el.innerHTML = '<span class="md">' + bArt(b, on, got) + "</span><span></span>" + (pr && pr[0] > 0 ? '<i class="pg"><b style="width:' + Math.round(100 * pr[0] / pr[1]) + '%"></b></i>' : "");
+      var txt = bText(b, got);
+      el.children[1].textContent = hid ? x.hidT : (b.tiers ? (B_NAME(b)) : txt[0]);
       el.onclick = function () {
-        $("bdIc").innerHTML = bArt(b, on); $("bdT").textContent = bn(b)[0];
-        $("bdP").textContent = bn(b)[1]; $("bdS").textContent = on ? t().got : t().locked;
+        $("bdIc").innerHTML = bArt(b, on, got);
+        $("bdT").textContent = hid ? x.hidT : txt[0];
+        $("bdP").textContent = hid ? x.hidP : txt[1];
+        var st;
+        if (b.tiers) st = !k ? x.locked + (pr ? " · " + nf(pr[0]) + "/" + nf(pr[1]) : "") : pr ? x.nextT.replace("{t}", x.tierN[k]).replace("{p}", nf(pr[0]) + "/" + nf(pr[1])) : x.maxT;
+        else st = on ? x.got : x.locked + (pr && !hid ? " · " + nf(pr[0]) + "/" + nf(pr[1]) : "");
+        $("bdS").textContent = st;
         $("bdMod").classList.add("on");
       };
       box.appendChild(el);
     });
-    $("bdCount").textContent = got.length + "/" + BADGES.length;
+    $("bdCount").textContent = earned(got) + "/" + units();
 
     // lângă profil: insignele fixate de jucător (max 3); dacă n-a fixat nimic, ultimele 3 câștigate
     var mini = $("meBd"), mine = shownBadges(got);
     mini.innerHTML = "";
     mine.forEach(function (b, i) {
-      var el = document.createElement("i"); el.innerHTML = bArt(b); el.title = bn(b)[0];
+      var el = document.createElement("i"); el.innerHTML = bArt(b, true, got); el.title = bText(b, got)[0];
       el.style.animationDelay = (i * 0.08) + "s"; el.style.zIndex = 3 - i; el.style.position = "relative";
       mini.appendChild(el);
     });
 
     if (announce && fresh.length) {
-      setTimeout(function () { toast(t().unlocked.replace("{b}", bn(fresh[0])[0])); confetti(innerWidth / 2, innerHeight * .75, 70); }, 700);
+      setTimeout(function () { toast(t().unlocked.replace("{b}", bText(fresh[0], got)[0])); confetti(innerWidth / 2, innerHeight * .75, 70); }, 700);
     }
   }
 

@@ -214,6 +214,7 @@
   function result(o, mine) {
     var t = x(), a = o.as, b = o.bs, myS = mine === "a" ? a : mine === "b" ? b : null, oth = mine === "a" ? b : a;
     var title = mine ? (myS > oth ? t.win : myS < oth ? t.lose : t.draw) : (a === b ? t.draw : f(t.winOf, { w: esc(a > b ? o.a : o.b) }));
+    if (mine && myS > oth) saveDuel(o.s, { won: 1 });   // pentru insigna „Duelist”
     var ico = mine ? PIC(myS > oth ? "trophy" : myS < oth ? "sweat" : "draw") : DUEL_ICON;
     var nameA = esc(o.a) + (mine === "a" ? " (" + t.you + ")" : ""), nameB = esc(o.b) + (mine === "b" ? " (" + t.you + ")" : "");
     var html = '<div class="dIc">' + ico + "</div><h3>" + (mine ? esc(title) : title) + "</h3>" +
