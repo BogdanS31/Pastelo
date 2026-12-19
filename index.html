@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=93"></script>
-<script src="shared/icons.js?v=93"></script>
-<script src="shared/account.js?v=93" data-hub></script>
-<script src="shared/nozoom.js?v=93"></script>
-<script src="shared/update.js?v=93" data-v="93"></script>
+<script src="shared/lang.js?v=94"></script>
+<script src="shared/icons.js?v=94"></script>
+<script src="shared/account.js?v=94" data-hub></script>
+<script src="shared/nozoom.js?v=94"></script>
+<script src="shared/update.js?v=94" data-v="94"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=93">
-<script src="shared/figurine.js?v=93"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=94">
+<script src="shared/figurine.js?v=94"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -34,6 +34,15 @@
   /* alegerea insignelor fixate, în fereastra profilului */
   .pinT { margin: 14px 0 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
   .pins { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  /* insignele de fixat: pagini de câte 8 (2 × 4), derulate lateral, ca secțiunea Insigne */
+  .pinPages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin: 0 -6px; }
+  .pinPages::-webkit-scrollbar { display: none; }
+  .pinPage { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; justify-items: center; padding: 8px 6px; align-content: start; }
+  .pinPage button { width: 52px; height: 52px; border-radius: 50%; background: var(--bg); position: relative; transition: transform var(--dur-1); padding: 0; }
+  .pinPage button svg { width: 100%; height: 100%; display: block; }
+  .pinPage button.on { box-shadow: 0 0 0 3px var(--p4); }
+  .pinPage button.on::after { content: "✓"; position: absolute; right: -3px; top: -3px; width: 18px; height: 18px; border-radius: 50%; background: var(--p4); color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
+  .pinPage button:active { transform: scale(.92); }
   .pins button { width: 46px; height: 46px; border-radius: 50%; background: var(--bg); font-size: 22px; position: relative; transition: transform var(--dur-1); }
   .pins button.on { box-shadow: 0 0 0 3px var(--p4); }
   .pins button.on::after { content: "✓"; position: absolute; right: -3px; top: -3px; width: 18px; height: 18px; border-radius: 50%; background: var(--p4); color: #fff; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
@@ -282,7 +291,7 @@
   <div class="pins figs" id="figPick"></div>
   <p class="pinNote" data-t="figNote"></p>
   <div class="pinT" data-t="pinT"></div>
-  <div class="pins" id="pins"></div>
+  <div class="pinPages" id="pins"></div><div class="bdDots" id="pinDots"></div>
   <p class="pinNote" id="pinNote"></p>
   <div class="pstats">
     <div class="st"><small data-t="level"></small><b id="pLvl">1</b></div>
@@ -549,10 +558,12 @@
   // alegerea insignelor fixate, în fereastra profilului
   var pickPins = [];
   function renderPins() {
-    var got = get("badges", []), box = $("pins"), x = t();
-    box.innerHTML = "";
+    var got = get("badges", []), box = $("pins"), x = t(), dots = $("pinDots");
+    var keep = box.clientWidth ? Math.round(box.scrollLeft / box.clientWidth) : 0, PER = 8, page = null, k = 0;
+    box.innerHTML = ""; dots.innerHTML = "";
     BADGES.forEach(function (b) {
       if (!has(b, got)) return;
+      if (k++ % PER === 0) { page = document.createElement("div"); page.className = "pinPage"; box.appendChild(page); }
       var el = document.createElement("button");
       el.innerHTML = bArt(b, true, got); el.title = bn(b)[0]; el.setAttribute("aria-label", bn(b)[0]);
       var on = pickPins.indexOf(b.id) >= 0;
@@ -564,10 +575,17 @@
         else pickPins.push(b.id);
         renderPins();
       };
-      box.appendChild(el);
+      page.appendChild(el);
     });
+    // puncte sub pagini, dacă sunt mai multe
+    var n = box.children.length;
+    if (n > 1) for (var di = 0; di < n; di++) (function (i) { var d = document.createElement("button"); d.setAttribute("aria-label", (i + 1) + "/" + n); d.onclick = function () { box.scrollTo({ left: i * box.clientWidth, behavior: "smooth" }); }; dots.appendChild(d); })(di);
+    function dotsOn() { var i = box.clientWidth ? Math.round(box.scrollLeft / box.clientWidth) : 0; [].forEach.call(dots.children, function (d, j) { d.classList.toggle("on", j === i); }); }
+    box.onscroll = function () { requestAnimationFrame(dotsOn); };
+    if (keep) box.scrollLeft = keep * box.clientWidth; dotsOn();
     $("pinNote").textContent = earned(got) ? x.pinHelp.replace("{k}", pickPins.length) : x.pinNone;
   }
+
 
   function renderBadges(D, announce) {
     var got = migrate(get("badges", [])), fresh = [], x = t();

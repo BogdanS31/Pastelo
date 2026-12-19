@@ -306,3 +306,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - Cuvinte: pst_scr_w {m, n, rv, d};
   - Nuanțe: pst_scr_nu {m, d}.
   Intrarea normală (de pe pagina principală sau un tab nou) arată tot meniul.
+- Profil, insignele de fixat (v94): toate insignele deblocate, pe pagini de câte 8 (2×4), derulate lateral, cu puncte, ca în secțiunea Insigne (.pinPages / .pinPage / #pinDots).
