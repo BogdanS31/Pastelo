@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=66"></script>
-<script src="../shared/icons.js?v=66"></script>
-<script src="../shared/account.js?v=66"></script>
-<script src="../shared/nozoom.js?v=66"></script>
-<script src="../shared/update.js?v=66" data-v="66"></script>
+<script src="../shared/lang.js?v=67"></script>
+<script src="../shared/icons.js?v=67"></script>
+<script src="../shared/account.js?v=67"></script>
+<script src="../shared/nozoom.js?v=67"></script>
+<script src="../shared/update.js?v=67" data-v="67"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=66">
+<link rel="stylesheet" href="../shared/pastelo.css?v=67">
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -49,6 +49,7 @@
   .tile { position: absolute; left: 0; top: 0; border-radius: 10px; transition: transform .22s var(--ease-out), box-shadow .15s, border-radius .2s; will-change: transform; cursor: grab; }
   .tile.fixed { cursor: default; }
   .board.still .tile { transition: none; }
+  .board.shuffling .tile { transition: transform .85s cubic-bezier(.65, 0, .35, 1); }
   .tile.fixed::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: rgba(40, 32, 55, .38); }
   .tile.sel { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--ink); z-index: 2; }
   .tile.drag { transition: box-shadow .15s; z-index: 5; box-shadow: 0 10px 22px rgba(40, 30, 55, .28); cursor: grabbing; }
@@ -246,7 +247,7 @@
   }
   board.addEventListener("pointerdown", function (e) {
     if (G && G.intro && G.go) { G.go(); return; }   // atingere în timpul memorării: amestecă imediat
-    if (!G || G.done || G.intro) return;
+    if (!G || G.done || G.intro || board.classList.contains("shuffling")) return;
     var t = e.target.closest(".tile"); if (!t) return;
     var cell = +t.dataset.cell; if (G.fixed[cell]) return;
     e.preventDefault();
@@ -301,15 +302,22 @@
     }
   }
   // la început: grila rezolvată câteva clipe, apoi se amestecă
-  // memorarea: scurtă (1 s în jocul liber, 1,6 s la provocarea zilei), cu bară; o atingere pe grilă o sare
+  // memorarea: 2 s, cu bară; o atingere pe grilă o sare
   function intro() {
-    var me = gen, g = G, shuffled = G.pos, ms = mode === "day" ? 1600 : 1000;
+    var me = gen, g = G, shuffled = G.pos, ms = RM ? 900 : 2000;
     G.pos = G.pos.map(function (_, c) { return c; }); G.intro = true;
     render(); hint(L.memo); memoBar(ms);
     G.go = function () {
       if (me !== gen || g !== G || !G.intro) return;
       introH.forEach(clearTimeout); memoBar(0);
-      G.pos = shuffled; place(); G.intro = false; hint(L.go); save();
+      G.pos = shuffled; G.intro = false; hint(L.go); save();
+      // amestecare lină: pătrățelele pornesc pe rând și alunecă încet spre noul loc
+      if (!RM) {
+        board.classList.add("shuffling");
+        tiles.forEach(function (t) { t.style.transitionDelay = Math.round(Math.random() * 260) + "ms"; });
+        introH.push(setTimeout(function () { board.classList.remove("shuffling"); tiles.forEach(function (t) { t.style.transitionDelay = ""; }); }, 1300));
+      }
+      place();
       introH.push(setTimeout(function () { if (me === gen && !G.moves) hint(L.fixedTip); }, 3500));
     };
     introH.push(setTimeout(G.go, ms));
