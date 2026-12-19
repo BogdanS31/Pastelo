@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=64"></script>
-<script src="../shared/icons.js?v=64"></script>
-<script src="../shared/account.js?v=64"></script>
-<script src="../shared/nozoom.js?v=64"></script>
-<script src="../shared/update.js?v=64" data-v="64"></script>
+<script src="../shared/lang.js?v=65"></script>
+<script src="../shared/icons.js?v=65"></script>
+<script src="../shared/account.js?v=65"></script>
+<script src="../shared/nozoom.js?v=65"></script>
+<script src="../shared/update.js?v=65" data-v="65"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=64">
+<link rel="stylesheet" href="../shared/pastelo.css?v=65">
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -27,9 +27,16 @@
   .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px var(--sh); }
   .levels { display: flex; gap: 6px; justify-content: center; }
   .levels[hidden] { display: none; }
-  .levels button { padding: 6px 12px; border-radius: var(--r-pill); background: var(--card); font-weight: 800; font-size: 13px; color: var(--mut); box-shadow: 0 1px 4px var(--sh); }
-  .levels button.on { color: #3d3550; background: var(--p5); }
-  .levels .new { background: var(--p2); color: #3d3550; }
+  .levels { align-items: center; justify-content: space-between; gap: 10px; }
+  .lvls { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
+  .lvls button { padding: 6px 12px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 13px; color: var(--mut); }
+  .lvls button.on { color: #3d3550; background: var(--p5); box-shadow: 0 1px 4px var(--sh); }
+  /* „Altul nou”: buton separat, curcubeu, cu săgeată circulară */
+  .levels .new { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 11px; border-radius: var(--r-pill); font-weight: 900; font-size: 13px; color: #3d3550;
+    background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); box-shadow: 0 3px 0 rgba(0, 0, 0, .08); transition: transform var(--dur-1); }
+  .levels .new:active { transform: translateY(2px); box-shadow: none; }
+  .levels .new svg { width: 16px; height: 16px; fill: none; stroke: #3d3550; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease-out); }
+  .levels .new:active svg { transform: rotate(-120deg); }
 
   .status { display: flex; justify-content: center; gap: 14px; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; }
   .status b { color: var(--ink); }
@@ -39,6 +46,7 @@
   .board { position: relative; touch-action: none; }
   .tile { position: absolute; left: 0; top: 0; border-radius: 10px; transition: transform .22s var(--ease-out), box-shadow .15s, border-radius .2s; will-change: transform; cursor: grab; }
   .tile.fixed { cursor: default; }
+  .board.still .tile { transition: none; }
   .tile.fixed::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: rgba(40, 32, 55, .38); }
   .tile.sel { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--ink); z-index: 2; }
   .tile.drag { transition: box-shadow .15s; z-index: 5; box-shadow: 0 10px 22px rgba(40, 30, 55, .28); cursor: grabbing; }
@@ -79,7 +87,10 @@
     <button class="ico" id="helpBtn" aria-label="Cum se joacă"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
   </div>
   <div class="seg" id="modeSeg"><button data-m="day" class="on"></button><button data-m="free"></button></div>
-  <div class="levels" id="levels" hidden><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button><button class="new" id="newBtn"></button></div>
+  <div class="levels" id="levels" hidden>
+    <div class="lvls"><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button></div>
+    <button class="new" id="newBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.3"/><path d="M20.4 4.2v4.6h-4.6"/></svg><span id="newT"></span></button>
+  </div>
   <div class="status" id="status"></div>
   <div class="stage" id="stage"><div class="board" id="board"></div></div>
   <div class="hint" id="hint"></div>
@@ -167,7 +178,7 @@
   function dayKey() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
   // ---------- starea jocului ----------
-  var G = null, mode = "day", level = get("nu_lv", 1), sel = null, timerH = null;
+  var G = null, mode = "day", level = get("nu_lv", 1), sel = null, timerH = null, gen = 0, introH = [];
   function build(seed, lv) {
     var R = rng(seed), C = corners(R), Lv = LEVELS[lv], W = Lv.w, H = Lv.h, n = W * H, cols = [], fixed = [];
     for (var i = 0; i < n; i++) { var r = Math.floor(i / W), c = i % W; cols.push(colorAt(C, c / (W - 1), r / (H - 1))); fixed.push(!!Lv.fixed(r, c, W, H)); }
@@ -204,7 +215,8 @@
       var t = document.createElement("div"); t.className = "tile" + (G.fixed[i] ? " fixed" : ""); t.style.background = G.cols[i]; t.dataset.piece = i;
       board.appendChild(t); tiles.push(t);
     }
-    layout(); status();
+    board.classList.add("still"); layout(); status();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { board.classList.remove("still"); }); });
   }
   function fmtT(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function elapsed() { return G.el + (G.t0 ? (Date.now() - G.t0) / 1000 : 0); }
@@ -234,11 +246,11 @@
     var t = e.target.closest(".tile"); if (!t) return;
     var cell = +t.dataset.cell; if (G.fixed[cell]) return;
     e.preventDefault();
-    drag = { t: t, cell: cell, x: e.clientX, y: e.clientY, moved: false, over: -1, id: e.pointerId };
+    drag = { t: t, cell: cell, x: e.clientX, y: e.clientY, moved: false, over: -1, id: e.pointerId, g: G };
     try { board.setPointerCapture(e.pointerId); } catch (er) {}
   });
   board.addEventListener("pointermove", function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag || e.pointerId !== drag.id || drag.g !== G) return;
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; clearSel(); drag.t.classList.add("drag"); }
     if (!drag.moved) return;
@@ -252,6 +264,7 @@
   });
   function endDrag(e) {
     if (!drag || (e && e.pointerId !== drag.id)) return;
+    if (drag.g !== G) { drag = null; return; }
     var d = drag; drag = null;
     if (d.over >= 0) tiles[G.pos[d.over]].classList.remove("over");
     d.t.classList.remove("drag");
@@ -267,7 +280,8 @@
   // ---------- pornire, salvare ----------
   function save() { if (mode === "day" && G) set("nu_cur", { d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed() }); }
   function start(m, fresh) {
-    mode = m; clearSel(); clearInterval(timerH);
+    gen++; introH.forEach(clearTimeout); introH = []; drag = null;   // un joc nou anulează tot ce rămăsese din cel vechi
+    mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on");
     document.querySelectorAll("#modeSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.m === m); });
     $("levels").hidden = m !== "free";
     document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
@@ -284,12 +298,13 @@
   }
   // la început: grila rezolvată câteva clipe, apoi se amestecă
   function intro() {
-    var shuffled = G.pos; G.pos = G.pos.map(function (_, c) { return c; }); G.intro = true;
+    var me = gen, g = G, shuffled = G.pos; G.pos = G.pos.map(function (_, c) { return c; }); G.intro = true;
     render(); hint(L.memo);
-    setTimeout(function () {
+    introH.push(setTimeout(function () {
+      if (me !== gen || g !== G) return;
       G.pos = shuffled; place(); G.intro = false; hint(L.go); save();
-      setTimeout(function () { if (!G.moves) hint(L.fixedTip); }, 3500);
-    }, RM ? 900 : 2000);
+      introH.push(setTimeout(function () { if (me === gen && !G.moves) hint(L.fixedTip); }, 3500));
+    }, RM ? 900 : 2000));
   }
   function win() {
     G.done = true; var t = Math.round(elapsed()); G.el = t; G.t0 = 0; clearInterval(timerH); status();
@@ -315,6 +330,7 @@
   $("levels").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     if (b.id === "newBtn") { start("free", true); return; }
+    if (b.dataset.l === undefined) return;
     level = +b.dataset.l; set("nu_lv", level); start("free", true);
   });
   $("againBtn").onclick = function () { $("winMod").classList.remove("on"); start("free", true); };
@@ -336,7 +352,7 @@
   // ---------- texte în pagină ----------
   document.querySelector('[data-m="day"]').textContent = L.day; document.querySelector('[data-m="free"]').textContent = L.free;
   document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; });
-  $("newBtn").textContent = L.fresh; $("sMovesL").textContent = L.moves; $("sTimeL").textContent = L.time;
+  $("newT").textContent = L.fresh; $("sMovesL").textContent = L.moves; $("sTimeL").textContent = L.time;
   $("shareBtn").textContent = L.share; $("homeBtn2").textContent = L.home;
   $("helpT").textContent = L.helpT; $("h1").textContent = L.h1; $("h2").textContent = L.h2; $("h3").textContent = L.h3; $("helpOk").textContent = L.ok;
   $("home").setAttribute("aria-label", L.homeA); $("helpBtn").setAttribute("aria-label", L.helpA);
