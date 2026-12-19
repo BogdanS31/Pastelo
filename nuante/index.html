@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=70"></script>
-<script src="../shared/icons.js?v=70"></script>
-<script src="../shared/account.js?v=70"></script>
-<script src="../shared/nozoom.js?v=70"></script>
-<script src="../shared/update.js?v=70" data-v="70"></script>
+<script src="../shared/lang.js?v=71"></script>
+<script src="../shared/icons.js?v=71"></script>
+<script src="../shared/account.js?v=71"></script>
+<script src="../shared/nozoom.js?v=71"></script>
+<script src="../shared/update.js?v=71" data-v="71"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=70">
+<link rel="stylesheet" href="../shared/pastelo.css?v=71">
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -76,7 +76,7 @@
   .tile.ok { border-radius: 5px !important; }
   @keyframes linePulse { 0% { transform: var(--t) scale(1); filter: brightness(1); } 45% { transform: var(--t) scale(1.12); filter: brightness(1.12); box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 6px 16px rgba(40, 30, 55, .18); } 100% { transform: var(--t) scale(1); filter: brightness(1); } }
   .tile.pulse { animation: linePulse .55s var(--ease-out) both; z-index: 3; }
-  .board.solved .tile { border-radius: 4px; }
+  .board.solved .tile { border-radius: 5px !important; }   /* la final: toată grila la fel (și rândul mutat ultimul) */
   .board.solved .tile.fixed::after { opacity: 0; transition: opacity .3s; }
   @keyframes wave { 0% { transform: var(--t) scale(1); } 40% { transform: var(--t) scale(.82); } 100% { transform: var(--t) scale(1); } }
   .tile.wave { animation: wave .5s var(--ease-out) both; }
@@ -464,7 +464,7 @@
     else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { toast(L.copied); });
   };
   function toast(s) { var t = $("toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2200); }
-  document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod") return; m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });
+  document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod" || m.id === "winMod") return; /* reclama și fereastra de final se închid doar din butoane */ m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });
   $("helpBtn").onclick = openHelp;
   function openHelp() {
     var R = rng(5), C = corners(R), d = $("demo"); d.innerHTML = "";
