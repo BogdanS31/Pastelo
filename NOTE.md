@@ -258,3 +258,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - `shared/update.js`: dacă jucătorul a lipsit peste 3 minute (`pastelo_seen`), o intrare nouă într-un joc duce la pagina principală.
 - Excepții: reîncărcare, adresă cu parametri (`?duel=`, `?m=`), duel în curs (`pastelo_duel`, 2 ore; îl pune `blocuri/duel.js` la joc și la trimiterea provocării, îl șterge la Acasă / Revanșă / Mai târziu / Închide).
 - Linkul `?duel=` rămâne în adresă cât ești în duel (înainte era șters imediat).
+- Deconectare (v61): întâi `push(true)`; doar dacă reușește → `signOut({scope:"local"})`, șterge `pst_*` în afară de setările dispozitivului (lang, sfx, mus, volume, vib, uitheme, lite) și reîncarcă. La reconectare progresul vine din cont.
