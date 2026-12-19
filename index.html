@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=55"></script>
-<script src="shared/icons.js?v=55"></script>
-<script src="shared/account.js?v=55" data-hub></script>
-<script src="shared/nozoom.js?v=55"></script>
-<script src="shared/update.js?v=55" data-v="55"></script>
+<script src="shared/lang.js?v=56"></script>
+<script src="shared/icons.js?v=56"></script>
+<script src="shared/account.js?v=56" data-hub></script>
+<script src="shared/nozoom.js?v=56"></script>
+<script src="shared/update.js?v=56" data-v="56"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=55">
-<script src="shared/figurine.js?v=55"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=56">
+<script src="shared/figurine.js?v=56"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -118,9 +118,11 @@
   footer { text-align: center; color: var(--mut); font-size: 13px; margin-top: 30px; }
 
   /* ---------- ferestre ---------- */
-  .mod { position: fixed; inset: 0; background: rgba(40, 30, 55, .35); display: none; place-items: center; padding: 20px; z-index: 10; }
-  .mod.on { display: grid; }
-  .mod .card { width: min(92vw, 360px); padding: 22px; text-align: center; animation: pop .25s var(--ease-out); }
+  /* ferestrele: se derulează ele, nu pagina din spate; centrate dacă încap, de sus dacă sunt mai înalte decât ecranul */
+  .mod { position: fixed; inset: 0; background: rgba(40, 30, 55, .35); display: none; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); z-index: 10; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .mod.on { display: flex; }
+  .mod .card { width: min(92vw, 360px); margin: auto; padding: 22px; text-align: center; animation: pop .25s var(--ease-out); }
+  html.lockScroll, html.lockScroll body { overflow: hidden; }
   .mod h3 { margin: 0 0 10px; font-size: 22px; font-weight: 900; }
   .mod p { color: var(--mut); margin: 6px 0; }
   .mod .av { width: 96px; height: 96px; margin: 4px auto 6px; display: block; }
@@ -645,6 +647,11 @@
     });
   }
   $("setBtn").addEventListener("click", function () { renderSettings(); $("setMod").classList.add("on"); });
+  // cât e deschisă o fereastră, pagina din spate nu se mai derulează
+  (function () {
+    function sync() { document.documentElement.classList.toggle("lockScroll", !!document.querySelector(".mod.on, .accM.on")); }
+    new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  })();
   // cont (shared/account.js)
   function accLabels() { if (!window.PACC) return; document.querySelectorAll(".accBtn").forEach(function (b) { b.textContent = PACC.label(); }); }
   if (window.PACC) {
