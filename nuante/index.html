@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=74"></script>
-<script src="../shared/icons.js?v=74"></script>
-<script src="../shared/account.js?v=74"></script>
-<script src="../shared/nozoom.js?v=74"></script>
-<script src="../shared/update.js?v=74" data-v="74"></script>
+<script src="../shared/lang.js?v=75"></script>
+<script src="../shared/icons.js?v=75"></script>
+<script src="../shared/account.js?v=75"></script>
+<script src="../shared/nozoom.js?v=75"></script>
+<script src="../shared/update.js?v=75" data-v="75"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=74">
-<script src="../shared/figurine.js?v=74"></script>
-<script src="../shared/plus.js?v=74"></script>
-<script src="../shared/shop.js?v=74"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=75">
+<script src="../shared/figurine.js?v=75"></script>
+<script src="../shared/plus.js?v=75"></script>
+<script src="../shared/shop.js?v=75"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -212,18 +212,30 @@
   }
   // colțurile în LCh (luminozitate, intensitate, nuanță). Numărul de trageri din R e mereu același,
   // ca provocarea zilei să fie amestecată la fel pentru toți, oricare ar fi tema.
+  // Ca pătrățelele vecine să se deosebească: luminozitatea scade constant de la un colț la cel opus (pe ambele axe),
+  // iar nuanța se rotește constant pe ambele axe, cu un pas minim garantat. Fără colțuri care se „anulează”.
+  function wrap(d) { return ((d % 360) + 540) % 360 - 180; }
   function corners(R) {
     var h = R() * 360, step = 55 + R() * 35, dir = R() < .5 ? 1 : -1;
-    var Ls = [.94, .89, .85, .79].sort(function () { return R() - .5; });   // luminoase: pastel, nu maroniu
+    var Ls = [.94, .89, .85, .79].sort(function () { return R() - .5; });
     var Cs = [R(), R(), R(), R()], pal = themePal();
+    var hA = h, dx = dir * step, dy = -dir * step * .8;
     if (pal) {
-      // patru culori din temă, pe rând (colțurile TL → TR → BR → BL); nuanța fiecăruia e „despăturită” față de vecin, ca trecerea să fie lină
-      var k = Math.floor(h / 60) % pal.length, path = [0, 1, 2, 3].map(function (j) { return pal[(k + dir * j + pal.length * 4) % pal.length]; });
-      var hues = [path[0][2]]; for (var j = 1; j < 4; j++) { var d = path[j][2] - hues[j - 1]; d = ((d + 540) % 360) - 180; hues.push(hues[j - 1] + d); }
-      var byPath = [0, 1, 2, 3].map(function (j) { return [Ls[j], Math.max(.06, Math.min(.13, path[j][1] * .9 + .015)) , hues[j]]; });
-      return [byPath[0], byPath[1], byPath[3], byPath[2]];   // TL, TR, BL, BR
+      // nuanța de bază din temă; celelalte două: culorile temei cele mai depărtate de ea, în sensuri opuse
+      var A = pal[Math.floor(h / 60) % pal.length]; hA = A[2];
+      var diffs = pal.map(function (c) { return wrap(c[2] - hA); });
+      var pos = Math.max.apply(null, diffs), neg = Math.min.apply(null, diffs);
+      dx = dir > 0 ? pos : neg; dy = dir > 0 ? neg : pos;
     }
-    return [0, 1, 2, 3].map(function (i) { return [Ls[i], .075 + Cs[i] * .04, h + dir * step * [0, 1, 3, 2][i]]; }); // TL, TR, BL, BR
+    var MIN = 42;   // pas minim de nuanță între colțuri, ca degradeul să nu fie „plat”
+    if (Math.abs(dx) < MIN) dx = (dx < 0 ? -1 : 1) * MIN;
+    if (Math.abs(dy) < MIN) dy = (dy < 0 ? -1 : 1) * MIN * (dx > 0 ? -1 : 1) * (dy < 0 ? -1 : 1);
+    dx = Math.max(-110, Math.min(110, dx)); dy = Math.max(-110, Math.min(110, dy));
+    var c = .098 + Cs[1] * .024;
+    // fără rotire: stânga-sus cel mai deschis, dreapta-jos cel mai închis
+    var base = [[.945, c * .8, hA], [.83, c, hA + dx], [.80, c, hA + dy], [.69, c * .92, hA + dx + dy]]; // TL, TR, BL, BR
+    var rot = Ls.indexOf(.94), map = [[0, 1, 2, 3], [1, 0, 3, 2], [2, 3, 0, 1], [3, 2, 1, 0]][rot];
+    return map.map(function (i) { return base[i]; });
   }
   // fiecare componentă se amestecă separat: trecerea e mereu lină și nu trece prin gri
   function colorAt(C, x, y) { // x, y în [0,1]
