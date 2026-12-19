@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=106"></script>
-<script src="../shared/icons.js?v=106"></script>
-<script src="../shared/account.js?v=106"></script>
-<script src="../shared/nozoom.js?v=106"></script>
-<script src="../shared/update.js?v=106" data-v="106"></script>
+<script src="../shared/lang.js?v=107"></script>
+<script src="../shared/icons.js?v=107"></script>
+<script src="../shared/account.js?v=107"></script>
+<script src="../shared/nozoom.js?v=107"></script>
+<script src="../shared/update.js?v=107" data-v="107"></script>
 <title>Pastelo – Nuanțe</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/nuante.jpg">
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=106">
-<script src="../shared/figurine.js?v=106"></script>
-<script src="../shared/plus.js?v=106"></script>
-<script src="../shared/shop.js?v=106"></script>
-<script src="../shared/share.js?v=106"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=107">
+<script src="../shared/figurine.js?v=107"></script>
+<script src="../shared/plus.js?v=107"></script>
+<script src="../shared/shop.js?v=107"></script>
+<script src="../shared/share.js?v=107"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -70,7 +70,11 @@
   .hintSvg { position: absolute; pointer-events: none; z-index: 9; overflow: visible; opacity: 0; transition: opacity .3s; }
   .hintSvg.on { opacity: 1; }
   .tile.hintSrc { z-index: 4; animation: hintP 1s ease-in-out infinite; }
-  @keyframes hintP { 0%, 100% { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px #ffc94d; } 50% { box-shadow: 0 0 0 3px var(--card), 0 0 0 9px rgba(255, 201, 77, .55); } }
+  .hintSvg .hFlow { animation: hFlow .9s linear infinite; }
+  @keyframes hFlow { to { stroke-dashoffset: -16; } }
+  .hintSvg .hTgt { animation: hTgt 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes hTgt { 50% { transform: scale(.94); } }
+  @keyframes hintP { 0%, 100% { box-shadow: 0 0 0 2.5px #fff, 0 3px 10px rgba(61, 53, 80, .25); transform-origin: center; } 50% { box-shadow: 0 0 0 2.5px #fff, 0 0 0 7px rgba(255, 255, 255, .35), 0 3px 10px rgba(61, 53, 80, .25); } }
   .peekRow[hidden] { display: none; }
   .peekBtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font-weight: 800; font-size: 13px; box-shadow: 0 2px 6px var(--sh); transition: transform var(--dur-1), opacity var(--dur-2); }
   .peekBtn:active { transform: translateY(1px); }
@@ -499,12 +503,21 @@
     var sv = $("hintSvg");
     if (!sv) { sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.id = "hintSvg"; sv.setAttribute("class", "hintSvg"); $("stage").appendChild(sv); }
     sv.style.left = ox + "px"; sv.style.top = oy + "px"; sv.setAttribute("width", br.width); sv.setAttribute("height", br.height);
-    var x1 = a[0] + h, y1 = a[1] + h, x2 = b[0] + h, y2 = b[1] + h, ang = Math.atan2(y2 - y1, x2 - x1), d = Math.hypot(x2 - x1, y2 - y1);
-    var sx = x1 + Math.cos(ang) * h * .55, sy = y1 + Math.sin(ang) * h * .55, ex = x2 - Math.cos(ang) * h * .7, ey = y2 - Math.sin(ang) * h * .7, w = Math.max(10, S * .22);
-    var hx1 = ex - Math.cos(ang - .5) * w, hy1 = ey - Math.sin(ang - .5) * w, hx2 = ex - Math.cos(ang + .5) * w, hy2 = ey - Math.sin(ang + .5) * w;
-    sv.innerHTML = '<rect x="' + (b[0] + 2) + '" y="' + (b[1] + 2) + '" width="' + (S - 4) + '" height="' + (S - 4) + '" rx="' + Math.round(S * .22) + '" fill="none" stroke="#ffc94d" stroke-width="3.5" stroke-dasharray="7 6"/>' +
-      (d > h * 1.4 ? '<path d="M' + sx + ' ' + sy + 'L' + ex + ' ' + ey + '" stroke="#3d3550" stroke-opacity=".35" stroke-width="' + (w * .55 + 3) + '" stroke-linecap="round"/><path d="M' + sx + ' ' + sy + 'L' + ex + ' ' + ey + '" stroke="#ffc94d" stroke-width="' + (w * .55) + '" stroke-linecap="round"/>' +
-      '<path d="M' + hx1 + ' ' + hy1 + 'L' + ex + ' ' + ey + 'L' + hx2 + ' ' + hy2 + '" fill="none" stroke="#ffc94d" stroke-width="' + (w * .55) + '" stroke-linecap="round" stroke-linejoin="round"/>' : "");
+    // săgeată fină, ușor curbată: linie albă subțire cu umbră discretă, puncte care curg spre țintă și un vârf mic rotunjit
+    var x1 = a[0] + h, y1 = a[1] + h, x2 = b[0] + h, y2 = b[1] + h, d = Math.hypot(x2 - x1, y2 - y1);
+    var ang = Math.atan2(y2 - y1, x2 - x1), sx = x1 + Math.cos(ang) * h * .35, sy = y1 + Math.sin(ang) * h * .35, ex = x2 - Math.cos(ang) * h * .62, ey = y2 - Math.sin(ang) * h * .62;
+    var bend = Math.min(d * .18, S * .8), mx = (sx + ex) / 2 - Math.sin(ang) * bend, my = (sy + ey) / 2 + Math.cos(ang) * bend;
+    var ta = Math.atan2(ey - my, ex - mx), al = Math.max(9, S * .19), aw = .5;   // direcția vârfului = tangenta la capăt
+    var p1x = ex - Math.cos(ta - aw) * al, p1y = ey - Math.sin(ta - aw) * al, p2x = ex - Math.cos(ta + aw) * al, p2y = ey - Math.sin(ta + aw) * al;
+    var path = "M" + sx + " " + sy + "Q" + mx + " " + my + " " + ex + " " + ey, head = "M" + p1x + " " + p1y + "L" + ex + " " + ey + "L" + p2x + " " + p2y;
+    var sw = Math.max(2.6, S * .05);
+    sv.innerHTML = '<defs><filter id="hSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#3d3550" flood-opacity=".5"/></filter></defs>' +
+      '<rect x="' + (b[0] + 3) + '" y="' + (b[1] + 3) + '" width="' + (S - 6) + '" height="' + (S - 6) + '" rx="' + Math.round(S * .2) + '" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2.2" stroke-dasharray="5 5" filter="url(#hSh)" class="hTgt"/>' +
+      (d > h * 1.4 ? '<g filter="url(#hSh)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="' + sx + '" cy="' + sy + '" r="' + (sw * 1.3) + '" fill="#fff" stroke="none"/>' +
+        '<path d="' + path + '" stroke-width="' + sw + '"/>' +
+        '<path d="' + path + '" stroke="#ffc94d" stroke-width="' + (sw * .9) + '" stroke-dasharray="' + (sw * .1) + ' ' + (sw * 5) + '" class="hFlow"/>' +
+        '<path d="' + head + '" stroke-width="' + sw + '"/></g>' : "");
     tiles[G.pos[from]].classList.add("hintSrc");
     requestAnimationFrame(function () { sv.classList.add("on"); });
     hint(L.hintMsg);
