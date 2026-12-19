@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf7f2">
+<title>Pastelo · Panou admin</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+  :root { --bg:#fbf7f2; --card:#fff; --ink:#3d3550; --mut:#8a8399; --line:#efe9e1; --soft:#f6f1ea;
+          --pink:#f4a9b8; --lav:#c8b6ec; --mint:#a8e0c4; --peach:#ffd2a8; --sky:#aed4ef; --sh:rgba(61,53,80,.08); }
+  :root[data-theme="dark"] { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#a49dB4; --line:#38334a; --soft:#332e42; --sh:rgba(0,0,0,.3); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#a49db4; --line:#38334a; --soft:#332e42; --sh:rgba(0,0,0,.3); } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,sans-serif; font-size:15px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:max(18px,env(safe-area-inset-top)) 16px 60px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  header h1 { font-size:24px; margin:0; font-weight:900; flex:1; }
+  header h1 small { display:block; font-size:13px; color:var(--mut); font-weight:700; }
+  .btn { border:0; background:var(--card); color:var(--ink); font:800 14px "Nunito",sans-serif; padding:10px 14px; border-radius:12px; box-shadow:0 1px 6px var(--sh); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .btn svg { width:16px; height:16px; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+  .tile { background:var(--card); border-radius:16px; padding:14px 16px; box-shadow:0 1px 6px var(--sh); }
+  .tile b { display:block; font-size:26px; font-weight:900; line-height:1.1; }
+  .tile span { color:var(--mut); font-size:13px; font-weight:700; }
+  .tile i { display:block; width:28px; height:5px; border-radius:3px; margin-bottom:8px; }
+  h2 { font-size:17px; font-weight:900; margin:26px 0 10px; }
+  .card { background:var(--card); border-radius:18px; padding:16px; box-shadow:0 1px 6px var(--sh); }
+  .two { display:grid; gap:12px; grid-template-columns:1fr 1fr; }
+  @media (max-width:720px) { .two { grid-template-columns:1fr; } }
+  .chart h3 { margin:0 0 10px; font-size:14px; color:var(--mut); font-weight:800; }
+  .bars { display:flex; align-items:flex-end; gap:3px; height:110px; }
+  .bars div { flex:1; background:var(--lav); border-radius:4px 4px 0 0; min-height:2px; position:relative; }
+  .bars div.z { background:var(--line); }
+  .axis { display:flex; justify-content:space-between; font-size:11px; color:var(--mut); margin-top:6px; font-weight:700; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:var(--soft); border-radius:10px; padding:5px 10px; font-weight:800; font-size:13px; }
+  .chip em { font-style:normal; color:var(--mut); margin-left:4px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .tabs button { border:0; background:var(--soft); color:var(--mut); font:800 13px "Nunito",sans-serif; padding:8px 12px; border-radius:10px; cursor:pointer; }
+  .tabs button.on { background:var(--lav); color:#3d3550; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; color:var(--mut); font-size:12px; font-weight:800; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; cursor:pointer; user-select:none; }
+  td { padding:8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:0; }
+  .rk { display:inline-flex; width:24px; height:24px; border-radius:8px; align-items:center; justify-content:center; font-weight:900; font-size:12px; background:var(--soft); }
+  .rk.g1 { background:#ffe3a3; color:#3d3550; } .rk.g2 { background:#e4e2ea; color:#3d3550; } .rk.g3 { background:#f5cfb4; color:#3d3550; }
+  .scroll { overflow-x:auto; }
+  .who b { display:block; } .who small { color:var(--mut); font-size:12px; }
+  .tag { font-size:11px; font-weight:900; padding:2px 7px; border-radius:7px; background:var(--soft); color:var(--mut); margin-left:4px; }
+  .tag.p { background:linear-gradient(135deg,#ffd29a,#f4a9b8); color:#3d3550; }
+  input[type=search] { width:100%; border:0; background:var(--soft); color:var(--ink); font:700 14px "Nunito",sans-serif; padding:10px 12px; border-radius:12px; margin-bottom:10px; outline:none; }
+  .msg { text-align:center; padding:60px 20px; }
+  .msg h2 { font-size:22px; margin:14px 0 8px; } .msg p { color:var(--mut); margin:0 0 18px; }
+  .empty { color:var(--mut); padding:12px 4px; font-weight:700; }
+  .foot { color:var(--mut); font-size:12px; margin-top:24px; text-align:center; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="btn" href="../" aria-label="Pagina principală"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+    <h1>Panou admin <small id="who">Pastelo</small></h1>
+    <button class="btn" id="reload" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>Reîncarcă</button>
+  </header>
+
+  <div id="state" class="msg">
+    <svg width="64" height="64" viewBox="0 0 64 64"><rect x="8" y="8" width="22" height="22" rx="7" fill="#c8b6ec"/><rect x="34" y="8" width="22" height="22" rx="7" fill="#f4a9b8"/><rect x="8" y="34" width="22" height="22" rx="7" fill="#a8e0c4"/><rect x="34" y="34" width="22" height="22" rx="7" fill="#ffd2a8"/></svg>
+    <h2 id="stT">Se încarcă…</h2><p id="stP"></p>
+    <a class="btn" id="stGo" href="../" hidden>Mergi la pagina principală</a>
+  </div>
+
+  <main id="app" hidden>
+    <div class="grid" id="kpi"></div>
+
+    <h2>Pe jocuri</h2>
+    <div class="grid" id="games"></div>
+
+    <h2>Ultimele 30 de zile</h2>
+    <div class="two">
+      <div class="card chart"><h3>Conturi noi</h3><div class="bars" id="cSign"></div><div class="axis" id="aSign"></div></div>
+      <div class="card chart"><h3>Jucători activi (ultima sincronizare)</h3><div class="bars" id="cAct"></div><div class="axis" id="aAct"></div></div>
+    </div>
+
+    <h2>Jucătorii</h2>
+    <div class="two">
+      <div class="card"><h3 style="margin:0 0 10px;font-size:14px;color:var(--mut)">Limbi</h3><div class="chips" id="dLang"></div></div>
+      <div class="card"><h3 style="margin:0 0 10px;font-size:14px;color:var(--mut)">Aspect și conectare</h3><div class="chips" id="dUi"></div></div>
+    </div>
+
+    <h2>Topuri</h2>
+    <div class="card">
+      <div class="tabs" id="tabs"></div>
+      <div class="scroll"><table id="top"></table></div>
+    </div>
+
+    <h2>Toate conturile <span id="uN" style="color:var(--mut);font-weight:700"></span></h2>
+    <div class="card">
+      <input type="search" id="q" placeholder="Caută după nume sau e-mail">
+      <div class="scroll"><table id="users"></table></div>
+    </div>
+    <p class="foot" id="foot"></p>
+  </main>
+</div>
+
+<script src="../shared/vendor/supabase.js?v=2.120.1"></script>
+<script>
+(function () {
+  "use strict";
+  try { var th = JSON.parse(localStorage.getItem("pst_uitheme") || '"auto"'); if (th !== "auto") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+  var SB_URL = "https://mauemhmteazflyitiwzg.supabase.co", SB_KEY = "sb_publishable_KUwR9UJUxF6gGnphZAk5vA_hm0ABMyX";
+  var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: "pastelo_sb_auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  var $ = function (id) { return document.getElementById(id); };
+  var D = null, TAB = 0, SORT = { k: "updated_at", d: -1 };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fmt(n) { n = +n || 0; return n.toLocaleString("ro-RO"); }
+  function when(t) {
+    if (!t) return "–"; var s = (Date.now() - new Date(t)) / 1000;
+    if (s < 60) return "acum"; if (s < 3600) return Math.floor(s / 60) + " min"; if (s < 86400) return Math.floor(s / 3600) + " h";
+    if (s < 86400 * 30) return Math.floor(s / 86400) + " z"; return new Date(t).toLocaleDateString("ro-RO");
+  }
+  function state(t, p, go) { $("app").hidden = true; $("state").hidden = false; $("stT").textContent = t; $("stP").textContent = p || ""; $("stGo").hidden = !go; $("reload").hidden = true; }
+  function tile(v, l, c) { return '<div class="tile"><i style="background:' + c + '"></i><b>' + v + '</b><span>' + esc(l) + '</span></div>'; }
+  function who(r) { return '<div class="who"><b>' + esc(r.nm || "(fără nume)") + '</b><small>' + esc(r.email || "") + '</small></div>'; }
+
+  function bars(el, ax, list) {
+    var m = {}; (list || []).forEach(function (x) { m[x.d] = x.n; });
+    var days = [], mx = 1;
+    for (var i = 29; i >= 0; i--) { var d = new Date(Date.now() - i * 864e5); var k = d.toLocaleDateString("sv-SE", { timeZone: "Europe/Chisinau" }); days.push([k, m[k] || 0]); mx = Math.max(mx, m[k] || 0); }
+    $(el).innerHTML = days.map(function (x) { return '<div class="' + (x[1] ? "" : "z") + '" style="height:' + Math.max(2, x[1] / mx * 100) + '%" title="' + x[0] + ': ' + x[1] + '"></div>'; }).join("");
+    $(ax).innerHTML = "<span>" + days[0][0].slice(5) + "</span><span>max " + mx + "</span><span>azi</span>";
+  }
+  function chips(el, obj, names) {
+    var e = Object.keys(obj || {}).sort(function (a, b) { return obj[b] - obj[a]; });
+    $(el).innerHTML = e.length ? e.map(function (k) { return '<span class="chip">' + esc((names && names[k]) || k) + '<em>' + obj[k] + '</em></span>'; }).join("") : '<span class="empty">Nimic încă</span>';
+  }
+
+  var TOPS = [
+    { t: "Blocuri · record", k: "top_blocks", c: [["Record", "v"], ["Partide", "g"]] },
+    { t: "Blocuri · azi", k: "top_day", c: [["Scor azi", "v"]] },
+    { t: "Cuvinte", k: "top_words", c: [["Nivel", "v"], ["Câștigate", "w"], ["Jucate", "p"]] },
+    { t: "Nuanțe", k: "top_shades", c: [["Nivel maxim", "v"], ["Partide", "g"], ["Cele mai puține mutări", "b"]] },
+    { t: "Nuanțe · azi", k: "top_shades_day", c: [["Mutări azi", "v"]] }
+  ];
+  function drawTop() {
+    var T = TOPS[TAB], rows = D[T.k] || [];
+    $("tabs").innerHTML = TOPS.map(function (x, i) { return '<button class="' + (i === TAB ? "on" : "") + '" data-i="' + i + '">' + x.t + '</button>'; }).join("");
+    $("tabs").querySelectorAll("button").forEach(function (b) { b.onclick = function () { TAB = +b.dataset.i; drawTop(); }; });
+    if (!rows.length) { $("top").innerHTML = '<tr><td class="empty">Nimeni încă în acest top.</td></tr>'; return; }
+    $("top").innerHTML = '<tr><th>#</th><th>Jucător</th>' + T.c.map(function (c) { return '<th class="n">' + c[0] + '</th>'; }).join("") + '</tr>' +
+      rows.map(function (r, i) { return '<tr><td><span class="rk' + (i < 3 ? " g" + (i + 1) : "") + '">' + (i + 1) + '</span></td><td>' + who(r) + '</td>' +
+        T.c.map(function (c) { return '<td class="n">' + fmt(r[c[1]]) + '</td>'; }).join("") + '</tr>'; }).join("");
+  }
+
+  var UC = [["Jucător", "nm"], ["Creat", "created_at"], ["Activ", "updated_at"], ["Blocuri record", "b_best", 1], ["Partide", "b_games", 1], ["Cuvinte nivel", "w_level", 1], ["Nuanțe", "n_games", 1], ["Zile", "days_played", 1], ["Insigne", "badges", 1]];
+  function drawUsers() {
+    var q = $("q").value.trim().toLowerCase();
+    var rows = (D.users || []).filter(function (r) { return !q || (r.nm || "").toLowerCase().indexOf(q) >= 0 || (r.email || "").toLowerCase().indexOf(q) >= 0; });
+    rows.sort(function (a, b) { var x = a[SORT.k], y = b[SORT.k]; if (x == null) x = ""; if (y == null) y = ""; return (x > y ? 1 : x < y ? -1 : 0) * SORT.d; });
+    $("uN").textContent = "(" + rows.length + ")";
+    $("users").innerHTML = '<tr>' + UC.map(function (c) { return '<th data-k="' + c[1] + '"' + (c[2] ? ' class="n"' : "") + '>' + c[0] + (SORT.k === c[1] ? (SORT.d > 0 ? " ↑" : " ↓") : "") + '</th>'; }).join("") + '</tr>' +
+      rows.map(function (r) {
+        var tags = (r.plus ? '<span class="tag p">Plus</span>' : r.noads ? '<span class="tag">Fără reclame</span>' : "") + (r.confirmed ? "" : '<span class="tag">neconfirmat</span>') + '<span class="tag">' + esc(r.lang || "") + '</span>';
+        return '<tr><td><div class="who"><b>' + esc(r.nm || "(fără nume)") + tags + '</b><small>' + esc(r.email) + '</small></div></td><td>' + when(r.created_at) + '</td><td>' + when(r.updated_at) + '</td>' +
+          ["b_best", "b_games", "w_level", "n_games", "days_played", "badges"].map(function (k) { return '<td class="n">' + fmt(r[k]) + '</td>'; }).join("") + '</tr>';
+      }).join("");
+    $("users").querySelectorAll("th").forEach(function (th) { th.onclick = function () { var k = th.dataset.k; SORT = { k: k, d: SORT.k === k ? -SORT.d : (k === "nm" ? 1 : -1) }; drawUsers(); }; });
+  }
+
+  function draw() {
+    var t = D.totals || {};
+    $("kpi").innerHTML = tile(fmt(t.accounts), "Conturi", "#c8b6ec") + tile(fmt(t.active_today), "Activi azi", "#a8e0c4") + tile(fmt(t.active_7d), "Activi în 7 zile", "#aed4ef") +
+      tile(fmt(t.active_30d), "Activi în 30 de zile", "#aed4ef") + tile(fmt(t.new_7d), "Conturi noi în 7 zile", "#f4a9b8") + tile(fmt(t.confirmed), "E-mail confirmat", "#ffd2a8") +
+      tile(fmt(t.plus), "Pastelo Plus (probă)", "#ffd29a") + tile(fmt(t.noads), "Doar fără reclame (probă)", "#ffd29a");
+    var wr = t.w_played ? Math.round(t.w_won / t.w_played * 100) + "%" : "–";
+    $("games").innerHTML = tile(fmt(t.b_games), "Blocuri · partide", "#c8b6ec") + tile(fmt(t.b_lines), "Blocuri · linii șterse", "#c8b6ec") + tile(fmt(t.b_best), "Blocuri · cel mai bun scor", "#c8b6ec") +
+      tile(fmt(t.b_day_players), "Blocuri · provocarea de azi", "#c8b6ec") + tile(fmt(t.w_played), "Cuvinte · cuvinte ale zilei jucate", "#f4a9b8") + tile(wr, "Cuvinte · ghicite", "#f4a9b8") +
+      tile(fmt(t.n_games), "Nuanțe · partide", "#a8e0c4") + tile(fmt(t.n_day_players), "Nuanțe · provocarea de azi", "#a8e0c4");
+    bars("cSign", "aSign", D.signups); bars("cAct", "aAct", D.active);
+    var LN = { ro: "Română", en: "English", ru: "Русский", es: "Español", pt: "Português", fr: "Français", de: "Deutsch", it: "Italiano" };
+    chips("dLang", D.langs, LN);
+    var u = {}; Object.keys(D.ui || {}).forEach(function (k) { u[{ auto: "Automat", light: "Luminos", dark: "Întunecat" }[k] || k] = D.ui[k]; });
+    Object.keys(D.providers || {}).forEach(function (k) { u["Conectare: " + ({ email: "e-mail", google: "Google", apple: "Apple" }[k] || k)] = D.providers[k]; });
+    chips("dUi", u);
+    drawTop(); drawUsers();
+    $("foot").textContent = "Date din ultima sincronizare a fiecărui cont. Jucătorii fără cont nu apar aici. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
+    $("state").hidden = true; $("app").hidden = false; $("reload").hidden = false;
+  }
+
+  function load() {
+    sb.auth.getSession().then(function (r) {
+      var s = r.data && r.data.session;
+      if (!s) { $("who").textContent = "Pastelo"; return state("Nu ești conectat", "Conectează-te pe pagina principală cu contul de administrator, apoi revino aici.", true); }
+      $("who").textContent = s.user.email;
+      return sb.rpc("admin_stats").then(function (res) {
+        if (res.error) {
+          if (/not_admin/.test(res.error.message || "")) return state("Acces refuzat", "Contul " + s.user.email + " nu are drept de administrator.", true);
+          return state("Nu s-au putut încărca datele", res.error.message || "");
+        }
+        D = res.data; draw();
+      });
+    }).catch(function (e) { state("Eroare", String(e && e.message || e)); });
+  }
+  $("q").addEventListener("input", function () { if (D) drawUsers(); });
+  $("reload").onclick = function () { $("reload").disabled = true; load(); setTimeout(function () { $("reload").disabled = false; }, 800); };
+  load();
+})();
+</script>
+</body>
+</html>

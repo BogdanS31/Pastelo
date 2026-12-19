@@ -334,3 +334,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Blocuri (v117): și cu Pastelo Plus rotirile în plus se iau doar prin reclamă (fără restricția de 0 rotiri); cercul de la rotiri arată mereu play.
 - Toate paginile (v118): fâșie fixă jos (#pstBot, din update.js) în culoarea fundalului + theme-color actualizat cu tema, ca Safari pe iPhone să nu coloreze golul de jos cu culoarea unui buton.
 - Blocuri (v119): rând „Aspect” (Automat/Luminos/Întunecat) în setări, salvat în pst_uitheme ca în celelalte jocuri.
+- Panou admin (v120): /admin/ — RPC admin_stats() (SECURITY DEFINER, verifică tabelul public.admins; admin = topworldd333@gmail.com). Conturi, activitate, jocuri, topuri, listă conturi. Pagina e noindex; datele vin doar pentru admin.
