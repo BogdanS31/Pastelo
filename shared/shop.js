@@ -110,6 +110,10 @@
     ".psVol.off{opacity:.4}" +
     ".psAct{display:flex;gap:10px;margin-top:12px}.psAct .big{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0!important}" +
     "#psRestart{background:var(--p1);color:#3d3550}#psHome{background:var(--p2);color:#3d3550}" +
+    ".psAdsRow{display:flex;justify-content:center;padding:12px 0 4px}" +
+    ".psAdsPill{padding:8px 18px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.08);transition:transform .1s;background:linear-gradient(135deg,#ffcf6b,#ff9db3);color:#3d2a2a}" +
+    ".psAdsPill:active{transform:translateY(2px);box-shadow:none}" +
+    ".psAdsPill svg{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:#c2364a;stroke-width:2.6;stroke-linecap:round;display:inline-block}" +
     ".psPick{position:relative}.psNew{position:absolute;top:-8px;right:-4px;font-style:normal;font-size:10px;font-weight:900;background:#ff6b8f;color:#fff;border-radius:7px;padding:2px 6px}" +
     ".psCard{position:relative}.psCard.isNew{box-shadow:0 0 0 3px #ff6b8f inset}.psCard.isNew::before{content:'\\2605';position:absolute;top:-9px;right:-6px;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#ff6b8f;color:#fff;font-size:12px}" +
     ".psDot{position:relative}.psDot::after{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff6b8f;border:2px solid var(--bg)}" +
@@ -126,7 +130,8 @@
     '<div class="row psA"><span data-ps="mus"></span><button class="psTg" id="psMus"></button></div>' +
     '<div class="row vrow psA"><span class="vl" data-ps="vol"></span><input type="range" class="psVol" data-k="musVol" data-t="mus" min="0" max="100" step="5"><b></b></div>' +
     '<div class="row"><span data-ps="vib"></span><button class="psTg" id="psVib"></button></div>' +
-    '<div class="row"><span data-ps="noads"></span><button class="psPick" id="psAds"></button></div>' +
+    // „Fără reclame”: același buton ca în Blocuri (pastilă cu gradient și semnul interzis)
+    '<div class="psAdsRow"><button class="psAdsPill" id="psAds"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M6.3 6.3l11.4 11.4"/></svg> <span data-ps="noads"></span><span id="psAdok"></span></button></div>' +
     '<div class="psAct" id="psAct"><button class="big" id="psRestart"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span data-ps="restart"></span></button>' +
     '<button class="big" id="psHome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span data-ps="home"></span></button></div>' +
     '<button class="big ghost" id="psSetX" data-ps="close"></button></div></div>' +
@@ -163,7 +168,7 @@
     $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›" + (window.PPLUS && PPLUS.isNew() ? '<em class="psNew">' + (L() === "en" ? "New" : "Nou") + "</em>" : ""); $("psThPick").querySelector("b").textContent = tname(th);
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
     $("psAct").style.display = opt.onRestart && (!opt.canRestart || opt.canRestart()) ? "" : "none";
-    $("psAds").textContent = (plus() || get("noads", false) === true ? t.on : "2,99 €") + " ›";
+    $("psAdok").textContent = plus() || get("noads", false) === true ? " ✓" : "";
   }
 
   function card(n) {
