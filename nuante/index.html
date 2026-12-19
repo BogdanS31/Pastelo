@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=105"></script>
-<script src="../shared/icons.js?v=105"></script>
-<script src="../shared/account.js?v=105"></script>
-<script src="../shared/nozoom.js?v=105"></script>
-<script src="../shared/update.js?v=105" data-v="105"></script>
+<script src="../shared/lang.js?v=106"></script>
+<script src="../shared/icons.js?v=106"></script>
+<script src="../shared/account.js?v=106"></script>
+<script src="../shared/nozoom.js?v=106"></script>
+<script src="../shared/update.js?v=106" data-v="106"></script>
 <title>Pastelo – Nuanțe</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/nuante.jpg">
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=105">
-<script src="../shared/figurine.js?v=105"></script>
-<script src="../shared/plus.js?v=105"></script>
-<script src="../shared/shop.js?v=105"></script>
-<script src="../shared/share.js?v=105"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=106">
+<script src="../shared/figurine.js?v=106"></script>
+<script src="../shared/plus.js?v=106"></script>
+<script src="../shared/shop.js?v=106"></script>
+<script src="../shared/share.js?v=106"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -64,6 +64,7 @@
   .memo { height: 4px; margin: 0 auto; width: min(220px, 60%); border-radius: 4px; overflow: hidden; }
   .memo i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); transform-origin: left; transform: scaleX(0); opacity: 0; transition: opacity .3s; }
   /* „Vezi grila”: de 3 ori, apoi reclamă pentru +2 */
+  .big.adCount[disabled] { opacity: 1; background: var(--cell); color: var(--mut); pointer-events: none; }
   .peekRow { display: flex; justify-content: center; gap: 8px; }
   /* indiciul: pătrățelul de mutat pulsează, locul lui e încercuit, iar o săgeată arată direcția */
   .hintSvg { position: absolute; pointer-events: none; z-index: 9; overflow: visible; opacity: 0; transition: opacity .3s; }
@@ -216,7 +217,7 @@
   <h3 id="adT"></h3>
   <div class="adScreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
   <p id="adP"></p>
-  <button class="big" id="adGet"></button>
+  <button class="big adCount" id="adGet" disabled></button>
   <button class="big ghost" id="adX"></button>
 </div></div>
 
@@ -233,7 +234,7 @@
   // ---------- texte (română + engleză; celelalte limbi folosesc engleza deocamdată) ----------
   var T = {
     ro: { day: "Provocarea zilei", free: "Joc liber", lv: ["Ușor", "Mediu", "Greu"], fresh: "Altul nou", lvl: "Nivel", mSub: "Aranjează culorile într-un degradeu perfect.", mDayP: "Aceleași culori pentru toată lumea, o grilă pe zi. Crește treptat cu experiența ta.", mDayDone: "Rezolvată azi în {m} mutări și {t}. Revino mâine!", mDayCur: "Ai început-o: {m} mutări până acum.", play: "Joacă", cont: "Continuă", seeRes: "Vezi rezultatul", mFreeP: "Grile fără limită. Alege cât de mari să fie.", start: "Începe", solved: "Rezolvate", bestLv: "Nivel maxim", today: "Azi", menu: "Meniu", helpL: "Cum se joacă", moves: "Mutări", time: "Timp",
-      memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", hint: "Indiciu", hintAd: "Reclamă · +2", adGetH: "Primește +2 indicii", adOkH: "+2 indicii", hintMsg: "Mută pătrățelul marcat unde arată săgeata", peekNo: "Ai folosit toate privirile", adBtn: "Reclamă · +2", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "Recompensa în {s}", adGet: "Primește +2 priviri", adClose: "Închide", adOk: "+2 priviri",
+      memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", hint: "Indiciu", hintAd: "Reclamă · +2", adGetH: "Primește +2 indicii", adOkH: "+2 indicii", hintMsg: "Mută pătrățelul marcat unde arată săgeata", peekNo: "Ai folosit toate privirile", adBtn: "Reclamă · +2", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "+2 priviri în {s} s", adWaitH: "+2 indicii în {s} s", adGet: "Primește +2 priviri", adClose: "Închide", adOk: "+2 priviri",
       doneDay: "Ai terminat provocarea de azi. Revino mâine pentru una nouă!",
       winT: "Degradeu perfect!", winDay: "Ai rezolvat nuanțele zilei.", winFree: "Ai rezolvat grila.",
       share: "Trimite unui prieten", again: "Joacă liber", againFree: "Încă una", home: "Acasă",
@@ -242,7 +243,7 @@
       h2: "Trage un pătrățel peste altul, sau atinge-le pe rând, ca să le schimbi între ele.", h3: "Cele cu punct sunt fixe și te ajută să te orientezi. Termină în cât mai puține mutări! Provocarea zilei crește treptat, pe măsura experienței tale.",
       ok: "Am înțeles", homeA: "Acasă", helpA: "Cum se joacă" },
     en: { day: "Daily challenge", free: "Free play", lv: ["Easy", "Medium", "Hard"], fresh: "New one", lvl: "Level", mSub: "Sort the colors into a perfect gradient.", mDayP: "The same colors for everyone, one grid a day. It grows with your experience.", mDayDone: "Solved today in {m} moves and {t}. Come back tomorrow!", mDayCur: "In progress: {m} moves so far.", play: "Play", cont: "Continue", seeRes: "See the result", mFreeP: "Endless grids. Pick how big they are.", start: "Start", solved: "Solved", bestLv: "Top level", today: "Today", menu: "Menu", helpL: "How to play", moves: "Moves", time: "Time",
-      memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", hint: "Hint", hintAd: "Ad · +2", adGetH: "Get +2 hints", adOkH: "+2 hints", hintMsg: "Move the marked tile where the arrow points", peekNo: "You used all peeks", adBtn: "Ad · +2", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "Reward in {s}", adGet: "Get +2 peeks", adClose: "Close", adOk: "+2 peeks",
+      memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", hint: "Hint", hintAd: "Ad · +2", adGetH: "Get +2 hints", adOkH: "+2 hints", hintMsg: "Move the marked tile where the arrow points", peekNo: "You used all peeks", adBtn: "Ad · +2", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "+2 peeks in {s} s", adWaitH: "+2 hints in {s} s", adGet: "Get +2 peeks", adClose: "Close", adOk: "+2 peeks",
       doneDay: "You finished today's challenge. Come back tomorrow for a new one!",
       winT: "Perfect gradient!", winDay: "You solved today's shades.", winFree: "You solved the grid.",
       share: "Send to a friend", again: "Free play", againFree: "Another one", home: "Home",
@@ -524,20 +525,19 @@
   }
   // reclama demonstrativă (5 s) pentru +2 priviri
   var adH = null;
+  // reclama de probă: după 5 secunde se închide singură și primești +2 (priviri sau indicii), fără alt buton
   function showAd(kind) {
-    var g = G, n = 5, m = $("adMod"), btn = $("adGet"), isH = kind === "hint";
+    var g = G, n = 5, m = $("adMod"), btn = $("adGet"), isH = kind === "hint", W = isH ? L.adWaitH : L.adWait;
     $("adT").textContent = L.adT; $("adP").textContent = L.adP; $("adX").textContent = L.adClose;
-    btn.disabled = true; btn.textContent = L.adWait.replace("{s}", n); m.classList.add("on");
+    btn.disabled = true; btn.textContent = W.replace("{s}", n); btn.onclick = null; m.classList.add("on");
     clearInterval(adH);
     adH = setInterval(function () {
-      n--; if (n > 0) { btn.textContent = L.adWait.replace("{s}", n); return; }
-      clearInterval(adH); btn.disabled = false; btn.textContent = isH ? L.adGetH : L.adGet;
-    }, 1000);
-    btn.onclick = function () {
-      m.classList.remove("on"); if (g !== G || G.done) return;
+      n--; if (n > 0) { btn.textContent = W.replace("{s}", n); return; }
+      clearInterval(adH); m.classList.remove("on");
+      if (g !== G || G.done) return;
       if (isH) G.hb = (G.hb || 0) + 2; else G.bonus = (G.bonus || 0) + 2;
       save(); peekUI(); toast(isH ? L.adOkH : L.adOk);
-    };
+    }, 1000);
   }
   $("adX").onclick = function () { clearInterval(adH); $("adMod").classList.remove("on"); };
   $("peekBtn").onclick = function () { clearHint(); peek(); }; $("hintBtn").onclick = giveHint; window.peekUI = peekUI;

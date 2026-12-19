@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=105"></script>
-<script src="../shared/icons.js?v=105"></script>
-<script src="../shared/account.js?v=105"></script>
-<script src="../shared/nozoom.js?v=105"></script>
-<script src="../shared/update.js?v=105" data-v="105"></script>
+<script src="../shared/lang.js?v=106"></script>
+<script src="../shared/icons.js?v=106"></script>
+<script src="../shared/account.js?v=106"></script>
+<script src="../shared/nozoom.js?v=106"></script>
+<script src="../shared/update.js?v=106" data-v="106"></script>
 <title>Pastelo – Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/cuvinte.jpg">
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=105">
-<script src="../shared/figurine.js?v=105"></script>
-<script src="../shared/plus.js?v=105"></script>
-<script src="../shared/shop.js?v=105"></script>
-<script src="../shared/share.js?v=105"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=106">
+<script src="../shared/figurine.js?v=106"></script>
+<script src="../shared/plus.js?v=106"></script>
+<script src="../shared/shop.js?v=106"></script>
+<script src="../shared/share.js?v=106"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -100,6 +100,7 @@
   .hintStrip { display: flex; gap: 3px; }
   .hintStrip i { width: 22px; height: 26px; border-radius: 6px; background: var(--cell); font-style: normal; font-weight: 900; font-size: 14px; display: grid; place-items: center; text-transform: uppercase; color: var(--tile-ink); }
   .hintStrip i.ok { background: var(--ok); }
+  .big.adCount[disabled] { opacity: 1; background: var(--cell); color: var(--mut); pointer-events: none; }
   .adScreen { height: 140px; border-radius: 16px; margin: 10px 0; background: linear-gradient(120deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb, #ffd1e0); background-size: 300% 100%; animation: adMove 4s linear infinite; display: grid; place-items: center; }
   .adScreen svg { width: 50px; height: 50px; fill: rgba(61, 53, 80, .55); }
   @keyframes adMove { to { background-position: 300% 0; } }
@@ -224,7 +225,7 @@
   <h3 id="adT"></h3>
   <div class="adScreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
   <p id="adP"></p>
-  <button class="big" id="adGet"></button>
+  <button class="big adCount" id="adGet" disabled></button>
   <button class="big ghost" id="adX"></button>
 </div></div>
 
@@ -269,7 +270,7 @@
     ro: {
       title: "Cuvinte", back: "Meniul jocului", hubL: "Toate jocurile", help: "Cum se joacă",
       lv: { 5: "ușor", 6: "mediu", 7: "greu" },
-      enter: "Trimite", hint: "Indiciu", hintAd: "Reclamă · +2", hEx: "Am scos {k} litere care nu sunt în cuvânt", hRv: "Litera {p} este „{c}”", hNone: "Nu mai am ce să-ți arăt", seeRes: "Vezi rezultatul", hDead: "Litera {c} nu e în cuvânt", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "Recompensa în {s}", adGet: "Primește +2 indicii", adClose: "Închide", adOk: "+2 indicii", withH: " Ai folosit {k} indicii.", withH1: " Ai folosit un indiciu.", short: "Prea puține litere", unknown: "Nu e în listă",
+      enter: "Trimite", hint: "Indiciu", hintAd: "Reclamă · +2", hEx: "Am scos {k} litere care nu sunt în cuvânt", hRv: "Litera {p} este „{c}”", hNone: "Nu mai am ce să-ți arăt", seeRes: "Vezi rezultatul", hDead: "Litera {c} nu e în cuvânt", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "+2 indicii în {s} s", adGet: "Primește +2 indicii", adClose: "Închide", adOk: "+2 indicii", withH: " Ai folosit {k} indicii.", withH1: " Ai folosit un indiciu.", short: "Prea puține litere", unknown: "Nu e în listă",
       win: ["Genial!", "Grozav!", "Excelent!", "Foarte bine!", "Bravo!", "Pe muchie!"],
       lostT: "Data viitoare!", winP: "Ai ghicit din {k}/6 încercări.", winP1: "Ai ghicit din prima încercare!", rvT: "Rezultatele de azi", rvC: "Cuvinte noi în {t}", lostP: "Cuvântul era:",
       played: "Jucate", winPct: "Câștigate", streak: "Zile la rând",
@@ -297,7 +298,7 @@
     en: {
       title: "Words", back: "Game menu", hubL: "All games", help: "How to play",
       lv: { 5: "easy", 6: "medium", 7: "hard" },
-      enter: "Enter", hint: "Hint", hintAd: "Ad · +2", hEx: "Removed {k} letters that are not in the word", hRv: "Letter {p} is “{c}”", hNone: "Nothing more to show", seeRes: "See the result", hDead: "{c} is not in the word", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "Reward in {s}", adGet: "Get +2 hints", adClose: "Close", adOk: "+2 hints", withH: " You used {k} hints.", withH1: " You used one hint.", short: "Not enough letters", unknown: "Not in word list",
+      enter: "Enter", hint: "Hint", hintAd: "Ad · +2", hEx: "Removed {k} letters that are not in the word", hRv: "Letter {p} is “{c}”", hNone: "Nothing more to show", seeRes: "See the result", hDead: "{c} is not in the word", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "+2 hints in {s} s", adGet: "Get +2 hints", adClose: "Close", adOk: "+2 hints", withH: " You used {k} hints.", withH1: " You used one hint.", short: "Not enough letters", unknown: "Not in word list",
       win: ["Genius!", "Super!", "Excellent!", "Great!", "Well done!", "Phew!"],
       lostT: "Next time!", winP: "You got it in {k}/6 tries.", winP1: "You got it on the first try!", rvT: "Today's results", rvC: "New words in {t}", lostP: "The word was:",
       played: "Played", winPct: "Won", streak: "Day streak",
@@ -485,13 +486,18 @@
     paintKeys(); toast(msg, 2400); SND.key && SND.key();
   }
   var adH = null;
+  // reclama de probă: după 5 secunde se închide singură și primești +2 indicii (fără alt buton)
   function showAd() {
     var x = t(), k = 5, m = $("adMod"), btn = $("adGet"), s0 = S;
     $("adT").textContent = x.adT; $("adP").textContent = x.adP; $("adX").textContent = x.adClose;
-    btn.disabled = true; btn.textContent = x.adWait.replace("{s}", k); m.classList.add("on");
+    btn.disabled = true; btn.textContent = x.adWait.replace("{s}", k); btn.onclick = null; m.classList.add("on");
     clearInterval(adH);
-    adH = setInterval(function () { k--; if (k > 0) { btn.textContent = x.adWait.replace("{s}", k); return; } clearInterval(adH); btn.disabled = false; btn.textContent = x.adGet; }, 1000);
-    btn.onclick = function () { m.classList.remove("on"); if (s0 !== S || S.done) return; S.hint = S.hint || { u: 0, b: 0, ex: [], rv: [] }; S.hint.b = (S.hint.b || 0) + 2; set(stateKey(), S); hintUI(); toast(x.adOk); };
+    adH = setInterval(function () {
+      k--; if (k > 0) { btn.textContent = x.adWait.replace("{s}", k); return; }
+      clearInterval(adH); m.classList.remove("on");
+      if (s0 !== S || S.done) return;
+      S.hint = S.hint || { u: 0, b: 0, ex: [], rv: [] }; S.hint.b = (S.hint.b || 0) + 2; set(stateKey(), S); hintUI(); toast(x.adOk);
+    }, 1000);
   }
 
   function renderAll() {
