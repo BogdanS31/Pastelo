@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=102"></script>
-<script src="../shared/icons.js?v=102"></script>
-<script src="../shared/account.js?v=102"></script>
-<script src="../shared/nozoom.js?v=102"></script>
-<script src="../shared/update.js?v=102" data-v="102"></script>
+<script src="../shared/lang.js?v=103"></script>
+<script src="../shared/icons.js?v=103"></script>
+<script src="../shared/account.js?v=103"></script>
+<script src="../shared/nozoom.js?v=103"></script>
+<script src="../shared/update.js?v=103" data-v="103"></script>
 <title>Pastelo – Nuanțe</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/nuante.jpg">
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=102">
-<script src="../shared/figurine.js?v=102"></script>
-<script src="../shared/plus.js?v=102"></script>
-<script src="../shared/shop.js?v=102"></script>
-<script src="../shared/share.js?v=102"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=103">
+<script src="../shared/figurine.js?v=103"></script>
+<script src="../shared/plus.js?v=103"></script>
+<script src="../shared/shop.js?v=103"></script>
+<script src="../shared/share.js?v=103"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -64,7 +64,12 @@
   .memo { height: 4px; margin: 0 auto; width: min(220px, 60%); border-radius: 4px; overflow: hidden; }
   .memo i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); transform-origin: left; transform: scaleX(0); opacity: 0; transition: opacity .3s; }
   /* „Vezi grila”: de 3 ori, apoi reclamă pentru +2 */
-  .peekRow { display: flex; justify-content: center; }
+  .peekRow { display: flex; justify-content: center; gap: 8px; }
+  /* indiciul: pătrățelul de mutat pulsează, locul lui e încercuit, iar o săgeată arată direcția */
+  .hintSvg { position: absolute; pointer-events: none; z-index: 9; overflow: visible; opacity: 0; transition: opacity .3s; }
+  .hintSvg.on { opacity: 1; }
+  .tile.hintSrc { z-index: 4; animation: hintP 1s ease-in-out infinite; }
+  @keyframes hintP { 0%, 100% { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px #ffc94d; } 50% { box-shadow: 0 0 0 3px var(--card), 0 0 0 9px rgba(255, 201, 77, .55); } }
   .peekRow[hidden] { display: none; }
   .peekBtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font-weight: 800; font-size: 13px; box-shadow: 0 2px 6px var(--sh); transition: transform var(--dur-1), opacity var(--dur-2); }
   .peekBtn:active { transform: translateY(1px); }
@@ -164,7 +169,7 @@
     <button class="new" id="newBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.3"/><path d="M20.4 4.2v4.6h-4.6"/></svg><span id="newT"></span></button>
   </div>
   <div class="status" id="status"></div>
-  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="peekBtn"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="peekT"></span><b id="peekN"></b></button></div>
+  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="peekBtn"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="peekT"></span><b id="peekN"></b></button><button class="peekBtn" id="hintBtn"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="hintT"></span><b id="hintN"></b></button></div>
   <div class="stage" id="stage"><div class="board" id="board"></div><div class="peek" id="peek" aria-hidden="true"></div></div>
   <div class="memo"><i id="memo"></i></div>
   <div class="hint" id="hint"></div>
@@ -228,7 +233,7 @@
   // ---------- texte (română + engleză; celelalte limbi folosesc engleza deocamdată) ----------
   var T = {
     ro: { day: "Provocarea zilei", free: "Joc liber", lv: ["Ușor", "Mediu", "Greu"], fresh: "Altul nou", lvl: "Nivel", mSub: "Aranjează culorile într-un degradeu perfect.", mDayP: "Aceleași culori pentru toată lumea, o grilă pe zi. Crește treptat cu experiența ta.", mDayDone: "Rezolvată azi în {m} mutări și {t}. Revino mâine!", mDayCur: "Ai început-o: {m} mutări până acum.", play: "Joacă", cont: "Continuă", seeRes: "Vezi rezultatul", mFreeP: "Grile fără limită. Alege cât de mari să fie.", start: "Începe", solved: "Rezolvate", bestLv: "Nivel maxim", today: "Azi", menu: "Meniu", helpL: "Cum se joacă", moves: "Mutări", time: "Timp",
-      memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", peekNo: "Ai folosit toate privirile", adBtn: "Reclamă · +2", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "Recompensa în {s}", adGet: "Primește +2 priviri", adClose: "Închide", adOk: "+2 priviri",
+      memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", hint: "Indiciu", hintAd: "Reclamă · +2", adGetH: "Primește +2 indicii", adOkH: "+2 indicii", hintMsg: "Mută pătrățelul marcat unde arată săgeata", peekNo: "Ai folosit toate privirile", adBtn: "Reclamă · +2", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "Recompensa în {s}", adGet: "Primește +2 priviri", adClose: "Închide", adOk: "+2 priviri",
       doneDay: "Ai terminat provocarea de azi. Revino mâine pentru una nouă!",
       winT: "Degradeu perfect!", winDay: "Ai rezolvat nuanțele zilei.", winFree: "Ai rezolvat grila.",
       share: "Trimite unui prieten", again: "Joacă liber", againFree: "Încă una", home: "Acasă",
@@ -237,7 +242,7 @@
       h2: "Trage un pătrățel peste altul, sau atinge-le pe rând, ca să le schimbi între ele.", h3: "Cele cu punct sunt fixe și te ajută să te orientezi. Termină în cât mai puține mutări! Provocarea zilei crește treptat, pe măsura experienței tale.",
       ok: "Am înțeles", homeA: "Acasă", helpA: "Cum se joacă" },
     en: { day: "Daily challenge", free: "Free play", lv: ["Easy", "Medium", "Hard"], fresh: "New one", lvl: "Level", mSub: "Sort the colors into a perfect gradient.", mDayP: "The same colors for everyone, one grid a day. It grows with your experience.", mDayDone: "Solved today in {m} moves and {t}. Come back tomorrow!", mDayCur: "In progress: {m} moves so far.", play: "Play", cont: "Continue", seeRes: "See the result", mFreeP: "Endless grids. Pick how big they are.", start: "Start", solved: "Solved", bestLv: "Top level", today: "Today", menu: "Menu", helpL: "How to play", moves: "Moves", time: "Time",
-      memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", peekNo: "You used all peeks", adBtn: "Ad · +2", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "Reward in {s}", adGet: "Get +2 peeks", adClose: "Close", adOk: "+2 peeks",
+      memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", hint: "Hint", hintAd: "Ad · +2", adGetH: "Get +2 hints", adOkH: "+2 hints", hintMsg: "Move the marked tile where the arrow points", peekNo: "You used all peeks", adBtn: "Ad · +2", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "Reward in {s}", adGet: "Get +2 peeks", adClose: "Close", adOk: "+2 peeks",
       doneDay: "You finished today's challenge. Come back tomorrow for a new one!",
       winT: "Perfect gradient!", winDay: "You solved today's shades.", winFree: "You solved the grid.",
       share: "Send to a friend", again: "Free play", againFree: "Another one", home: "Home",
@@ -416,7 +421,7 @@
   // ---------- mutări ----------
   function swap(a, b) {   // a, b = celule
     if (a === b || G.fixed[a] || G.fixed[b] || G.done) return;
-    var t = G.pos[a]; G.pos[a] = G.pos[b]; G.pos[b] = t;
+    clearHint(); var t = G.pos[a]; G.pos[a] = G.pos[b]; G.pos[b] = t;
     G.moves++; if (!G.t0) { G.t0 = Date.now(); tick(); }
     place(); status(); save();
     if (G.pos.every(function (p, c) { return p === c; })) { win(); return; }
@@ -461,7 +466,50 @@
     $("peekT").textContent = left <= 0 ? L.adBtn : L.peek;
     $("peekN").textContent = left; $("peekN").hidden = left <= 0;
     b.querySelector(".eye").style.display = left <= 0 ? "none" : ""; b.querySelector(".play").style.display = left <= 0 ? "" : "none";
+    var hl = hintsLeft(), hb = $("hintBtn");
+    hb.classList.toggle("ad", hl <= 0); hb.disabled = peeking;
+    $("hintT").textContent = hl <= 0 ? L.hintAd : L.hint; $("hintN").textContent = hl; $("hintN").hidden = hl <= 0;
+    hb.querySelector(".bulb").style.display = hl <= 0 ? "none" : ""; hb.querySelector(".play").style.display = hl <= 0 ? "" : "none";
   }
+  // ---------- indicii: care pătrățel să muți și încotro ----------
+  function hintsLeft() { return 3 + (G.hb || 0) - (G.hints || 0); }
+  var hintH = null;
+  function clearHint() {
+    clearTimeout(hintH); var sv = $("hintSvg"); if (sv) sv.classList.remove("on");
+    document.querySelectorAll(".tile.hintSrc").forEach(function (t) { t.classList.remove("hintSrc"); });
+  }
+  function giveHint() {
+    if (peeking || !G || G.done || G.intro) return;
+    if (hintsLeft() <= 0) { showAd("hint"); return; }
+    // alegem un pătrățel greșit: întâi cele care, schimbate, ajung amândouă la locul lor; apoi cele al căror loc e pe un rând / o coloană aproape gata
+    var best = null, bs = -1;
+    for (var c = 0; c < G.pos.length; c++) {
+      var pc = G.pos[c]; if (pc === c || G.fixed[c]) continue;
+      var tr = Math.floor(pc / G.W), tc = pc % G.W, ok = 0;
+      for (var k = 0; k < G.W; k++) if (G.pos[tr * G.W + k] === tr * G.W + k) ok++;
+      for (k = 0; k < G.H; k++) if (G.pos[k * G.W + tc] === k * G.W + tc) ok++;
+      var sc = (G.pos[pc] === c ? 100 : 0) + ok + Math.random() * .5;
+      if (sc > bs) { bs = sc; best = c; }
+    }
+    if (best === null) return;
+    G.hints = (G.hints || 0) + 1; save(); clearSel(); peekUI(); clearHint();
+    var from = best, to = G.pos[best], a = xy(from), b = xy(to), h = S / 2;
+    var br = board.getBoundingClientRect(), sr = $("stage").getBoundingClientRect(), ox = br.left - sr.left, oy = br.top - sr.top;
+    var sv = $("hintSvg");
+    if (!sv) { sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.id = "hintSvg"; sv.setAttribute("class", "hintSvg"); $("stage").appendChild(sv); }
+    sv.style.left = ox + "px"; sv.style.top = oy + "px"; sv.setAttribute("width", br.width); sv.setAttribute("height", br.height);
+    var x1 = a[0] + h, y1 = a[1] + h, x2 = b[0] + h, y2 = b[1] + h, ang = Math.atan2(y2 - y1, x2 - x1), d = Math.hypot(x2 - x1, y2 - y1);
+    var sx = x1 + Math.cos(ang) * h * .55, sy = y1 + Math.sin(ang) * h * .55, ex = x2 - Math.cos(ang) * h * .7, ey = y2 - Math.sin(ang) * h * .7, w = Math.max(10, S * .22);
+    var hx1 = ex - Math.cos(ang - .5) * w, hy1 = ey - Math.sin(ang - .5) * w, hx2 = ex - Math.cos(ang + .5) * w, hy2 = ey - Math.sin(ang + .5) * w;
+    sv.innerHTML = '<rect x="' + (b[0] + 2) + '" y="' + (b[1] + 2) + '" width="' + (S - 4) + '" height="' + (S - 4) + '" rx="' + Math.round(S * .22) + '" fill="none" stroke="#ffc94d" stroke-width="3.5" stroke-dasharray="7 6"/>' +
+      (d > h * 1.4 ? '<path d="M' + sx + ' ' + sy + 'L' + ex + ' ' + ey + '" stroke="#3d3550" stroke-opacity=".35" stroke-width="' + (w * .55 + 3) + '" stroke-linecap="round"/><path d="M' + sx + ' ' + sy + 'L' + ex + ' ' + ey + '" stroke="#ffc94d" stroke-width="' + (w * .55) + '" stroke-linecap="round"/>' +
+      '<path d="M' + hx1 + ' ' + hy1 + 'L' + ex + ' ' + ey + 'L' + hx2 + ' ' + hy2 + '" fill="none" stroke="#ffc94d" stroke-width="' + (w * .55) + '" stroke-linecap="round" stroke-linejoin="round"/>' : "");
+    tiles[G.pos[from]].classList.add("hintSrc");
+    requestAnimationFrame(function () { sv.classList.add("on"); });
+    hint(L.hintMsg);
+    hintH = setTimeout(clearHint, 4000);
+  }
+
   function peek() {
     if (peeking || !G || G.done || G.intro) return;
     if (peeksLeft() <= 0) { showAd(); return; }
@@ -476,22 +524,23 @@
   }
   // reclama demonstrativă (5 s) pentru +2 priviri
   var adH = null;
-  function showAd() {
-    var g = G, n = 5, m = $("adMod"), btn = $("adGet");
+  function showAd(kind) {
+    var g = G, n = 5, m = $("adMod"), btn = $("adGet"), isH = kind === "hint";
     $("adT").textContent = L.adT; $("adP").textContent = L.adP; $("adX").textContent = L.adClose;
     btn.disabled = true; btn.textContent = L.adWait.replace("{s}", n); m.classList.add("on");
     clearInterval(adH);
     adH = setInterval(function () {
       n--; if (n > 0) { btn.textContent = L.adWait.replace("{s}", n); return; }
-      clearInterval(adH); btn.disabled = false; btn.textContent = L.adGet;
+      clearInterval(adH); btn.disabled = false; btn.textContent = isH ? L.adGetH : L.adGet;
     }, 1000);
     btn.onclick = function () {
       m.classList.remove("on"); if (g !== G || G.done) return;
-      G.bonus = (G.bonus || 0) + 2; save(); peekUI(); toast(L.adOk);
+      if (isH) G.hb = (G.hb || 0) + 2; else G.bonus = (G.bonus || 0) + 2;
+      save(); peekUI(); toast(isH ? L.adOkH : L.adOk);
     };
   }
   $("adX").onclick = function () { clearInterval(adH); $("adMod").classList.remove("on"); };
-  $("peekBtn").onclick = peek; window.peekUI = peekUI;
+  $("peekBtn").onclick = function () { clearHint(); peek(); }; $("hintBtn").onclick = giveHint; window.peekUI = peekUI;
   function tick() { clearInterval(timerH); timerH = setInterval(function () { if (G && G.t0 && !G.done) status(); }, 500); }
   function clearSel() { if (sel !== null) { tiles[G.pos[sel]].classList.remove("sel"); sel = null; } }
 
@@ -540,7 +589,7 @@
   board.addEventListener("pointercancel", function (e) { if (drag) { drag.moved = true; drag.over = -1; endDrag(e); } });
 
   // ---------- pornire, salvare ----------
-  function save() { if (mode === "day" && G) set("nu_cur", { v: 3, tier: G.lv, d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0, bonus: G.bonus || 0 }); }
+  function save() { if (mode === "day" && G) set("nu_cur", { v: 3, tier: G.lv, d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0, bonus: G.bonus || 0, hints: G.hints || 0, hb: G.hb || 0 }); }
   function start(m, fresh) {
     try { sessionStorage.setItem("pst_scr_nu", JSON.stringify({ m: m, d: dayKey() })); } catch (e) {}   // pentru reîncărcare
     gen++; introH.forEach(clearTimeout); introH = []; drag = null;   // un joc nou anulează tot ce rămăsese din cel vechi
@@ -552,7 +601,7 @@
       var dk = dayKey(); var sk = skill(); G = build(hash("nuante-" + dk), sk.tt, true);
       var done = get("nu_day", null), cur = get("nu_cur", null);
       if (done && done.d === dk) { G.pos = G.pos.map(function (_, c) { return c; }); G.done = true; G.moves = done.m; G.el = done.t; render(); hint(L.doneDay); return; }
-      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length && (cur.v === 3 ? cur.tier === G.lv : cur.v === 2 && G.lv === 2)) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.peeks = cur.peeks || 0; G.bonus = cur.bonus || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
+      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length && (cur.v === 3 ? cur.tier === G.lv : cur.v === 2 && G.lv === 2)) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.hints = cur.hints || 0; G.hb = cur.hb || 0; G.peeks = cur.peeks || 0; G.bonus = cur.bonus || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
       intro();
     } else {
       G = build(fresh ? (Math.random() * 4294967296) >>> 0 : get("nu_free_seed", 7) + level * 1013, level);
