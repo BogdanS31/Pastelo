@@ -307,3 +307,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - Nuanțe: pst_scr_nu {m, d}.
   Intrarea normală (de pe pagina principală sau un tab nou) arată tot meniul.
 - Profil, insignele de fixat (v94): toate insignele deblocate, pe pagini de câte 8 (2×4), derulate lateral, cu puncte, ca în secțiunea Insigne (.pinPages / .pinPage / #pinDots).
+- Blocuri, săgeata din joc (v95): #gBack în stânga sus (lângă „bonus”; un spațiu gol în dreapta ține scorul centrat). Salvează partida și duce în meniu; la Aventură, în lista de niveluri. Provocarea zilei se poate relua din meniu: sv_day + sv_day_meta {d, rc} → __dayGo() continuă partida de azi cu aceleași piese.
