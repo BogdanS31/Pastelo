@@ -267,3 +267,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Joc liber: Ușor 4×6 (coloanele laterale fixe), Mediu 5×7 (colțuri + margini alternante), Greu 6×9 (doar colțurile). `pst_nu_lv`, `pst_nu_games`, `pst_nu_best`.
 - Texte: ro + en în pagină; numele jocului din `PI18N.hub.shades`. Cardul de pe pagina principală are eticheta „Nou”; nu intră încă în inelul „0/4”.
 - `?test` expune `window.__nu`.
+- Provocarea zilei la Nuanțe (din v76): grilă 5×7 separată (nivelul 3 din LEVELS) — coloanele din margini fixe + repere alternante sus/jos (19 pătrățele mobile, față de ~25 înainte); 3 priviri. Partidele salvate în formatul vechi (fără v:2) sunt ignorate.

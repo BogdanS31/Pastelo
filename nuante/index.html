@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=75"></script>
-<script src="../shared/icons.js?v=75"></script>
-<script src="../shared/account.js?v=75"></script>
-<script src="../shared/nozoom.js?v=75"></script>
-<script src="../shared/update.js?v=75" data-v="75"></script>
+<script src="../shared/lang.js?v=76"></script>
+<script src="../shared/icons.js?v=76"></script>
+<script src="../shared/account.js?v=76"></script>
+<script src="../shared/nozoom.js?v=76"></script>
+<script src="../shared/update.js?v=76" data-v="76"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=75">
-<script src="../shared/figurine.js?v=75"></script>
-<script src="../shared/plus.js?v=75"></script>
-<script src="../shared/shop.js?v=75"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=76">
+<script src="../shared/figurine.js?v=76"></script>
+<script src="../shared/plus.js?v=76"></script>
+<script src="../shared/shop.js?v=76"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -46,7 +46,7 @@
   .status b { color: var(--ink); }
   .memo { height: 4px; margin: 0 auto; width: min(220px, 60%); border-radius: 4px; overflow: hidden; }
   .memo i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); transform-origin: left; transform: scaleX(0); opacity: 0; transition: opacity .3s; }
-  /* „Vezi grila” (doar la provocarea zilei, de 2 ori) */
+  /* „Vezi grila”: de 3 ori, apoi reclamă pentru +2 */
   .peekRow { display: flex; justify-content: center; }
   .peekRow[hidden] { display: none; }
   .peekBtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font-weight: 800; font-size: 13px; box-shadow: 0 2px 6px var(--sh); transition: transform var(--dur-1), opacity var(--dur-2); }
@@ -247,7 +247,9 @@
   var LEVELS = [
     { w: 4, h: 6, fixed: function (r, c, W, H) { return c === 0 || c === W - 1; } },
     { w: 5, h: 7, fixed: function (r, c, W, H) { var edge = r === 0 || c === 0 || r === H - 1 || c === W - 1; return edge && (r + c) % 2 === 0; } },
-    { w: 6, h: 9, fixed: function (r, c, W, H) { return (r === 0 || r === H - 1) && (c === 0 || c === W - 1); } }
+    { w: 6, h: 9, fixed: function (r, c, W, H) { return (r === 0 || r === H - 1) && (c === 0 || c === W - 1); } },
+    // 3: provocarea zilei, puțin mai ușoară decât „Mediu”: coloanele din margini stau pe loc, plus repere sus și jos
+    { w: 5, h: 7, fixed: function (r, c, W, H) { return c === 0 || c === W - 1 || ((r === 0 || r === H - 1) && (r + c) % 2 === 0); } }
   ];
   function dayKey() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
@@ -348,7 +350,7 @@
   // „Vezi grila”: grila completă apare 2 s peste cea amestecată.
   // De 2 ori la provocarea zilei, de 3 ori pe grilă în jocul liber; la 0, o reclamă dă +2.
   var peeking = false;
-  function peeksLeft() { return (mode === "day" ? 2 : 3) + (G.bonus || 0) - (G.peeks || 0); }
+  function peeksLeft() { return 3 + (G.bonus || 0) - (G.peeks || 0); }
   function peekUI() {
     var show = G && !G.done && !G.intro;
     $("peekRow").hidden = !show;
@@ -437,7 +439,7 @@
   board.addEventListener("pointercancel", function (e) { if (drag) { drag.moved = true; drag.over = -1; endDrag(e); } });
 
   // ---------- pornire, salvare ----------
-  function save() { if (mode === "day" && G) set("nu_cur", { d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0, bonus: G.bonus || 0 }); }
+  function save() { if (mode === "day" && G) set("nu_cur", { v: 2, d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0, bonus: G.bonus || 0 }); }
   function start(m, fresh) {
     gen++; introH.forEach(clearTimeout); introH = []; drag = null;   // un joc nou anulează tot ce rămăsese din cel vechi
     mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on"); peeking = false; $("peek").classList.remove("on"); $("peekRow").hidden = true; clearInterval(adH); $("adMod").classList.remove("on");
@@ -445,10 +447,10 @@
     $("levels").hidden = m !== "free";
     document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
     if (m === "day") {
-      var dk = dayKey(); G = build(hash("nuante-" + dk), 1);
+      var dk = dayKey(); G = build(hash("nuante-" + dk), 3);
       var done = get("nu_day", null), cur = get("nu_cur", null);
       if (done && done.d === dk) { G.pos = G.pos.map(function (_, c) { return c; }); G.done = true; G.moves = done.m; G.el = done.t; render(); hint(L.doneDay); return; }
-      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.peeks = cur.peeks || 0; G.bonus = cur.bonus || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
+      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length && cur.v === 2) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.peeks = cur.peeks || 0; G.bonus = cur.bonus || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
       intro();
     } else {
       G = build(fresh ? (Math.random() * 4294967296) >>> 0 : get("nu_free_seed", 7) + level * 1013, level);
