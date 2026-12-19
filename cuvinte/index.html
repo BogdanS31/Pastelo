@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=109"></script>
-<script src="../shared/icons.js?v=109"></script>
-<script src="../shared/account.js?v=109"></script>
-<script src="../shared/nozoom.js?v=109"></script>
-<script src="../shared/update.js?v=109" data-v="109"></script>
+<script src="../shared/lang.js?v=110"></script>
+<script src="../shared/icons.js?v=110"></script>
+<script src="../shared/account.js?v=110"></script>
+<script src="../shared/nozoom.js?v=110"></script>
+<script src="../shared/update.js?v=110" data-v="110"></script>
 <title>Pastelo – Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/cuvinte.jpg">
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=109">
-<script src="../shared/figurine.js?v=109"></script>
-<script src="../shared/plus.js?v=109"></script>
-<script src="../shared/shop.js?v=109"></script>
-<script src="../shared/share.js?v=109"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=110">
+<script src="../shared/figurine.js?v=110"></script>
+<script src="../shared/plus.js?v=110"></script>
+<script src="../shared/shop.js?v=110"></script>
+<script src="../shared/share.js?v=110"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -450,6 +450,13 @@
   }
 
   // ---------- indicii: întâi scoate litere greșite de pe tastatură, apoi arată câte o literă la locul ei ----------
+  function fixHint() {
+    var H = S && S.hint; if (!H) return;
+    if (H.w && H.w !== answer) { S.hint = null; return; }
+    H.w = answer;
+    H.ex = (H.ex || []).filter(function (c) { return answer.indexOf(c) < 0; });   // niciodată o literă care e în cuvânt
+    H.rv = (H.rv || []).filter(function (i) { return i >= 0 && i < n; });
+  }
   function hintsLeft() { var H = S && S.hint || {}; return 3 + (H.b || 0) - (H.u || 0); }
   function hintUI() {
     var x = t(), b = $("hintBtn"); if (!b || !S) return;
@@ -466,7 +473,7 @@
   function useHint() {
     if (busy || !S || S.done || review) return;
     if (hintsLeft() <= 0) return showAd();
-    var x = t(), H = S.hint = S.hint || { u: 0, b: 0, ex: [], rv: [] };
+    var x = t(), H = S.hint = S.hint || { u: 0, b: 0, ex: [], rv: [] }; H.w = answer;
     H.ex = H.ex || []; H.rv = H.rv || [];
     var known = {}; S.guesses.forEach(function (g) { for (var i = 0; i < n; i++) known[g[i]] = 1; });
     var greens = {}; S.guesses.forEach(function (g) { for (var i = 0; i < n; i++) if (g[i] === answer[i]) greens[i] = 1; });
@@ -565,6 +572,7 @@
       S = get(stateKey(), null);
       if (!S || S.d !== dayKey(0)) S = { d: dayKey(0), guesses: [], done: false, won: false };
       cur = !S.done && typeof S.cur === "string" ? S.cur.slice(0, n) : "";
+      fixHint();
       buildKb(); renderAll(); renderTexts();
       busy = false;
       paintReview();
@@ -638,6 +646,7 @@
       if (!st.word || st.word.length !== n) { pickWord(st, L); st.guesses = []; st.cur = ""; st.hint = null; st.done = false; st.won = false; }
       answer = st.word; S = st; set(stateKey(), S);
       cur = !S.done && typeof S.cur === "string" ? S.cur.slice(0, n) : "";
+      fixHint();
       buildKb(); renderAll(); renderTexts();
       busy = false;
       if (fresh && st.lv > 1 && lenFor(st.lv) !== lenFor(st.lv - 1) && seenAt(st.lv, n) === 1) toast(t().newLen.replace("{n}", n), 2400);
