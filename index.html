@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=62"></script>
-<script src="shared/icons.js?v=62"></script>
-<script src="shared/account.js?v=62" data-hub></script>
-<script src="shared/nozoom.js?v=62"></script>
-<script src="shared/update.js?v=62" data-v="62"></script>
+<script src="shared/lang.js?v=63"></script>
+<script src="shared/icons.js?v=63"></script>
+<script src="shared/account.js?v=63" data-hub></script>
+<script src="shared/nozoom.js?v=63"></script>
+<script src="shared/update.js?v=63" data-v="63"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=62">
-<script src="shared/figurine.js?v=62"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=63">
+<script src="shared/figurine.js?v=63"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -560,7 +560,7 @@
   }
 
   // ---------- fundal viu: blocuri și litere care plutesc și fug de deget ----------
-  var cv = $("bg"), cx = cv.getContext("2d"), W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
+  var cv = $("bg"), cx = cv.getContext("2d"), W = 0, H = 0, DPR = Math.min(1.5, window.devicePixelRatio || 1); // fundal decorativ: 1,5× ajunge
   var parts = [], bits = [], ptr = { x: -999, y: -999 };
   var PAL = ["#7ec8e3", "#9de5c8", "#c3d9ff", "#a6a1e8", "#e0f0a8", "#ffe28a", "#ffb2c8"];
   function resize() {
@@ -575,27 +575,43 @@
     }
   }
   function rr(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }
-  var get_lite = false;
-  function frame() {
-    get_lite = !!get("lite", RM);
+  // fiecare pătrat se desenează o singură dată într-o imagine mică; la fiecare cadru doar îl mutăm și îl rotim
+  function sprite(p) {
+    var pad = 2, sz = Math.ceil(p.s + pad * 2), c = document.createElement("canvas"), g;
+    c.width = c.height = sz * DPR; g = c.getContext("2d"); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var o = sz / 2, h = p.s / 2, r = p.s * .28;
+    g.globalAlpha = .45; g.fillStyle = p.c; g.beginPath();
+    g.moveTo(o - h + r, o - h); g.arcTo(o + h, o - h, o + h, o + h, r); g.arcTo(o + h, o + h, o - h, o + h, r); g.arcTo(o - h, o + h, o - h, o - h, r); g.arcTo(o - h, o - h, o + h, o - h, r); g.closePath(); g.fill();
+    if (p.ch) { g.globalAlpha = .7; g.fillStyle = "#4a4458"; g.font = "900 " + (p.s * .6) + "px Nunito, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(p.ch, o, o + 1); }
+    p.img = c; p.sz = sz;
+  }
+  // „Animații reduse”: citită o dată pe secundă, nu la fiecare cadru
+  var get_lite = !!get("lite", RM);
+  setInterval(function () { get_lite = !!get("lite", RM); }, 1000);
+  var lastT = 0;
+  function frame(t) {
+    // pas după timpul real (la fel de lin pe ecrane de 60 Hz și de 120 Hz, fără salturi când browserul sare un cadru)
+    var dt = lastT ? Math.min(3, (t - lastT) / 16.667) : 1; lastT = t;
+    var still = RM || get_lite, ease = 1 - Math.pow(.88, dt);
     cx.clearRect(0, 0, W, H);
-    parts.forEach(function (p) {
-      if (!RM && !get_lite) { p.x += p.vx; p.y += p.vy; p.r += p.vr; }
+    for (var k = 0; k < parts.length; k++) {
+      var p = parts[k];
+      if (!p.img) sprite(p);
+      if (!still) { p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; }
       if (p.y < -40) { p.y = H + 40; p.x = Math.random() * W; }
       if (p.x < -40) p.x = W + 40; if (p.x > W + 40) p.x = -40;
-      // fug de deget / mouse
-      var dx = p.x + p.ox - ptr.x, dy = p.y + p.oy - ptr.y, d = Math.hypot(dx, dy);
-      if (d < 110 && d > 0) { var f = (110 - d) / 110 * 6; p.ox += dx / d * f; p.oy += dy / d * f; }
-      p.ox *= .92; p.oy *= .92;
-      cx.save(); cx.translate(p.x + p.ox, p.y + p.oy); cx.rotate(p.r); cx.globalAlpha = .45;
-      cx.fillStyle = p.c; rr(-p.s / 2, -p.s / 2, p.s, p.s, p.s * .28); cx.fill();
-      if (p.ch) { cx.globalAlpha = .7; cx.fillStyle = "#4a4458"; cx.font = "900 " + (p.s * .6) + "px Nunito, sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(p.ch, 0, 1); }
-      cx.restore();
-    });
+      // fug de deget / mouse, lin: se îndreaptă spre o poziție-țintă, nu sar
+      var dx = p.x - ptr.x, dy = p.y - ptr.y, d = Math.hypot(dx, dy), tx = 0, ty = 0;
+      if (d < 120 && d > 0) { var f = (120 - d) * .55; tx = dx / d * f; ty = dy / d * f; }
+      p.ox += (tx - p.ox) * ease; p.oy += (ty - p.oy) * ease;
+      cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.translate(p.x + p.ox, p.y + p.oy); cx.rotate(p.r);
+      cx.drawImage(p.img, -p.sz / 2, -p.sz / 2, p.sz, p.sz);
+    }
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     // confetti
     for (var i = bits.length - 1; i >= 0; i--) {
-      var b = bits[i]; b.vy += .25; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.life--;
-      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.globalAlpha = Math.min(1, b.life / 30);
+      var b = bits[i]; b.vy += .25 * dt; b.vx *= Math.pow(.99, dt); b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; b.life -= dt;
+      cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.globalAlpha = Math.max(0, Math.min(1, b.life / 30));
       cx.fillStyle = b.c; rr(-b.s / 2, -b.s / 3, b.s, b.s * .66, 2); cx.fill(); cx.restore();
       if (b.life <= 0 || b.y > H + 30) bits.splice(i, 1);
     }
@@ -614,6 +630,7 @@
   addEventListener("pointerleave", function () { ptr.x = ptr.y = -999; });
   document.addEventListener("touchend", function () { setTimeout(function () { ptr.x = ptr.y = -999; }, 300); });
   resize(); requestAnimationFrame(frame);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { parts.forEach(function (p) { p.img = null; }); });
 
   // ---------- interacțiuni ----------
   $("logo").addEventListener("click", function (e) {
