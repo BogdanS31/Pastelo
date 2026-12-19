@@ -246,6 +246,6 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Proiect: `https://mauemhmteazflyitiwzg.supabase.co`, cheia publică `sb_publishable_...` (e făcută să fie publică; securitatea vine din RLS).
 - Tabel `public.progress(user_id, data jsonb, updated_at)` cu RLS: fiecare își vede/scrie doar rândul lui.
 - `data` = toate cheile `pst_*` (fără `pst_langFix`). Starea locală a sincronizării: `pastelo_acc`; sesiunea: `pastelo_sb_auth` (fără prefix `pst_`, ca să nu fie sincronizate și să nu încurce detectarea limbii).
-- Conectare: link pe e-mail (implicit flow, ca linkul să meargă și deschis din alt browser). Google/Apple: `CFG` în account.js, pe true după configurare.
+- Conectare: cod pe e-mail (verifyOtp), scris în același browser; linkul din e-mail merge și el (implicit flow). Pasul cu codul e ținut minte o oră (`pastelo_acc_pending`). Șabloanele de e-mail din Supabase trebuie să conțină {{ .Token }}. Google/Apple: `CFG` în account.js, pe true după configurare.
 - Conflicte: doar pe pagina principală (`data-hub`). În jocuri doar se salvează (la ieșire și la 30 s), și numai dacă în cont nu e ceva mai nou.
 - Ștergerea contului cheamă funcția SQL `delete_my_account()`; dacă lipsește, șterge doar progresul.
