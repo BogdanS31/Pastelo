@@ -14,7 +14,8 @@ Actualizat: 19 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 
 ## 2. Conturi — conectări în plus
 
-- [ ] **Google**: configurare în Google Cloud (ecran de consimțământ + client OAuth), apoi activare în Supabase → Authentication → Providers → Google și `CFG.google = true` în `shared/account.js`.
+- [ ] **Google** (recomandat ca variantă principală, un singur buton): configurare în Google Cloud (ecran de consimțământ + client OAuth), apoi activare în Supabase → Authentication → Providers → Google și `CFG.google = true` în `shared/account.js`.
+- [ ] **Parolă (opțională)**: după prima conectare cu linkul, jucătorul își poate alege o parolă; apoi intră cu e-mail + parolă, fără să aștepte e-mailuri. Nu are nevoie de configurări în Supabase. (cerut pe 19 dec: „să nu mai fie nevoie de link”; conectarea doar cu e-mailul nu e sigură)
 - [ ] **Apple**: cere cont Apple Developer (99 $/an). Codul e pregătit; butonul rămâne ascuns (`CFG.apple`). De făcut când/dacă publicăm în App Store.
 
 ## 3. Jocuri și conținut
