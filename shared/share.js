@@ -10,14 +10,14 @@
   // adresa site-ului (pagina principală), din locul acestui fișier: …/shared/share.js → …/
   var me = document.currentScript, ROOT = me ? new URL(me.getAttribute("src").replace(/shared\/share\.js.*$/, ""), location.href).href : new URL(".", location.href).href;
   var TX = {
-    ro: { linkBtn: "Copiază și linkul", copied: "Imaginea și mesajul cu linkul au fost copiate. Lipește-le în conversație!", saved: "Mesajul a fost copiat, iar imaginea s-a descărcat.", fail: "Nu s-a putut trimite aici" },
-    en: { linkBtn: "Copy the link too", copied: "Image and message with the link copied. Paste them into your chat!", saved: "Message copied and the image was downloaded.", fail: "Sharing isn't available here" },
-    ru: { linkBtn: "Скопировать и ссылку", copied: "Картинка и сообщение со ссылкой скопированы. Вставьте их в чат!", saved: "Сообщение скопировано, картинка скачана.", fail: "Здесь нельзя поделиться" },
-    es: { linkBtn: "Copiar también el enlace", copied: "Imagen y mensaje con el enlace copiados. ¡Pégalos en el chat!", saved: "Mensaje copiado; la imagen se descargó.", fail: "Aquí no se puede compartir" },
-    pt: { linkBtn: "Copiar também o link", copied: "Imagem e mensagem com o link copiadas. Cole-as na conversa!", saved: "Mensagem copiada; a imagem foi baixada.", fail: "Não é possível compartilhar aqui" },
-    fr: { linkBtn: "Copier aussi le lien", copied: "Image et message avec le lien copiés. Colle-les dans la discussion !", saved: "Message copié ; l'image a été téléchargée.", fail: "Partage impossible ici" },
-    de: { linkBtn: "Auch den Link kopieren", copied: "Bild und Nachricht mit Link kopiert. Füge sie im Chat ein!", saved: "Nachricht kopiert, das Bild wurde heruntergeladen.", fail: "Teilen ist hier nicht möglich" },
-    it: { linkBtn: "Copia anche il link", copied: "Immagine e messaggio con il link copiati. Incollali nella chat!", saved: "Messaggio copiato; l'immagine è stata scaricata.", fail: "Qui non si può condividere" }
+    ro: { auto: "Mesajul cu linkul e acum în clipboard: lipește-l sub imagine.", both: "Imaginea, mesajul și linkul au fost copiate.", linkBtn: "Copiază și linkul", copied: "Imaginea și mesajul cu linkul au fost copiate. Lipește-le în conversație!", saved: "Mesajul a fost copiat, iar imaginea s-a descărcat.", fail: "Nu s-a putut trimite aici" },
+    en: { auto: "The message with the link is now on your clipboard: paste it under the image.", both: "Image, message and link copied.", linkBtn: "Copy the link too", copied: "Image and message with the link copied. Paste them into your chat!", saved: "Message copied and the image was downloaded.", fail: "Sharing isn't available here" },
+    ru: { auto: "Сообщение со ссылкой теперь в буфере: вставьте его под картинкой.", both: "Картинка, сообщение и ссылка скопированы.", linkBtn: "Скопировать и ссылку", copied: "Картинка и сообщение со ссылкой скопированы. Вставьте их в чат!", saved: "Сообщение скопировано, картинка скачана.", fail: "Здесь нельзя поделиться" },
+    es: { auto: "El mensaje con el enlace ya está en el portapapeles: pégalo bajo la imagen.", both: "Imagen, mensaje y enlace copiados.", linkBtn: "Copiar también el enlace", copied: "Imagen y mensaje con el enlace copiados. ¡Pégalos en el chat!", saved: "Mensaje copiado; la imagen se descargó.", fail: "Aquí no se puede compartir" },
+    pt: { auto: "A mensagem com o link já está na área de transferência: cole-a abaixo da imagem.", both: "Imagem, mensagem e link copiados.", linkBtn: "Copiar também o link", copied: "Imagem e mensagem com o link copiadas. Cole-as na conversa!", saved: "Mensagem copiada; a imagem foi baixada.", fail: "Não é possível compartilhar aqui" },
+    fr: { auto: "Le message avec le lien est maintenant copié : colle-le sous l'image.", both: "Image, message et lien copiés.", linkBtn: "Copier aussi le lien", copied: "Image et message avec le lien copiés. Colle-les dans la discussion !", saved: "Message copié ; l'image a été téléchargée.", fail: "Partage impossible ici" },
+    de: { auto: "Die Nachricht mit dem Link ist jetzt in der Zwischenablage: füge sie unter dem Bild ein.", both: "Bild, Nachricht und Link kopiert.", linkBtn: "Auch den Link kopieren", copied: "Bild und Nachricht mit Link kopiert. Füge sie im Chat ein!", saved: "Nachricht kopiert, das Bild wurde heruntergeladen.", fail: "Teilen ist hier nicht möglich" },
+    it: { auto: "Il messaggio con il link ora è negli appunti: incollalo sotto l'immagine.", both: "Immagine, messaggio e link copiati.", linkBtn: "Copia anche il link", copied: "Immagine e messaggio con il link copiati. Incollali nella chat!", saved: "Messaggio copiato; l'immagine è stata scaricata.", fail: "Qui non si può condividere" }
   };
   function tx() { var c = window.PL ? PL.code : "ro"; return TX[c] || (window.PL && PL.base === "ro" ? TX.ro : TX.en); }
   // mesaj jos pe ecran; opțional cu un buton (de ex. „Copiază și linkul”)
@@ -46,6 +46,7 @@
     var t = tx(), name = o.name || "pastelo.png", text = o.text || "";
     var blobP = Promise.resolve(o.blob);
     if (mobile && navigator.share) {
+      try { navigator.clipboard && navigator.clipboard.writeText(text).catch(function () {}); } catch (e) {}
       var go = function (blob) {
         var file = blob ? new File([blob], name, { type: "image/png" }) : null;
         var d = file && navigator.canShare && navigator.canShare({ files: [file] }) ? { files: [file], text: text } : { text: text };
@@ -70,8 +71,16 @@
         if (!window.ClipboardItem.supports || ClipboardItem.supports("text/html")) parts["text/html"] = html;
         var item = new ClipboardItem(parts);
         navigator.clipboard.write([item]).then(function () {
-          // unele aplicații (WhatsApp, Telegram, Discord) lipesc doar imaginea: butonul pune în clipboard mesajul cu linkul
-          toast(t.copied, t.linkBtn, function () { navigator.clipboard.writeText(text).then(function () { toast(t.saved.split(/[,;.]/)[0] + " ✓"); }); }, 9000);
+          toast(t.both + " " + t.copied.split(/[.!]/)[1].trim(), t.linkBtn, function () { navigator.clipboard.writeText(text).then(function () { toast(t.auto); }); }, 9000);
+          // unele aplicații (WhatsApp, Telegram, Discord) lipesc doar imaginea. Când revii în pagină după ce ai lipit-o,
+          // mesajul cu linkul trece singur în clipboard, ca să-l lipești imediat sub imagine.
+          var armed = Date.now();
+          var onBack = function () {
+            if (document.visibilityState === "hidden" || Date.now() - armed > 180000) return;
+            window.removeEventListener("focus", onBack); document.removeEventListener("visibilitychange", onBack);
+            setTimeout(function () { navigator.clipboard.writeText(text).then(function () { toast(t.auto, null, null, 5000); }, function () {}); }, 150);
+          };
+          setTimeout(function () { window.addEventListener("focus", onBack); document.addEventListener("visibilitychange", onBack); }, 400);
         }, function () { blobP.then(fallback, function () { fallback(null); }); });
         return;
       }
