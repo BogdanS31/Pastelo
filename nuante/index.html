@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=100"></script>
-<script src="../shared/icons.js?v=100"></script>
-<script src="../shared/account.js?v=100"></script>
-<script src="../shared/nozoom.js?v=100"></script>
-<script src="../shared/update.js?v=100" data-v="100"></script>
+<script src="../shared/lang.js?v=101"></script>
+<script src="../shared/icons.js?v=101"></script>
+<script src="../shared/account.js?v=101"></script>
+<script src="../shared/nozoom.js?v=101"></script>
+<script src="../shared/update.js?v=101" data-v="101"></script>
 <title>Pastelo – Nuanțe</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/nuante.jpg">
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=100">
-<script src="../shared/figurine.js?v=100"></script>
-<script src="../shared/plus.js?v=100"></script>
-<script src="../shared/shop.js?v=100"></script>
-<script src="../shared/share.js?v=100"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=101">
+<script src="../shared/figurine.js?v=101"></script>
+<script src="../shared/plus.js?v=101"></script>
+<script src="../shared/shop.js?v=101"></script>
+<script src="../shared/share.js?v=101"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -47,6 +47,11 @@
   .lvls { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
   .lvls button { padding: 6px 12px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 13px; color: var(--mut); }
   .lvls button.on { color: #3d3550; background: var(--p5); box-shadow: 0 1px 4px var(--sh); }
+  /* culorile nivelurilor, după greutate: Ușor verde, Mediu galben-portocaliu, Greu roz-roșu */
+  .lvls button[data-l="0"].on { background: #a8e6c4; } .lvls button[data-l="1"].on { background: #ffd69a; } .lvls button[data-l="2"].on { background: #ffa9b4; }
+  .lvls button[data-l="0"]:not(.on) { color: #4f9e74; } .lvls button[data-l="1"]:not(.on) { color: #c98a2e; } .lvls button[data-l="2"]:not(.on) { color: #d0647a; }
+  #mFree.l0 .big { background: #a8e6c4 !important; } #mFree.l1 .big { background: #ffd69a !important; } #mFree.l2 .big { background: #ffa9b4 !important; }
+  #mFree.l0 .badge { background: #dff6ea; color: #3f7d5c; } #mFree.l1 .badge { background: #fff0d6; color: #a06a1c; } #mFree.l2 .badge { background: #ffe1e5; color: #b04a60; }
   /* „Altul nou”: buton separat, curcubeu, cu săgeată circulară */
   .levels .new { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 11px; border-radius: var(--r-pill); font-weight: 900; font-size: 13px; color: #3d3550;
     background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); box-shadow: 0 3px 0 rgba(0, 0, 0, .08); transition: transform var(--dur-1); }
@@ -716,7 +721,7 @@
     $("mDayS").innerHTML = "";
     [[L.today, L.lvl + " " + lvN], [L.solved, get("nu_games", 0) || 0], [L.bestLv, get("nu_maxlv", 0) || "–"]].forEach(function (q) { var sp = document.createElement("span"); sp.textContent = q[0]; var b = document.createElement("b"); b.textContent = q[1]; sp.insertBefore(b, sp.firstChild); $("mDayS").appendChild(sp); });
     $("mDayGo").textContent = isDone ? L.seeRes : isCur ? L.cont : L.play;
-    $("mFreeT").textContent = L.free; $("mFreeP").textContent = L.mFreeP; $("mFreeB").textContent = L.lv[level];
+    $("mFreeT").textContent = L.free; $("mFreeP").textContent = L.mFreeP; $("mFreeB").textContent = L.lv[level]; $("mFree").className = "card mCard l" + level;
     document.querySelectorAll("#mLv [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; b.classList.toggle("on", +b.dataset.l === level); });
     $("mFreeGo").textContent = L.start; $("mHelp").textContent = "? " + L.helpL;
     // mica grilă-degradeu de sus, în culorile temei
