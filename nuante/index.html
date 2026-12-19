@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=65"></script>
-<script src="../shared/icons.js?v=65"></script>
-<script src="../shared/account.js?v=65"></script>
-<script src="../shared/nozoom.js?v=65"></script>
-<script src="../shared/update.js?v=65" data-v="65"></script>
+<script src="../shared/lang.js?v=66"></script>
+<script src="../shared/icons.js?v=66"></script>
+<script src="../shared/account.js?v=66"></script>
+<script src="../shared/nozoom.js?v=66"></script>
+<script src="../shared/update.js?v=66" data-v="66"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=65">
+<link rel="stylesheet" href="../shared/pastelo.css?v=66">
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -40,6 +40,8 @@
 
   .status { display: flex; justify-content: center; gap: 14px; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; }
   .status b { color: var(--ink); }
+  .memo { height: 4px; margin: 0 auto; width: min(220px, 60%); border-radius: 4px; overflow: hidden; }
+  .memo i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); transform-origin: left; transform: scaleX(0); opacity: 0; transition: opacity .3s; }
   .hint { text-align: center; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; transition: opacity var(--dur-3); }
 
   .stage { flex: 1; min-height: 0; display: grid; place-items: center; }
@@ -93,6 +95,7 @@
   </div>
   <div class="status" id="status"></div>
   <div class="stage" id="stage"><div class="board" id="board"></div></div>
+  <div class="memo"><i id="memo"></i></div>
   <div class="hint" id="hint"></div>
 </div>
 
@@ -242,6 +245,7 @@
     if (c < 0 || rr < 0 || c >= G.W || rr >= G.H) return -1; return rr * G.W + c;
   }
   board.addEventListener("pointerdown", function (e) {
+    if (G && G.intro && G.go) { G.go(); return; }   // atingere în timpul memorării: amestecă imediat
     if (!G || G.done || G.intro) return;
     var t = e.target.closest(".tile"); if (!t) return;
     var cell = +t.dataset.cell; if (G.fixed[cell]) return;
@@ -297,14 +301,22 @@
     }
   }
   // la început: grila rezolvată câteva clipe, apoi se amestecă
+  // memorarea: scurtă (1 s în jocul liber, 1,6 s la provocarea zilei), cu bară; o atingere pe grilă o sare
   function intro() {
-    var me = gen, g = G, shuffled = G.pos; G.pos = G.pos.map(function (_, c) { return c; }); G.intro = true;
-    render(); hint(L.memo);
-    introH.push(setTimeout(function () {
-      if (me !== gen || g !== G) return;
+    var me = gen, g = G, shuffled = G.pos, ms = mode === "day" ? 1600 : 1000;
+    G.pos = G.pos.map(function (_, c) { return c; }); G.intro = true;
+    render(); hint(L.memo); memoBar(ms);
+    G.go = function () {
+      if (me !== gen || g !== G || !G.intro) return;
+      introH.forEach(clearTimeout); memoBar(0);
       G.pos = shuffled; place(); G.intro = false; hint(L.go); save();
       introH.push(setTimeout(function () { if (me === gen && !G.moves) hint(L.fixedTip); }, 3500));
-    }, RM ? 900 : 2000));
+    };
+    introH.push(setTimeout(G.go, ms));
+  }
+  function memoBar(ms) {
+    var b = $("memo"); b.style.transition = "none"; b.style.transform = "scaleX(" + (ms ? 1 : 0) + ")"; b.style.opacity = ms ? 1 : 0;
+    if (ms) requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.transition = "transform " + ms + "ms linear"; b.style.transform = "scaleX(0)"; }); });
   }
   function win() {
     G.done = true; var t = Math.round(elapsed()); G.el = t; G.t0 = 0; clearInterval(timerH); status();
