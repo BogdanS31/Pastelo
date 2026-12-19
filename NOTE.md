@@ -280,3 +280,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
   - Altele: combo10, duel (pst_duels[..].won, setat în blocuri/duel.js), firstTry (dist[0]), vocab (30 de cuvinte).
   - Ascunse: owl / early (pst_owl / pst_early, setate în shared/update.js la intrarea într-un joc), comeback (pauză ≥ 7 zile în pst_hist), collector (5 figurine).
   - Progresul („12/30”) apare ca bară sub insignă și în fereastra ei. Toate desenele sunt SVG proprii.
+- Insigne (v79): afișate pe pagini de câte 8 (2×4), derulare laterală cu scroll-snap, puncte de navigare, tragere cu mouse-ul; „Din prima” are desen nou.
