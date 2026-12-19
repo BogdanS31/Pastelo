@@ -259,3 +259,11 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Excepții: reîncărcare, adresă cu parametri (`?duel=`, `?m=`), duel în curs (`pastelo_duel`, 2 ore; îl pune `blocuri/duel.js` la joc și la trimiterea provocării, îl șterge la Acasă / Revanșă / Mai târziu / Închide).
 - Linkul `?duel=` rămâne în adresă cât ești în duel (înainte era șters imediat).
 - Deconectare (v61): întâi `push(true)`; doar dacă reușește → `signOut({scope:"local"})`, șterge `pst_*` în afară de setările dispozitivului (lang, sfx, mus, volume, vib, uitheme, lite) și reîncarcă. La reconectare progresul vine din cont.
+
+## Nuanțe (demo, 19 dec, v64)
+- `nuante/index.html`: grilă cu degradeu (colțuri în LCh, fiecare componentă amestecată separat → trecere lină, fără gri), pătrățele fixe cu punct.
+- Mutare: tragere peste alt pătrățel sau două atingeri. La început grila rezolvată ~2 s, apoi amestecată.
+- Provocarea zilei: aceeași pentru toți (seed `nuante-<zi>`), nivel Mediu 5×7; starea în curs `pst_nu_cur`, rezultatul `pst_nu_day {d,m,t}`, marchează `pst_hist`.
+- Joc liber: Ușor 4×6 (coloanele laterale fixe), Mediu 5×7 (colțuri + margini alternante), Greu 6×9 (doar colțurile). `pst_nu_lv`, `pst_nu_games`, `pst_nu_best`.
+- Texte: ro + en în pagină; numele jocului din `PI18N.hub.shades`. Cardul de pe pagina principală are eticheta „Nou”; nu intră încă în inelul „0/4”.
+- `?test` expune `window.__nu`.

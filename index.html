@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=63"></script>
-<script src="shared/icons.js?v=63"></script>
-<script src="shared/account.js?v=63" data-hub></script>
-<script src="shared/nozoom.js?v=63"></script>
-<script src="shared/update.js?v=63" data-v="63"></script>
+<script src="shared/lang.js?v=64"></script>
+<script src="shared/icons.js?v=64"></script>
+<script src="shared/account.js?v=64" data-hub></script>
+<script src="shared/nozoom.js?v=64"></script>
+<script src="shared/update.js?v=64" data-v="64"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=63">
-<script src="shared/figurine.js?v=63"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=64">
+<script src="shared/figurine.js?v=64"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -100,6 +100,17 @@
   .icon.blocks i { border-radius: 4px; animation: blk 3.2s infinite; }
   @keyframes blk { 0%, 8% { transform: scale(0); } 18%, 70% { transform: scale(1); } 80%, 100% { transform: scale(0); } }
   .icon.words { grid-template-columns: repeat(2, 1fr); perspective: 200px; }
+  /* Nuanțe: patru pătrățele în degradeu; două își schimbă locul */
+  .icon.shades { grid-template-columns: repeat(2, 1fr); }
+  .icon.shades i { border-radius: 7px; }
+  .icon.shades i:nth-child(1) { background: #f6b8cf; animation: shA 3.2s infinite var(--ease-out); }
+  .icon.shades i:nth-child(2) { background: #f9d3a6; }
+  .icon.shades i:nth-child(3) { background: #b9d9f6; }
+  .icon.shades i:nth-child(4) { background: #c9e9b8; animation: shB 3.2s infinite var(--ease-out); }
+  @keyframes shA { 0%, 30% { transform: translate(0, 0); } 45%, 75% { transform: translate(calc(100% + 3px), calc(100% + 3px)); } 90%, 100% { transform: translate(0, 0); } }
+  @keyframes shB { 0%, 30% { transform: translate(0, 0); } 45%, 75% { transform: translate(calc(-100% - 3px), calc(-100% - 3px)); } 90%, 100% { transform: translate(0, 0); } }
+  .newTag { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 99px; background: var(--p1); color: #3d3550; vertical-align: 2px; }
+  .big.shadesPlay { background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); }
   .icon.words i { border-radius: 6px; background: var(--card); display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 15px; animation: flp 3.2s infinite; }
   @keyframes flp { 0%, 20% { transform: rotateX(0); } 30% { transform: rotateX(90deg); } 40%, 100% { transform: rotateX(0); } }
 
@@ -233,6 +244,11 @@
       <div class="info"><b data-t="words"></b><p data-t="wordsDesc"></p><p class="langNote" id="wordsNote" hidden></p><div class="state" id="wordsState"></div></div>
       <a class="big" href="cuvinte/index.html" data-t="play" style="background:var(--p2)"></a>
     </article>
+    <article class="game card">
+      <div class="icon shades" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="info"><b><span data-t="shades"></span> <span class="newTag" data-t="newTag"></span></b><p data-t="shadesDesc"></p><div class="state" id="shadesState"></div></div>
+      <a class="big shadesPlay" href="nuante/index.html" data-t="play"></a>
+    </article>
   </div>
 
   <h3 class="sec"><span data-t="badgesT"></span><span id="bdCount"></span></h3>
@@ -304,7 +320,7 @@
       profile: "Profilul tău", level: "Nivel", gamesN: "Jocuri", save: "Salvează", close: "Închide",
       guest: "Jucător", lvl: "Nivel {n}", toNext: "Încă {x} puncte de experiență până la nivelul {n}",
       unlocked: "Insignă nouă: {b}!", locked: "Încă blocată", got: "Deblocată ✓", allDay: "Ai terminat toate provocările de azi!",
-      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], figT: "Figurina ta", figNote: "Mai multe figurine găsești în Blocuri → Setări → Figurină.", pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Automat", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo.", xp: "exp.", xpL: "Experiență"
+      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], figT: "Figurina ta", figNote: "Mai multe figurine găsești în Blocuri → Setări → Figurină.", pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Automat", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo.", shades: "Nuanțe", shadesDesc: "Aranjează culorile într-un degradeu perfect.", newTag: "Nou", shadesDone: "✓ Rezolvat azi · {m} mutări", xp: "exp.", xpL: "Experiență"
     },
     en: {
       sub: "Small games, every day.", todayT: "Today's challenges",
@@ -316,7 +332,7 @@
       profile: "Your profile", level: "Level", gamesN: "Games", save: "Save", close: "Close",
       guest: "Player", lvl: "Level {n}", toNext: "{x} XP to level {n}",
       unlocked: "New badge: {b}!", locked: "Still locked", got: "Unlocked ✓", allDay: "You finished all of today's challenges!",
-      days: ["M", "T", "W", "T", "F", "S", "S"], figT: "Your figurine", figNote: "Find more figurines in Blocks → Settings → Figurine.", pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games.", xp: "XP", xpL: "XP"
+      days: ["M", "T", "W", "T", "F", "S", "S"], figT: "Your figurine", figNote: "Find more figurines in Blocks → Settings → Figurine.", pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games.", shades: "Shades", shadesDesc: "Sort the colors into a perfect gradient.", newTag: "New", shadesDone: "✓ Solved today · {m} moves", xp: "XP", xpL: "XP"
     }
   };
 
@@ -532,6 +548,9 @@
     var ws = $("wordsState");
     ws.textContent = D.wDone ? x.wordsDone.replace("{k}", D.wDone) : x.notYet;
     ws.className = "state" + (D.wDone === 3 ? " done" : "");
+    var ss = $("shadesState"), nd = get("nu_day", null), nOk = nd && nd.d === D.today;
+    ss.textContent = nOk ? x.shadesDone.replace("{m}", nd.m) : x.notYet;
+    ss.className = "state" + (nOk ? " done" : "");
 
     renderBadges(D, announce);
 
