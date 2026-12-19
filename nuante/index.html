@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=99"></script>
-<script src="../shared/icons.js?v=99"></script>
-<script src="../shared/account.js?v=99"></script>
-<script src="../shared/nozoom.js?v=99"></script>
-<script src="../shared/update.js?v=99" data-v="99"></script>
+<script src="../shared/lang.js?v=100"></script>
+<script src="../shared/icons.js?v=100"></script>
+<script src="../shared/account.js?v=100"></script>
+<script src="../shared/nozoom.js?v=100"></script>
+<script src="../shared/update.js?v=100" data-v="100"></script>
 <title>Pastelo – Nuanțe</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pastelo">
+<meta property="og:title" content="Pastelo – Nuanțe">
+<meta property="og:description" content="Aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi. Mă poți întrece?">
+<meta property="og:url" content="https://bogdans31.github.io/Pastelo/nuante/">
+<meta property="og:image" content="https://bogdans31.github.io/Pastelo/og/nuante.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pastelo – Nuanțe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/nuante.jpg">
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=99">
-<script src="../shared/figurine.js?v=99"></script>
-<script src="../shared/plus.js?v=99"></script>
-<script src="../shared/shop.js?v=99"></script>
-<script src="../shared/share.js?v=99"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=100">
+<script src="../shared/figurine.js?v=100"></script>
+<script src="../shared/plus.js?v=100"></script>
+<script src="../shared/shop.js?v=100"></script>
+<script src="../shared/share.js?v=100"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -618,7 +629,7 @@
   // „Trimite”: imaginea cu degradeul rezolvat + mesajul de provocare (shared/share.js); imaginea se pregătește la final
   var shareP = null, shareBlob = null;
   function shareText() {
-    var url = new URL("./", location.href).href.replace(/index\.html$/, "");
+    var url = new URL("./", location.href).href.replace(/index\.html$/, "") + "?s=1";
     var text = mode === "day" ? L.invite.replace("{n}", G.moves).replace("{l}", G.lv + 1).replace("{t}", fmtT(G.el)) : L.inviteFree2.replace("{w}", G.W).replace("{h}", G.H).replace("{n}", G.moves);
     return text + "\n" + url;
   }

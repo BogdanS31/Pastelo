@@ -3,17 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>Pastelo – Blocuri</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pastelo">
+<meta property="og:title" content="Pastelo – Blocuri">
+<meta property="og:description" content="Pune piesele pe tablă și șterge linii. Provocarea zilei: aceleași piese pentru toată lumea. Îmi poți învinge scorul?">
+<meta property="og:url" content="https://bogdans31.github.io/Pastelo/blocuri/">
+<meta property="og:image" content="https://bogdans31.github.io/Pastelo/og/blocuri.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pastelo – Blocuri">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/blocuri.jpg">
 <meta name="description" content="Pastelo este un joc puzzle de blocuri în stil Block Blast, cu design minimalist și culori pale. Tragi piese pe o tablă 8×8 și completezi linii pentru puncte, combo-uri și streak. Are modurile Clasic, Aventură, Provocarea zilei și Zen, tablouri de colecționat, teme, clasament, sunet și muzică.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=99"></script>
-<script src="../shared/icons.js?v=99"></script>
-<script src="tablouri.js?v=99"></script>
-<script src="../shared/account.js?v=99"></script>
-<script src="../shared/nozoom.js?v=99"></script>
-<script src="../shared/update.js?v=99" data-v="99"></script>
-<link rel="stylesheet" href="../shared/fonts.css?v=99">
-<script src="../shared/figurine.js?v=99"></script>
-<script src="../shared/plus.js?v=99"></script>
+<script src="../shared/lang.js?v=100"></script>
+<script src="../shared/icons.js?v=100"></script>
+<script src="tablouri.js?v=100"></script>
+<script src="../shared/account.js?v=100"></script>
+<script src="../shared/nozoom.js?v=100"></script>
+<script src="../shared/update.js?v=100" data-v="100"></script>
+<link rel="stylesheet" href="../shared/fonts.css?v=100">
+<script src="../shared/figurine.js?v=100"></script>
+<script src="../shared/plus.js?v=100"></script>
 <style>
 
 :root{--bg:#fbf7f2;--card:#fff;--ink:#4a4458;--mut:#726b85;--cell:#eee8e0;--sh:rgba(120,100,140,.16);
@@ -1023,7 +1034,7 @@ void main(){
   function prep(G) {
     var key = G.mode + ":" + G.score + ":" + G.moves, t = shT();
     if (pre && pre.key === key) return pre;
-    var link = new URL("./", location.href).href;
+    var link = new URL("./", location.href).href + "?s=1";   // linkul trimis are imaginea de previzualizare (og:image)
     var loc0 = window.PL ? PL.loc : "ro-RO", st0 = G.mode === "day" ? dayStarsFor(G.score) : -1;
     pre = { key: key, ready: false, link: link, msg: (G.mode === "day" ? t.dayTxt : t.clsTxt).replace("{s}", G.score.toLocaleString(loc0)).replace("{st}", st0 > 0 ? t.stars.replace("{n}", st0) : "") + "\n" + link };
     pre.p = shareCard(G).then(function (card) {
@@ -1256,8 +1267,8 @@ void main(){
   });
 })();
 </script>
-<script src="duel.js?v=99"></script>
-<script src="goal.js?v=99"></script>
-<script src="../shared/share.js?v=99"></script>
+<script src="duel.js?v=100"></script>
+<script src="goal.js?v=100"></script>
+<script src="../shared/share.js?v=100"></script>
 </body>
 </html>
