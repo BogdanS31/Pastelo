@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=67"></script>
-<script src="../shared/icons.js?v=67"></script>
-<script src="../shared/account.js?v=67"></script>
-<script src="../shared/nozoom.js?v=67"></script>
-<script src="../shared/update.js?v=67" data-v="67"></script>
+<script src="../shared/lang.js?v=68"></script>
+<script src="../shared/icons.js?v=68"></script>
+<script src="../shared/account.js?v=68"></script>
+<script src="../shared/nozoom.js?v=68"></script>
+<script src="../shared/update.js?v=68" data-v="68"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=67">
+<link rel="stylesheet" href="../shared/pastelo.css?v=68">
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -54,6 +54,10 @@
   .tile.sel { box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--ink); z-index: 2; }
   .tile.drag { transition: box-shadow .15s; z-index: 5; box-shadow: 0 10px 22px rgba(40, 30, 55, .28); cursor: grabbing; }
   .tile.over { box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .85); }
+  /* rând / coloană terminată: colțuri mai drepte (ca la final) și un puls la terminare */
+  .tile.ok { border-radius: 5px !important; }
+  @keyframes linePulse { 0% { transform: var(--t) scale(1); filter: brightness(1); } 45% { transform: var(--t) scale(1.12); filter: brightness(1.12); box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 6px 16px rgba(40, 30, 55, .18); } 100% { transform: var(--t) scale(1); filter: brightness(1); } }
+  .tile.pulse { animation: linePulse .55s var(--ease-out) both; z-index: 3; }
   .board.solved .tile { border-radius: 4px; }
   .board.solved .tile.fixed::after { opacity: 0; transition: opacity .3s; }
   @keyframes wave { 0% { transform: var(--t) scale(1); } 40% { transform: var(--t) scale(.82); } 100% { transform: var(--t) scale(1); } }
@@ -220,6 +224,7 @@
       board.appendChild(t); tiles.push(t);
     }
     board.classList.add("still"); layout(); status();
+    if (!G.intro && !G.done) markLines(false);
     requestAnimationFrame(function () { requestAnimationFrame(function () { board.classList.remove("still"); }); });
   }
   function fmtT(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
@@ -233,8 +238,34 @@
     var t = G.pos[a]; G.pos[a] = G.pos[b]; G.pos[b] = t;
     G.moves++; if (!G.t0) { G.t0 = Date.now(); tick(); }
     place(); status(); save();
-    if (navigator.vibrate && get("vib", true) !== false) try { navigator.vibrate(8); } catch (e) {}
-    if (G.pos.every(function (p, c) { return p === c; })) win();
+    if (G.pos.every(function (p, c) { return p === c; })) { win(); return; }
+    var before = Object.keys(G.lines || {}).length; markLines(true);
+    if (Object.keys(G.lines).length <= before && navigator.vibrate && get("vib", true) !== false) try { navigator.vibrate(8); } catch (e) {}
+  }
+  // rânduri și coloane complet corecte (fără cele formate doar din pătrățele fixe)
+  function lineSet() {
+    var out = {}, r, c, ok, mov;
+    for (r = 0; r < G.H; r++) { ok = true; mov = false; for (c = 0; c < G.W; c++) { var i = r * G.W + c; if (G.pos[i] !== i) ok = false; if (!G.fixed[i]) mov = true; } if (ok && mov) out["r" + r] = 1; }
+    for (c = 0; c < G.W; c++) { ok = true; mov = false; for (r = 0; r < G.H; r++) { var j = r * G.W + c; if (G.pos[j] !== j) ok = false; if (!G.fixed[j]) mov = true; } if (ok && mov) out["c" + c] = 1; }
+    return out;
+  }
+  function cellsOf(k) { var n = +k.slice(1), a = []; if (k[0] === "r") for (var c = 0; c < G.W; c++) a.push(n * G.W + c); else for (var r = 0; r < G.H; r++) a.push(r * G.W + n); return a; }
+  function markLines(animate) {
+    var now = lineSet(), prev = G.lines || {}, okCells = {};
+    Object.keys(now).forEach(function (k) { cellsOf(k).forEach(function (c) { okCells[c] = 1; }); });
+    tiles.forEach(function (t) { t.classList.toggle("ok", !!okCells[+t.dataset.cell]); });
+    if (animate && !RM && !G.done) {
+      var fresh = Object.keys(now).filter(function (k) { return !prev[k]; });
+      fresh.forEach(function (k) {
+        cellsOf(k).forEach(function (c, i) {
+          var t = tiles[G.pos[c]]; t.classList.remove("pulse"); void t.offsetWidth;
+          t.style.animationDelay = (i * 45) + "ms"; t.classList.add("pulse");
+          setTimeout(function () { t.classList.remove("pulse"); t.style.animationDelay = ""; }, 600 + i * 45);
+        });
+      });
+      if (fresh.length && navigator.vibrate && get("vib", true) !== false) try { navigator.vibrate([10, 40, 14]); } catch (e) {}
+    }
+    G.lines = now;
   }
   function tick() { clearInterval(timerH); timerH = setInterval(function () { if (G && G.t0 && !G.done) status(); }, 500); }
   function clearSel() { if (sel !== null) { tiles[G.pos[sel]].classList.remove("sel"); sel = null; } }
