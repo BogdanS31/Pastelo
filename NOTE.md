@@ -268,3 +268,9 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Texte: ro + en în pagină; numele jocului din `PI18N.hub.shades`. Cardul de pe pagina principală are eticheta „Nou”; nu intră încă în inelul „0/4”.
 - `?test` expune `window.__nu`.
 - Provocarea zilei la Nuanțe (din v76): grilă 5×7 separată (nivelul 3 din LEVELS) — coloanele din margini fixe + repere alternante sus/jos (19 pătrățele mobile, față de ~25 înainte); 3 priviri. Partidele salvate în formatul vechi (fără v:2) sunt ignorate.
+- Nuanțe, dificultate adaptivă (din v77): provocarea zilei are 8 trepte (TIERS: 4×6 → 6×9, 12 → 50 pătrățele de mutat). Experiența `pst_nu_skill {x, d, td, tt, days, fd, fx}` (se sincronizează cu contul):
+  - jucător nou: x=0 → nivelul 1; jucători vechi: x=min(2, .5+jocuri*.3);
+  - câștig zilnic: +0.5 de bază; mai mult dacă mutări ≤1,15×pătrățele, fără priviri, joacă ≥4 zile din 7; mai puțin pentru multe mutări, 3 priviri, reclamă (între +0.1 și +1);
+  - joc liber: +0.08/0.15/0.25 (Ușor/Mediu/Greu), max +0.5 pe zi;
+  - pauză > 7 zile: −0.5 pe săptămână; urcă cel mult o treaptă pe zi; treapta zilei se fixează la prima deschidere din zi.
+  - jucător nou: joc liber implicit pe Ușor, memorare 3 s la primele 3 jocuri.

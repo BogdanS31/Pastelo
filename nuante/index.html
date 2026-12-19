@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=76"></script>
-<script src="../shared/icons.js?v=76"></script>
-<script src="../shared/account.js?v=76"></script>
-<script src="../shared/nozoom.js?v=76"></script>
-<script src="../shared/update.js?v=76" data-v="76"></script>
+<script src="../shared/lang.js?v=77"></script>
+<script src="../shared/icons.js?v=77"></script>
+<script src="../shared/account.js?v=77"></script>
+<script src="../shared/nozoom.js?v=77"></script>
+<script src="../shared/update.js?v=77" data-v="77"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=76">
-<script src="../shared/figurine.js?v=76"></script>
-<script src="../shared/plus.js?v=76"></script>
-<script src="../shared/shop.js?v=76"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=77">
+<script src="../shared/figurine.js?v=77"></script>
+<script src="../shared/plus.js?v=77"></script>
+<script src="../shared/shop.js?v=77"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -164,23 +164,23 @@
 
   // ---------- texte (română + engleză; celelalte limbi folosesc engleza deocamdată) ----------
   var T = {
-    ro: { day: "Provocarea zilei", free: "Joc liber", lv: ["Ușor", "Mediu", "Greu"], fresh: "Altul nou", moves: "Mutări", time: "Timp",
+    ro: { day: "Provocarea zilei", free: "Joc liber", lv: ["Ușor", "Mediu", "Greu"], fresh: "Altul nou", lvl: "Nivel", moves: "Mutări", time: "Timp",
       memo: "Memorează degradeul...", go: "Aranjează nuanțele în ordine", fixedTip: "Pătrățelele cu punct stau pe loc", peek: "Vezi grila", peekNo: "Ai folosit toate privirile", adBtn: "Reclamă · +2", adT: "Reclamă", adP: "Reclamă de probă: aici va rula mai târziu o reclamă reală.", adWait: "Recompensa în {s}", adGet: "Primește +2 priviri", adClose: "Închide", adOk: "+2 priviri",
       doneDay: "Ai terminat provocarea de azi. Revino mâine pentru una nouă!",
       winT: "Degradeu perfect!", winDay: "Ai rezolvat nuanțele zilei.", winFree: "Ai rezolvat grila.",
       share: "Trimite unui prieten", again: "Joacă liber", againFree: "Încă una", home: "Acasă",
-      invite: "Am aranjat nuanțele zilei pe Pastelo în {n} mutări. Poți mai puțin?", inviteFree: "Joacă Nuanțe pe Pastelo: aranjează culorile într-un degradeu perfect.",
+      invite: "Am aranjat nuanțele zilei pe Pastelo (nivelul {l}) în {n} mutări. Poți mai puțin?", harder: "Mâine te așteaptă o grilă puțin mai mare: nivelul {l}.", same: "Mâine rămâi la nivelul {l}.", inviteFree: "Joacă Nuanțe pe Pastelo: aranjează culorile într-un degradeu perfect.",
       copied: "Linkul a fost copiat", helpT: "Cum se joacă", h1: "Pătrățelele formează un degradeu: culorile trec lin de la un colț la altul.",
-      h2: "Trage un pătrățel peste altul, sau atinge-le pe rând, ca să le schimbi între ele.", h3: "Cele cu punct sunt fixe și te ajută să te orientezi. Termină în cât mai puține mutări!",
+      h2: "Trage un pătrățel peste altul, sau atinge-le pe rând, ca să le schimbi între ele.", h3: "Cele cu punct sunt fixe și te ajută să te orientezi. Termină în cât mai puține mutări! Provocarea zilei crește treptat, pe măsura experienței tale.",
       ok: "Am înțeles", homeA: "Acasă", helpA: "Cum se joacă" },
-    en: { day: "Daily challenge", free: "Free play", lv: ["Easy", "Medium", "Hard"], fresh: "New one", moves: "Moves", time: "Time",
+    en: { day: "Daily challenge", free: "Free play", lv: ["Easy", "Medium", "Hard"], fresh: "New one", lvl: "Level", moves: "Moves", time: "Time",
       memo: "Memorize the gradient...", go: "Put the shades in order", fixedTip: "Tiles with a dot stay in place", peek: "See the grid", peekNo: "You used all peeks", adBtn: "Ad · +2", adT: "Ad", adP: "Demo ad: a real ad will play here later.", adWait: "Reward in {s}", adGet: "Get +2 peeks", adClose: "Close", adOk: "+2 peeks",
       doneDay: "You finished today's challenge. Come back tomorrow for a new one!",
       winT: "Perfect gradient!", winDay: "You solved today's shades.", winFree: "You solved the grid.",
       share: "Send to a friend", again: "Free play", againFree: "Another one", home: "Home",
-      invite: "I sorted today's shades on Pastelo in {n} moves. Can you beat that?", inviteFree: "Play Shades on Pastelo: sort the colors into a perfect gradient.",
+      invite: "I sorted today's shades on Pastelo (level {l}) in {n} moves. Can you beat that?", harder: "Tomorrow brings a slightly bigger grid: level {l}.", same: "Tomorrow you stay at level {l}.", inviteFree: "Play Shades on Pastelo: sort the colors into a perfect gradient.",
       copied: "Link copied", helpT: "How to play", h1: "The tiles form a gradient: colors flow smoothly from one corner to another.",
-      h2: "Drag a tile onto another, or tap them one after the other, to swap them.", h3: "Tiles with a dot are fixed and help you find your way. Finish in as few moves as you can!",
+      h2: "Drag a tile onto another, or tap them one after the other, to swap them.", h3: "Tiles with a dot are fixed and help you find your way. Finish in as few moves as you can! The daily challenge grows step by step with your experience.",
       ok: "Got it", homeA: "Home", helpA: "How to play" }
   };
   var L = (window.PL && PL.base === "ro") ? T.ro : (window.PL ? T.en : T.ro);
@@ -248,13 +248,51 @@
     { w: 4, h: 6, fixed: function (r, c, W, H) { return c === 0 || c === W - 1; } },
     { w: 5, h: 7, fixed: function (r, c, W, H) { var edge = r === 0 || c === 0 || r === H - 1 || c === W - 1; return edge && (r + c) % 2 === 0; } },
     { w: 6, h: 9, fixed: function (r, c, W, H) { return (r === 0 || r === H - 1) && (c === 0 || c === W - 1); } },
-    // 3: provocarea zilei, puțin mai ușoară decât „Mediu”: coloanele din margini stau pe loc, plus repere sus și jos
-    { w: 5, h: 7, fixed: function (r, c, W, H) { return c === 0 || c === W - 1 || ((r === 0 || r === H - 1) && (r + c) % 2 === 0); } }
   ];
+  // ---------- provocarea zilei: trepte de dificultate, după experiența jucătorului ----------
+  function sidesAlt(r, c, W, H) { return c === 0 || c === W - 1 || ((r === 0 || r === H - 1) && (r + c) % 2 === 0); }
+  function edgesAlt(r, c, W, H) { return (r === 0 || c === 0 || r === H - 1 || c === W - 1) && (r + c) % 2 === 0; }
+  function sides(r, c, W, H) { return c === 0 || c === W - 1; }
+  function corners4(r, c, W, H) { return (r === 0 || r === H - 1) && (c === 0 || c === W - 1); }
+  function edges3(r, c, W, H) { return corners4(r, c, W, H) || ((r === 0 || r === H - 1) && c % 3 === 0) || ((c === 0 || c === W - 1) && r % 3 === 0); }
+  var TIERS = [                                   // pătrățele de mutat:
+    { w: 4, h: 6, fixed: sides },                 // 1: 12 — prima dată
+    { w: 5, h: 6, fixed: sidesAlt },              // 2: 15
+    { w: 5, h: 7, fixed: sidesAlt },              // 3: 19
+    { w: 5, h: 7, fixed: edgesAlt },              // 4: 25
+    { w: 5, h: 8, fixed: edgesAlt },              // 5: 29
+    { w: 6, h: 8, fixed: edgesAlt },              // 6: 36
+    { w: 6, h: 9, fixed: edges3 },                // 7: ~42
+    { w: 6, h: 9, fixed: corners4 }               // 8: 50
+  ];
+  function daysBetween(a, b) { return Math.round((new Date(b + "T12:00") - new Date(a + "T12:00")) / 864e5); }
+  // experiența: un număr care crește cu fiecare joc câștigat (mai repede dacă joci des și bine), scade încet după pauze lungi
+  function skill() {
+    var s = get("nu_skill", null), dk = dayKey();
+    if (!s || typeof s.x !== "number") {
+      var games = get("nu_games", 0), dd = get("nu_day", null), cc = get("nu_cur", null);
+      s = { x: games ? Math.min(2, .5 + games * .3) : 0, d: games ? dk : "", days: [] };
+      // cine a început sau terminat deja provocarea de azi (grila 5×7 din v76) rămâne azi pe ea
+      if ((dd && dd.d === dk) || (cc && cc.d === dk && cc.v === 2)) { s.x = Math.max(s.x, 2); s.td = dk; s.tt = 2; }
+    }
+    if (s.td !== dk) {
+      // pauze: după o săptămână fără joc, experiența scade puțin (jumătate de treaptă pe săptămână)
+      if (s.d) { var gap = daysBetween(s.d, dk); if (gap > 7) s.x = Math.max(0, s.x - .5 * Math.floor((gap - 1) / 7)); }
+      var t = Math.max(0, Math.min(TIERS.length - 1, Math.floor(s.x)));
+      if (typeof s.tt === "number" && t > s.tt + 1) t = s.tt + 1;     // urcă cel mult o treaptă pe zi
+      s.td = dk; s.tt = t; set("nu_skill", s);
+    }
+    return s;
+  }
+  function addXP(g) {
+    var s = skill(), dk = dayKey();
+    s.days = (s.days || []).filter(function (d) { return daysBetween(d, dk) < 14; }); if (s.days.indexOf(dk) < 0) s.days.push(dk);
+    s.x = Math.max(0, Math.min(TIERS.length + .5, s.x + g)); s.d = dk; set("nu_skill", s); return s;
+  }
   function dayKey() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
   // ---------- starea jocului ----------
-  var G = null, mode = "day", level = get("nu_lv", 1), sel = null, timerH = null, gen = 0, introH = [];
+  var G = null, mode = "day", level = get("nu_lv", get("nu_games", 0) ? 1 : 0), sel = null, timerH = null, gen = 0, introH = [];
   function colsFor(C, W, H) { var out = []; for (var i = 0; i < W * H; i++) out.push(colorAt(C, (i % W) / (W - 1), Math.floor(i / W) / (H - 1))); return out; }
   // tema s-a schimbat: aceeași grilă, aceleași locuri, culori noi
   function recolor() {
@@ -266,8 +304,8 @@
   var lastPal = "";
   new MutationObserver(function () { var p = JSON.stringify(themePal()); if (p !== lastPal) { lastPal = p; recolor(); } })
     .observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme"] });
-  function build(seed, lv) {
-    var R = rng(seed), C = corners(R), Lv = LEVELS[lv], W = Lv.w, H = Lv.h, n = W * H, cols = colsFor(C, W, H), fixed = [];
+  function build(seed, lv, daily) {
+    var R = rng(seed), C = corners(R), Lv = daily ? TIERS[lv] : LEVELS[lv], W = Lv.w, H = Lv.h, n = W * H, cols = colsFor(C, W, H), fixed = [];
     for (var i = 0; i < n; i++) { var r = Math.floor(i / W), c = i % W; fixed.push(!!Lv.fixed(r, c, W, H)); }
     var mov = []; for (i = 0; i < n; i++) if (!fixed[i]) mov.push(i);
     var pos = []; for (i = 0; i < n; i++) pos.push(i);   // pos[celulă] = piesa care stă acolo
@@ -275,7 +313,7 @@
     do { for (i = sh.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), t = sh[i]; sh[i] = sh[j]; sh[j] = t; } tries++; }
     while (tries < 5 && sh.some(function (p, k) { return p === mov[k]; }) && sh.filter(function (p, k) { return p === mov[k]; }).length > mov.length / 8);
     mov.forEach(function (cell, k) { pos[cell] = sh[k]; });
-    return { W: W, H: H, cols: cols, fixed: fixed, start: pos, pos: pos.slice(), moves: 0, t0: 0, el: 0, done: false, lv: lv, seed: seed };
+    return { W: W, H: H, cols: cols, fixed: fixed, start: pos, pos: pos.slice(), moves: 0, t0: 0, el: 0, done: false, lv: lv, daily: !!daily, mov: mov.length, seed: seed };
   }
 
   // ---------- desen ----------
@@ -309,7 +347,7 @@
   }
   function fmtT(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function elapsed() { return G.el + (G.t0 ? (Date.now() - G.t0) / 1000 : 0); }
-  function status() { $("status").innerHTML = L.moves + ": <b>" + G.moves + "</b> · " + L.time + ": <b>" + fmtT(elapsed()) + "</b>"; if (window.peekUI) peekUI(); }
+  function status() { $("status").innerHTML = (G.daily ? L.lvl + " <b>" + (G.lv + 1) + "</b> · " : "") + L.moves + ": <b>" + G.moves + "</b> · " + L.time + ": <b>" + fmtT(elapsed()) + "</b>"; if (window.peekUI) peekUI(); }
   function hint(s) { $("hint").textContent = s || ""; }
 
   // ---------- mutări ----------
@@ -439,7 +477,7 @@
   board.addEventListener("pointercancel", function (e) { if (drag) { drag.moved = true; drag.over = -1; endDrag(e); } });
 
   // ---------- pornire, salvare ----------
-  function save() { if (mode === "day" && G) set("nu_cur", { v: 2, d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0, bonus: G.bonus || 0 }); }
+  function save() { if (mode === "day" && G) set("nu_cur", { v: 3, tier: G.lv, d: dayKey(), pos: G.pos, moves: G.moves, el: elapsed(), peeks: G.peeks || 0, bonus: G.bonus || 0 }); }
   function start(m, fresh) {
     gen++; introH.forEach(clearTimeout); introH = []; drag = null;   // un joc nou anulează tot ce rămăsese din cel vechi
     mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on"); peeking = false; $("peek").classList.remove("on"); $("peekRow").hidden = true; clearInterval(adH); $("adMod").classList.remove("on");
@@ -447,10 +485,10 @@
     $("levels").hidden = m !== "free";
     document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
     if (m === "day") {
-      var dk = dayKey(); G = build(hash("nuante-" + dk), 3);
+      var dk = dayKey(); var sk = skill(); G = build(hash("nuante-" + dk), sk.tt, true);
       var done = get("nu_day", null), cur = get("nu_cur", null);
       if (done && done.d === dk) { G.pos = G.pos.map(function (_, c) { return c; }); G.done = true; G.moves = done.m; G.el = done.t; render(); hint(L.doneDay); return; }
-      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length && cur.v === 2) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.peeks = cur.peeks || 0; G.bonus = cur.bonus || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
+      if (cur && cur.d === dk && cur.pos && cur.pos.length === G.pos.length && (cur.v === 3 ? cur.tier === G.lv : cur.v === 2 && G.lv === 2)) { G.pos = cur.pos; G.moves = cur.moves || 0; G.el = cur.el || 0; G.peeks = cur.peeks || 0; G.bonus = cur.bonus || 0; render(); hint(L.go); if (G.moves) { G.t0 = Date.now(); tick(); } return; }
       intro();
     } else {
       G = build(fresh ? (Math.random() * 4294967296) >>> 0 : get("nu_free_seed", 7) + level * 1013, level);
@@ -460,7 +498,7 @@
   // la început: grila rezolvată câteva clipe, apoi se amestecă
   // memorarea: 2 s, cu bară; o atingere pe grilă o sare
   function intro() {
-    var me = gen, g = G, shuffled = G.pos, ms = RM ? 900 : 2000;
+    var me = gen, g = G, shuffled = G.pos, ms = RM ? 900 : (get("nu_games", 0) < 3 ? 3000 : 2000);
     G.pos = G.pos.map(function (_, c) { return c; }); G.intro = true;
     render(); hint(L.memo); memoBar(ms);
     G.go = function () {
@@ -487,15 +525,30 @@
     board.classList.add("solved");
     if (!RM) tiles.forEach(function (tl) { var c = +tl.dataset.cell, r = Math.floor(c / G.W), k = c % G.W; tl.style.animationDelay = ((r + k) * 40) + "ms"; tl.classList.add("wave"); });
     set("nu_games", get("nu_games", 0) + 1);
+    G.nextTier = null;
     if (mode === "day") {
-      var dk = dayKey(); set("nu_day", { d: dk, m: G.moves, t: t }); localStorage.removeItem("pst_nu_cur");
+      // cât de bine a mers: mutări față de câte pătrățele erau de mutat, priviri folosite, reclamă, cât de des joci
+      var eff = G.moves / Math.max(1, G.mov), pk = G.peeks || 0, sk0 = skill(), recent = (sk0.days || []).filter(function (d) { return daysBetween(d, dayKey()) < 7; }).length;
+      var g = .5;
+      if (eff <= 1.15) g += .35; else if (eff <= 1.4) g += .15; else if (eff > 2) g -= .25;
+      if (pk === 0) g += .15; else if (pk >= 3) g -= .15;
+      if (G.bonus) g -= .3;
+      if (recent >= 4) g += .15;
+      var sk = addXP(Math.max(.1, Math.min(1, g)));
+      G.nextTier = Math.max(0, Math.min(TIERS.length - 1, Math.floor(sk.x), G.lv + 1));
+      var dk = dayKey(); set("nu_day", { d: dk, m: G.moves, t: t, l: G.lv + 1 }); localStorage.removeItem("pst_nu_cur");
       var hh = get("hist", []); if (!Array.isArray(hh)) hh = []; if (hh.indexOf(dk) < 0) { hh.push(dk); set("hist", hh.sort().slice(-60)); }
       var best = get("nu_best", 0); if (!best || G.moves < best) set("nu_best", G.moves);
+    } else {
+      // jocul liber contează și el, mai puțin, și cel mult o jumătate de treaptă pe zi
+      var s2 = skill(), dk2 = dayKey(); if (s2.fd !== dk2) { s2.fd = dk2; s2.fx = 0; }
+      var gf = Math.min([.08, .15, .25][G.lv] * (G.moves / Math.max(1, G.mov) <= 1.6 ? 1 : .6), .5 - s2.fx);
+      if (gf > 0) { s2.fx += gf; set("nu_skill", s2); addXP(gf); }
     }
     setTimeout(showWin, RM ? 200 : 1100);
   }
   function showWin() {
-    $("winT").textContent = L.winT; $("winP").textContent = mode === "day" ? L.winDay : L.winFree;
+    $("winT").textContent = L.winT; $("winP").textContent = mode === "day" ? L.winDay + (G.nextTier != null ? " " + (G.nextTier > G.lv ? L.harder : L.same).replace("{l}", G.nextTier + 1) : "") : L.winFree;
     $("sMoves").textContent = G.moves; $("sTime").textContent = fmtT(G.el);
     $("againBtn").textContent = mode === "day" ? L.again : L.againFree;
     $("winMod").classList.add("on");
@@ -512,7 +565,7 @@
   $("againBtn").onclick = function () { $("winMod").classList.remove("on"); start("free", true); };
   $("shareBtn").onclick = function () {
     var url = new URL("../nuante/index.html", location.href).href.replace(/index\.html$/, "");
-    var text = mode === "day" ? L.invite.replace("{n}", G.moves) : L.inviteFree;
+    var text = mode === "day" ? L.invite.replace("{n}", G.moves).replace("{l}", G.lv + 1) : L.inviteFree;
     if (navigator.share) navigator.share({ text: text, url: url }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { toast(L.copied); });
   };
