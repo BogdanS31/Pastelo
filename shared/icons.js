@@ -57,6 +57,10 @@
     // blocat
     lock: '<path d="M8 10.6V8a4 4 0 0 1 8 0v2.6" stroke="#a9a2b6" stroke-width="2.3" fill="none"/>' +
           '<rect x="5" y="10" width="14" height="10.6" rx="3" fill="#b9b2c6"/><circle cx="12" cy="14.6" r="1.5" fill="#f1edf3"/><path d="M12 15.4v2.2" stroke="#f1edf3" stroke-width="1.4" stroke-linecap="round"/>',
+    // calendarul provocărilor: o provocare făcută (mugure)
+    sprout: '<path d="M12 21v-8.5" stroke="#6fbf73" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<path d="M12 13.5C12 9.5 9 7 4.8 7.2 4.6 11.4 7.6 13.8 12 13.5z" fill="#9de5c8" stroke="#6fbf73" stroke-width="1.2" stroke-linejoin="round"/>' +
+            '<path d="M12 11.5c0-3.6 2.8-6.1 6.9-6 .1 3.8-2.6 6.2-6.9 6z" fill="#b8e6a6" stroke="#6fbf73" stroke-width="1.2" stroke-linejoin="round"/>',
     // editează (creion)
     pencil: '<path d="M15.6 4.2l4.2 4.2L9 19.2l-5.2 1 1-5.2z" fill="#ffe28a" stroke="#3d3550" stroke-width="1.6" stroke-linejoin="round"/>' +
             '<path d="M13.6 6.2l4.2 4.2" stroke="#3d3550" stroke-width="1.6"/><path d="M15.6 4.2l1.6-1.6a1.4 1.4 0 0 1 2 0l2.2 2.2a1.4 1.4 0 0 1 0 2l-1.6 1.6z" fill="#ffb2c8" stroke="#3d3550" stroke-width="1.6" stroke-linejoin="round"/>' +

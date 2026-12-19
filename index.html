@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=80"></script>
-<script src="shared/icons.js?v=80"></script>
-<script src="shared/account.js?v=80" data-hub></script>
-<script src="shared/nozoom.js?v=80"></script>
-<script src="shared/update.js?v=80" data-v="80"></script>
+<script src="shared/lang.js?v=81"></script>
+<script src="shared/icons.js?v=81"></script>
+<script src="shared/account.js?v=81" data-hub></script>
+<script src="shared/nozoom.js?v=81"></script>
+<script src="shared/update.js?v=81" data-v="81"></script>
 <title>Pastelo – jocuri mici, în fiecare zi</title>
 <meta name="description" content="Pastelo: jocuri minimaliste în culori pale, cu o provocare nouă în fiecare zi. Joci 5 minute, îți distribui rezultatul și revii mâine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=80">
-<script src="shared/figurine.js?v=80"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=81">
+<script src="shared/figurine.js?v=81"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -79,8 +79,12 @@
   .today .cd { color: var(--mut); font-size: 13px; margin: 2px 0 10px; }
   .week { display: flex; gap: 5px; }
   .week div { flex: 1; text-align: center; font-size: 11px; color: var(--mut); }
-  .week i { display: grid; place-items: center; height: 28px; border-radius: 9px; background: var(--cell); margin-bottom: 3px; font-style: normal; font-size: 14px; }
+  .week i { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 36px; border-radius: 10px; background: var(--cell); margin-bottom: 3px; font-style: normal; font-size: 14px; }
+  .week i small { font-size: 9px; font-weight: 900; line-height: 1; color: #6b5a3a; opacity: .8; }
   .week i.on { background: #ffe28a; animation: pop .4s var(--ease-out) both; }
+  .week i.one { background: #dff5e6; } .week i.one small { color: #3f7d55; }
+  .week i.some { background: #ffe9b0; }
+  .week i.full { background: linear-gradient(160deg, #ffc4dd, #c9b1f2); box-shadow: 0 2px 8px rgba(160, 120, 220, .35); } .week i.full small { color: #5a3f86; }
   .week .now i { box-shadow: inset 0 0 0 2px var(--p4); }
   @keyframes pop { 0% { transform: scale(.4); } 70% { transform: scale(1.12); } }
 
@@ -229,7 +233,7 @@
   <section class="today card">
     <div class="ring">
       <svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="37"/><circle class="fg" id="ringFg" cx="43" cy="43" r="37"/></svg>
-      <div class="num" id="ringNum">0/4</div>
+      <div class="num" id="ringNum">0/5</div>
     </div>
     <div>
       <h2 data-t="todayT"></h2>
@@ -391,14 +395,20 @@
       if (doneN) D.wDone++;
     });
     D.streak = Math.max(D.bStreak, D.wStreak);
-    D.tasks = (D.blocksToday ? 1 : 0) + D.wDone;  // din 4: Blocuri + 3 niveluri de cuvinte
+    var nd0 = get("nu_day", null); D.nuToday = !!(nd0 && nd0.d === today);
+    D.TOTAL = 5;
+    D.tasks = (D.blocksToday ? 1 : 0) + D.wDone + (D.nuToday ? 1 : 0);  // din 5: Blocuri + 3 niveluri de cuvinte + Nuanțe
+    // câte provocări ai făcut în fiecare zi (pentru calendar); zilele mai vechi de 60 se șterg
+    var dayN = get("dayN", {}) || {};
+    if (D.tasks > (dayN[today] || 0)) { dayN[today] = D.tasks; Object.keys(dayN).sort().slice(0, -60).forEach(function (k) { delete dayN[k]; }); set("dayN", dayN); }
+    D.dayN = dayN;
 
     // istoricul zilelor jucate: ce am salvat + zilele din streak-urile active
     var hist = get("hist", []);
     function addStreak(last, n) { for (var i = 0; i < n; i++) { var k = dayKey((last === today ? 0 : 1) + i); if (hist.indexOf(k) < 0) hist.push(k); } }
     if (D.bStreak) addStreak(day.last, D.bStreak);
     if (D.wStreak) addStreak(wday.last, D.wStreak);
-    if ((D.blocksToday || D.wDone > 0) && hist.indexOf(today) < 0) hist.push(today);
+    if (D.tasks > 0 && hist.indexOf(today) < 0) hist.push(today);
     hist = hist.sort().slice(-60);
     set("hist", hist);
     D.hist = hist;
@@ -431,7 +441,7 @@
     { id: "s3", ro: ["3 zile la rând", "Joacă 3 zile la rând."], en: ["3-day streak", "Play 3 days in a row."], ok: function (D) { return D.maxStreak >= 3; }, prog: function (D) { return [D.maxStreak, 3]; } },
     { id: "streak", tiers: [7, 30, 100], val: function (D) { return D.maxStreak; }, ro: ["Serie de zile", "Zile jucate la rând: {n}."], en: ["Day streak", "Days played in a row: {n}."] },
     { id: "games", tiers: [10, 50, 200], val: function (D) { return D.gamesTotal; }, ro: ["Jucător", "Jocuri jucate în total: {n}."], en: ["Player", "Games played in total: {n}."] },
-    { id: "both", ro: ["Toate azi", "Termină toate cele 4 provocări într-o zi."], en: ["Full day", "Finish all 4 challenges in one day."], ok: function (D) { return D.tasks >= 4; } },
+    { id: "both", ro: ["Toate azi", "Termină toate provocările zilei, din toate jocurile."], en: ["Full day", "Finish every daily challenge, in all games, in one day."], ok: function (D) { return D.tasks >= D.TOTAL; } },
     { id: "pts", tiers: [1000, 10000, 100000], val: function (D) { return D.best; }, ro: ["Puncte", "Puncte la Blocuri într-o partidă: {n}."], en: ["Points", "Points in one Blocks game: {n}."] },
     { id: "combo", ro: ["Serie ×5", "Fă o serie de 5 la Blocuri."], en: ["Combo ×5", "Get a 5 streak in Blocks."], ok: function (D) { return D.combo >= 5; }, prog: function (D) { return [D.combo, 5]; } },
     { id: "combo10", ro: ["Serie ×10", "Fă o serie de 10 la Blocuri."], en: ["Combo ×10", "Get a 10 streak in Blocks."], ok: function (D) { return D.combo >= 10; }, prog: function (D) { return [D.combo, 10]; } },
@@ -656,18 +666,20 @@
     // inelul zilei
     var C = 2 * Math.PI * 37, fg = $("ringFg");
     fg.style.strokeDasharray = C; fg.style.strokeDashoffset = C;
-    requestAnimationFrame(function () { fg.style.strokeDashoffset = C * (1 - D.tasks / 4); });
-    $("ringNum").textContent = D.tasks + "/4";
+    requestAnimationFrame(function () { fg.style.strokeDashoffset = C * (1 - D.tasks / D.TOTAL); });
+    $("ringNum").textContent = D.tasks + "/" + D.TOTAL;
 
     // ultimele 7 zile
     var wk = $("week"); wk.innerHTML = "";
     for (var i = 6; i >= 0; i--) {
-      var k = dayKey(i), dt = new Date(Date.now() - i * 864e5), on = D.hist.indexOf(k) >= 0;
+      var k = dayKey(i), dt = new Date(Date.now() - i * 864e5), n = D.dayN[k] || 0, on = n > 0 || D.hist.indexOf(k) >= 0;
+      // mugure: o provocare · flacără: mai multe · coroană: toate; dedesubt, câte ai făcut din câte
+      var ic = !on ? "" : n >= D.TOTAL ? "crown" : n === 1 ? "sprout" : "fire", lv = !on ? "" : n >= D.TOTAL ? " full" : n === 1 ? " one" : " some";
       var c = document.createElement("div"); if (i === 0) c.className = "now";
-      c.innerHTML = '<i class="' + (on ? "on" : "") + '" style="animation-delay:' + ((6 - i) * 0.07) + 's">' + (on ? (window.PIC ? PIC("fire") : "") : "") + "</i>" + x.days[(dt.getDay() + 6) % 7];
+      c.innerHTML = '<i class="' + (on ? "on" + lv : "") + '" style="animation-delay:' + ((6 - i) * 0.07) + 's">' + (on && window.PIC ? PIC(ic) : "") + (n ? "<small>" + n + "/" + D.TOTAL + "</small>" : "") + "</i>" + x.days[(dt.getDay() + 6) % 7];
       wk.appendChild(c);
     }
-    D.allDone = D.tasks >= 4;
+    D.allDone = D.tasks >= D.TOTAL;
 
     // carduri
     var bs = $("blocksState");
