@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=111"></script>
-<script src="../shared/icons.js?v=111"></script>
-<script src="../shared/account.js?v=111"></script>
-<script src="../shared/nozoom.js?v=111"></script>
-<script src="../shared/update.js?v=111" data-v="111"></script>
+<script src="../shared/lang.js?v=112"></script>
+<script src="../shared/icons.js?v=112"></script>
+<script src="../shared/account.js?v=112"></script>
+<script src="../shared/nozoom.js?v=112"></script>
+<script src="../shared/update.js?v=112" data-v="112"></script>
 <title>Pastelo – Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/cuvinte.jpg">
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=111">
-<script src="../shared/figurine.js?v=111"></script>
-<script src="../shared/plus.js?v=111"></script>
-<script src="../shared/shop.js?v=111"></script>
-<script src="../shared/share.js?v=111"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=112">
+<script src="../shared/figurine.js?v=112"></script>
+<script src="../shared/plus.js?v=112"></script>
+<script src="../shared/shop.js?v=112"></script>
+<script src="../shared/share.js?v=112"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -94,7 +94,11 @@
   .doneBtn, .doneBtn span { color: #3d3550 !important; }
   @keyframes doneIn { from { transform: translateY(6px) scale(.95); opacity: 0; } }
   /* literele scoase de indiciu: tăiate și estompate, nu se mai pot apăsa */
-  .key.dead { opacity: .35; text-decoration: line-through; text-decoration-thickness: 2px; cursor: not-allowed; }
+  /* literele scoase de indiciu: tastă „goală” (doar contur), literă ștearsă și o linie roz pe diagonală, vizibile pe ambele teme */
+  .key.dead { position: relative; opacity: 1; cursor: not-allowed; background: transparent !important; color: var(--mut) !important; box-shadow: inset 0 0 0 2px var(--cell); text-decoration: none; }
+  .key.dead::after { content: ""; position: absolute; left: 18%; right: 18%; top: 50%; height: 2.5px; border-radius: 2px; background: #ff8fa3; transform: rotate(-35deg); opacity: .9; }
+  :root[data-theme="dark"] .key.dead { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .35) !important; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .key.dead { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .35) !important; } }
   .hintBtn.ad { background: linear-gradient(135deg, #ffcf6b, #ff9db3); color: #3d2a2a; }
   .hintBtn[disabled] { opacity: .45; pointer-events: none; }
   .hintStrip { display: flex; gap: 3px; }
