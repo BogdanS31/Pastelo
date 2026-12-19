@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=107"></script>
-<script src="../shared/icons.js?v=107"></script>
-<script src="../shared/account.js?v=107"></script>
-<script src="../shared/nozoom.js?v=107"></script>
-<script src="../shared/update.js?v=107" data-v="107"></script>
+<script src="../shared/lang.js?v=108"></script>
+<script src="../shared/icons.js?v=108"></script>
+<script src="../shared/account.js?v=108"></script>
+<script src="../shared/nozoom.js?v=108"></script>
+<script src="../shared/update.js?v=108" data-v="108"></script>
 <title>Pastelo – Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -22,11 +22,11 @@
 <meta name="twitter:image" content="https://bogdans31.github.io/Pastelo/og/cuvinte.jpg">
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=107">
-<script src="../shared/figurine.js?v=107"></script>
-<script src="../shared/plus.js?v=107"></script>
-<script src="../shared/shop.js?v=107"></script>
-<script src="../shared/share.js?v=107"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=108">
+<script src="../shared/figurine.js?v=108"></script>
+<script src="../shared/plus.js?v=108"></script>
+<script src="../shared/shop.js?v=108"></script>
+<script src="../shared/share.js?v=108"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -563,6 +563,7 @@
       answer = L.a[((dayIndex() % L.a.length) + L.a.length) % L.a.length];
       S = get(stateKey(), null);
       if (!S || S.d !== dayKey(0)) S = { d: dayKey(0), guesses: [], done: false, won: false };
+      cur = !S.done && typeof S.cur === "string" ? S.cur.slice(0, n) : "";
       buildKb(); renderAll(); renderTexts();
       busy = false;
       paintReview();
@@ -627,14 +628,15 @@
   }
   function startLevel(fresh) {
     var st = lvState();
-    if (fresh) { st.word = ""; st.guesses = []; st.done = false; st.won = false; }
+    if (fresh) { st.word = ""; st.guesses = []; st.cur = ""; st.hint = null; st.done = false; st.won = false; }
     st.len = lenFor(st.lv); n = st.len; ROWS = rowsFor(st.lv);
     S = st;
     renderTexts();
     return loadList(lang, n).then(function (L) {
       valid = L.v;
-      if (!st.word || st.word.length !== n) { pickWord(st, L); st.guesses = []; st.done = false; st.won = false; }
+      if (!st.word || st.word.length !== n) { pickWord(st, L); st.guesses = []; st.cur = ""; st.hint = null; st.done = false; st.won = false; }
       answer = st.word; S = st; set(stateKey(), S);
+      cur = !S.done && typeof S.cur === "string" ? S.cur.slice(0, n) : "";
       buildKb(); renderAll(); renderTexts();
       busy = false;
       if (fresh && st.lv > 1 && lenFor(st.lv) !== lenFor(st.lv - 1) && seenAt(st.lv, n) === 1) toast(t().newLen.replace("{n}", n), 2400);
@@ -702,6 +704,7 @@
     else if (/^[a-z]$/.test(k) && S.hint && (S.hint.ex || []).indexOf(k) >= 0) { toast(t().hDead.replace("{c}", k.toUpperCase())); return; }   // literă scoasă de indiciu: nu se mai poate pune
     else if (/^[a-z]$/.test(k) && cur.length < n) { cur += k; SND.key(); }
     else return;
+    S.cur = cur; set(stateKey(), S);
     paintRow(S.guesses.length, cur, null, false);
   }
 
@@ -716,7 +719,7 @@
     if (cur.length < n) return shakeRow(t().short);
     if (!valid.has(cur)) return shakeRow(t().unknown);
     var r = S.guesses.length, res = score(cur);
-    S.guesses.push(cur); cur = "";
+    S.guesses.push(cur); cur = ""; S.cur = "";
     var won = res.every(function (x) { return x === "ok"; });
     if (won || S.guesses.length === ROWS) {
       S.done = true; S.won = won;
@@ -1003,7 +1006,7 @@
   function restartWord() {
       if (busy || !S || review) return;
       if (mode === "day") S.rec = S.rec || S.done;
-      S.guesses = []; S.done = false; S.won = false; cur = "";
+      S.guesses = []; S.done = false; S.won = false; cur = ""; S.cur = "";
       set(stateKey(), S);
       ["endMod"].forEach(function (id) { $(id).classList.remove("on"); });
       renderAll(); renderTexts(); SND.del();
