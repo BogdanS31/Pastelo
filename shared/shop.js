@@ -29,7 +29,7 @@
 
   var TX = {
     ro: { set: "Setări", lang: "Limbă", look: "Aspect", auto: "Automat", light: "Luminos", dark: "Întunecat", colors: "Temă culori", fig: "Figurină",
-          vib: "Vibrații", sfx: "Sunete", mus: "Muzică", vol: "Volum", home: "Acasă", restart: "Reîncepe", noads: "Fără reclame", close: "Închide", apply: "Aplică", applied: "Aplicată ✓",
+          vib: "Vibrații", sfx: "Sunete", mus: "Muzică", vol: "Volum", home: "Meniul jocului", restart: "Reîncepe", noads: "Fără reclame", close: "Închide", apply: "Aplică", applied: "Aplicată ✓",
           thT: "Teme", thP: "Alege culorile cu care joci. Temele noi: 0,99 € fiecare, sau toate cu Pastelo Plus.",
           mine: "Temele tale", lockS: "Se deblochează jucând Blocuri (linii șterse)", more: "Mai multe teme",
           unlock: "Se deblochează la {u} linii șterse în Blocuri ({l}/{u})", plusAll: "Toate temele cu Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus activ ✓",
@@ -41,7 +41,7 @@
           o2T: "Pastelo Plus", o2Tag: "Cea mai bună", o2P: "Tot ce e la „Fără reclame”, plus: toate temele deblocate, inclusiv cele 8 teme noi (Retro, Clasic, Sakura și altele), toate cele 14 figurine, +2 rotiri la începutul fiecărei partide de Blocuri (nu în Provocarea zilei) și insigna Plus pe profil.",
           buy: "Cumpără", on: "Activat ✓", inc: "Inclus ✓" },
     en: { set: "Settings", lang: "Language", look: "Appearance", auto: "Auto", light: "Light", dark: "Dark", colors: "Color theme", fig: "Figurine",
-          vib: "Vibration", sfx: "Sounds", mus: "Music", vol: "Volume", home: "Home", restart: "Restart", noads: "No ads", close: "Close", apply: "Apply", applied: "Applied ✓",
+          vib: "Vibration", sfx: "Sounds", mus: "Music", vol: "Volume", home: "Game menu", restart: "Restart", noads: "No ads", close: "Close", apply: "Apply", applied: "Applied ✓",
           thT: "Themes", thP: "Pick the colors you play with. New themes: 0,99 € each, or all of them with Pastelo Plus.",
           mine: "Your themes", lockS: "Unlock by playing Blocks (lines cleared)", more: "More themes",
           unlock: "Unlocks at {u} lines cleared in Blocks ({l}/{u})", plusAll: "All themes with Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus active ✓",
@@ -133,7 +133,7 @@
     // „Fără reclame”: același buton ca în Blocuri (pastilă cu gradient și semnul interzis)
     '<div class="psAdsRow"><button class="psAdsPill" id="psAds"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M6.3 6.3l11.4 11.4"/></svg> <span data-ps="noads"></span><span id="psAdok"></span></button></div>' +
     '<div class="psAct" id="psAct"><button class="big" id="psRestart"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg><span data-ps="restart"></span></button>' +
-    '<button class="big" id="psHome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span data-ps="home"></span></button></div>' +
+    '<button class="big" id="psHome"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12H5.5"/><path d="M11 6l-6 6 6 6"/></svg><span data-ps="home"></span></button></div>' +
     '<button class="big ghost" id="psSetX" data-ps="close"></button></div></div>' +
     '<div class="mod psMod" id="psTh"><div class="card"><h3 data-ps="thT"></h3><p data-ps="thP"></p><div id="psThG"></div>' +
     '<button class="big" id="psThPlus"></button><button class="big ghost" data-close="psTh" data-ps="close"></button></div></div>' +
@@ -167,7 +167,10 @@
     });
     $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›" + (window.PPLUS && PPLUS.isNew() ? '<em class="psNew">' + (L() === "en" ? "New" : "Nou") + "</em>" : ""); $("psThPick").querySelector("b").textContent = tname(th);
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
-    $("psAct").style.display = opt.onRestart && (!opt.canRestart || opt.canRestart()) ? "" : "none";
+    // „Reîncepe” doar când se poate; săgeata spre meniul jocului apare mereu în joc (nu și când setările sunt deschise din meniu)
+    var canR = !!opt.onRestart && (!opt.canRestart || opt.canRestart()), canM = !!opt.onMenu && (!opt.inGame || opt.inGame());
+    $("psRestart").style.display = canR ? "" : "none"; $("psHome").style.display = canR || canM ? "" : "none";
+    $("psAct").style.display = canR || canM ? "" : "none";
     // după cumpărare (Fără reclame sau Plus), butonul dispare
     var noAds = plus() || get("noads", false) === true;
     $("psAdok").textContent = noAds ? " ✓" : "";
@@ -262,7 +265,7 @@
     document.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { close(b.getAttribute("data-close")); }; });
     $("psSetX").onclick = function () { close("psSet"); };
     $("psAct").style.display = opt.onRestart ? "" : "none";
-    $("psHome").onclick = function () { location.href = opt.home || "../index.html"; };
+    $("psHome").onclick = function () { if (opt.onMenu) { document.querySelectorAll(".psMod.on").forEach(function (m) { m.classList.remove("on"); }); opt.onMenu(); } else location.href = opt.home || "../index.html"; };
     $("psRestart").onclick = function () { close("psSet"); opt.onRestart && opt.onRestart(); };
     document.querySelectorAll("#psLang button").forEach(function (b) { b.onclick = function () { if (opt.setLang) opt.setLang(b.dataset.v); paintSet(); paintAvatar(); }; });
     document.querySelectorAll("#psLook button").forEach(function (b) {

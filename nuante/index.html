@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=90"></script>
-<script src="../shared/icons.js?v=90"></script>
-<script src="../shared/account.js?v=90"></script>
-<script src="../shared/nozoom.js?v=90"></script>
-<script src="../shared/update.js?v=90" data-v="90"></script>
+<script src="../shared/lang.js?v=91"></script>
+<script src="../shared/icons.js?v=91"></script>
+<script src="../shared/account.js?v=91"></script>
+<script src="../shared/nozoom.js?v=91"></script>
+<script src="../shared/update.js?v=91" data-v="91"></script>
 <title>Pastelo – Nuanțe</title>
 <meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=90">
-<script src="../shared/figurine.js?v=90"></script>
-<script src="../shared/plus.js?v=90"></script>
-<script src="../shared/shop.js?v=90"></script>
-<script src="../shared/share.js?v=90"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=91">
+<script src="../shared/figurine.js?v=91"></script>
+<script src="../shared/plus.js?v=91"></script>
+<script src="../shared/shop.js?v=91"></script>
+<script src="../shared/share.js?v=91"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -137,7 +137,7 @@
 <body>
 <div class="app">
   <div class="top">
-    <a class="ico" href="../index.html" id="home" aria-label="Acasă"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></a>
+    <a class="ico" href="../index.html" id="home" aria-label="Meniu"><svg viewBox="0 0 24 24"><path d="M19.5 12H5.5"/><path d="M11 6l-6 6 6 6"/></svg></a>
     <h1><span>Nuanțe</span></h1>
     <button class="ico" id="helpBtn" aria-label="Cum se joacă"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
     <button class="ico" id="setBtn" aria-label="Setări"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -684,7 +684,7 @@
       toast: function (m) { toast(m); },
       audio: false,
       dots: ["setBtn", "mSet"],
-      home: "../index.html",
+      home: "../index.html", onMenu: function () { showMenu(); }, inGame: function () { return !$("menu").classList.contains("on"); },
       onRestart: restartGrid,
       canRestart: function () { return G && !G.intro && !(mode === "day" && G.done); }
     });

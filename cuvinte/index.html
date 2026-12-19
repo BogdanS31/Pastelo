@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=90"></script>
-<script src="../shared/icons.js?v=90"></script>
-<script src="../shared/account.js?v=90"></script>
-<script src="../shared/nozoom.js?v=90"></script>
-<script src="../shared/update.js?v=90" data-v="90"></script>
+<script src="../shared/lang.js?v=91"></script>
+<script src="../shared/icons.js?v=91"></script>
+<script src="../shared/account.js?v=91"></script>
+<script src="../shared/nozoom.js?v=91"></script>
+<script src="../shared/update.js?v=91" data-v="91"></script>
 <title>Pastelo – Cuvinte</title>
 <meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=90">
-<script src="../shared/figurine.js?v=90"></script>
-<script src="../shared/plus.js?v=90"></script>
-<script src="../shared/shop.js?v=90"></script>
-<script src="../shared/share.js?v=90"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=91">
+<script src="../shared/figurine.js?v=91"></script>
+<script src="../shared/plus.js?v=91"></script>
+<script src="../shared/shop.js?v=91"></script>
+<script src="../shared/share.js?v=91"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -142,7 +142,7 @@
 <body>
 <div class="app">
   <div class="top">
-    <a class="ico" href="../index.html" id="back" aria-label="Toate jocurile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></a>
+    <a class="ico" href="../index.html" id="back" aria-label="Meniu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12H5.5"/><path d="M11 6l-6 6 6 6"/></svg></a>
     <h1><span id="psAv"></span><span id="title">Cuvinte</span></h1>
     <button class="ico" id="helpBtn" aria-label="Cum se joacă">?</button>
     <button class="ico" id="setBtn" aria-label="Setări"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -225,7 +225,7 @@
   // ---------- texte ----------
   var T = {
     ro: {
-      title: "Cuvinte", back: "Toate jocurile", help: "Cum se joacă",
+      title: "Cuvinte", back: "Meniul jocului", hubL: "Toate jocurile", help: "Cum se joacă",
       lv: { 5: "ușor", 6: "mediu", 7: "greu" },
       enter: "Trimite", short: "Prea puține litere", unknown: "Nu e în listă",
       win: ["Genial!", "Grozav!", "Excelent!", "Foarte bine!", "Bravo!", "Pe muchie!"],
@@ -253,7 +253,7 @@
       newLen: "Cuvinte de {n} litere de acum!"
     },
     en: {
-      title: "Words", back: "All games", help: "How to play",
+      title: "Words", back: "Game menu", hubL: "All games", help: "How to play",
       lv: { 5: "easy", 6: "medium", 7: "hard" },
       enter: "Enter", short: "Not enough letters", unknown: "Not in word list",
       win: ["Genius!", "Super!", "Excellent!", "Great!", "Well done!", "Phew!"],
@@ -578,7 +578,7 @@
     $("mLvB").textContent = x.nextMs.replace("{l}", nx);
     $("mLvGo").textContent = st.lv > 1 || (st.guesses && st.guesses.length) ? x.cont.replace("{l}", st.lv) : x.start;
     $("mHelp").textContent = "? " + x.help;
-    $("mBack").setAttribute("aria-label", x.back);
+    $("mBack").setAttribute("aria-label", x.hubL);
   }
   function showMenu() {
     $("endMod").classList.remove("on");
@@ -890,7 +890,7 @@
     toast: function (m, ms) { toast(m, ms); },
     audio: true,
     dots: ["setBtn", "mSet"],
-    home: "../index.html",
+    home: "../index.html", onMenu: function () { if (!busy) showMenu(); }, inGame: function () { return !$("menu").classList.contains("on"); },
     // restart: o iei de la capăt cu același cuvânt al zilei; statisticile se numără o singură dată pe zi
     onRestart: function () { restartWord(); },
     canRestart: function () { return !$("menu").classList.contains("on") && !review; },
