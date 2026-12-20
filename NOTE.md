@@ -338,3 +338,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Hub (v121): buton „Panou admin” (#admBtn, scut cu grafic) lângă setări, arătat doar când rpc is_admin() întoarce true pentru contul conectat.
 - Conturi (v122): la limita de e-mailuri Supabase (429 over_email_send_rate_limit) apare mesaj clar „încearcă peste o oră” în 8 limbi, în loc de „Ceva n-a mers”.
 - Hub (v123): verificarea is_admin rulează în afara onAuthStateChange (setTimeout), altfel apelul Supabase se bloca și butonul admin nu apărea.
+- Hub (v124): butonul admin se arată după e-mailul contului conectat (listă ADMIN_MAILS în account.js), fără apel la server; datele panoului rămân protejate de is_admin() pe server.

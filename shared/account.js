@@ -91,16 +91,14 @@
     return loading;
   }
   // Butonul „Panou admin” (#admBtn) apare doar dacă serverul confirmă că acest cont e administrator (is_admin, verificat în Supabase).
-  var admFor = null;
+  // Doar afișarea butonului se decide aici, după e-mailul contului conectat; datele din panou le dă serverul
+  // numai dacă is_admin() e adevărat în Supabase, deci un buton afișat greșit n-ar deschide nimic.
+  var ADMIN_MAILS = ["topworldd333@gmail.com"];
   function admCheck() {
     var b = document.getElementById("admBtn");
     if (!b) return;
-    if (!user || !sb) { b.hidden = true; admFor = null; return; }
-    if (admFor === user.id) return;
-    admFor = user.id;
-    // în afara apelului onAuthStateChange: un apel Supabase făcut direct de acolo se blochează (lacătul sesiunii)
-    var uid = user.id;
-    setTimeout(function () { if (!user || user.id !== uid) return; sb.rpc("is_admin").then(function (r) { b.hidden = !(r && r.data === true && user && admFor === user.id); if (!(r && r.data === true)) admFor = r && !r.error ? admFor : null; }, function () { b.hidden = true; admFor = null; }); }, 0);
+    var m = meta(), e = (user && user.email) || (!user && signedBefore && m.email) || "";
+    b.hidden = ADMIN_MAILS.indexOf(String(e).toLowerCase()) < 0;
   }
   function emit() { listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
 
@@ -354,6 +352,7 @@
     } catch (e) {}
   }
 
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", admCheck); else admCheck();
   window.PACC = { ask: ask,
     open: open,
     user: function () { return user; },
