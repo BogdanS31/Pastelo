@@ -56,6 +56,22 @@
   .msg h2 { font-size:22px; margin:14px 0 8px; } .msg p { color:var(--mut); margin:0 0 18px; }
   .empty { color:var(--mut); padding:12px 4px; font-weight:700; }
   .foot { color:var(--mut); font-size:12px; margin-top:24px; text-align:center; }
+  .cats { position:sticky; top:0; z-index:5; display:flex; gap:6px; padding:8px 0 12px; background:var(--bg); overflow-x:auto; scrollbar-width:none; }
+  .cats button { border:0; background:var(--card); color:var(--mut); font:800 13px "Nunito",sans-serif; padding:8px 11px; border-radius:12px; box-shadow:0 1px 4px var(--sh); cursor:pointer; white-space:nowrap; flex:1 0 auto; }
+  .cats button.on { background:var(--ink); color:var(--bg); }
+  .cats em { font-style:normal; opacity:.7; font-weight:700; margin-left:2px; }
+  .pane { display:none; } .pane.on { display:block; } .pane > * + * { margin-top:12px; }
+  .kpis { display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); }
+  .k { background:var(--card); border-radius:14px; padding:10px 12px; box-shadow:0 1px 4px var(--sh); border-left:4px solid var(--c); }
+  .k b { display:block; font-size:20px; font-weight:900; line-height:1.15; } .k span { color:var(--mut); font-size:12px; font-weight:700; }
+  .games { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .gcard { background:var(--card); border-radius:16px; padding:12px 14px; box-shadow:0 1px 4px var(--sh); }
+  .gcard h3 { margin:0 0 8px; font-size:15px; font-weight:900; display:flex; align-items:center; gap:8px; }
+  .gcard h3 i { width:12px; height:12px; border-radius:4px; background:var(--c); }
+  .gcard dl { margin:0; display:grid; grid-template-columns:1fr auto; gap:4px 10px; font-size:13px; }
+  .gcard dt { color:var(--mut); font-weight:700; } .gcard dd { margin:0; font-weight:900; text-align:right; font-variant-numeric:tabular-nums; }
+  .card h3 { margin:0 0 8px; font-size:13px; color:var(--mut); font-weight:800; }
+  .bars { height:80px; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -74,40 +90,33 @@
   </div>
 
   <main id="app" hidden>
-    <div class="grid" id="kpi"></div>
+    <nav class="cats" id="cats">
+      <button data-p="ov" class="on">Prezentare</button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
+    </nav>
 
-    <h2>Pe jocuri</h2>
-    <div class="grid" id="games"></div>
+    <section class="pane on" data-p="ov">
+      <div class="kpis" id="kpi"></div>
+      <div class="games" id="games"></div>
+      <div class="two">
+        <div class="card chart"><h3>Conturi noi · 30 de zile</h3><div class="bars" id="cSign"></div><div class="axis" id="aSign"></div></div>
+        <div class="card chart"><h3>Conturi active · 30 de zile</h3><div class="bars" id="cAct"></div><div class="axis" id="aAct"></div></div>
+      </div>
+      <div class="card"><h3>Limbi</h3><div class="chips" id="dLang"></div><h3 style="margin-top:12px">Aspect și conectare</h3><div class="chips" id="dUi"></div></div>
+    </section>
 
-    <h2>Ultimele 30 de zile</h2>
-    <div class="two">
-      <div class="card chart"><h3>Conturi noi</h3><div class="bars" id="cSign"></div><div class="axis" id="aSign"></div></div>
-      <div class="card chart"><h3>Jucători activi (ultima sincronizare)</h3><div class="bars" id="cAct"></div><div class="axis" id="aAct"></div></div>
-    </div>
+    <section class="pane" data-p="tops">
+      <div class="card"><div class="tabs" id="tabs"></div><div class="scroll"><table id="top"></table></div></div>
+    </section>
 
-    <h2>Jucătorii</h2>
-    <div class="two">
-      <div class="card"><h3 style="margin:0 0 10px;font-size:14px;color:var(--mut)">Limbi</h3><div class="chips" id="dLang"></div></div>
-      <div class="card"><h3 style="margin:0 0 10px;font-size:14px;color:var(--mut)">Aspect și conectare</h3><div class="chips" id="dUi"></div></div>
-    </div>
+    <section class="pane" data-p="acc">
+      <div class="card"><input type="search" id="q" placeholder="Caută după nume sau e-mail"><div class="scroll"><table id="users"></table></div></div>
+    </section>
 
-    <h2>Topuri</h2>
-    <div class="card">
-      <div class="tabs" id="tabs"></div>
-      <div class="scroll"><table id="top"></table></div>
-    </div>
+    <section class="pane" data-p="gst">
+      <div class="kpis" id="gkpi"></div>
+      <div class="card"><input type="search" id="gq" placeholder="Caută după nume"><div class="scroll"><table id="guests"></table></div></div>
+    </section>
 
-    <h2>Toate conturile <span id="uN" style="color:var(--mut);font-weight:700"></span></h2>
-    <div class="card">
-      <input type="search" id="q" placeholder="Caută după nume sau e-mail">
-      <div class="scroll"><table id="users"></table></div>
-    </div>
-    <h2>Invitați, fără cont <span id="gN" style="color:var(--mut);font-weight:700"></span></h2>
-    <div class="grid" id="gkpi" style="margin-bottom:12px"></div>
-    <div class="card">
-      <input type="search" id="gq" placeholder="Caută după nume">
-      <div class="scroll"><table id="guests"></table></div>
-    </div>
     <p class="foot" id="foot"></p>
   </main>
 </div>
@@ -168,7 +177,7 @@
     var q = $("q").value.trim().toLowerCase();
     var rows = (D.users || []).filter(function (r) { return !q || (r.nm || "").toLowerCase().indexOf(q) >= 0 || (r.email || "").toLowerCase().indexOf(q) >= 0; });
     rows.sort(function (a, b) { var x = a[SORT.k], y = b[SORT.k]; if (x == null) x = ""; if (y == null) y = ""; return (x > y ? 1 : x < y ? -1 : 0) * SORT.d; });
-    $("uN").textContent = "(" + rows.length + ")";
+    
     $("users").innerHTML = '<tr>' + UC.map(function (c) { return '<th data-k="' + c[1] + '"' + (c[2] ? ' class="n"' : "") + '>' + c[0] + (SORT.k === c[1] ? (SORT.d > 0 ? " ↑" : " ↓") : "") + '</th>'; }).join("") + '</tr>' +
       rows.map(function (r) {
         var tags = (r.plus ? '<span class="tag p">Plus</span>' : r.noads ? '<span class="tag">Fără reclame</span>' : "") + (r.confirmed ? "" : '<span class="tag">neconfirmat</span>') + '<span class="tag">' + esc(r.lang || "") + '</span>';
@@ -184,7 +193,7 @@
     var rows = (G.list || []).map(function (x) { var d = x.data || {}, o = { id: x.id, first_seen: x.first_seen, last_seen: x.last_seen, visits: x.visits }; for (var k in d) o[k] = d[k]; o.nm = d.nm || ""; return o; })
       .filter(function (r) { return !q || r.nm.toLowerCase().indexOf(q) >= 0 || String(r.id).indexOf(q) === 0; });
     rows.sort(function (a, b) { var x = a[GS.k], y = b[GS.k]; if (x == null) x = ""; if (y == null) y = ""; return (x > y ? 1 : x < y ? -1 : 0) * GS.d; });
-    $("gN").textContent = "(" + (G.total || 0) + ")";
+    $("gN").textContent = fmt(G.total || 0);
     if (!rows.length) { $("guests").innerHTML = '<tr><td class="empty">Niciun invitat încă. Apar aici după ce cineva joacă fără cont pe versiunea nouă a site-ului.</td></tr>'; return; }
     $("guests").innerHTML = '<tr>' + GC.map(function (c) { return '<th data-k="' + c[1] + '"' + (c[2] ? ' class="n"' : "") + '>' + c[0] + (GS.k === c[1] ? (GS.d > 0 ? " ↑" : " ↓") : "") + '</th>'; }).join("") + '</tr>' +
       rows.map(function (r) {
@@ -197,20 +206,26 @@
 
   function draw() {
     var t = D.totals || {};
-    $("kpi").innerHTML = tile(fmt(t.accounts), "Conturi", "#c8b6ec") + tile(fmt(G.total), "Invitați (fără cont)", "#d9d3e6") + tile(fmt(t.active_today), "Activi azi", "#a8e0c4") + tile(fmt(t.active_7d), "Activi în 7 zile", "#aed4ef") +
-      tile(fmt(t.active_30d), "Activi în 30 de zile", "#aed4ef") + tile(fmt(t.new_7d), "Conturi noi în 7 zile", "#f4a9b8") + tile(fmt(t.confirmed), "E-mail confirmat", "#ffd2a8") +
-      tile(fmt(t.plus), "Pastelo Plus (probă)", "#ffd29a") + tile(fmt(t.noads), "Doar fără reclame (probă)", "#ffd29a");
+    var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
+    $("kpi").innerHTML = K(fmt(t.accounts), "Conturi", "#c8b6ec") + K(fmt(G.total), "Invitați", "#d9d3e6") + K(fmt(t.active_today), "Conturi active azi", "#a8e0c4") +
+      K(fmt(G.active_today), "Invitați activi azi", "#a8e0c4") + K(fmt(t.active_7d), "Conturi active 7 zile", "#aed4ef") + K(fmt(t.new_7d), "Conturi noi 7 zile", "#f4a9b8") +
+      K(fmt(t.confirmed), "E-mail confirmat", "#ffd2a8") + K(fmt(t.plus) + " / " + fmt(t.noads), "Plus / fără reclame", "#ffd29a");
+    var pl = function (n) { n = +n || 0; return n === 1 ? "1 jucător" : fmt(n) + " jucători"; };
     var wr = t.w_played ? Math.round(t.w_won / t.w_played * 100) + "%" : "–";
-    $("games").innerHTML = tile(fmt(t.b_games), "Blocuri · partide", "#c8b6ec") + tile(fmt(t.b_lines), "Blocuri · linii șterse", "#c8b6ec") + tile(fmt(t.b_best), "Blocuri · cel mai bun scor", "#c8b6ec") +
-      tile(fmt(t.b_day_players), "Blocuri · provocarea de azi", "#c8b6ec") + tile(fmt(t.w_played), "Cuvinte · cuvinte ale zilei jucate", "#f4a9b8") + tile(wr, "Cuvinte · ghicite", "#f4a9b8") +
-      tile(fmt(t.n_games), "Nuanțe · partide", "#a8e0c4") + tile(fmt(t.n_day_players), "Nuanțe · provocarea de azi", "#a8e0c4");
+    var gsum = function (k) { return (G.list || []).reduce(function (a, x) { return a + (+((x.data || {})[k]) || 0); }, 0); };
+    var GC2 = function (name, c, rows) { return '<div class="gcard" style="--c:' + c + '"><h3><i></i>' + name + '</h3><dl>' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join("") + '</dl></div>'; };
+    $("games").innerHTML =
+      GC2("Blocuri", "#c8b6ec", [["Partide (conturi + invitați)", fmt(t.b_games) + " + " + fmt(gsum("b_games"))], ["Linii șterse", fmt(t.b_lines)], ["Cel mai bun scor", fmt(t.b_best)], ["Provocarea de azi", pl(t.b_day_players)]]) +
+      GC2("Cuvinte", "#f4a9b8", [["Cuvinte ale zilei jucate", fmt(t.w_played) + " + " + fmt(gsum("w_played"))], ["Ghicite", wr], ["Câștigate", fmt(t.w_won)]]) +
+      GC2("Nuanțe", "#a8e0c4", [["Partide (conturi + invitați)", fmt(t.n_games) + " + " + fmt(gsum("n_games"))], ["Provocarea de azi", pl(t.n_day_players)]]);
     bars("cSign", "aSign", D.signups); bars("cAct", "aAct", D.active);
     var LN = { ro: "Română", en: "English", ru: "Русский", es: "Español", pt: "Português", fr: "Français", de: "Deutsch", it: "Italiano" };
     chips("dLang", D.langs, LN);
     var u = {}; Object.keys(D.ui || {}).forEach(function (k) { u[{ auto: "Automat", light: "Luminos", dark: "Întunecat" }[k] || k] = D.ui[k]; });
     Object.keys(D.providers || {}).forEach(function (k) { u["Conectare: " + ({ email: "e-mail", google: "Google", apple: "Apple" }[k] || k)] = D.providers[k]; });
     chips("dUi", u);
-    $("gkpi").innerHTML = tile(fmt(G.total), "Invitați în total", "#d9d3e6") + tile(fmt(G.active_today), "Invitați activi azi", "#a8e0c4") + tile(fmt(G.active_7d), "Invitați activi în 7 zile", "#aed4ef") + tile(fmt(G.new_7d), "Invitați noi în 7 zile", "#f4a9b8");
+    $("gkpi").innerHTML = K(fmt(G.total), "Invitați în total", "#d9d3e6") + K(fmt(G.active_today), "Activi azi", "#a8e0c4") + K(fmt(G.active_7d), "Activi 7 zile", "#aed4ef") + K(fmt(G.new_7d), "Noi 7 zile", "#f4a9b8");
+    $("cN").textContent = fmt(t.accounts);
     drawTop(); drawUsers(); drawGuests();
     $("foot").textContent = "Conturi: datele de la ultima sincronizare. Invitați: rezumat trimis anonim de dispozitiv, cel mult o dată la 10 minute. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
     $("state").hidden = true; $("app").hidden = false; $("reload").hidden = false;
@@ -231,6 +246,13 @@
       });
     }).catch(function (e) { state("Eroare", String(e && e.message || e)); });
   }
+  document.querySelectorAll("#cats button").forEach(function (b) { b.onclick = function () {
+    document.querySelectorAll("#cats button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    document.querySelectorAll(".pane").forEach(function (x) { x.classList.toggle("on", x.dataset.p === b.dataset.p); });
+    try { sessionStorage.setItem("pst_admTab", b.dataset.p); } catch (e) {}
+    scrollTo(0, 0);
+  }; });
+  try { var tb = sessionStorage.getItem("pst_admTab"); if (tb) { var bb = document.querySelector('#cats button[data-p="' + tb + '"]'); bb && bb.click(); } } catch (e) {}
   $("q").addEventListener("input", function () { if (D) drawUsers(); });
   $("gq").addEventListener("input", function () { if (D) drawGuests(); });
   $("reload").onclick = function () { $("reload").disabled = true; load(); setTimeout(function () { $("reload").disabled = false; }, 800); };
