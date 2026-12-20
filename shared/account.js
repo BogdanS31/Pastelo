@@ -98,7 +98,9 @@
     if (!user || !sb) { b.hidden = true; admFor = null; return; }
     if (admFor === user.id) return;
     admFor = user.id;
-    sb.rpc("is_admin").then(function (r) { b.hidden = !(r && r.data === true && user && admFor === user.id); }, function () { b.hidden = true; });
+    // în afara apelului onAuthStateChange: un apel Supabase făcut direct de acolo se blochează (lacătul sesiunii)
+    var uid = user.id;
+    setTimeout(function () { if (!user || user.id !== uid) return; sb.rpc("is_admin").then(function (r) { b.hidden = !(r && r.data === true && user && admFor === user.id); if (!(r && r.data === true)) admFor = r && !r.error ? admFor : null; }, function () { b.hidden = true; admFor = null; }); }, 0);
   }
   function emit() { listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
 
