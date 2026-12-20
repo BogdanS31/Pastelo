@@ -223,8 +223,19 @@
   // codul trimis pe e-mail: îl ținem minte o oră, ca jucătorul să poată reveni la pasul cu codul
   function pending() { try { var p = JSON.parse(localStorage.getItem(PEND_KEY)); return p && Date.now() - p.t < 36e5 ? p : null; } catch (e) { return null; } }
   function setPending(e) { try { if (e) localStorage.setItem(PEND_KEY, JSON.stringify({ e: e, t: Date.now() })); else localStorage.removeItem(PEND_KEY); } catch (er) {} }
+  function LIM() {
+    var k = (window.PL && (PL.base || PL.code)) || "ro"; k = String(k).slice(0, 2);
+    return ({ ro: "Am trimis prea multe e-mailuri într-o oră. Încearcă din nou peste aproximativ o oră. Dacă ai deja un e-mail, folosește linkul din cel mai nou.",
+      en: "Too many emails sent this hour. Try again in about an hour. If you already have an email, use the link in the newest one.",
+      ru: "Слишком много писем за час. Попробуйте примерно через час. Если письмо уже пришло, используйте ссылку из самого нового.",
+      es: "Se enviaron demasiados correos en una hora. Inténtalo de nuevo en una hora. Si ya tienes un correo, usa el enlace del más reciente.",
+      pt: "Foram enviados e-mails demais nesta hora. Tente de novo em cerca de uma hora. Se já tem um e-mail, use o link do mais recente.",
+      fr: "Trop d'e-mails envoyés en une heure. Réessaie dans environ une heure. Si tu as déjà un e-mail, utilise le lien du plus récent.",
+      de: "Zu viele E-Mails in dieser Stunde. Versuch es in etwa einer Stunde erneut. Wenn du schon eine E-Mail hast, nutze den Link aus der neuesten.",
+      it: "Troppe email inviate in un'ora. Riprova tra circa un'ora. Se hai già un'email, usa il link della più recente." })[k] || "Too many emails sent this hour. Try again in about an hour.";
+  }
   function sendCode(e) {
-    return sb.auth.signInWithOtp({ email: e, options: { emailRedirectTo: HUB, shouldCreateUser: true } }).then(function (r) { return !r.error; }, function () { return false; });
+    return sb.auth.signInWithOtp({ email: e, options: { emailRedirectTo: HUB, shouldCreateUser: true } }).then(function (r) { if (!r.error) return true; var e = r.error; return (e.status === 429 || /rate.?limit|over_email/i.test((e.code || "") + " " + (e.message || ""))) ? "limit" : false; }, function () { return false; });
   }
 
   function render() {
@@ -294,7 +305,7 @@
       $("accCode").onkeydown = function (ev) { if (ev.key === "Enter") ver(); };
       $("accCode").oninput = function () { if (/token=|token%3D/i.test(this.value)) ver(); };
       if ($("accPaste")) $("accPaste").onclick = function () { navigator.clipboard.readText().then(function (t) { $("accCode").value = (t || "").trim(); if ($("accCode").value) ver(); }, function () { $("accCode").focus(); }); };
-      $("accRe").onclick = function () { say(x.busy); sendCode(pe).then(function (ok) { say(ok ? x.resent : x.err); }); };
+      $("accRe").onclick = function () { say(x.busy); sendCode(pe).then(function (ok) { say(ok === true ? x.resent : ok === "limit" ? LIM() : x.err); }); };
       $("accOther").onclick = function () { setPending(null); render(); };
       setTimeout(function () { try { $("accCode").focus(); } catch (e) {} }, 50);
     } else {
@@ -304,7 +315,7 @@
         $("accSend").disabled = true; say(x.busy);
         sendCode(e).then(function (ok) {
           $("accSend").disabled = false;
-          if (!ok) { say(navigator.onLine === false ? x.offline : x.err); return; }
+          if (ok !== true) { say(ok === "limit" ? LIM() : navigator.onLine === false ? x.offline : x.err); return; }
           setPending(e); render();
         });
       };

@@ -336,3 +336,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Blocuri (v119): rând „Aspect” (Automat/Luminos/Întunecat) în setări, salvat în pst_uitheme ca în celelalte jocuri.
 - Panou admin (v120): /admin/ — RPC admin_stats() (SECURITY DEFINER, verifică tabelul public.admins; admin = topworldd333@gmail.com). Conturi, activitate, jocuri, topuri, listă conturi. Pagina e noindex; datele vin doar pentru admin.
 - Hub (v121): buton „Panou admin” (#admBtn, scut cu grafic) lângă setări, arătat doar când rpc is_admin() întoarce true pentru contul conectat.
+- Conturi (v122): la limita de e-mailuri Supabase (429 over_email_send_rate_limit) apare mesaj clar „încearcă peste o oră” în 8 limbi, în loc de „Ceva n-a mers”.
