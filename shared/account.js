@@ -90,7 +90,17 @@
     });
     return loading;
   }
-  function emit() { listeners.forEach(function (f) { try { f(user); } catch (e) {} }); }
+  // Butonul „Panou admin” (#admBtn) apare doar dacă serverul confirmă că acest cont e administrator (is_admin, verificat în Supabase).
+  var admFor = null;
+  function admCheck() {
+    var b = document.getElementById("admBtn");
+    if (!b) return;
+    if (!user || !sb) { b.hidden = true; admFor = null; return; }
+    if (admFor === user.id) return;
+    admFor = user.id;
+    sb.rpc("is_admin").then(function (r) { b.hidden = !(r && r.data === true && user && admFor === user.id); }, function () { b.hidden = true; });
+  }
+  function emit() { listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
 
   function fetchRow() {
     return sb.from("progress").select("data, updated_at").eq("user_id", user.id).maybeSingle()
