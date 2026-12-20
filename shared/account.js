@@ -356,6 +356,39 @@
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", admCheck); else admCheck();
+
+  // Jucători fără cont (invitați): un identificator aleator al dispozitivului și un rezumat al progresului
+  // (fără e-mail sau alte date personale), ca să apară în panoul de admin. Se trimite cel mult o dată la 10 minute.
+  function guestPing() {
+    try {
+      if (user || signedBefore || !window.fetch) return;
+      var now = Date.now(), lastP = +localStorage.getItem("pastelo_gping") || 0;
+      if (now - lastP < 10 * 60e3) return;
+      var gid = localStorage.getItem("pastelo_gid");
+      if (!gid || !/^[0-9a-f-]{36}$/.test(gid)) {
+        gid = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }));
+        localStorage.setItem("pastelo_gid", gid);
+      }
+      var J = function (k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+      var num = function (v) { return typeof v === "number" && isFinite(v) ? v : 0; };
+      var ws = function (n) { var o = J("w_stats_ro" + n, null) || {}; return o; };
+      var b = J("badges", []), h = J("hist", []);
+      var d = {
+        nm: String(J("lbName", "") || "").slice(0, 24), lang: String(J("lang", "") || "").slice(0, 5),
+        b_best: num(J("best", 0)), b_games: num(J("games", 0)), b_lines: num(J("life", 0)),
+        w_level: num(J("w_level", 0)), w_played: num(ws(5).played) + num(ws(6).played) + num(ws(7).played), w_won: num(ws(5).won) + num(ws(6).won) + num(ws(7).won),
+        n_games: num(J("nu_games", 0)), n_maxlv: num(J("nu_maxlv", 0)),
+        badges: Array.isArray(b) ? b.length : 0, days: Array.isArray(h) ? h.length : 0,
+        plus: J("plus", false) === true, page: IS_HUB ? "hub" : location.pathname.split("/").filter(Boolean).slice(-1)[0] || ""
+      };
+      localStorage.setItem("pastelo_gping", String(now));
+      fetch(SB_URL + "/rest/v1/rpc/guest_ping", { method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: SB_KEY },
+        body: JSON.stringify({ gid: gid, d: d }) }).catch(function () {});
+    } catch (e) {}
+  }
+  setTimeout(guestPing, 4000);
+  addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(); });
   window.PACC = { ask: ask,
     open: open,
     user: function () { return user; },

@@ -340,3 +340,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Hub (v123): verificarea is_admin rulează în afara onAuthStateChange (setTimeout), altfel apelul Supabase se bloca și butonul admin nu apărea.
 - Hub (v124): butonul admin se arată după e-mailul contului conectat (listă ADMIN_MAILS în account.js), fără apel la server; datele panoului rămân protejate de is_admin() pe server.
 - Conturi (v125): ultimul e-mail folosit e ținut minte (localStorage pastelo_last_email, nu se șterge la ieșire) și completat automat în formularul de conectare; se uită doar la ștergerea contului.
+- Invitați (v126): tabel public.guests + rpc guest_ping (anon, max 3KB, 1/min) + admin_guests(); account.js trimite din 10 în 10 min un rezumat anonim (id aleator pastelo_gid, nume ales, scoruri) pentru cine nu are cont. Panoul admin: secțiune Invitați + invitații intră în topuri (Blocuri record, Cuvinte, Nuanțe).
