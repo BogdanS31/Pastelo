@@ -339,3 +339,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Conturi (v122): la limita de e-mailuri Supabase (429 over_email_send_rate_limit) apare mesaj clar „încearcă peste o oră” în 8 limbi, în loc de „Ceva n-a mers”.
 - Hub (v123): verificarea is_admin rulează în afara onAuthStateChange (setTimeout), altfel apelul Supabase se bloca și butonul admin nu apărea.
 - Hub (v124): butonul admin se arată după e-mailul contului conectat (listă ADMIN_MAILS în account.js), fără apel la server; datele panoului rămân protejate de is_admin() pe server.
+- Conturi (v125): ultimul e-mail folosit e ținut minte (localStorage pastelo_last_email, nu se șterge la ieșire) și completat automat în formularul de conectare; se uită doar la ștergerea contului.

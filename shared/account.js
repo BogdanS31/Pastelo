@@ -100,7 +100,10 @@
     var m = meta(), e = (user && user.email) || (!user && signedBefore && m.email) || "";
     b.hidden = ADMIN_MAILS.indexOf(String(e).toLowerCase()) < 0;
   }
-  function emit() { listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
+  // ultimul e-mail folosit pe acest dispozitiv: rămâne și după ieșirea din cont, ca să fie gata completat la reconectare
+  var LAST = "pastelo_last_email";
+  function lastMail() { try { return localStorage.getItem(LAST) || ""; } catch (e) { return ""; } }
+  function emit() { if (user && user.email) { try { localStorage.setItem(LAST, user.email); } catch (e) {} } listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
 
   function fetchRow() {
     return sb.from("progress").select("data, updated_at").eq("user_id", user.id).maybeSingle()
@@ -255,7 +258,7 @@
         (CFG.google ? '<button class="big prov" id="accG">' + IC_G + x.google + "</button>" : "") +
         (CFG.apple ? '<button class="big prov" id="accA">' + IC_A + x.apple + "</button>" : "") +
         (CFG.google || CFG.apple ? '<div class="or">' + x.or + "</div>" : "") +
-        '<input id="accMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="' + x.email + '">' +
+        '<input id="accMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="' + x.email + '" value="' + esc(lastMail()) + '">' +
         '<button class="big" id="accSend">' + x.send + '</button><p class="msg" id="accMsg"></p><p class="tiny">' + x.privacy + '</p><button class="big ghost" id="accClose">' + x.close + "</button>";
     }
     c.innerHTML = h;
@@ -281,7 +284,7 @@
       var delAcc = function () {
         sb.rpc("delete_my_account").then(function (r) {
           if (r.error) return sb.from("progress").delete().eq("user_id", user.id);
-        }).then(function () { return sb.auth.signOut(); }).then(function () { setMeta({}); user = null; emit(); render(); toast(x.delOk); }, function () { say(x.err); });
+        }).then(function () { return sb.auth.signOut(); }).then(function () { setMeta({}); try { localStorage.removeItem(LAST); } catch (e) {} user = null; emit(); render(); toast(x.delOk); }, function () { say(x.err); });
       };
     } else if (pending()) {
       var pe = pending().e;
