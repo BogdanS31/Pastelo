@@ -574,6 +574,8 @@
   })();
   window.__nudge = nudgeShow;
   window.PACC = { ask: ask,
+    // clientul Supabase cu sesiunea contului (pentru prieteni: shared/friends.js)
+    client: function () { return lib().then(function () { return sb; }); },
     open: open,
     user: function () { return user; },
     // eticheta butonului de cont (fără să încarce biblioteca dacă nu e cazul)

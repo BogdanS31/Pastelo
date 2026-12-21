@@ -1,0 +1,203 @@
+/* Pastelo – prieteni și provocări la duel (Blocuri, Nuanțe).
+   - Doar cu cont: fiecare cont are un cod de prieten de 6 caractere (și un link ?friend=COD).
+   - Adaugi un prieten cu codul sau linkul lui → el acceptă → vă vedeți în listă (online acum, puncte de duel).
+   - „Provoacă”: se creează o cameră de duel în jocul curent și prietenul primește provocarea pe loc
+     (canalul lui personal „pastelo-u-<id>”) sau când deschide jocul (provocarea ține 10 minute) + notificare, dacă are memento-ul pornit.
+   Pagina își pune înainte window.PFRIENDS_GAME = "blocuri" | "nuante". Regula Pastelo: fără emoji. */
+(function () {
+  var GAME = window.PFRIENDS_GAME || "blocuri";
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  var TX = {
+    ro: { t: "Prieteni", btn: "Prieteni", login: "Prietenii sunt legați de cont, ca să-i păstrezi pe orice dispozitiv.", loginB: "Conectează-te", myCode: "Codul tău de prieten", share: "Trimite linkul", shTxt: "Hai să fim prieteni pe Pastelo și să ne provocăm la dueluri! Codul meu: {c}", add: "Adaugă", addPh: "Codul prietenului", invites: "Provocări", req: "Cereri de prietenie", out: "Trimise", list: "Prietenii tăi", none: "Încă n-ai prieteni aici. Trimite-le codul tău sau scrie codul lor mai sus.", accept: "Acceptă", decline: "Refuză", wait: "așteaptă", challenge: "Provoacă", remove: "Șterge", online: "online acum", inGame: "joacă acum", pts: "{n} puncte de duel", sent: "Cerere trimisă lui {n}.", ok: "{n} e acum prietenul tău!", already: "Sunteți deja prieteni.", self: "Acesta e codul tău.", notfound: "Nu există niciun jucător cu acest cod.", limit: "Prea multe cereri. Încearcă mai târziu.", err: "Nu s-a putut acum. Verifică internetul.", invT: "{n} te provoacă!", invP: "Duel live la {g}. Intri acum?", invYes: "Intră în duel", invNo: "Nu acum", waitFor: "Așteptăm pe {n}…", declined: "{n} nu poate acum.", g_blocuri: "Blocuri", g_nuante: "Nuanțe", remQ: "Ștergi pe {n} din prieteni?", close: "Închide", friendLink: "Deschide linkul după ce te conectezi, ca să vă împrieteniți." },
+    en: { t: "Friends", btn: "Friends", login: "Friends are tied to your account, so you keep them on any device.", loginB: "Sign in", myCode: "Your friend code", share: "Send the link", shTxt: "Let's be friends on Pastelo and challenge each other to duels! My code: {c}", add: "Add", addPh: "Friend's code", invites: "Challenges", req: "Friend requests", out: "Sent", list: "Your friends", none: "No friends here yet. Send them your code or type theirs above.", accept: "Accept", decline: "Decline", wait: "pending", challenge: "Challenge", remove: "Remove", online: "online now", inGame: "playing now", pts: "{n} duel points", sent: "Request sent to {n}.", ok: "{n} is now your friend!", already: "You're already friends.", self: "That's your own code.", notfound: "No player has this code.", limit: "Too many requests. Try again later.", err: "Couldn't do that now. Check your internet.", invT: "{n} challenges you!", invP: "Live duel in {g}. Join now?", invYes: "Join the duel", invNo: "Not now", waitFor: "Waiting for {n}…", declined: "{n} can't play right now.", g_blocuri: "Blocks", g_nuante: "Shades", remQ: "Remove {n} from your friends?", close: "Close", friendLink: "Open the link after you sign in to become friends." },
+    ru: { t: "Друзья", btn: "Друзья", login: "Друзья привязаны к аккаунту — они сохранятся на любом устройстве.", loginB: "Войти", myCode: "Ваш код друга", share: "Отправить ссылку", shTxt: "Давай дружить в Pastelo и вызывать друг друга на дуэли! Мой код: {c}", add: "Добавить", addPh: "Код друга", invites: "Вызовы", req: "Запросы в друзья", out: "Отправлены", list: "Ваши друзья", none: "Пока нет друзей. Отправьте им свой код или введите их код выше.", accept: "Принять", decline: "Отклонить", wait: "ожидает", challenge: "Вызвать", remove: "Удалить", online: "сейчас онлайн", inGame: "сейчас играет", pts: "{n} очков дуэли", sent: "Запрос отправлен: {n}.", ok: "{n} теперь ваш друг!", already: "Вы уже друзья.", self: "Это ваш собственный код.", notfound: "Игрока с таким кодом нет.", limit: "Слишком много запросов. Попробуйте позже.", err: "Сейчас не получилось. Проверьте интернет.", invT: "{n} вызывает вас!", invP: "Живая дуэль в {g}. Войти сейчас?", invYes: "Войти в дуэль", invNo: "Не сейчас", waitFor: "Ждём {n}…", declined: "{n} сейчас не может.", g_blocuri: "Блоки", g_nuante: "Оттенки", remQ: "Удалить {n} из друзей?", close: "Закрыть", friendLink: "Откройте ссылку после входа, чтобы подружиться." },
+    es: { t: "Amigos", btn: "Amigos", login: "Los amigos van con tu cuenta, así los tienes en cualquier dispositivo.", loginB: "Iniciar sesión", myCode: "Tu código de amigo", share: "Enviar el enlace", shTxt: "¡Seamos amigos en Pastelo y retémonos a duelos! Mi código: {c}", add: "Añadir", addPh: "Código del amigo", invites: "Retos", req: "Solicitudes de amistad", out: "Enviadas", list: "Tus amigos", none: "Aún no tienes amigos aquí. Envíales tu código o escribe el suyo arriba.", accept: "Aceptar", decline: "Rechazar", wait: "pendiente", challenge: "Retar", remove: "Quitar", online: "en línea", inGame: "jugando ahora", pts: "{n} puntos de duelo", sent: "Solicitud enviada a {n}.", ok: "¡{n} ya es tu amigo!", already: "Ya sois amigos.", self: "Ese es tu propio código.", notfound: "Ningún jugador tiene este código.", limit: "Demasiadas solicitudes. Inténtalo más tarde.", err: "No se pudo ahora. Revisa internet.", invT: "¡{n} te reta!", invP: "Duelo en vivo en {g}. ¿Entras ahora?", invYes: "Entrar al duelo", invNo: "Ahora no", waitFor: "Esperando a {n}…", declined: "{n} no puede ahora.", g_blocuri: "Bloques", g_nuante: "Tonos", remQ: "¿Quitar a {n} de tus amigos?", close: "Cerrar", friendLink: "Abre el enlace después de iniciar sesión para ser amigos." },
+    pt: { t: "Amigos", btn: "Amigos", login: "Os amigos ficam na sua conta, assim você os tem em qualquer dispositivo.", loginB: "Entrar", myCode: "Seu código de amigo", share: "Enviar o link", shTxt: "Vamos ser amigos no Pastelo e nos desafiar em duelos! Meu código: {c}", add: "Adicionar", addPh: "Código do amigo", invites: "Desafios", req: "Pedidos de amizade", out: "Enviados", list: "Seus amigos", none: "Ainda sem amigos aqui. Envie seu código ou digite o deles acima.", accept: "Aceitar", decline: "Recusar", wait: "pendente", challenge: "Desafiar", remove: "Remover", online: "online agora", inGame: "jogando agora", pts: "{n} pontos de duelo", sent: "Pedido enviado para {n}.", ok: "{n} agora é seu amigo!", already: "Vocês já são amigos.", self: "Esse é o seu próprio código.", notfound: "Nenhum jogador tem este código.", limit: "Pedidos demais. Tente mais tarde.", err: "Não foi possível agora. Verifique a internet.", invT: "{n} desafia você!", invP: "Duelo ao vivo em {g}. Entrar agora?", invYes: "Entrar no duelo", invNo: "Agora não", waitFor: "Esperando {n}…", declined: "{n} não pode agora.", g_blocuri: "Blocos", g_nuante: "Tons", remQ: "Remover {n} dos amigos?", close: "Fechar", friendLink: "Abra o link depois de entrar para virarem amigos." },
+    fr: { t: "Amis", btn: "Amis", login: "Les amis sont liés à ton compte, tu les gardes sur tous tes appareils.", loginB: "Se connecter", myCode: "Ton code ami", share: "Envoyer le lien", shTxt: "Soyons amis sur Pastelo et défions-nous en duel ! Mon code : {c}", add: "Ajouter", addPh: "Code de l'ami", invites: "Défis", req: "Demandes d'ami", out: "Envoyées", list: "Tes amis", none: "Pas encore d'amis ici. Envoie-leur ton code ou écris le leur ci-dessus.", accept: "Accepter", decline: "Refuser", wait: "en attente", challenge: "Défier", remove: "Retirer", online: "en ligne", inGame: "joue en ce moment", pts: "{n} points de duel", sent: "Demande envoyée à {n}.", ok: "{n} est maintenant ton ami !", already: "Vous êtes déjà amis.", self: "C'est ton propre code.", notfound: "Aucun joueur n'a ce code.", limit: "Trop de demandes. Réessaie plus tard.", err: "Impossible pour l'instant. Vérifie internet.", invT: "{n} te défie !", invP: "Duel en direct à {g}. Tu viens ?", invYes: "Rejoindre le duel", invNo: "Pas maintenant", waitFor: "On attend {n}…", declined: "{n} ne peut pas maintenant.", g_blocuri: "Blocs", g_nuante: "Nuances", remQ: "Retirer {n} de tes amis ?", close: "Fermer", friendLink: "Ouvre le lien après t'être connecté pour devenir amis." },
+    de: { t: "Freunde", btn: "Freunde", login: "Freunde hängen an deinem Konto, so hast du sie auf jedem Gerät.", loginB: "Anmelden", myCode: "Dein Freundescode", share: "Link senden", shTxt: "Lass uns auf Pastelo Freunde werden und uns zu Duellen herausfordern! Mein Code: {c}", add: "Hinzufügen", addPh: "Code des Freundes", invites: "Herausforderungen", req: "Freundschaftsanfragen", out: "Gesendet", list: "Deine Freunde", none: "Noch keine Freunde hier. Schick ihnen deinen Code oder gib ihren oben ein.", accept: "Annehmen", decline: "Ablehnen", wait: "ausstehend", challenge: "Herausfordern", remove: "Entfernen", online: "gerade online", inGame: "spielt gerade", pts: "{n} Duellpunkte", sent: "Anfrage an {n} gesendet.", ok: "{n} ist jetzt dein Freund!", already: "Ihr seid schon Freunde.", self: "Das ist dein eigener Code.", notfound: "Kein Spieler hat diesen Code.", limit: "Zu viele Anfragen. Versuch es später.", err: "Gerade nicht möglich. Prüfe dein Internet.", invT: "{n} fordert dich heraus!", invP: "Live-Duell in {g}. Jetzt beitreten?", invYes: "Zum Duell", invNo: "Nicht jetzt", waitFor: "Warte auf {n}…", declined: "{n} kann gerade nicht.", g_blocuri: "Blöcke", g_nuante: "Farbtöne", remQ: "{n} aus deinen Freunden entfernen?", close: "Schließen", friendLink: "Öffne den Link nach der Anmeldung, um Freunde zu werden." },
+    it: { t: "Amici", btn: "Amici", login: "Gli amici sono legati al tuo account, così li hai su ogni dispositivo.", loginB: "Accedi", myCode: "Il tuo codice amico", share: "Invia il link", shTxt: "Diventiamo amici su Pastelo e sfidiamoci a duello! Il mio codice: {c}", add: "Aggiungi", addPh: "Codice dell'amico", invites: "Sfide", req: "Richieste di amicizia", out: "Inviate", list: "I tuoi amici", none: "Ancora nessun amico qui. Invia il tuo codice o scrivi il loro qui sopra.", accept: "Accetta", decline: "Rifiuta", wait: "in attesa", challenge: "Sfida", remove: "Rimuovi", online: "online ora", inGame: "sta giocando", pts: "{n} punti duello", sent: "Richiesta inviata a {n}.", ok: "{n} ora è tuo amico!", already: "Siete già amici.", self: "Questo è il tuo codice.", notfound: "Nessun giocatore ha questo codice.", limit: "Troppe richieste. Riprova più tardi.", err: "Non è stato possibile ora. Controlla internet.", invT: "{n} ti sfida!", invP: "Duello dal vivo a {g}. Entri ora?", invYes: "Entra nel duello", invNo: "Non ora", waitFor: "Aspettiamo {n}…", declined: "{n} ora non può.", g_blocuri: "Blocchi", g_nuante: "Tonalità", remQ: "Rimuovere {n} dagli amici?", close: "Chiudi", friendLink: "Apri il link dopo aver effettuato l'accesso per diventare amici." }
+  };
+  function x() { var c = (window.PL && PL.code) || "ro"; return TX[c] || TX.en; }
+  function f(s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] == null ? "" : o[k]; }); }
+  function esc(t) { var d = document.createElement("i"); d.textContent = String(t == null ? "" : t); return d.innerHTML; }
+  function UI() { return window.__duelUI || window.PDUELUI; }
+  function signed() { try { return !!localStorage.getItem("pastelo_sb_auth"); } catch (e) { return false; } }
+
+  // pictograma „prieteni”: doi jeleuri, desenați (fără emoji)
+  var ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 19.5v-2.2c0-2.6 2.1-4.6 4.7-4.6h1.6c2.6 0 4.7 2 4.7 4.6v2.2"/><circle cx="9" cy="8" r="3.3"/><path d="M15.6 12.9h.6c2.4 0 4.3 1.9 4.3 4.3v2.3"/><path d="M15 4.9a3.1 3.1 0 0 1 0 6"/></svg>';
+
+  var sb = null, me = null, chMine = null, DATA = null;
+  function client() {
+    if (!window.PACC || !PACC.client) return Promise.reject(new Error("no_acc"));
+    return PACC.client().then(function (c) { sb = c; return sb.auth.getSession(); }).then(function (r) { var s = r && r.data && r.data.session; me = s ? s.user.id : null; if (!me) throw new Error("not_signed_in"); return sb; });
+  }
+  function rpc(fn, args) { return client().then(function () { return sb.rpc(fn, args || {}); }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+
+  // ---------- butonul din meniu ----------
+  function css() {
+    if (document.getElementById("frCss")) return;
+    var st = document.createElement("style"); st.id = "frCss";
+    st.textContent =
+      "#frBtn{position:relative;color:var(--ink,#3d3550)}#frBtn .frN{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff8fa3;color:#fff;font:900 11px/18px Nunito,sans-serif;display:none}#frBtn .frN.on{display:block}" +
+      "#duelMod .fr{text-align:left}#duelMod .fr h4{margin:14px 0 6px;font-size:13px;color:var(--mut,#8a8398);font-weight:800;text-transform:none}" +
+      "#duelMod .frCode{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg,#fbf7f2);border-radius:14px;padding:8px 8px 8px 12px}#duelMod .frCode b{font-size:22px;letter-spacing:4px;font-weight:900;color:var(--ink,#3d3550)}" +
+      "#duelMod .frMini{border:0;border-radius:11px;padding:8px 12px;font:800 13px Nunito,sans-serif;background:var(--cell,#efe9f5);color:var(--ink,#3d3550);cursor:pointer;white-space:nowrap}#duelMod .frMini.go{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550}" +
+      "#duelMod .frAdd{display:flex;gap:6px;margin-top:8px}#duelMod .frAdd input{flex:1;min-width:0;font:900 16px Nunito,sans-serif;letter-spacing:3px;text-transform:uppercase;border:2px solid var(--cell,#efe9f5);border-radius:12px;padding:8px 10px;background:var(--card,#fff);color:var(--ink,#3d3550)}#duelMod .frAdd input::placeholder{letter-spacing:0;text-transform:none;font-size:14px;font-weight:700}" +
+      "#duelMod .frRow{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:var(--bg,#fbf7f2);margin-bottom:6px}#duelMod .frRow svg.fg{width:34px;height:38px;flex:none}#duelMod .frRow .nm{flex:1;min-width:0}#duelMod .frRow .nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink,#3d3550)}#duelMod .frRow .nm small{display:block;font-size:12px;color:var(--mut,#8a8398);font-weight:700}" +
+      "#duelMod .frRow .on{color:#3fae7a}#duelMod .frRow .on:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#5cc98a;margin-right:5px;vertical-align:1px}" +
+      "#duelMod .frX{border:0;background:none;color:var(--mut,#8a8398);font:800 12px Nunito,sans-serif;cursor:pointer;padding:4px}#duelMod .frEmpty{color:var(--mut,#8a8398);font-size:13px;font-weight:700;margin:4px 0}#duelMod .frMsg{min-height:18px;font-size:13px;font-weight:800;margin:6px 0 0;color:var(--ink,#3d3550)}";
+    document.head.appendChild(st);
+  }
+  function addButton() {
+    if (document.getElementById("frBtn")) return;
+    var b = document.createElement("button"); b.className = "ico"; b.id = "frBtn"; b.type = "button";
+    b.innerHTML = ICON + '<span class="frN"></span>'; b.setAttribute("aria-label", x().btn); b.title = x().btn;
+    b.onclick = function () { open(); };
+    if (GAME === "blocuri") {
+      var lb = document.getElementById("mlb"); if (!lb) return;
+      b.style.cssText = "position:absolute;top:14px;right:126px"; lb.parentNode.insertBefore(b, lb);
+    } else {
+      var st = document.getElementById("mSet"); if (!st) return;
+      var w = document.createElement("div"); w.style.cssText = "display:flex;gap:8px;align-items:center";
+      st.parentNode.insertBefore(w, st); w.appendChild(b); w.appendChild(st);
+    }
+  }
+  function badge(n) { var e = document.querySelector("#frBtn .frN"); if (!e) return; e.textContent = n > 9 ? "9+" : n; e.classList.toggle("on", n > 0); }
+
+  // ---------- fereastra ----------
+  function figSvg(p) { var col = ["#7ec8e3", "#9de5c8", "#a6a1e8", "#ffb2c8", "#ffe28a", "#ffc49a", "#c3d9ff"][+p.a || 0] || "#9de5c8"; return window.PFIG ? PFIG.svg(p.f || "none", col).replace("<svg ", '<svg class="fg" ') : ""; }
+  function status(p) {
+    var t = x(), o = window.__pOnline && window.__pOnline[p.id];
+    if (o) return '<small class="on">' + esc(o.d && o.d.s && o.d.s !== "seek" ? t.inGame : t.online) + "</small>";
+    return "<small>" + esc(f(t.pts, { n: p.pts || 0 })) + "</small>";
+  }
+  function open() {
+    var t = x(); css();
+    if (!signed()) {
+      UI().show('<div class="dIc">' + ICON.replace('width="22" height="22"', 'width="56" height="56"') + "</div><h3>" + esc(t.t) + "</h3><p>" + esc(t.login) + "</p>", [
+        { t: t.loginB, cls: "dGo", fn: function () { if (window.PACC) PACC.open(); } }, { t: t.close, cls: "ghost" }]);
+      return;
+    }
+    UI().show('<h3>' + esc(t.t) + '</h3><div class="fr" id="frBody"><div class="spin" style="width:34px;height:34px;margin:14px auto;border-radius:50%;border:4px solid var(--cell,#efe9f5);border-top-color:var(--p4,#a6a1e8);animation:lsp 1s linear infinite"></div></div>', [{ t: t.close, cls: "ghost" }]);
+    load().then(render, function () { var b = document.getElementById("frBody"); if (b) b.innerHTML = '<p class="frMsg">' + esc(t.err) + "</p>"; });
+  }
+  function load() {
+    return rpc("my_friend_code").then(function () { return rpc("friends_list"); }).then(function (d) {
+      DATA = d || {}; badge((DATA.incoming || []).length + (DATA.invites || []).length); listen(); return DATA;
+    });
+  }
+  function render() {
+    var b = document.getElementById("frBody"); if (!b || !DATA) return;
+    var t = x(), h = "";
+    h += "<h4>" + esc(t.myCode) + '</h4><div class="frCode"><b>' + esc(DATA.code || "") + '</b><button class="frMini go" data-a="share">' + esc(t.share) + "</button></div>";
+    h += '<div class="frAdd"><input id="frIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + esc(t.addPh) + '"><button class="frMini" data-a="add">' + esc(t.add) + '</button></div><p class="frMsg" id="frMsg"></p>';
+    var inv = DATA.invites || [];
+    if (inv.length) { h += "<h4>" + esc(t.invites) + "</h4>"; inv.forEach(function (i) { h += '<div class="frRow">' + figSvg(i.p) + '<div class="nm"><b>' + esc(i.p.n) + "</b><small>" + esc(f(t.invP, { g: t["g_" + i.game] || i.game })) + '</small></div><button class="frMini go" data-a="inv" data-i="' + i.id + '">' + esc(t.accept) + "</button></div>"; }); }
+    var inc = DATA.incoming || [];
+    if (inc.length) { h += "<h4>" + esc(t.req) + "</h4>"; inc.forEach(function (p) { h += '<div class="frRow">' + figSvg(p) + '<div class="nm"><b>' + esc(p.n) + "</b>" + status(p) + '</div><button class="frMini go" data-a="acc" data-u="' + p.id + '">' + esc(t.accept) + '</button><button class="frX" data-a="dec" data-u="' + p.id + '">' + esc(t.decline) + "</button></div>"; }); }
+    var fr = (DATA.friends || []).slice().sort(function (a, b2) { var oa = window.__pOnline && window.__pOnline[a.id] ? 1 : 0, ob = window.__pOnline && window.__pOnline[b2.id] ? 1 : 0; return ob - oa || (b2.pts || 0) - (a.pts || 0); });
+    h += "<h4>" + esc(t.list) + "</h4>";
+    if (!fr.length) h += '<p class="frEmpty">' + esc(t.none) + "</p>";
+    fr.forEach(function (p) { h += '<div class="frRow">' + figSvg(p) + '<div class="nm"><b>' + esc(p.n) + "</b>" + status(p) + '</div><button class="frMini go" data-a="ch" data-u="' + p.id + '">' + esc(t.challenge) + '</button><button class="frX" data-a="rm" data-u="' + p.id + '" aria-label="' + esc(t.remove) + '">×</button></div>'; });
+    var out = DATA.outgoing || [];
+    if (out.length) { h += "<h4>" + esc(t.out) + "</h4>"; out.forEach(function (p) { h += '<div class="frRow">' + figSvg(p) + '<div class="nm"><b>' + esc(p.n) + "</b><small>" + esc(t.wait) + "</small></div></div>"; }); }
+    b.innerHTML = h;
+    b.onclick = onClick;
+    var inp = document.getElementById("frIn"); if (inp) inp.onkeydown = function (e) { if (e.key === "Enter") doAdd(); };
+  }
+  function msg(s) { var m = document.getElementById("frMsg"); if (m) m.textContent = s; else UI().toast(s); }
+  function byId(id) { var all = [].concat(DATA.friends || [], DATA.incoming || [], DATA.outgoing || []); for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; return null; }
+  function onClick(e) {
+    var el = e.target.closest("[data-a]"); if (!el) return;
+    var a = el.getAttribute("data-a"), u = el.getAttribute("data-u"), t = x();
+    if (a === "share") UI().share(f(t.shTxt, { c: DATA.code }), new URL("index.html?friend=" + DATA.code, location.href).href);
+    else if (a === "add") doAdd();
+    else if (a === "acc" || a === "dec") rpc("friend_respond", { other: u, ok: a === "acc" }).then(function () { if (a === "acc") UI().toast(f(t.ok, { n: (byId(u) || {}).n || "" })); return load(); }).then(render, function () { msg(t.err); });
+    else if (a === "rm") { if (el.getAttribute("data-c") !== "1") { el.setAttribute("data-c", "1"); el.textContent = t.remove + "?"; el.style.color = "#e8687e"; return; } rpc("friend_remove", { other: u }).then(load).then(render, function () { msg(t.err); }); }
+    else if (a === "ch") challenge(byId(u));
+    else if (a === "inv") { var iv = (DATA.invites || []).filter(function (q) { return String(q.id) === el.getAttribute("data-i"); })[0]; if (iv) answerInvite(iv, true); }
+  }
+  function doAdd() {
+    var t = x(), inp = document.getElementById("frIn"), c = (inp && inp.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (c.length !== 6) { msg(t.notfound); return; }
+    addCode(c).then(function () { if (inp) inp.value = ""; });
+  }
+  function addCode(c) {
+    var t = x();
+    return rpc("friend_add", { c: c }).then(function (r) {
+      var n = r && r.p ? r.p.n : "";
+      var txt = r.r === "sent" ? f(t.sent, { n: n }) : r.r === "ok" ? f(t.ok, { n: n }) : t[r.r] || t.err;
+      msg(txt);
+      if (r.r === "sent" || r.r === "ok") { ping(r.p && r.p.id, { k: "req" }); return load().then(function () { render(); msg(txt); }); }
+    }, function () { msg(t.err); });
+  }
+
+  // ---------- provocări ----------
+  // trimite un mesaj pe canalul personal al prietenului (dacă e online îl primește pe loc)
+  function ping(uid, payload) {
+    if (!uid || !sb) return;
+    var ch = sb.channel("pastelo-u-" + uid, { config: { broadcast: { self: false } } }), done = false;
+    function bye() { if (done) return; done = true; try { sb.removeChannel(ch); } catch (e) {} }
+    ch.subscribe(function (st) { if (st !== "SUBSCRIBED") return; payload.from = me; payload.n = myName(); try { ch.send({ type: "broadcast", event: "m", payload: payload }); } catch (e) {} setTimeout(bye, 1200); });
+    setTimeout(bye, 8000);
+  }
+  function myName() { return String(get("lbName", "") || "").trim().slice(0, 18) || "Pastelo"; }
+  function challenge(p) {
+    if (!p || !window.__live) return;
+    var t = x(), code = window.__live.code();
+    rpc("invite_send", { other: p.id, g: GAME, c: code }).then(function (iid) {
+      UI().hide();
+      window.__live.host(code, f(t.waitFor, { n: p.n }));
+      ping(p.id, { k: "inv", id: iid, game: GAME, code: code });
+    }, function () { msg(t.err); });
+  }
+  function askInvite(iv) {
+    var t = x(), n = iv.p ? iv.p.n : iv.n;
+    if (window.__live && window.__live.busy()) return;    // ești deja într-un duel
+    UI().show('<div class="dIc">' + (window.__duelUI ? window.__duelUI.icon : window.PDUELUI ? PDUELUI.icon : "") + "</div><h3>" + esc(f(t.invT, { n: n })) + "</h3><p>" + esc(f(t.invP, { g: t["g_" + iv.game] || iv.game })) + "</p>", [
+      { t: t.invYes, cls: "dGo", fn: function () { answerInvite(iv, true); } },
+      { t: t.invNo, cls: "ghost", fn: function () { answerInvite(iv, false); } }]);
+  }
+  function answerInvite(iv, ok) {
+    rpc("invite_answer", { iid: +iv.id, ok: ok }).then(function (r) {
+      var from = iv.p ? iv.p.id : iv.from;
+      if (!ok) { ping(from, { k: "dec" }); load().catch(function () {}); return; }
+      if (!r || !r.fresh) { load().catch(function () {}); return; }
+      UI().hide();
+      if (r.game === GAME && window.__live) window.__live.join(r.code);
+      else location.href = new URL("../" + r.game + "/index.html?live=" + r.code, location.href).href;
+    }, function () { UI().toast(x().err); });
+  }
+  // canalul meu: provocări și cereri primite pe loc
+  function listen() {
+    if (chMine || !sb || !me) return;
+    chMine = sb.channel("pastelo-u-" + me, { config: { broadcast: { self: false } } });
+    chMine.on("broadcast", { event: "m" }, function (m) {
+      var d = m.payload || {}, t = x();
+      if (d.k === "inv") { badge(1); askInvite({ id: d.id, game: d.game, code: d.code, n: d.n, from: d.from }); }
+      else if (d.k === "req") { UI().toast(t.req + ": " + (d.n || "")); load().catch(function () {}); }
+      else if (d.k === "dec") { UI().toast(f(t.declined, { n: d.n || "" })); if (window.__live) window.__live.stop(); }
+    });
+    chMine.subscribe();
+  }
+
+  // ---------- pornire ----------
+  function init() {
+    if (!(window.__duelUI || window.PDUELUI) || !window.__live) return setTimeout(init, 250);
+    css(); addButton();
+    addEventListener("pastelo-online", function () { var m = document.getElementById("duelMod"); if (m && m.classList.contains("on") && document.getElementById("frBody") && DATA) render(); });
+    // linkul ?friend=COD: adaugă prietenul (după conectare)
+    var mm = /[?&]friend=([A-Za-z0-9]{6})/.exec(location.search);
+    if (mm) { try { history.replaceState(null, "", location.pathname); localStorage.setItem("pastelo_friend_add", mm[1].toUpperCase()); } catch (e) {} }
+    if (!signed()) { if (mm) { setTimeout(function () { UI().show("<h3>" + esc(x().t) + "</h3><p>" + esc(x().login) + "</p>", [{ t: x().loginB, cls: "dGo", fn: function () { if (window.PACC) PACC.open(); } }, { t: x().close, cls: "ghost" }]); }, 900); } return; }
+    setTimeout(function () {
+      var pend = null; try { pend = localStorage.getItem("pastelo_friend_add"); localStorage.removeItem("pastelo_friend_add"); } catch (e) {}
+      load().then(function () {
+        if (pend) { open(); setTimeout(function () { addCode(pend); }, 400); return; }
+        var iv = (DATA.invites || [])[0]; if (iv) askInvite(iv);
+      }, function () {});
+    }, 1500);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  window.PFRIENDS = { open: open };
+})();

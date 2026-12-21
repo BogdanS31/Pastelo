@@ -28,6 +28,17 @@ const MSG: Record<string, { s: string; sb: string; t: string; b: string }> = {
   it: { s: "Non perdere la serie di {n} giorni", sb: "Le sfide di oggi ti aspettano.", t: "Le sfide di oggi ti aspettano", b: "Una parola nuova, un tabellone nuovo, colori nuovi." },
 };
 
+const INV: Record<string, { t: string; b: string; g: Record<string, string> }> = {
+  ro: { t: "{n} te provoacă la un duel!", b: "Duel live la {g}. Intră în 10 minute.", g: { blocuri: "Blocuri", nuante: "Nuanțe" } },
+  en: { t: "{n} challenges you to a duel!", b: "Live duel in {g}. Join within 10 minutes.", g: { blocuri: "Blocks", nuante: "Shades" } },
+  ru: { t: "{n} вызывает вас на дуэль!", b: "Живая дуэль в {g}. Войдите в течение 10 минут.", g: { blocuri: "Блоки", nuante: "Оттенки" } },
+  es: { t: "¡{n} te reta a un duelo!", b: "Duelo en vivo en {g}. Entra en 10 minutos.", g: { blocuri: "Bloques", nuante: "Tonos" } },
+  pt: { t: "{n} desafia você para um duelo!", b: "Duelo ao vivo em {g}. Entre em até 10 minutos.", g: { blocuri: "Blocos", nuante: "Tons" } },
+  fr: { t: "{n} te défie en duel !", b: "Duel en direct à {g}. Rejoins-le dans les 10 minutes.", g: { blocuri: "Blocs", nuante: "Nuances" } },
+  de: { t: "{n} fordert dich zum Duell heraus!", b: "Live-Duell in {g}. Tritt innerhalb von 10 Minuten bei.", g: { blocuri: "Blöcke", nuante: "Farbtöne" } },
+  it: { t: "{n} ti sfida a duello!", b: "Duello dal vivo a {g}. Entra entro 10 minuti.", g: { blocuri: "Blocchi", nuante: "Tonalità" } },
+};
+
 Deno.serve(async (req) => {
   try {
     const row = (await rest("push_keys?id=eq.1&select=*"))[0];
@@ -36,6 +47,24 @@ Deno.serve(async (req) => {
     if (!vapid) {
       vapid = await newVapid();
       await rest("push_keys?id=eq.1", { method: "PATCH", body: JSON.stringify({ pub: vapid.pub, priv: vapid.priv }) });
+    }
+    // provocare la duel de la un prieten: notificare imediată pe dispozitivele lui (dacă are memento-ul pornit)
+    let body: { invite?: number } = {};
+    try { body = await req.json(); } catch (_) { body = {}; }
+    if (body.invite) {
+      const inv = (await rest("duel_invites?id=eq." + Number(body.invite) + "&select=*"))[0];
+      if (!inv || inv.status !== "pending") return Response.json({ invite: 0 });
+      const from = await rest("rpc/pst_pub", { method: "POST", body: JSON.stringify({ u: inv.from_id }) });
+      const subs: { endpoint: string; p256dh: string; auth: string; lang: string }[] = await rest("push_subs?user_id=eq." + inv.to_id + "&fails=lt.5&select=endpoint,p256dh,auth,lang");
+      let sentN = 0;
+      for (const s of subs) {
+        const m = INV[(s.lang || "en").slice(0, 2)] || INV.en, gname = (m.g as Record<string, string>)[inv.game] || inv.game;
+        const payload = { t: m.t.replace("{n}", (from && from.n) || "Pastelo"), b: m.b.replace("{g}", gname), u: "/" + inv.game + "/index.html?live=" + inv.code };
+        let st = 0; try { st = await sendPush(s, JSON.stringify(payload), vapid!, "mailto:hello@playpastelo.com", 600); } catch (_) { st = 0; }
+        if (st === 404 || st === 410) await rest("rpc/push_mark", { method: "POST", body: JSON.stringify({ ep: s.endpoint, st }) }).catch(() => {});
+        if (st >= 200 && st < 300) sentN++;
+      }
+      return Response.json({ invite: subs.length, sent: sentN });
     }
     const due: { endpoint: string; p256dh: string; auth: string; lang: string; streak: number }[] = await rest("rpc/push_due", { method: "POST", body: "{}" });
     let ok = 0, gone = 0, bad = 0;

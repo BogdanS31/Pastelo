@@ -118,7 +118,13 @@
       });
       lw.subscribe();
       var ow = wsb.channel("pastelo-online", { config: { presence: { key: "w" + myId } } });
-      ow.on("presence", { event: "sync" }, function () { W.online = Math.max(0, Object.keys(ow.presenceState()).length - 1); paintOnline(); });
+      ow.on("presence", { event: "sync" }, function () {
+        var st = ow.presenceState(), ids = {};
+        W.online = Math.max(0, Object.keys(st).length - 1); paintOnline();
+        // cine e online acum (conturi): pentru lista de prieteni (shared/friends.js)
+        Object.keys(st).forEach(function (k) { (st[k] || []).forEach(function (m) { if (m && m.k === "acc" && m.id) ids[m.id] = { p: m.p, d: m.d || null }; }); });
+        window.__pOnline = ids; try { dispatchEvent(new Event("pastelo-online")); } catch (e) {}
+      });
       ow.subscribe();
     }, function () {});
   }
@@ -534,5 +540,9 @@
     setTimeout(function () { if (!S && !m) askResume(); }, 900);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  window.__live = { open: openMenu, stop: stopAll, dbg: function () { return S && S.ch ? { me: myId, keys: Object.keys(S.ch.presenceState()), away: S.awayAt } : null; } };
+  window.__live = { open: openMenu, stop: stopAll,
+    // pentru prieteni: gazda unei camere cu un cod ales; intrarea într-o cameră
+    host: function (c, waitText) { stopAll(); enterRoom(c, true, true); if (waitText) { var p = document.querySelector("#duelMod .card p:last-of-type"); if (p) p.textContent = waitText; } },
+    join: function (c) { stopAll(); enterRoom(c, false, true); },
+    code: code4, busy: function () { return !!(S || lobby); }, dbg: function () { return S && S.ch ? { me: myId, keys: Object.keys(S.ch.presenceState()), away: S.awayAt } : null; } };
 })();
