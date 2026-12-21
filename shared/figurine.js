@@ -2,7 +2,8 @@
    Fiecare figurină e un accesoriu desenat peste jeleu, în coordonatele lui (0–40).
    Culoarea jeleului rămâne a temei (în joc) sau a profilului (pe pagina principală);
    urechile de pisică folosesc aceeași culoare prin currentColor.
-   Tipuri: free = gratuită, buy = 0,99 €, theme = vine cu o temă din Blocuri, duel = se câștigă doar în Duel live.
+   Tipuri: free = gratuită, buy = 0,99 €, theme = vine cu o temă din Blocuri,
+   duel = doar din Duel live: la un prag de puncte de duel sau la o insignă de duel (need.k / need.n).
    Pastelo Plus le include pe toate, în afară de cele de duel. */
 (function () {
   var INK = "#4a4458";
@@ -67,12 +68,14 @@
            '<rect x="12.2" y="5" width="15.6" height="2.3" fill="#a8d8a0"/>' +
            '<g fill="#f5c6d6"><circle cx="26" cy="4.3" r="1.2"/><circle cx="27.6" cy="5.6" r="1.2"/><circle cx="26" cy="7" r="1.2"/><circle cx="24.4" cy="5.6" r="1.2"/></g><circle cx="26" cy="5.6" r=".9" fill="#f8e29a"/>' },
     // se câștigă doar în Duel live (contra altor jucători), nu se cumpără și nu vin cu Pastelo Plus
-    { id: "gladiator", type: "duel", need: { k: "w", n: 3 }, ro: "Gladiator", en: "Gladiator",
+    { id: "gladiator", type: "duel", need: { k: "pts", n: 300 }, ro: "Gladiator", en: "Gladiator",
       acc: '<path d="M18.6 3.6C17.6 -2.6 21.4 -8 27.6 -7.4 24.4 -5.6 23 -1.6 22 3.6z" fill="#f4a3a3"/><path d="M20.2 3.4C19.8 -0.8 22 -4.6 25.4 -5.6" stroke="#e58a8a" stroke-width=".7" fill="none"/><path d="M6.2 15.2C6.6 7 12.4 2.6 20 2.6s13.4 4.4 13.8 12.6h-3.6c-.4-1.6-1.4-2.6-3-2.6H12.8c-1.6 0-2.6 1-3 2.6z" fill="#d3d9e3" stroke="#9aa3b3" stroke-width=".8" stroke-linejoin="round"/><path d="M9 9.2C11.4 6 15.4 4.4 20 4.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".8"/><circle cx="11.4" cy="12.4" r=".8" fill="#9aa3b3"/><circle cx="28.6" cy="12.4" r=".8" fill="#9aa3b3"/><circle cx="20" cy="9" r=".8" fill="#9aa3b3"/>' },
-    { id: "hero", type: "duel", need: { k: "bs", n: 5 }, ro: "Eroul neînvins", en: "Unbeaten hero",
+    { id: "hero", type: "duel", need: { k: "bs", n: 5, badge: "liveSt" }, ro: "Eroul neînvins", en: "Unbeaten hero",
       acc: '<path fill-rule="evenodd" d="M6.2 17.6C8 14 11.6 13.6 14 14.6c2.4 1 3.8 1.6 6 1.6s3.6-.6 6-1.6c2.4-1 6-.6 7.8 3-1 4.6-4.4 6.4-7.8 6.2-2.6-.2-4.2-1.8-6-1.8s-3.4 1.6-6 1.8c-3.4.2-6.8-1.6-7.8-6.2zM14 15.9c-1.9 0-3.3 1.4-3.3 3.1s1.4 3.6 3.3 3.6 3.3-1.9 3.3-3.6-1.4-3.1-3.3-3.1zM26 15.9c-1.9 0-3.3 1.4-3.3 3.1s1.4 3.6 3.3 3.6 3.3-1.9 3.3-3.6-1.4-3.1-3.3-3.1z" fill="#8f7fe0"/><path d="M6.4 17.4 1.2 15.2l3.2 4.4zM33.6 17.4l5.2-2.2-3.2 4.4z" fill="#8f7fe0"/><path d="M21.2 2.4 17.4 8.6h2.8l-1.4 4.6 4-6.6h-2.8z" fill="#ffd36b" stroke="#e8b04a" stroke-width=".4" stroke-linejoin="round"/>' },
-    { id: "champion", type: "duel", need: { k: "w", n: 15 }, ro: "Campion", en: "Champion",
-      acc: '<path d="M8.6 20.5A14 14 0 0 1 16 -0.8M31.4 20.5A14 14 0 0 0 24 -0.8" stroke="#d9a62a" stroke-width=".9" fill="none"/><g fill="#f2c03c" stroke="#d9a62a" stroke-width=".4"><ellipse cx="14.8" cy="-0.5" rx="2.9" ry="1.25" transform="rotate(313 14.8 -0.5)"/><ellipse cx="11.8" cy="1.2" rx="2.9" ry="1.25" transform="rotate(299 11.8 1.2)"/><ellipse cx="9.3" cy="3.5" rx="2.9" ry="1.25" transform="rotate(285 9.3 3.5)"/><ellipse cx="7.4" cy="6.4" rx="2.9" ry="1.25" transform="rotate(271 7.4 6.4)"/><ellipse cx="6.3" cy="9.6" rx="2.9" ry="1.25" transform="rotate(257 6.3 9.6)"/><ellipse cx="6.0" cy="13.0" rx="2.9" ry="1.25" transform="rotate(243 6.0 13.0)"/><ellipse cx="25.2" cy="-0.5" rx="2.9" ry="1.25" transform="rotate(407 25.2 -0.5)"/><ellipse cx="28.2" cy="1.2" rx="2.9" ry="1.25" transform="rotate(421 28.2 1.2)"/><ellipse cx="30.7" cy="3.5" rx="2.9" ry="1.25" transform="rotate(435 30.7 3.5)"/><ellipse cx="32.6" cy="6.4" rx="2.9" ry="1.25" transform="rotate(449 32.6 6.4)"/><ellipse cx="33.7" cy="9.6" rx="2.9" ry="1.25" transform="rotate(463 33.7 9.6)"/><ellipse cx="34.0" cy="13.0" rx="2.9" ry="1.25" transform="rotate(477 34.0 13.0)"/></g><path d="M20 -6.2l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#ffd96b" stroke="#e8b04a" stroke-width=".5"/>' }
+    { id: "champion", type: "duel", need: { k: "pts", n: 1500 }, ro: "Campion", en: "Champion",
+      acc: '<path d="M8.6 20.5A14 14 0 0 1 16 -0.8M31.4 20.5A14 14 0 0 0 24 -0.8" stroke="#d9a62a" stroke-width=".9" fill="none"/><g fill="#f2c03c" stroke="#d9a62a" stroke-width=".4"><ellipse cx="14.8" cy="-0.5" rx="2.9" ry="1.25" transform="rotate(313 14.8 -0.5)"/><ellipse cx="11.8" cy="1.2" rx="2.9" ry="1.25" transform="rotate(299 11.8 1.2)"/><ellipse cx="9.3" cy="3.5" rx="2.9" ry="1.25" transform="rotate(285 9.3 3.5)"/><ellipse cx="7.4" cy="6.4" rx="2.9" ry="1.25" transform="rotate(271 7.4 6.4)"/><ellipse cx="6.3" cy="9.6" rx="2.9" ry="1.25" transform="rotate(257 6.3 9.6)"/><ellipse cx="6.0" cy="13.0" rx="2.9" ry="1.25" transform="rotate(243 6.0 13.0)"/><ellipse cx="25.2" cy="-0.5" rx="2.9" ry="1.25" transform="rotate(407 25.2 -0.5)"/><ellipse cx="28.2" cy="1.2" rx="2.9" ry="1.25" transform="rotate(421 28.2 1.2)"/><ellipse cx="30.7" cy="3.5" rx="2.9" ry="1.25" transform="rotate(435 30.7 3.5)"/><ellipse cx="32.6" cy="6.4" rx="2.9" ry="1.25" transform="rotate(449 32.6 6.4)"/><ellipse cx="33.7" cy="9.6" rx="2.9" ry="1.25" transform="rotate(463 33.7 9.6)"/><ellipse cx="34.0" cy="13.0" rx="2.9" ry="1.25" transform="rotate(477 34.0 13.0)"/></g><path d="M20 -6.2l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#ffd96b" stroke="#e8b04a" stroke-width=".5"/>' },
+    { id: "phoenix", type: "duel", need: { k: "cb", n: 1, badge: "liveCb" }, ro: "Fenix", en: "Phoenix",
+      acc: '<path d="M20 4.2C16.4 1 15.6 -3.6 17.4 -8.2c.6 3 2 4.6 2.6 5.2.2-3.2 1.8-6.4 4.6-8.4-.8 3.4-.2 6.6 1.4 8.6 1-1.6 2.8-2.6 4.6-2.8-1.6 2-2.2 4.6-1.8 7.2-1.6 1.6-5.6 2.6-8.8 2.6z" fill="#ff9f7a"/><path d="M20.4 3.4c-1.6-2-1.8-4.8-.6-7.2.6 1.8 1.6 2.8 2.4 3.2.4-1.8 1.4-3.4 2.8-4.4-.4 2.2 0 4.2 1 5.6.6-.8 1.4-1.2 2.4-1.4-.8 1.4-1 2.8-.8 4.2-1.8.8-5 1.2-7.2 0z" fill="#ffd36b"/><path d="M6.6 22.5 1.4 20.2l2.8 4.4-3.4.4 4.6 2.2zM33.4 22.5l5.2-2.3-2.8 4.4 3.4.4-4.6 2.2z" fill="#ff9f7a"/>' }
   ];
 
   function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -80,8 +83,12 @@
   function byId(id) { for (var i = 0; i < FIGS.length; i++) if (FIGS[i].id === id) return FIGS[i]; return FIGS[0]; }
   function plus() { return get("plus", false) === true || get("free", false) === true; }
 
-  // statisticile din Duel live (blocuri/live.js): w = victorii, bs = cea mai lungă serie de victorii
-  function live() { var o = get("live", {}); return o && typeof o === "object" ? o : {}; }
+  // statisticile din Duel live (blocuri/live.js): pts = puncte de duel, w = victorii, bs = cea mai lungă serie, cb = răsturnări
+  function live() {
+    var o = get("live", {}); if (!o || typeof o !== "object") o = {};
+    if (o.pts == null && o.p) o.pts = (+o.w || 0) * 30 + Math.max(0, (+o.p || 0) - (+o.w || 0)) * 10;   // jucătorii de dinainte de puncte
+    return o;
+  }
   function owned(id) {
     var f = byId(id);
     if (f.type === "duel") return (+live()[f.need.k] || 0) >= f.need.n || (get("figs", []) || []).indexOf(f.id) >= 0;
@@ -116,13 +123,15 @@
 
 
   var NEED = {
-    w: { ro: "{n} victorii în Duel live", en: "{n} Live duel wins", ru: "Побед в живой дуэли: {n}", es: "{n} victorias en duelo en vivo", pt: "{n} vitórias no duelo ao vivo", fr: "{n} victoires en duel en direct", de: "{n} Siege im Live-Duell", it: "{n} vittorie nel duello dal vivo" },
-    bs: { ro: "{n} victorii la rând în Duel live", en: "{n} Live duel wins in a row", ru: "{n} побед подряд в живой дуэли", es: "{n} victorias seguidas en duelo en vivo", pt: "{n} vitórias seguidas no duelo ao vivo", fr: "{n} victoires d'affilée en duel en direct", de: "{n} Live-Duell-Siege in Folge", it: "{n} vittorie di fila nel duello dal vivo" }
+    pts: { ro: "{n} puncte de duel", en: "{n} duel points", ru: "{n} очков дуэли", es: "{n} puntos de duelo", pt: "{n} pontos de duelo", fr: "{n} points de duel", de: "{n} Duellpunkte", it: "{n} punti duello" },
+    bs: { ro: "Insigna Neînvins: {n} victorii la rând", en: "Unbeaten badge: {n} wins in a row", ru: "Значок «Непобедимый»: {n} побед подряд", es: "Insignia Invicto: {n} victorias seguidas", pt: "Insígnia Invicto: {n} vitórias seguidas", fr: "Badge Invaincu : {n} victoires d'affilée", de: "Abzeichen Unbesiegt: {n} Siege in Folge", it: "Badge Imbattuto: {n} vittorie di fila" },
+    cb: { ro: "Insigna Răsturnare: câștigă după −500", en: "Turnaround badge: win after −500", ru: "Значок «Перелом»: победа после −500", es: "Insignia Remontada: gana tras ir −500", pt: "Insígnia Virada: vença após −500", fr: "Badge Retournement : gagne après −500", de: "Abzeichen Wende: Sieg nach −500", it: "Badge Rimonta: vinci dopo −500" }
   };
   function needText(f) {
     if (!f || f.type !== "duel") return "";
     var c = (window.PL && PL.code) || "ro", T = NEED[f.need.k], have = Math.min(+live()[f.need.k] || 0, f.need.n);
-    return (T[c] || T.en).replace("{n}", f.need.n) + " (" + have + "/" + f.need.n + ")";
+    var n = f.need.n.toLocaleString((window.PL && PL.loc) || "ro-RO");
+    return (T[c] || T.en).replace("{n}", n) + " (" + have.toLocaleString((window.PL && PL.loc) || "ro-RO") + "/" + n + ")";
   }
   window.PFIG = {
     list: FIGS, byId: byId, owned: owned, needText: needText, live: live, selected: selected, svg: svg, applyGame: applyGame,
