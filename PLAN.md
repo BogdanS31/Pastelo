@@ -4,17 +4,17 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 
 ## 1. Necesar înainte să intre alți jucători
 
-- [ ] **Serviciu de e-mail propriu pentru conturi (SMTP)** — amânat pe 19 dec.
+- [x] **Serviciu de e-mail propriu pentru conturi (SMTP)** — făcut pe 21 dec cu Resend (vezi 3c).
   - Acum e-mailurile pleacă prin serviciul implicit Supabase: doar 2 pe oră și doar către adresele din echipa proiectului. Alți jucători nu se pot conecta.
   - Varianta recomandată: domeniu propriu (~10–15 €/an) + Resend sau Brevo (plan gratuit).
   - Varianta rapidă, temporară: Brevo cu o adresă Gmail verificată (ajunge mai des în Spam).
   - După SMTP: în Supabase → Authentication → Email Templates, la **Magic Link** și **Confirm signup**, subiect `Codul tău Pastelo: {{ .Token }}` și textul cu codul (textul e în conversația din 19 dec). Pe proiectele gratuite noi, textele se pot modifica doar după ce e conectat SMTP-ul propriu.
   - Site-ul are deja pasul cu codul (v48); din v62 căsuța acceptă și linkul din e-mail lipit (verifyOtp cu token_hash), deci merge și fără SMTP propriu.
-- [ ] **Pagină de confidențialitate (GDPR)**: ce păstrăm (e-mail + progres), de ce, cât timp, cum se șterge contul (butonul există), vârsta minimă pentru cont (16 ani), contact.
+- [x] **Pagină de confidențialitate (GDPR)** (21 dec): ce păstrăm (e-mail + progres), de ce, cât timp, cum se șterge contul (butonul există), vârsta minimă pentru cont (16 ani), contact.
 
 ## 2. Conturi — conectări în plus
 
-- [ ] **Google** (recomandat ca variantă principală, un singur buton): configurare în Google Cloud (ecran de consimțământ + client OAuth), apoi activare în Supabase → Authentication → Providers → Google și `CFG.google = true` în `shared/account.js`.
+- [x] **Google** (făcut 21 dec; recomandat ca variantă principală, un singur buton): configurare în Google Cloud (ecran de consimțământ + client OAuth), apoi activare în Supabase → Authentication → Providers → Google și `CFG.google = true` în `shared/account.js`.
 - [ ] **Parolă (opțională)**: după prima conectare cu linkul, jucătorul își poate alege o parolă; apoi intră cu e-mail + parolă, fără să aștepte e-mailuri. Nu are nevoie de configurări în Supabase. (cerut pe 19 dec: „să nu mai fie nevoie de link”; conectarea doar cu e-mailul nu e sigură)
 - [ ] **Apple**: cere cont Apple Developer (99 $/an). Codul e pregătit; butonul rămâne ascuns (`CFG.apple`). De făcut când/dacă publicăm în App Store.
 
@@ -36,9 +36,12 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## 3c. Hotărâri și idei din 21 decembrie (de parcurs împreună)
 
 **Domeniu și e-mail (în lucru)**
-- [ ] Cumpărat domeniul pe Cloudflare (variante: playpastelo.com, pastelogames.com, pastelo.games / pastelo.app).
-- [ ] Resend: domeniul adăugat (de preferat `mail.<domeniu>`), integrarea Resend → Supabase, expeditor „Pastelo”.
-- [ ] Eu: textul e-mailului cu cod de 6 cifre, limita de e-mailuri pe oră mărită, verificare în jurnalul Supabase.
+- [x] Domeniul **playpastelo.com** cumpărat pe Cloudflare (21 dec).
+- [x] Resend: domeniul verificat, integrarea cu Supabase, expeditor „Pastelo” <hello@playpastelo.com> (21 dec).
+- [x] E-mail cu cod (8 cifre) în 8 limbi, după limba contului; testat (21 dec). hello@playpastelo.com redirecționat în Gmail prin Cloudflare Email Routing.
+- [x] Conectare cu Google (21 dec, v132) — funcționează. Ecranul Google arată încă domeniul Supabase: verificarea Branding cere site pe domeniul propriu.
+- [x] Pagina de confidențialitate /confidentialitate/ (21 dec, v131).
+- [ ] **Mutat site-ul pe playpastelo.com** (GitHub Pages + Cloudflare DNS), apoi: Search Console (verificare DNS), Branding în Google cu playpastelo.com, URL-urile din Supabase (Site URL + redirect), linkurile og: și HUB din cod.
 - Cloudflare mai poate da: redirecționare gratuită contact@domeniu → Gmail, Turnstile (anti-roboți la conectare), Workers pentru plăți reale mai târziu. Trimiterea de e-mailuri prin Cloudflare cere planul Workers Paid (~5 $/lună) — am ales Resend (gratuit: 100/zi, 3.000/lună).
 
 **Numele și marca (verificat în TMview pe 21 dec)**
