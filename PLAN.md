@@ -134,3 +134,4 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - 3 minute, numărătoare 3-2-1, aceeași sămânță (primele piese identice), jos: timp, adversarul, scorul și tabla lui în mic, în direct. Ieșirea din joc = renunțare; adversarul câștigă. Revanșă când vor amândoi. Victoriile intră la insigna Duelist.
 - Doar Supabase Realtime (broadcast + presence), fără tabele. Testat cu un Realtime simulat între pagini; de testat pe două telefoane.
 - Următorul: Nuanțe live (cine aranjează primul aceeași grilă).
+- v151: indicator online la Duel live: „N jucători caută adversar acum” (prioritar) sau „N jucători online acum”, cu punct verde care pulsează, pe buton și în fereastră. Nu apare niciodată „0”. Doar privim canalele, fără să ne anunțăm.
