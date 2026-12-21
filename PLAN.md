@@ -120,3 +120,6 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - Max 1/zi, doar dacă n-a terminat cele 5 provocări; text cu seria („Nu-ți pierde seria de N zile”), 8 limbi.
 - Server: tabele push_subs + push_keys (fără acces public), funcții push_pub/push_save/push_del/push_due/push_mark, funcția Edge push-daily (Web Push scris de noi, WebCrypto, testat cu decriptorul de referință), pg_cron „pastelo-push-daily” la minutul 2 din fiecare oră. Cheile VAPID generate pe server, nu au trecut prin chat.
 - iPhone: doar în aplicația instalată.
+
+## v147 – eticheta „Nou”
+- Pe orice joc nou: <span class="newTag" data-t="newTag" data-new="<folder>" data-since="AAAA-LL-ZZ">. Dispare după 3 deschideri, 14 zile de la prima vedere sau 45 de zile de la lansare. Regulă de urmat la jocurile viitoare.

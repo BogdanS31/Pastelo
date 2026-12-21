@@ -8,13 +8,13 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=146"></script>
-<script src="shared/icons.js?v=146"></script>
-<script src="shared/pwa.js?v=146" defer></script>
-<script src="shared/push.js?v=146" defer></script>
-<script src="shared/account.js?v=146" data-hub></script>
-<script src="shared/nozoom.js?v=146"></script>
-<script src="shared/update.js?v=146" data-v="146"></script>
+<script src="shared/lang.js?v=147"></script>
+<script src="shared/icons.js?v=147"></script>
+<script src="shared/pwa.js?v=147" defer></script>
+<script src="shared/push.js?v=147" defer></script>
+<script src="shared/account.js?v=147" data-hub></script>
+<script src="shared/nozoom.js?v=147"></script>
+<script src="shared/update.js?v=147" data-v="147"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -29,8 +29,8 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=146">
-<script src="shared/figurine.js?v=146"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=147">
+<script src="shared/figurine.js?v=147"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -140,6 +140,7 @@
   .icon.shades i:nth-child(4) { background: #c9e9b8; animation: shB 3.2s infinite var(--ease-out); }
   @keyframes shA { 0%, 30% { transform: translate(0, 0); } 45%, 75% { transform: translate(calc(100% + 3px), calc(100% + 3px)); } 90%, 100% { transform: translate(0, 0); } }
   @keyframes shB { 0%, 30% { transform: translate(0, 0); } 45%, 75% { transform: translate(calc(-100% - 3px), calc(-100% - 3px)); } 90%, 100% { transform: translate(0, 0); } }
+  .newTag[hidden] { display: none; }
   .newTag { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 99px; background: var(--p1); color: #3d3550; vertical-align: 2px; }
   .big.shadesPlay { background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); }
   .icon.words i { border-radius: 6px; background: var(--card); display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 15px; animation: flp 3.2s infinite; }
@@ -301,7 +302,7 @@
     </article>
     <article class="game card">
       <div class="icon shades" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="info"><b><span data-t="shades"></span> <span class="newTag" data-t="newTag"></span></b><p data-t="shadesDesc"></p><div class="state" id="shadesState"></div></div>
+      <div class="info"><b><span data-t="shades"></span> <span class="newTag" data-t="newTag" data-new="nuante" data-since="2026-12-15"></span></b><p data-t="shadesDesc"></p><div class="state" id="shadesState"></div></div>
       <a class="big shadesPlay" href="nuante/index.html" data-t="play"></a>
     </article>
   </div>
@@ -1005,6 +1006,36 @@
   addEventListener("pageshow", function () { render(true); });
   renderLogo();
   render(true);
+})();
+</script>
+<script>
+/* Eticheta „Nou” pe jocurile noi. La un joc nou, pune pe card: <span class="newTag" data-t="newTag" data-new="<folder>" data-since="AAAA-LL-ZZ"></span>.
+   Dispare pentru fiecare jucător după ce a deschis jocul de 3 ori sau după 14 zile de când a văzut-o prima dată;
+   pentru toată lumea, la 45 de zile după lansare. */
+(function () {
+  var K = "pastelo_newTags", PLAYS = 3, SEEN_DAYS = 14, LIFE_DAYS = 45, DAY = 864e5;
+  function load() { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }
+  function save(o) { try { localStorage.setItem(K, JSON.stringify(o)); } catch (e) {} }
+  function apply() {
+    var o = load(), now = Date.now(), ch = false;
+    document.querySelectorAll(".newTag[data-new]").forEach(function (t) {
+      var id = t.dataset.new, r = o[id] || (o[id] = { n: 0, f: 0 });
+      if (!r.f) { r.f = now; ch = true; }
+      var since = Date.parse(t.dataset.since || "") || now;
+      t.hidden = r.n >= PLAYS || now - r.f > SEEN_DAYS * DAY || now - since > LIFE_DAYS * DAY;
+    });
+    if (ch) save(o);
+  }
+  // fiecare deschidere a jocului de pe pagina principală (orice link spre folderul lui)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    document.querySelectorAll(".newTag[data-new]").forEach(function (t) {
+      var id = t.dataset.new;
+      if (new URL(a.href, location.href).pathname.indexOf("/" + id + "/") >= 0) { var o = load(); o[id] = o[id] || { n: 0, f: Date.now() }; o[id].n++; save(o); }
+    });
+  }, true);
+  apply();
+  addEventListener("pageshow", apply);
 })();
 </script>
 </body>
