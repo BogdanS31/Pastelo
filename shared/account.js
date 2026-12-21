@@ -9,7 +9,7 @@
 (function () {
   var SB_URL = "https://mauemhmteazflyitiwzg.supabase.co";
   var SB_KEY = "sb_publishable_KUwR9UJUxF6gGnphZAk5vA_hm0ABMyX";
-  var CFG = { google: false, apple: false }; // se pun pe true după configurarea în Supabase
+  var CFG = { google: true, apple: false }; // se pun pe true după configurarea în Supabase
   var AUTH_KEY = "pastelo_sb_auth", META_KEY = "pastelo_acc", PEND_KEY = "pastelo_acc_pending";
   var SKIP = { pst_langFix: 1 };
 
