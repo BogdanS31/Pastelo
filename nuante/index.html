@@ -7,16 +7,16 @@
 <script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display="none"}}</script>
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=141"></script>
-<script src="../shared/icons.js?v=141"></script>
-<script src="../shared/account.js?v=141"></script>
-<script src="../shared/nozoom.js?v=141"></script>
-<script src="../shared/update.js?v=141" data-v="141"></script>
-<title>Pastelo – Nuanțe</title>
+<script src="../shared/lang.js?v=142"></script>
+<script src="../shared/icons.js?v=142"></script>
+<script src="../shared/account.js?v=142"></script>
+<script src="../shared/nozoom.js?v=142"></script>
+<script src="../shared/update.js?v=142" data-v="142"></script>
+<title>Nuanțe – joc de culori și degradeuri, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
-<meta property="og:title" content="Pastelo – Nuanțe">
-<meta property="og:description" content="Aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi. Mă poți întrece?">
+<meta property="og:title" content="Nuanțe – joc de culori și degradeuri, provocare zilnică">
+<meta property="og:description" content="Aranjează pătrățelele colorate într-un degradeu perfect. Joc de culori relaxant și gratuit în browser, cu o provocare nouă în fiecare zi care crește odată cu tine.">
 <meta property="og:url" content="https://playpastelo.com/nuante/">
 <meta property="og:image" content="https://playpastelo.com/og/nuante.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,13 +24,13 @@
 <meta property="og:image:alt" content="Pastelo – Nuanțe">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://playpastelo.com/og/nuante.jpg">
-<meta name="description" content="Pastelo Nuanțe: aranjează pătrățelele colorate într-un degradeu perfect. O provocare nouă în fiecare zi.">
+<meta name="description" content="Aranjează pătrățelele colorate într-un degradeu perfect. Joc de culori relaxant și gratuit în browser, cu o provocare nouă în fiecare zi care crește odată cu tine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=141">
-<script src="../shared/figurine.js?v=141"></script>
-<script src="../shared/plus.js?v=141"></script>
-<script src="../shared/shop.js?v=141"></script>
-<script src="../shared/share.js?v=141"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=142">
+<script src="../shared/figurine.js?v=142"></script>
+<script src="../shared/plus.js?v=142"></script>
+<script src="../shared/shop.js?v=142"></script>
+<script src="../shared/share.js?v=142"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -163,6 +163,8 @@
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .pic { width: 1.15em; height: 1.15em; vertical-align: -.22em; }
 </style>
+<link rel="canonical" href="https://playpastelo.com/nuante/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Nuanțe", "url": "https://playpastelo.com/nuante/", "description": "Joc de culori: aranjează nuanțele într-un degradeu perfect. Provocare zilnică.", "genre": ["Puzzle", "Color puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/nuante.jpg"}</script>
 </head>
 <body>
 <div class="app">
@@ -262,7 +264,7 @@
   };
   var L = (window.PL && PL.base === "ro") ? T.ro : (window.PL ? T.en : T.ro);
   var NAME = (window.PI18N && PI18N.hub && PI18N.hub.shades) || (window.PL && PL.base === "en" ? "Shades" : "Nuanțe");
-  document.title = "Pastelo – " + NAME; document.querySelector(".top h1 span").textContent = NAME;
+  if (!window.PL || PL.code !== "ro") document.title = "Pastelo – " + NAME; document.querySelector(".top h1 span").textContent = NAME;
 
   // ---------- culori: degradeu în spațiul OKLab, colțuri pastel ----------
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

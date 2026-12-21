@@ -19,7 +19,12 @@
       var hadData = localStorage.getItem("pst_games") !== null || localStorage.getItem("pst_hist") !== null || localStorage.getItem("pst_wday") !== null || localStorage.getItem("pst_day") !== null;
       if (hadData && localStorage.getItem("pst_lang") !== null && localStorage.getItem("pst_lang") !== '"ro"') localStorage.setItem("pst_lang", '"ro"');
     }
+    // ?lang=xx în adresă (linkuri pentru fiecare limbă) are prioritate
+    var qm = /[?&]lang=([a-z]{2})/.exec(location.search); if (qm && codes.indexOf(qm[1]) >= 0) localStorage.setItem("pst_lang", JSON.stringify(qm[1]));
+    // motoarele de căutare (Google, Bing) văd pagina în limba ei de bază, româna, fără să salvăm nimic
+    var bot = /bot|crawl|spider|slurp|Google-InspectionTool|Lighthouse|facebookexternalhit/i.test(navigator.userAgent || "");
     var saved = localStorage.getItem("pst_lang");
+    if (bot && saved === null && !qm) code = "ro";
     if (saved !== null) { var v = JSON.parse(saved); if (codes.indexOf(v) >= 0) code = v; }
     if (!code) {
       var list = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);

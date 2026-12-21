@@ -97,3 +97,10 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - Baza de date Supabase configurată prin conector: tabel `progress` cu RLS, funcția `delete_my_account` (19 dec).
 - Calendarul zilelor salvează direct din jocuri (19 dec, v46).
 - „Mută progresul pe alt dispozitiv” — înlocuit de conturi.
+
+## v142 – SEO (21 dec)
+- Titluri și descrieri noi pe cuvinte-cheie: „cuvântul zilei”, „joc cu blocuri online gratuit”, „joc de culori”.
+- canonical, date structurate (WebSite, Organization, VideoGame), robots.txt, sitemap.xml.
+- Secțiune „Jocuri zilnice gratuite, în browser” pe pagina principală (text vizibil + linkuri).
+- Roboții de căutare văd pagina în română (fără să salveze limba); ?lang=xx în adresă alege limba.
+- Pași pentru utilizator: trimite sitemap în Search Console, Bing Webmaster Tools, promovare (Reddit r/Romania, grupuri, TikTok).

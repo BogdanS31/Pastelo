@@ -7,16 +7,16 @@
 <script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display="none"}}</script>
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=141"></script>
-<script src="../shared/icons.js?v=141"></script>
-<script src="../shared/account.js?v=141"></script>
-<script src="../shared/nozoom.js?v=141"></script>
-<script src="../shared/update.js?v=141" data-v="141"></script>
-<title>Pastelo – Cuvinte</title>
+<script src="../shared/lang.js?v=142"></script>
+<script src="../shared/icons.js?v=142"></script>
+<script src="../shared/account.js?v=142"></script>
+<script src="../shared/nozoom.js?v=142"></script>
+<script src="../shared/update.js?v=142" data-v="142"></script>
+<title>Cuvântul zilei – joc de cuvinte în română | Pastelo Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
-<meta property="og:title" content="Pastelo – Cuvinte">
-<meta property="og:description" content="Ghicește cuvântul zilei de 5, 6 și 7 litere sau urcă prin niveluri. Tu din câte încercări îl ghicești?">
+<meta property="og:title" content="Cuvântul zilei – joc de cuvinte în română">
+<meta property="og:description" content="Ghicește cuvântul zilei în română, cu 5, 6 și 7 litere, asemănător cu Wordle. Gratuit, fără instalare, cu indicii și niveluri fără sfârșit. Joacă acum pe Pastelo.">
 <meta property="og:url" content="https://playpastelo.com/cuvinte/">
 <meta property="og:image" content="https://playpastelo.com/og/cuvinte.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,13 +24,13 @@
 <meta property="og:image:alt" content="Pastelo – Cuvinte">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://playpastelo.com/og/cuvinte.jpg">
-<meta name="description" content="Pastelo Cuvinte: ghicește cuvântul zilei (5, 6 și 7 litere) sau urcă prin niveluri fără sfârșit, în română și engleză.">
+<meta name="description" content="Ghicește cuvântul zilei în română, cu 5, 6 și 7 litere, asemănător cu Wordle. Gratuit, fără instalare, cu indicii și niveluri fără sfârșit. Joacă acum pe Pastelo.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=141">
-<script src="../shared/figurine.js?v=141"></script>
-<script src="../shared/plus.js?v=141"></script>
-<script src="../shared/shop.js?v=141"></script>
-<script src="../shared/share.js?v=141"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=142">
+<script src="../shared/figurine.js?v=142"></script>
+<script src="../shared/plus.js?v=142"></script>
+<script src="../shared/shop.js?v=142"></script>
+<script src="../shared/share.js?v=142"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -183,6 +183,8 @@
   body.rv .row.cur .tile { cursor: default; }
   body.lv .levels { display: none; } body.lv .lvInfo { display: flex; }
 </style>
+<link rel="canonical" href="https://playpastelo.com/cuvinte/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Cuvinte", "url": "https://playpastelo.com/cuvinte/", "description": "Joc zilnic de cuvinte în limba română: ghicește cuvântul zilei de 5, 6 și 7 litere.", "genre": ["Word game", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/cuvinte.jpg"}</script>
 </head>
 <body>
 <div class="app">
@@ -557,7 +559,7 @@
   function renderTexts() {
     var x = t();
     document.documentElement.lang = lang;
-    document.title = "Pastelo – " + x.title;
+    if (!window.PL || PL.code !== "ro") document.title = "Pastelo – " + x.title;
     $("title").textContent = x.title;
     $("back").setAttribute("aria-label", x.back);
     $("helpBtn").setAttribute("aria-label", x.help);
@@ -707,7 +709,7 @@
     var x = t(), st = lvState(), w = get("wday", { last: "", streak: 0 });
     $("mTitle").innerHTML = x.title.split("").map(function (c, i) { return '<i style="animation-delay:' + (i * 0.05) + 's">' + c + "</i>"; }).join("");
     $("mSub").textContent = x.mSub;
-    document.title = "Pastelo – " + x.title; document.documentElement.lang = lang;
+    if (!window.PL || PL.code !== "ro") document.title = "Pastelo – " + x.title; document.documentElement.lang = lang;
     if (window.PFIG) $("mJel").innerHTML = PFIG.svg(PFIG.selected().id, getComputedStyle(document.documentElement).getPropertyValue("--p0").trim() || "#7ec8e3");
     $("mDayT").innerHTML = PIC("sun") + " <span></span>"; $("mDayT").lastChild.textContent = x.dayT; $("mDayP").textContent = x.dayP;
     var streak = w.last === dayKey(0) || w.last === dayKey(1) ? w.streak : 0;
