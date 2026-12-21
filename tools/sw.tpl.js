@@ -56,7 +56,15 @@ self.addEventListener("fetch", function (e) {
   );
 });
 
-// notificări (pentru mai târziu): la apăsare deschide jocul
+// memento zilnic: serverul trimite {t: titlu, b: text, u: adresă}
+self.addEventListener("push", function (e) {
+  var d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { t: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.t || "Pastelo", {
+    body: d.b || "", icon: "/logo/pastelo-icon-192.png", badge: "/logo/pastelo-badge-96.png",
+    tag: "pastelo-daily", renotify: false, data: { url: d.u || "/" }
+  }));
+});
+// la apăsarea pe notificare: deschide Pastelo
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
   var url = (e.notification.data && e.notification.data.url) || "/";

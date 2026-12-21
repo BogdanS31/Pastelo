@@ -2,7 +2,7 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "145", CACHE = "pastelo-" + V;
+var V = "146", CACHE = "pastelo-" + V;
 var PRE = [
 "/",
 "/blocuri/",
@@ -17,6 +17,7 @@ var PRE = [
 "/cuvinte/liste/ro-6.js",
 "/cuvinte/liste/ro-7.js",
 "/logo/pastelo-apple-180.png",
+"/logo/pastelo-badge-96.png",
 "/logo/pastelo-icon-120.png",
 "/logo/pastelo-icon-180.png",
 "/logo/pastelo-icon-192.png",
@@ -45,6 +46,7 @@ var PRE = [
 "/shared/nozoom.js",
 "/shared/pastelo.css",
 "/shared/plus.js",
+"/shared/push.js",
 "/shared/pwa.js",
 "/shared/share.js",
 "/shared/shop.js",
@@ -103,7 +105,15 @@ self.addEventListener("fetch", function (e) {
   );
 });
 
-// notificări (pentru mai târziu): la apăsare deschide jocul
+// memento zilnic: serverul trimite {t: titlu, b: text, u: adresă}
+self.addEventListener("push", function (e) {
+  var d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { t: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.t || "Pastelo", {
+    body: d.b || "", icon: "/logo/pastelo-icon-192.png", badge: "/logo/pastelo-badge-96.png",
+    tag: "pastelo-daily", renotify: false, data: { url: d.u || "/" }
+  }));
+});
+// la apăsarea pe notificare: deschide Pastelo
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
   var url = (e.notification.data && e.notification.data.url) || "/";

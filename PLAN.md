@@ -114,3 +114,9 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - shared/pwa.js pe pagina principală: buton „Instalează aplicația” (setări + jos pe pagină); Android/Chrome → fereastra browserului; iPhone → pași desenați. Prima pornire pe iPhone fără progres → invitație la conectare (memoria aplicației e separată de Safari).
 - De făcut: notificări zilnice (push cu chei VAPID + funcție Supabase programată). Pe iPhone merg doar în aplicația instalată (iOS 16.4+).
 - De verificat pe iPhone: conectarea cu Google din aplicația instalată (redirecționarea poate ieși în Safari); codul pe e-mail merge sigur.
+
+## v146 – memento zilnic (notificări)
+- Setări (pagina principală) → „Memento zilnic”. Ora automată după fusul orar: 19:00; Spania 21:00; Italia/Franța/Portugalia/Grecia 20:00.
+- Max 1/zi, doar dacă n-a terminat cele 5 provocări; text cu seria („Nu-ți pierde seria de N zile”), 8 limbi.
+- Server: tabele push_subs + push_keys (fără acces public), funcții push_pub/push_save/push_del/push_due/push_mark, funcția Edge push-daily (Web Push scris de noi, WebCrypto, testat cu decriptorul de referință), pg_cron „pastelo-push-daily” la minutul 2 din fiecare oră. Cheile VAPID generate pe server, nu au trecut prin chat.
+- iPhone: doar în aplicația instalată.
