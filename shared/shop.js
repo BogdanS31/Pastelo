@@ -263,7 +263,7 @@
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
     var w = document.createElement("div"); w.innerHTML = HTML; while (w.firstChild) document.body.appendChild(w.firstChild);
     document.querySelectorAll(".psMod").forEach(function (m) { m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); }); });
-    document.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { close(b.getAttribute("data-close")); }; });
+    document.querySelectorAll(".psMod [data-close]").forEach(function (b) { var id = b.getAttribute("data-close"); if (id && $(id)) b.onclick = function () { close(id); }; });
     $("psSetX").onclick = function () { close("psSet"); };
     $("psAct").style.display = opt.onRestart ? "" : "none";
     $("psHome").onclick = function () { if (opt.onMenu) { document.querySelectorAll(".psMod.on").forEach(function (m) { m.classList.remove("on"); }); opt.onMenu(); } else location.href = opt.home || "../index.html"; };

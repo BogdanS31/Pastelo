@@ -123,3 +123,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 
 ## v147 – eticheta „Nou”
 - Pe orice joc nou: <span class="newTag" data-t="newTag" data-new="<folder>" data-since="AAAA-LL-ZZ">. Dispare după 3 deschideri, 14 zile de la prima vedere sau 45 de zile de la lansare. Regulă de urmat la jocurile viitoare.
+
+## v148 – muzică calmă
+- shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
+- Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
