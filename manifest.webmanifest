@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Pastelo – jocuri zilnice",
+  "short_name": "Pastelo",
+  "description": "Jocuri mici și relaxante în culori pale, cu o provocare nouă în fiecare zi: Cuvinte, Blocuri și Nuanțe.",
+  "lang": "ro",
+  "dir": "ltr",
+  "start_url": "/?src=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf7f2",
+  "theme_color": "#fbf7f2",
+  "categories": ["games", "entertainment", "education"],
+  "icons": [
+    { "src": "/logo/pastelo-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/logo/pastelo-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/logo/pastelo-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/logo/pastelo-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Cuvinte", "short_name": "Cuvinte", "url": "/cuvinte/?src=app", "icons": [{ "src": "/logo/pastelo-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Blocuri", "short_name": "Blocuri", "url": "/blocuri/?src=app", "icons": [{ "src": "/logo/pastelo-icon-192.png", "sizes": "192x192" }] },
+    { "name": "Nuanțe", "short_name": "Nuanțe", "url": "/nuante/?src=app", "icons": [{ "src": "/logo/pastelo-icon-192.png", "sizes": "192x192" }] }
+  ]
+}

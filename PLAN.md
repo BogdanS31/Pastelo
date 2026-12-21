@@ -107,3 +107,10 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 
 ## v144 – îndemn la cont
 - Notificare mică jos pentru jucătorii fără cont: după 15 min de joc, 6 partide sau 2 zile. Max o dată la 3 zile, max 3 ori. În jocuri doar după 25 min. 8 limbi.
+
+## v145 – PWA (aplicație instalabilă)
+- manifest.webmanifest (nume, iconițe normale + maskable, scurtături Cuvinte/Blocuri/Nuanțe), iconiță iPhone fără colțuri negre (logo/pastelo-apple-180.png).
+- sw.js (generat de tools/mksw.py din tools/sw.tpl.js la fiecare bump): pagini internet-întâi, fișiere cu ?v din memorie, joc fără internet. version.json, admin și Supabase nu trec prin memorie.
+- shared/pwa.js pe pagina principală: buton „Instalează aplicația” (setări + jos pe pagină); Android/Chrome → fereastra browserului; iPhone → pași desenați. Prima pornire pe iPhone fără progres → invitație la conectare (memoria aplicației e separată de Safari).
+- De făcut: notificări zilnice (push cu chei VAPID + funcție Supabase programată). Pe iPhone merg doar în aplicația instalată (iOS 16.4+).
+- De verificat pe iPhone: conectarea cu Google din aplicația instalată (redirecționarea poate ieși în Safari); codul pe e-mail merge sigur.

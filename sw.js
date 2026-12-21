@@ -1,0 +1,114 @@
+/* Pastelo – service worker (generat de tools/mksw.py; nu edita sw.js direct).
+   - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
+   - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
+   - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
+var V = "145", CACHE = "pastelo-" + V;
+var PRE = [
+"/",
+"/blocuri/",
+"/blocuri/duel.js",
+"/blocuri/goal.js",
+"/blocuri/tablouri.js",
+"/cuvinte/",
+"/cuvinte/liste/en-5.js",
+"/cuvinte/liste/en-6.js",
+"/cuvinte/liste/en-7.js",
+"/cuvinte/liste/ro-5.js",
+"/cuvinte/liste/ro-6.js",
+"/cuvinte/liste/ro-7.js",
+"/logo/pastelo-apple-180.png",
+"/logo/pastelo-icon-120.png",
+"/logo/pastelo-icon-180.png",
+"/logo/pastelo-icon-192.png",
+"/logo/pastelo-icon-32.png",
+"/logo/pastelo-icon-48.png",
+"/logo/pastelo-icon-512.png",
+"/logo/pastelo-icon.svg",
+"/logo/pastelo-mark.svg",
+"/logo/pastelo-maskable-192.png",
+"/logo/pastelo-maskable-512.png",
+"/manifest.webmanifest",
+"/nuante/",
+"/shared/account.js",
+"/shared/figurine.js",
+"/shared/fonts.css",
+"/shared/fonts/nunito-latin-ext.woff2",
+"/shared/fonts/nunito-latin.woff2",
+"/shared/i18n/de.js",
+"/shared/i18n/es.js",
+"/shared/i18n/fr.js",
+"/shared/i18n/it.js",
+"/shared/i18n/pt.js",
+"/shared/i18n/ru.js",
+"/shared/icons.js",
+"/shared/lang.js",
+"/shared/nozoom.js",
+"/shared/pastelo.css",
+"/shared/plus.js",
+"/shared/pwa.js",
+"/shared/share.js",
+"/shared/shop.js",
+"/shared/update.js",
+"/shared/vendor/supabase.js"
+];
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    // câte unul, ca un fișier lipsă să nu oprească instalarea
+    return Promise.all(PRE.map(function (u) { return c.add(new Request(u, { cache: "reload" })).catch(function () {}); }));
+  }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return k.indexOf("pastelo-") === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+function put(req, res) {
+  if (res && res.ok && res.type === "basic") { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
+  return res;
+}
+function fallback(req) {
+  return caches.open(CACHE).then(function (c) {
+    return c.match(req, { ignoreSearch: true }).then(function (r) {
+      if (r || req.mode !== "navigate") return r || Response.error();
+      var p = new URL(req.url).pathname.replace(/index\.html$/, "");
+      return c.match(p, { ignoreSearch: true }).then(function (r2) { return r2 || c.match("/"); });
+    });
+  });
+}
+
+self.addEventListener("fetch", function (e) {
+  var req = e.request;
+  if (req.method !== "GET") return;
+  var u = new URL(req.url);
+  if (u.origin !== location.origin) return;
+  if (/\/(version\.json|sw\.js)$/.test(u.pathname) || u.pathname.indexOf("/admin/") === 0) return;
+
+  // pagini: internet întâi (cu limită de 4 s), apoi memorie
+  if (req.mode === "navigate") {
+    e.respondWith(new Promise(function (ok) {
+      var done = false, t = setTimeout(function () { fallback(req).then(function (r) { if (!done && r && r.ok) { done = true; ok(r); } }); }, 4000);
+      fetch(req).then(function (r) { clearTimeout(t); if (!done) { done = true; ok(put(req, r)); } else put(req, r); })
+        .catch(function () { clearTimeout(t); if (!done) { done = true; ok(fallback(req)); } });
+    }));
+    return;
+  }
+  // fișiere: cu versiune în adresă → memorie întâi; altfel (sau la reîmprospătare cerută) → internet întâi
+  var versioned = /[?&]v=/.test(u.search) && req.cache !== "reload" && req.cache !== "no-store";
+  e.respondWith(
+    (versioned ? caches.match(req) : Promise.resolve(null)).then(function (hit) {
+      return hit || fetch(req).then(function (r) { return put(req, r); }).catch(function () { return fallback(req); });
+    })
+  );
+});
+
+// notificări (pentru mai târziu): la apăsare deschide jocul
+self.addEventListener("notificationclick", function (e) {
+  e.notification.close();
+  var url = (e.notification.data && e.notification.data.url) || "/";
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (cs) {
+    for (var i = 0; i < cs.length; i++) if ("focus" in cs[i]) { cs[i].navigate(url); return cs[i].focus(); }
+    return self.clients.openWindow(url);
+  }));
+});

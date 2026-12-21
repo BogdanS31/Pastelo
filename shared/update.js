@@ -73,3 +73,11 @@
     });
   }).catch(function () {});
 })();
+
+// Aplicația instalabilă (PWA): service worker-ul de la rădăcina site-ului (sw.js) păstrează jocurile pentru joc fără internet.
+(function () {
+  if (!("serviceWorker" in navigator) || !/^https:|^http:\/\/localhost/.test(location.href)) return;
+  var me = document.currentScript; if (!me) return;
+  var root = new URL(me.getAttribute("src").replace(/shared\/update\.js.*$/, ""), location.href).href;
+  addEventListener("load", function () { setTimeout(function () { navigator.serviceWorker.register(root + "sw.js", { scope: root }).catch(function () {}); }, 1500); });
+})();
