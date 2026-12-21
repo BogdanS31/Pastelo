@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f2">
+<title>Pastelo · Licențe</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+  :root { --bg:#fbf7f2; --card:#fff; --ink:#3d3550; --mut:#8a8399; --soft:#f6f1ea; --sh:rgba(61,53,80,.08); }
+  :root[data-theme="dark"] { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#a49db4; --soft:#332e42; --sh:rgba(0,0,0,.3); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#a49db4; --soft:#332e42; --sh:rgba(0,0,0,.3); } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,sans-serif; font-size:15px; line-height:1.5; }
+  .wrap { max-width:720px; margin:0 auto; padding:max(18px,env(safe-area-inset-top)) 16px 60px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  header h1 { margin:0; font-size:24px; font-weight:900; }
+  .btn { border:0; background:var(--card); color:var(--ink); padding:10px 12px; border-radius:12px; box-shadow:0 1px 6px var(--sh); display:inline-flex; }
+  .btn svg { width:18px; height:18px; }
+  .card { background:var(--card); border-radius:18px; padding:16px 18px; box-shadow:0 1px 6px var(--sh); margin-bottom:12px; }
+  h2 { font-size:16px; margin:0 0 6px; font-weight:900; }
+  p { margin:6px 0; color:var(--mut); font-weight:600; }
+  a { color:inherit; }
+  details summary { cursor:pointer; font-weight:800; color:var(--mut); margin-top:8px; }
+  pre { white-space:pre-wrap; font-size:12px; background:var(--soft); padding:12px; border-radius:12px; max-height:320px; overflow:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="btn" href="../" aria-label="Pastelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+    <h1 id="t">Licențe</h1>
+  </header>
+
+  <div class="card"><h2>Pastelo</h2><p id="own">Jocurile, codul, grafica (pictograme, figurine, teme, tablouri, animații), sunetele și muzica sunt create pentru Pastelo.</p></div>
+
+  <div class="card"><h2>Nunito (font)</h2>
+    <p>Copyright 2014 The Nunito Project Authors (<a href="https://github.com/googlefonts/nunito">github.com/googlefonts/nunito</a>). SIL Open Font License 1.1.</p>
+    <details><summary id="sh">Textul licenței</summary><pre id="ofl"></pre></details>
+  </div>
+
+  <div class="card"><h2 id="wT">Listele de cuvinte (Cuvinte)</h2>
+    <p id="wP">Cuvintele au fost alese și ordonate după frecvența lor, folosind:</p>
+    <p>• FrequencyWords, Hermit Dave (<a href="https://github.com/hermitdave/FrequencyWords">github.com/hermitdave/FrequencyWords</a>), date din OpenSubtitles 2018, CC BY-SA 4.0.</p>
+    <p>• Dicționarul ortografic ro_RO pentru Hunspell (proiectul rospell), GPL 2.0 / LGPL 2.1 / MPL 1.1.</p>
+    <p>• an-array-of-english-words, Zeke Sikelianos, licență MIT.</p>
+  </div>
+
+  <div class="card"><h2>supabase-js</h2><p>Copyright Supabase. Licență MIT (<a href="../shared/vendor/supabase-LICENSE">textul licenței</a>).</p></div>
+</div>
+<script>
+(function () {
+  try { var th = JSON.parse(localStorage.getItem("pst_uitheme") || '"auto"'); if (th !== "auto") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+  var k = "ro"; try { k = String(JSON.parse(localStorage.getItem("pst_lang") || '"ro"')).slice(0, 2); } catch (e) {}
+  if (k !== "ro") {
+    document.documentElement.lang = "en";
+    document.title = "Pastelo · Licenses";
+    document.getElementById("t").textContent = "Licenses";
+    document.getElementById("own").textContent = "The games, code, graphics (icons, figurines, themes, paintings, animations), sounds and music are made for Pastelo.";
+    document.getElementById("sh").textContent = "License text";
+    document.getElementById("wT").textContent = "Word lists (Words)";
+    document.getElementById("wP").textContent = "The words were selected and ordered by frequency using:";
+  }
+  fetch("../shared/fonts/OFL.txt").then(function (r) { return r.text(); }).then(function (t) { document.getElementById("ofl").textContent = t; }).catch(function () {});
+})();
+</script>
+</body>
+</html>
