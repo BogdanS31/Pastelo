@@ -139,3 +139,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
   Server: tabel duel_log + duel_log_add (anon, limită pe IP) + admin_duels + admin_push. Prezența include d (stare duel) și a (aplicație); guest_ping trimite app/push.
 - v153: Duel live – reconectare: cine iese (închide pagina, pierde netul, reîncarcă, apasă înapoi) are 45 s să revină (fereastră „Ai un duel în desfășurare” cu numărătoare, Revino / Renunță). Adversarul vede „X s-a deconectat · 0:44” în locul numelui; dacă nu revine, duelul se încheie și adversarul câștigă. La revenire primești scorul și tabla celuilalt pe loc. Merge și cu botul.
 - v154: „Renunță la duel” trimite pe loc mesajul quit în cameră; adversarul primește imediat „Adversarul a ieșit. Victorie!” (nu mai așteaptă cele 45 s).
+- v155: Recompense doar pentru Duel live (contra jucătorilor; botul nu contează, Plus nu le deblochează).
+  Statistici în pst_live (p, w, st, bs, cb, re) – se sincronizează cu contul.
+  Figurine (tip "duel"): Gladiator (3 victorii), Eroul neînvins (5 victorii la rând), Campion (15 victorii). Apar în magazin la „Doar din Duel live” cu progres (2/5); deblocarea se anunță pe ecranul de rezultat.
+  Insigne: Primul duel live, Campion live (trepte 3/15/50), Neînvins (5 la rând), Răsturnare (victorie după −500), Revanșa (câștigi o revanșă). Traduse în 8 limbi.

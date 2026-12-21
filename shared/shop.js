@@ -35,7 +35,7 @@
           unlock: "Se deblochează la {u} linii șterse în Blocuri ({l}/{u})", plusAll: "Toate temele cu Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus activ ✓",
           bonus: "Bonus: figurina ", bought: "Cumpărat ✓",
           fT: "Figurine", fP: "Accesorii pentru jeleul tău, pe tot site-ul. 0,99 € bucata, unele vin cadou cu temele.",
-          fMine: "Figurinele tale", fBuy: "De cumpărat", fTheme: "Vin cu temele", withT: "Cu tema ", choose: "Alege", chosen: "Aleasă ✓",
+          fMine: "Figurinele tale", fBuy: "De cumpărat", fTheme: "Vin cu temele", fDuel: "Doar din Duel live", withT: "Cu tema ", choose: "Alege", chosen: "Aleasă ✓",
           shT: "Fără reclame", demo: "Variantă de probă: aici se va conecta plata reală din magazin.",
           o1T: "Fără reclame", o1P: "Nicio reclamă între partide și nicio întrerupere, pe tot site-ul. Reclamele pentru rotiri rămân opționale, doar dacă le alegi tu.",
           o2T: "Pastelo Plus", o2Tag: "Cea mai bună", o2P: "Tot ce e la „Fără reclame”, plus: toate temele deblocate, inclusiv cele 8 teme noi (Retro, Clasic, Sakura și altele), toate cele 14 figurine, +2 rotiri la începutul fiecărei partide de Blocuri (nu în Provocarea zilei) și insigna Plus pe profil.",
@@ -47,7 +47,7 @@
           unlock: "Unlocks at {u} lines cleared in Blocks ({l}/{u})", plusAll: "All themes with Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus active ✓",
           bonus: "Bonus figurine: ", bought: "Bought ✓",
           fT: "Figurines", fP: "Accessories for your jelly, across the site. 0,99 € each, some come free with themes.",
-          fMine: "Your figurines", fBuy: "For sale", fTheme: "Come with themes", withT: "With the theme ", choose: "Pick", chosen: "Picked ✓",
+          fMine: "Your figurines", fBuy: "For sale", fTheme: "Come with themes", fDuel: "Live duel only", withT: "With the theme ", choose: "Pick", chosen: "Picked ✓",
           shT: "No ads", demo: "Demo: real store payment will be connected here.",
           o1T: "No ads", o1P: "No ads between games and no interruptions, across the whole site. Ads for rotations stay optional, only if you choose them.",
           o2T: "Pastelo Plus", o2Tag: "Best value", o2P: "Everything in “No ads”, plus: all themes unlocked, including the 8 new ones (Retro, Classic, Sakura and more), all 14 figurines, +2 rotations at the start of every Blocks game (not in the Daily challenge) and the Plus badge on your profile.",
@@ -219,11 +219,13 @@
     var b = document.createElement("button"); b.className = "big";
     if (on) b.textContent = t.chosen;
     else if (o) b.textContent = t.choose;
+    else if (f.type === "duel") { b.textContent = PFIG.needText(f); b.className += " ghost"; b.style.fontSize = "12px"; }
     else if (f.type === "theme") { var tt = THEMES.filter(function (q) { return q.id === f.theme; })[0]; b.textContent = t.withT + (tt ? tname(tt) : ""); b.className += " ghost"; }
     else { b.textContent = "0,99 €"; b.className += " buy"; }
     b.onclick = function () {
       if (on) return;
       if (o) PFIG.choose(f.id);
+      else if (f.type === "duel") { toast(PFIG.needText(f)); return; }
       else if (f.type === "theme") { close("psFig"); paintTh(); open("psTh"); return; }
       else { PFIG.buy(f.id); toast(t.bought); }
       paintAvatar(); paintFig(); paintSet();
@@ -232,9 +234,9 @@
   }
   function paintFig() {
     if (!window.PFIG) return;
-    var g = $("psFigG"), t = x(), mine = [], buy = [], th = []; g.innerHTML = "";
-    PFIG.list.forEach(function (f) { (PFIG.owned(f.id) ? mine : f.type === "theme" ? th : buy).push(f); });
-    section(g, t.fMine, mine, figCard); section(g, t.fBuy, buy, figCard); section(g, t.fTheme, th, figCard);
+    var g = $("psFigG"), t = x(), mine = [], buy = [], th = [], du = []; g.innerHTML = "";
+    PFIG.list.forEach(function (f) { (PFIG.owned(f.id) ? mine : f.type === "theme" ? th : f.type === "duel" ? du : buy).push(f); });
+    section(g, t.fMine, mine, figCard); section(g, t.fBuy, buy, figCard); section(g, t.fTheme, th, figCard); section(g, t.fDuel || "Live duel", du, figCard);
     plusBtn($("psFigPlus"));
   }
 
