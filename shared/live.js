@@ -81,7 +81,7 @@
       "#liveHud .mb{display:grid;grid-template-columns:repeat(8,5px);gap:1px;padding:3px;border-radius:7px;background:var(--cell,#efe9f5)}#liveHud .mb i{width:5px;height:5px;border-radius:1.5px;background:transparent}" +
       "#liveCd{position:fixed;inset:0;display:none;place-items:center;z-index:40;background:rgba(40,30,55,.25);pointer-events:none}#liveCd.on{display:grid}#liveCd b{font-size:96px;font-weight:900;color:#fff;text-shadow:0 6px 20px rgba(40,30,55,.35);animation:lcd .9s ease-out both}@keyframes lcd{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(1)}}" +
       "#duelMod .lcode{font-size:40px;font-weight:900;letter-spacing:8px;margin:6px 0;color:var(--ink,#3d3550)}#duelMod .lin{width:100%;font:inherit;font-size:28px;font-weight:900;letter-spacing:8px;text-transform:uppercase;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--cell);background:var(--bg);color:var(--ink);margin:6px 0}" +
-      "#duelMod .lpts{font-weight:900;color:var(--ink,#3d3550);background:linear-gradient(90deg,var(--p4),var(--p0));border-radius:12px;padding:6px 10px;margin:4px 0 8px;font-size:14px}#duelMod .newFig{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg,#fbf7f2);border-radius:16px;padding:8px 12px;margin:8px 0;animation:dPop .6s cubic-bezier(.3,1.6,.5,1) both}#duelMod .newFig svg{width:48px;height:54px;flex:none;color:var(--p1,#9de5c8)}#duelMod .newFig b{display:block;font-size:14px}#duelMod .newFig small{display:block;font-size:12px;color:var(--mut,#8a8398);font-weight:700}" +
+      "#duelMod .lpts{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--mut,#8a8398)!important;background:var(--bg,#fbf7f2);border-radius:99px;padding:4px 12px 4px 8px;margin:2px 0 8px}#duelMod .lpts:before{content:'';width:9px;height:9px;border-radius:3px;transform:rotate(45deg);background:linear-gradient(135deg,var(--p4),var(--p0))}#duelMod .lpts b{color:var(--ink,#3d3550);font-weight:900}#duelMod .newFig{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg,#fbf7f2);border-radius:16px;padding:8px 12px;margin:8px 0;animation:dPop .6s cubic-bezier(.3,1.6,.5,1) both}#duelMod .newFig svg{width:48px;height:54px;flex:none;color:var(--p1,#9de5c8)}#duelMod .newFig b{display:block;font-size:14px}#duelMod .newFig small{display:block;font-size:12px;color:var(--mut,#8a8398);font-weight:700}" +
       "#duelMod .spin{width:42px;height:42px;margin:6px auto;border-radius:50%;border:4px solid var(--cell,#efe9f5);border-top-color:var(--p4,#a6a1e8);animation:lsp 1s linear infinite}@keyframes lsp{to{transform:rotate(360deg)}}";
     document.head.appendChild(st);
   }
@@ -139,7 +139,7 @@
     if (askResume()) return;
     var t = x();
         var lp = window.PFIG && PFIG.live ? +PFIG.live().pts || 0 : 0;
-    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.t) + '</h3><p class="lon" id="liveOn" hidden></p><p>' + esc(t.p) + "</p>" + (lp ? '<p class="lpts">' + esc(f(t.myPts, { t: fmt(lp) })) + "</p>" : ""), [
+    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.t) + '</h3><p class="lon" id="liveOn" hidden></p><p>' + esc(t.p) + "</p>" + (lp ? '<p class="lpts">' + esc(f(t.myPts, { t: "\u0001" })).replace("\u0001", "<b>" + fmt(lp) + "</b>") + "</p>" : ""), [
       { t: t.find, cls: "dGo", keep: true, fn: findOpp },
       { t: t.make, keep: true, fn: makeRoom },
       { t: t.join, cls: "ghost", keep: true, fn: joinAsk },
@@ -466,7 +466,7 @@
     var html = '<div class="dIc">' + (window.PIC ? PIC(win ? "trophy" : draw ? "draw" : "sweat") : "") + "</div><h3>" + esc(forfeit ? t.forfeit : win ? t.win : draw ? t.draw : t.lose) + "</h3>" +
       '<div class="vs"><div class="pl' + (a > b || forfeit ? " w" : "") + '"><small>' + esc(myName()) + " (" + esc(t.you) + ")</small><b>" + fmtS(a) + "</b>" + (win && window.PIC ? "<i>" + PIC("crown") + "</i>" : "") + "</div>" +
       '<span class="vsT">vs</span><div class="pl' + (b > a && !forfeit ? " w" : "") + '"><small>' + esc(on) + "</small><b>" + fmtS(b) + "</b>" + (!win && !draw && window.PIC ? "<i>" + PIC("crown") + "</i>" : "") + "</div></div>";
-    if (S.gain) html += '<p class="lpts">' + esc(f(t.ptsGot, { n: S.gain, t: fmt(S.ptsTotal) })) + "</p>";
+    if (S.gain) html += '<p class="lpts">' + esc(f(t.ptsGot, { n: "\u0001", t: fmt(S.ptsTotal) })).replace("\u0001", "<b>" + S.gain + "</b>") + "</p>";
     nf.forEach(function (fg) { html += '<div class="newFig">' + PFIG.svg(fg.id, "var(--p1,#9de5c8)") + "<div><b>" + esc(f(t.newFig, { f: PFIG.name(fg) })) + "</b><small>" + esc(t.newFigP) + "</small></div></div>"; });
     var btns = [];
     if (S.bot) btns.push({ t: t.rematch, cls: "dGo", fn: function () { startBot(); } });
