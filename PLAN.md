@@ -104,3 +104,6 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - Secțiune „Jocuri zilnice gratuite, în browser” pe pagina principală (text vizibil + linkuri).
 - Roboții de căutare văd pagina în română (fără să salveze limba); ?lang=xx în adresă alege limba.
 - Pași pentru utilizator: trimite sitemap în Search Console, Bing Webmaster Tools, promovare (Reddit r/Romania, grupuri, TikTok).
+
+## v144 – îndemn la cont
+- Notificare mică jos pentru jucătorii fără cont: după 15 min de joc, 6 partide sau 2 zile. Max o dată la 3 zile, max 3 ori. În jocuri doar după 25 min. 8 limbi.

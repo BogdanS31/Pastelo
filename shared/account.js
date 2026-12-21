@@ -503,6 +503,70 @@
   setTimeout(presStart, 2500);
   setTimeout(guestPing, 4000);
   addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(); });
+
+  // ---------- îndemn la cont ----------
+  // Jucătorul fără cont care a jucat destul (timp activ, partide sau zile) primește o mică notificare jos pe ecran.
+  // Nu blochează jocul, dispare singură, apare cel mult o dată la 3 zile și de cel mult 3 ori în total.
+  var NTX = {
+    ro: ["Ți-ai făcut deja un progres frumos", "Fă-ți un cont gratuit ca să nu-l pierzi și să joci pe orice dispozitiv.", "Fă-ți cont", "Mai târziu"],
+    en: ["You've made great progress", "Create a free account so you don't lose it and can play on any device.", "Create account", "Later"],
+    ru: ["У вас уже хороший прогресс", "Создайте бесплатный аккаунт, чтобы не потерять его и играть на любом устройстве.", "Создать аккаунт", "Позже"],
+    es: ["Ya llevas un buen progreso", "Crea una cuenta gratis para no perderlo y jugar en cualquier dispositivo.", "Crear cuenta", "Más tarde"],
+    pt: ["Você já tem um ótimo progresso", "Crie uma conta grátis para não perdê-lo e jogar em qualquer dispositivo.", "Criar conta", "Mais tarde"],
+    fr: ["Tu as déjà bien progressé", "Crée un compte gratuit pour ne pas perdre ta progression et jouer sur n'importe quel appareil.", "Créer un compte", "Plus tard"],
+    de: ["Du hast schon schöne Fortschritte gemacht", "Erstelle ein kostenloses Konto, damit nichts verloren geht und du auf jedem Gerät spielen kannst.", "Konto erstellen", "Später"],
+    it: ["Hai già fatto bei progressi", "Crea un account gratuito per non perderli e giocare su qualsiasi dispositivo.", "Crea account", "Più tardi"]
+  };
+  var NK = "pastelo_nudge", PT = "pastelo_ptime";
+  function nst() { try { return JSON.parse(localStorage.getItem(NK)) || { n: 0, t: 0 }; } catch (e) { return { n: 0, t: 0 }; } }
+  function nudgeDue() {
+    if (user || signedBefore) return false;
+    var st = nst(); if (st.n >= 3 || Date.now() - st.t < 3 * 864e5) return false;
+    var o = snapshot(); if (!hasProgress(o)) return false;
+    var mins = (+localStorage.getItem(PT) || 0) / 60e3, games = gamesIn(o), days = 0;
+    try { days = (JSON.parse(o.pst_hist || "[]") || []).length; } catch (e) {}
+    var wp = 0; try { for (var k in o) if (/^pst_w_stats/.test(k)) wp += +(JSON.parse(o[k]) || {}).played || 0; } catch (e) {}
+    try { wp += +JSON.parse(o.pst_nu_games || "0") || 0; } catch (e) {}
+    return mins >= 15 || games + wp >= 6 || days >= 2;
+  }
+  var nudgeEl = null;
+  function nudgeShow() {
+    if (nudgeEl || !nudgeDue()) return;
+    if (document.querySelector(".accM.on")) return;
+    var x = NTX[(window.PL && PL.code) || "en"] || NTX.en, st = nst();
+    st.n++; st.t = Date.now(); try { localStorage.setItem(NK, JSON.stringify(st)); } catch (e) {}
+    if (!document.getElementById("nudgeCss")) {
+      var c = document.createElement("style"); c.id = "nudgeCss";
+      c.textContent = ".accN{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(92vw,380px);background:var(--card,#fff);color:var(--ink,#3d3550);border-radius:20px;box-shadow:0 10px 30px rgba(40,30,55,.22);padding:14px 16px 12px;z-index:29;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);font-family:inherit;text-align:left}.accN.on{transform:translate(-50%,0)}.accN b{display:block;font-size:15px;font-weight:900;margin-bottom:2px}.accN p{margin:0;font-size:13px;line-height:1.4;color:var(--mut,#8a8399)}.accN .r{display:flex;gap:8px;margin-top:10px}.accN button{flex:1;font:inherit;font-weight:900;font-size:14px;border:0;border-radius:14px;padding:10px;cursor:pointer;background:var(--cell,#efe9f5);color:var(--ink,#3d3550)}.accN button.y{background:var(--p5,#c9c1f5);color:#3d3550}";
+      document.head.appendChild(c);
+    }
+    nudgeEl = el('<div class="accN" role="status"><b>' + x[0] + "</b><p>" + x[1] + '</p><div class="r"><button class="y" type="button">' + x[2] + '</button><button type="button">' + x[3] + "</button></div></div>");
+    document.body.appendChild(nudgeEl);
+    var bt = nudgeEl.querySelectorAll("button"), timer;
+    function hide() { clearTimeout(timer); if (!nudgeEl) return; var n = nudgeEl; n.classList.remove("on"); setTimeout(function () { n.remove(); }, 400); }
+    bt[0].onclick = function () { hide(); open(); };
+    bt[1].onclick = hide;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { nudgeEl.classList.add("on"); }); });
+    timer = setTimeout(hide, 14000);
+  }
+  // timp activ de joc (doar cât pagina e vizibilă), adunat pe toate paginile
+  (function () {
+    var last = Date.now();
+    function tick() {
+      var now = Date.now();
+      if (document.visibilityState === "visible" && !user && !signedBefore) {
+        var d = Math.min(now - last, 60e3);
+        try { localStorage.setItem(PT, String((+localStorage.getItem(PT) || 0) + d)); } catch (e) {}
+        // pe pagina principală apare oricând; în jocuri doar după 25 de minute, ca să nu întrerupă des
+        if (IS_HUB || (+localStorage.getItem(PT) || 0) >= 25 * 60e3) nudgeShow();
+      }
+      last = now;
+    }
+    setInterval(tick, 30e3);
+    document.addEventListener("visibilitychange", function () { last = Date.now(); });
+    if (IS_HUB) setTimeout(function () { if (document.visibilityState === "visible") nudgeShow(); }, 3500);
+  })();
+  window.__nudge = nudgeShow;
   window.PACC = { ask: ask,
     open: open,
     user: function () { return user; },
