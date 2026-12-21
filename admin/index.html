@@ -85,6 +85,7 @@
   .ban { background:#ffd6dd !important; color:#a8324a !important; }
   .mini { border:0; background:var(--soft); color:var(--ink); font:800 12px "Nunito",sans-serif; padding:6px 10px; border-radius:9px; cursor:pointer; }
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#5fd39a; margin-right:6px; box-shadow:0 0 0 3px rgba(95,211,154,.2); }
+  #susT td { white-space:normal; min-width:110px; vertical-align:top; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -104,7 +105,7 @@
 
   <main id="app" hidden>
     <nav class="cats" id="cats">
-      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
+      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
     </nav>
 
     <section class="pane on" data-p="ov">
@@ -120,6 +121,12 @@
     <section class="pane" data-p="on">
       <div class="kpis" id="onK"></div>
       <div class="card"><h3>Jucători conectați acum · se actualizează singur</h3><div class="scroll"><table id="onT"></table></div></div>
+    </section>
+
+    <section class="pane" data-p="sus">
+      <div class="card"><h3>Semnale automate de posibil trișat · nu se blochează nimic automat, decizi tu</h3>
+        <label class="mut" style="display:flex;gap:8px;align-items:center;margin:6px 0 10px"><input type="checkbox" id="susAll"> Arată și semnalele rezolvate</label>
+        <div class="scroll"><table id="susT"></table></div></div>
     </section>
 
     <section class="pane" data-p="tops">
@@ -154,7 +161,7 @@
   var SB_URL = "https://mauemhmteazflyitiwzg.supabase.co", SB_KEY = "sb_publishable_KUwR9UJUxF6gGnphZAk5vA_hm0ABMyX";
   var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: "pastelo_sb_auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
   var $ = function (id) { return document.getElementById(id); };
-  var D = null, G = { list: [] }, TAB = 0, SORT = { k: "updated_at", d: -1 }, GS = { k: "last_seen", d: -1 };
+  var D = null, F = { list: [], open: 0 }, G = { list: [] }, TAB = 0, SORT = { k: "updated_at", d: -1 }, GS = { k: "last_seen", d: -1 };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(n) { n = +n || 0; return n.toLocaleString("ro-RO"); }
   function when(t) {
@@ -305,6 +312,35 @@
   }
   setInterval(function () { if (ON.length) drawOnline(); }, 30000);
 
+  // ---- Suspecți ----
+  var FK = {
+    blk_record_mare: ["Blocuri: record foarte mare", function (d) { return "record " + fmt(d.record) + " · " + fmt(d.linii) + " linii șterse în total"; }],
+    blk_record_fara_linii: ["Blocuri: record prea mare față de liniile șterse", function (d) { return "record " + fmt(d.record) + " · doar " + fmt(d.linii) + " linii în total"; }],
+    blk_zi_mare: ["Blocuri: scor neobișnuit la provocarea zilei", function (d) { return "scor " + fmt(d.scor_zi); }],
+    blk_partide_rapide: ["Blocuri: prea multe partide prea repede", function (d) { return fmt(d.partide) + " partide" + (d.minute != null ? " în " + d.minute + " min" : ""); }],
+    nu_partide_rapide: ["Nuanțe: prea multe partide prea repede", function (d) { return fmt(d.partide) + " partide în " + d.minute + " min"; }],
+    nu_zi_prea_rapid: ["Nuanțe: provocarea rezolvată prea repede", function (d) { return d.mutari + " mutări · " + (d.secunde != null ? d.secunde + " s" : "") + (d.nivel ? " · nivel " + d.nivel : ""); }],
+    w_din_prima: ["Cuvinte: prea des ghicit din prima", function (d) { return fmt(d.din_prima) + " din " + fmt(d.castigate) + " cuvinte câștigate"; }],
+    insigne_brusc: ["Multe insigne deodată", function (d) { return "+" + fmt(d.noi) + " insigne într-o sincronizare"; }]
+  };
+  function drawSus() {
+    $("susN").textContent = fmt(F.open || 0);
+    var L = F.list || [];
+    if (!L.length) { $("susT").innerHTML = '<tr><td class="empty">Niciun semnal. Totul pare în regulă.</td></tr>'; return; }
+    $("susT").innerHTML = '<tr><th>Jucător</th><th>Semnal</th><th>Detalii</th><th>Când</th><th></th></tr>' + L.map(function (f) {
+      var k = FK[f.kind] || [f.kind, function (d) { return JSON.stringify(d); }];
+      var who = f.user_id ? '<b>' + esc(f.nm || "(fără nume)") + (f.banned ? '<span class="tag ban">suspendat</span>' : "") + '</b><small>' + esc(f.email || "") + '</small>' : '<b>' + esc(f.nm || "Invitat") + '</b><small>invitat · ' + esc(String(f.guest_id).slice(0, 8)) + '</small>';
+      return '<tr' + (f.resolved ? ' style="opacity:.5"' : "") + '><td><div class="who">' + who + '</div></td><td>' + esc(k[0]) + '</td><td>' + esc(k[1](f.detail || {})) + (f.note ? '<br><small class="mut">' + esc(f.note) + '</small>' : "") + '</td><td>' + when(f.created_at) + '</td><td style="white-space:nowrap">' +
+        (f.user_id ? '<button class="mini" data-u="' + esc(f.user_id) + '">Profil</button> ' : "") + (f.resolved ? '<span class="mut">rezolvat</span>' : '<button class="mini" data-f="' + f.id + '">Rezolvat</button>') + '</td></tr>';
+    }).join("");
+    $("susT").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
+    $("susT").querySelectorAll("[data-f]").forEach(function (b) { b.onclick = function () {
+      b.disabled = true;
+      sb.rpc("admin_resolve_flag", { fid: +b.dataset.f, why: null }).then(function () { load(); });
+    }; });
+  }
+  $("susAll").addEventListener("change", function () { load(); });
+
   function draw() {
     var t = D.totals || {};
     var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
@@ -327,7 +363,7 @@
     chips("dUi", u);
     $("gkpi").innerHTML = K(fmt(G.total), "Invitați în total", "#d9d3e6") + K(fmt(G.active_today), "Activi azi", "#a8e0c4") + K(fmt(G.active_7d), "Activi 7 zile", "#aed4ef") + K(fmt(G.new_7d), "Noi 7 zile", "#f4a9b8");
     $("cN").textContent = fmt(t.accounts);
-    drawTop(); drawUsers(); drawGuests();
+    drawTop(); drawUsers(); drawGuests(); drawSus();
     $("foot").textContent = "Conturi: datele de la ultima sincronizare. Invitați: rezumat trimis anonim de dispozitiv, cel mult o dată la 10 minute. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
     $("state").hidden = true; $("app").hidden = false; $("reload").hidden = false;
   }
@@ -337,8 +373,8 @@
       var s = r.data && r.data.session;
       if (!s) { $("who").textContent = "Pastelo"; return state("Nu ești conectat", "Conectează-te pe pagina principală cu contul de administrator, apoi revino aici.", true); }
       $("who").textContent = s.user.email;
-      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
-        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] };
+      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
+        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 };
         if (res.error) {
           if (/not_admin/.test(res.error.message || "")) return state("Acces refuzat", "Contul " + s.user.email + " nu are drept de administrator.", true);
           return state("Nu s-au putut încărca datele", res.error.message || "");
