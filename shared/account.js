@@ -467,7 +467,9 @@
         w_level: num(J("w_level", 0)), w_played: num(ws(5).played) + num(ws(6).played) + num(ws(7).played), w_won: num(ws(5).won) + num(ws(6).won) + num(ws(7).won),
         n_games: num(J("nu_games", 0)), n_maxlv: num(J("nu_maxlv", 0)),
         badges: Array.isArray(b) ? b.length : 0, days: Array.isArray(h) ? h.length : 0,
-        plus: J("plus", false) === true, page: IS_HUB ? "hub" : location.pathname.split("/").filter(Boolean).slice(-1)[0] || ""
+        plus: J("plus", false) === true, page: IS_HUB ? "hub" : location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "",
+        app: ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) ? 1 : 0,
+        push: localStorage.getItem("pastelo_push") ? 1 : 0
       };
       localStorage.setItem("pastelo_gping", String(now));
       fetch(SB_URL + "/rest/v1/rpc/guest_ping", { method: "POST", keepalive: true,
@@ -489,7 +491,10 @@
   var pres = null, presT = Date.now();
   function presPayload() {
     var nm = ""; try { nm = String(JSON.parse(localStorage.getItem("pst_lbName") || '""') || "").slice(0, 24); } catch (e) {}
-    return { k: user ? "acc" : "gst", id: user ? user.id : getGid(), n: nm, p: IS_HUB ? "hub" : (location.pathname.split("/").filter(Boolean).slice(-1)[0] || "hub"), l: curLang(), t: presT };
+    var pg = IS_HUB ? "hub" : (location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "hub");
+    var app = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    // d = starea duelului live (pusă de blocuri/live.js), a = jocul e deschis ca aplicație instalată
+    return { k: user ? "acc" : "gst", id: user ? user.id : getGid(), n: nm, p: pg, l: curLang(), t: presT, a: app ? 1 : 0, d: window.__presDuel || null };
   }
   function presStart() {
     if (pres || !window.WebSocket) return;
@@ -500,6 +505,7 @@
     }).catch(function () {});
   }
   function presUpdate() { if (pres) setTimeout(function () { try { pres.track(presPayload()); } catch (e) {} }, 0); }
+  window.__presUpdate = presUpdate;
   setTimeout(presStart, 2500);
   setTimeout(guestPing, 4000);
   addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(); });

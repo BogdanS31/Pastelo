@@ -89,6 +89,9 @@
   .mini { border:0; background:var(--soft); color:var(--ink); font:800 12px "Nunito",sans-serif; padding:6px 10px; border-radius:9px; cursor:pointer; }
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#5fd39a; margin-right:6px; box-shadow:0 0 0 3px rgba(95,211,154,.2); }
   #susT td { white-space:normal; min-width:110px; vertical-align:top; }
+  .tag.live { background:#d8f3e5; color:#2f6b4f; } .tag.app { background:#e6defa; color:#4a3d78; }
+  .btn.busy svg { animation:spin .8s linear infinite; } @keyframes spin { to { transform:rotate(360deg); } }
+  .vsx { display:flex; align-items:center; gap:8px; } .vsx b { font-variant-numeric:tabular-nums; } .vsx .w { color:#2f8a5f; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -108,7 +111,7 @@
 
   <main id="app" hidden>
     <nav class="cats" id="cats">
-      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
+      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="duel">Dueluri <em id="duN">0</em></button><button data-p="push">Notificări <em id="puN"></em></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
     </nav>
 
     <section class="pane on" data-p="ov">
@@ -124,6 +127,25 @@
     <section class="pane" data-p="on">
       <div class="kpis" id="onK"></div>
       <div class="card"><h3>Jucători conectați acum · se actualizează singur</h3><div class="scroll"><table id="onT"></table></div></div>
+    </section>
+
+    <section class="pane" data-p="duel">
+      <div class="kpis" id="duK"></div>
+      <div class="card"><h3>Camere active acum · se actualizează singur</h3><div class="scroll"><table id="duRooms"></table></div></div>
+      <div class="two">
+        <div class="card"><h3>Caută adversar acum</h3><div class="chips" id="duSeek"></div></div>
+        <div class="card chart"><h3>Dueluri pe zi · 30 de zile</h3><div class="bars" id="cDuel"></div><div class="axis" id="aDuel"></div></div>
+      </div>
+      <div class="card"><h3>Dueluri terminate · cele mai recente</h3><div class="scroll"><table id="duLog"></table></div></div>
+    </section>
+
+    <section class="pane" data-p="push">
+      <div class="kpis" id="puK"></div>
+      <div class="two">
+        <div class="card"><h3>Ora memento-ului (ora locală a jucătorului)</h3><div class="chips" id="puH"></div><h3 style="margin-top:12px">Limbă</h3><div class="chips" id="puL"></div></div>
+        <div class="card"><h3>Fus orar</h3><div class="chips" id="puZ"></div><h3 style="margin-top:12px">Dispozitiv (serviciul de notificări)</h3><div class="chips" id="puS"></div></div>
+      </div>
+      <div class="card"><h3>Aplicația instalată</h3><div class="kpis" id="appK"></div><p class="mut" style="margin:8px 0 0">„Online acum” vine din jucătorii conectați în acest moment; „invitați” din rezumatul trimis de dispozitiv (doar de la versiunea 152 încoace).</p></div>
     </section>
 
     <section class="pane" data-p="sus">
@@ -164,7 +186,7 @@
   var SB_URL = "https://mauemhmteazflyitiwzg.supabase.co", SB_KEY = "sb_publishable_KUwR9UJUxF6gGnphZAk5vA_hm0ABMyX";
   var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: "pastelo_sb_auth", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
   var $ = function (id) { return document.getElementById(id); };
-  var D = null, F = { list: [], open: 0 }, G = { list: [] }, TAB = 0, SORT = { k: "updated_at", d: -1 }, GS = { k: "last_seen", d: -1 };
+  var D = null, DU = null, PU = null, F = { list: [], open: 0 }, G = { list: [] }, TAB = 0, SORT = { k: "updated_at", d: -1 }, GS = { k: "last_seen", d: -1 };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(n) { n = +n || 0; return n.toLocaleString("ro-RO"); }
   function when(t) {
@@ -289,7 +311,7 @@
       var st = onCh.presenceState(), seen = {}; ON = [];
       Object.keys(st).forEach(function (k) { st[k].forEach(function (m) { if (!m.id) return; var key = m.id + "|" + m.p; if (seen[key]) { seen[key].tabs++; return; } m.tabs = 1; seen[key] = m; ON.push(m); }); });
       ON.sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
-      drawOnline();
+      drawOnline(); if (D) { drawDuels(); drawPush(); }
     });
     onCh.subscribe();
   }
@@ -308,12 +330,13 @@
       var u = m.k === "acc" ? U[m.id] : null;
       var nm = m.n || (u && u.nm) || (m.k === "acc" ? "(fără nume)" : "Invitat");
       var sub = m.k === "acc" ? (u ? esc(u.email) : "cont") : "invitat · " + esc(String(m.id).slice(0, 8));
-      return '<tr><td><div class="who"><b><span class="dot"></span>' + esc(nm) + (u && u.banned ? '<span class="tag ban">suspendat</span>' : "") + '</b><small>' + sub + '</small></div></td><td>' + esc(PG[m.p] || m.p) + (m.tabs > 1 ? ' <span class="tag">' + m.tabs + ' file</span>' : "") + '</td><td>' + since(m.t) + '</td><td>' + esc(m.l || "") + '</td><td>' +
+      var dl = m.d ? (m.d.s === "seek" ? '<span class="tag live">caută duel</span>' : '<span class="tag live">duel ' + esc(m.d.c === "BOT" ? "cu botul" : m.d.c || "") + (m.d.s === "play" ? " · " + fmt(m.d.my) + ":" + fmt(m.d.os) : "") + '</span>') : "";
+      return '<tr><td><div class="who"><b><span class="dot"></span>' + esc(nm) + (m.a ? '<span class="tag app">aplicație</span>' : "") + dl + (u && u.banned ? '<span class="tag ban">suspendat</span>' : "") + '</b><small>' + sub + '</small></div></td><td>' + esc(PG[m.p] || m.p) + (m.tabs > 1 ? ' <span class="tag">' + m.tabs + ' file</span>' : "") + '</td><td>' + since(m.t) + '</td><td>' + esc(m.l || "") + '</td><td>' +
         (m.k === "acc" ? '<button class="mini" data-u="' + esc(m.id) + '">Profil</button>' : "") + '</td></tr>';
     }).join("");
     $("onT").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
   }
-  setInterval(function () { if (ON.length) drawOnline(); }, 30000);
+  setInterval(function () { if (ON.length) drawOnline(); if (D) drawDuels(); }, 5000);
 
   // ---- Suspecți ----
   var FK = {
@@ -344,6 +367,67 @@
   }
   $("susAll").addEventListener("change", function () { load(); });
 
+
+  // ---- Dueluri (live din prezență + jurnalul de dueluri terminate) ----
+  var KIND = { room: "cameră cu cod", match: "adversar aleator", bot: "cu botul" };
+  var PH = { wait: "așteaptă", count: "numărătoare", play: "în joc", doneMe: "a terminat", result: "rezultat" };
+  function liveRooms() {
+    var rooms = {}, seek = [];
+    ON.forEach(function (m) {
+      var d = m.d; if (!d) return;
+      if (d.s === "seek") { seek.push(m); return; }
+      var key = d.c === "BOT" ? "BOT-" + m.id : d.c || "?";
+      (rooms[key] = rooms[key] || { code: d.c, kind: d.k, pl: [] }).pl.push(m);
+    });
+    return { rooms: rooms, seek: seek };
+  }
+  function drawDuels() {
+    var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
+    var L = liveRooms(), keys = Object.keys(L.rooms), inDuel = keys.reduce(function (a, k) { return a + L.rooms[k].pl.length; }, 0);
+    var playing = keys.filter(function (k) { return L.rooms[k].pl.some(function (m) { return m.d.s === "play" || m.d.s === "count" || m.d.s === "doneMe"; }); }).length;
+    $("duN").textContent = playing;
+    if ($("ovDuel")) $("ovDuel").textContent = playing;
+    var U = DU || {};
+    $("duK").innerHTML = K(playing, "Dueluri în desfășurare", "#5fd39a") + K(inDuel, "Jucători în camere", "#a8e0c4") + K(L.seek.length, "Caută adversar acum", "#aed4ef") +
+      K(fmt(U.today), "Dueluri azi", "#c8b6ec") + K(fmt(U.d7), "Dueluri 7 zile", "#c8b6ec") + K(fmt(U.total), "Dueluri în total", "#d9d3e6") +
+      K(fmt(U.match) + " / " + fmt(U.room) + " / " + fmt(U.bot), "Aleator / cod / bot", "#ffd2a8") + K(fmt(U.avg), "Scor mediu (fără bot)", "#f4a9b8") + K(fmt(U.best), "Cel mai mare scor", "#ffd29a");
+    // camere active
+    if (!keys.length) $("duRooms").innerHTML = '<tr><td class="empty">Niciun duel în acest moment.</td></tr>';
+    else $("duRooms").innerHTML = '<tr><th>Cameră</th><th>Tip</th><th>Jucători</th><th>Scor</th><th>Stare</th><th>Timp rămas</th></tr>' + keys.map(function (k) {
+      var r = L.rooms[k], a = r.pl[0], d = a.d, b = r.pl[1];
+      var nm = function (m) { return esc(m.n || (m.k === "acc" ? "(cont)" : "Invitat")) + (m.a ? '<span class="tag app">aplicație</span>' : ""); };
+      var players = nm(a) + ' <span class="mut">vs</span> ' + (b ? nm(b) : esc(d.o || (d.s === "wait" ? "…" : "?")));
+      var sa = d.my || 0, sb2 = b ? (b.d.my || 0) : (d.os || 0);
+      var left = d.e ? Math.max(0, Math.round((d.e - Date.now()) / 1000)) : 0;
+      return '<tr><td><b>' + esc(r.code === "BOT" ? "—" : r.code) + '</b></td><td>' + esc(KIND[r.kind] || r.kind || "") + '</td><td>' + players + '</td><td><div class="vsx"><b class="' + (sa > sb2 ? "w" : "") + '">' + fmt(sa) + '</b><span class="mut">:</span><b class="' + (sb2 > sa ? "w" : "") + '">' + fmt(sb2) + '</b></div></td><td><span class="tag live">' + esc(PH[d.s] || d.s) + '</span></td><td>' + (d.s === "play" ? Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : "–") + '</td></tr>';
+    }).join("");
+    $("duSeek").innerHTML = L.seek.length ? L.seek.map(function (m) { return '<span class="chip"><span class="dot"></span>' + esc(m.n || "Invitat") + "<em>" + since(m.t) + "</em></span>"; }).join("") : '<span class="empty">Nimeni nu caută acum</span>';
+    bars("cDuel", "aDuel", U.days);
+    var R = U.recent || [];
+    $("duLog").innerHTML = !R.length ? '<tr><td class="empty">Niciun duel terminat încă.</td></tr>' : '<tr><th>Când</th><th>Tip</th><th>Cameră</th><th>Jucător 1</th><th class="n">Scor</th><th>Jucător 2</th><th class="n">Scor</th><th>Câștigător</th></tr>' + R.map(function (r) {
+      var w = r.forfeit ? esc(r.a_name) + ' <span class="tag">abandon</span>' : r.a_score > r.b_score ? esc(r.a_name) : r.b_score > r.a_score ? esc(r.b_name) : "egal";
+      return '<tr><td>' + when(r.at) + '</td><td>' + esc(KIND[r.kind] || r.kind) + '</td><td>' + esc(r.code || "–") + '</td><td>' + esc(r.a_name) + '</td><td class="n">' + fmt(r.a_score) + '</td><td>' + esc(r.b_name) + '</td><td class="n">' + fmt(r.b_score) + '</td><td>' + w + '</td></tr>';
+    }).join("");
+  }
+  // ---- Notificări (memento zilnic) + aplicația instalată ----
+  function drawPush() {
+    var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
+    var P = PU || {};
+    $("puN").textContent = PU ? fmt(P.active) : "";
+    $("puK").innerHTML = K(fmt(P.active), "Abonați activi", "#ffd2a8") + K(fmt(P.new7), "Abonări noi 7 zile", "#f4a9b8") + K(fmt(P.today), "Au primit azi", "#a8e0c4") +
+      K(fmt(P.sent), "Trimise în total", "#c8b6ec") + K(fmt(P.failing), "Cu erori de livrare", "#ff9eae") + K(fmt(P.accounts) + " / " + fmt((P.subs || 0) - (P.accounts || 0)), "Cu cont / fără cont", "#d9d3e6");
+    var hrs = {}; Object.keys(P.hours || {}).forEach(function (h) { hrs[h + ":00"] = P.hours[h]; });
+    chips("puH", hrs);
+    chips("puL", P.langs, { ro: "Română", en: "English", ru: "Русский", es: "Español", pt: "Português", fr: "Français", de: "Deutsch", it: "Italiano" });
+    chips("puZ", P.zones);
+    var HN = {}; Object.keys(P.hosts || {}).forEach(function (h) { HN[/apple/.test(h) ? "iPhone / Mac (Apple)" : /fcm|google/.test(h) ? "Android / Chrome" : /mozilla/.test(h) ? "Firefox" : /windows/.test(h) ? "Windows / Edge" : h] = P.hosts[h]; });
+    chips("puS", HN);
+    var appOn = ON.filter(function (m) { return m.a; }).map(function (m) { return m.k + m.id; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
+    var gApp = (G.list || []).filter(function (x) { return x.data && x.data.app; }).length, gPush = (G.list || []).filter(function (x) { return x.data && x.data.push; }).length;
+    $("appK").innerHTML = K(appOn, "Online acum în aplicație", "#c8b6ec") + K(fmt(gApp), "Invitați care folosesc aplicația", "#e6defa") + K(fmt(gPush), "Invitați cu memento pornit", "#ffd2a8");
+    if ($("ovApp")) $("ovApp").textContent = appOn;
+  }
+
   function draw() {
     var t = D.totals || {};
     var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
@@ -357,7 +441,9 @@
     $("games").innerHTML =
       GC2("Blocuri", "#c8b6ec", [["Partide (conturi + invitați)", fmt(t.b_games) + " + " + fmt(gsum("b_games"))], ["Linii șterse", fmt(t.b_lines)], ["Cel mai bun scor", fmt(t.b_best)], ["Provocarea de azi", pl(t.b_day_players)]]) +
       GC2("Cuvinte", "#f4a9b8", [["Cuvinte ale zilei jucate", fmt(t.w_played) + " + " + fmt(gsum("w_played"))], ["Ghicite", wr], ["Câștigate", fmt(t.w_won)]]) +
-      GC2("Nuanțe", "#a8e0c4", [["Partide (conturi + invitați)", fmt(t.n_games) + " + " + fmt(gsum("n_games"))], ["Provocarea de azi", pl(t.n_day_players)]]);
+      GC2("Nuanțe", "#a8e0c4", [["Partide (conturi + invitați)", fmt(t.n_games) + " + " + fmt(gsum("n_games"))], ["Provocarea de azi", pl(t.n_day_players)]]) +
+      GC2("Duel live · Blocuri", "#aed4ef", [["Dueluri azi / 7 zile", DU ? fmt(DU.today) + " / " + fmt(DU.d7) : "–"], ["Total (cu botul)", DU ? fmt(DU.total) + " (" + fmt(DU.bot) + ")" : "–"], ["În desfășurare acum", '<span id="ovDuel">0</span>']]) +
+      GC2("Memento zilnic", "#ffd2a8", [["Abonați", PU ? fmt(PU.active) : "–"], ["Trimise azi / total", PU ? fmt(PU.today) + " / " + fmt(PU.sent) : "–"], ["Aplicație instalată (online acum)", '<span id="ovApp">0</span>']]);
     bars("cSign", "aSign", D.signups); bars("cAct", "aAct", D.active);
     var LN = { ro: "Română", en: "English", ru: "Русский", es: "Español", pt: "Português", fr: "Français", de: "Deutsch", it: "Italiano" };
     chips("dLang", D.langs, LN);
@@ -366,7 +452,7 @@
     chips("dUi", u);
     $("gkpi").innerHTML = K(fmt(G.total), "Invitați în total", "#d9d3e6") + K(fmt(G.active_today), "Activi azi", "#a8e0c4") + K(fmt(G.active_7d), "Activi 7 zile", "#aed4ef") + K(fmt(G.new_7d), "Noi 7 zile", "#f4a9b8");
     $("cN").textContent = fmt(t.accounts);
-    drawTop(); drawUsers(); drawGuests(); drawSus();
+    drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush();
     $("foot").textContent = "Conturi: datele de la ultima sincronizare. Invitați: rezumat trimis anonim de dispozitiv, cel mult o dată la 10 minute. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
     $("state").hidden = true; $("app").hidden = false; $("reload").hidden = false;
   }
@@ -376,8 +462,8 @@
       var s = r.data && r.data.session;
       if (!s) { $("who").textContent = "Pastelo"; return state("Nu ești conectat", "Conectează-te pe pagina principală cu contul de administrator, apoi revino aici.", true); }
       $("who").textContent = s.user.email;
-      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
-        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 };
+      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_duels").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_push").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
+        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null;
         if (res.error) {
           if (/not_admin/.test(res.error.message || "")) return state("Acces refuzat", "Contul " + s.user.email + " nu are drept de administrator.", true);
           return state("Nu s-au putut încărca datele", res.error.message || "");
@@ -395,7 +481,7 @@
   try { var tb = sessionStorage.getItem("pst_admTab"); if (tb) { var bb = document.querySelector('#cats button[data-p="' + tb + '"]'); bb && bb.click(); } } catch (e) {}
   $("q").addEventListener("input", function () { if (D) drawUsers(); });
   $("gq").addEventListener("input", function () { if (D) drawGuests(); });
-  $("reload").onclick = function () { $("reload").disabled = true; load(); setTimeout(function () { $("reload").disabled = false; }, 800); };
+  $("reload").onclick = function () { var b = $("reload"); b.disabled = true; b.classList.add("busy"); load(); setTimeout(function () { b.disabled = false; b.classList.remove("busy"); }, 900); };
   load();
 })();
 </script>

@@ -40,6 +40,26 @@
   }
 
   // ---------- stare ----------
+  // starea duelului pentru panoul de admin (prin prezența „pastelo-online” din account.js); scorurile, cel mult o dată la 4 s
+  var presLast = 0, presT = null;
+  function pres(force) {
+    var d = null;
+    if (lobby) d = { s: "seek" };
+    else if (S) d = { s: S.phase, c: S.bot ? "BOT" : S.code, k: S.bot ? "bot" : S.kind, o: S.opp ? String(S.opp.n).slice(0, 18) : "", my: S.myS || ((window.__pG && window.__pG()) || {}).score || 0, os: S.oppS || 0, e: S.end || 0 };
+    window.__presDuel = d;
+    var now = Date.now();
+    if (!force && now - presLast < 4000) { clearTimeout(presT); presT = setTimeout(function () { pres(true); }, 4000 - (now - presLast)); return; }
+    presLast = now; if (window.__presUpdate) window.__presUpdate();
+  }
+  function logDuel(forfeit) {
+    if (!S || S.logged || !(S.bot || S.host || S.oppGone)) return; S.logged = true;
+    var h = { "Content-Type": "application/json", apikey: SB_KEY };
+    try { var a = JSON.parse(localStorage.getItem("pastelo_sb_auth") || "null"); if (a && a.access_token && a.expires_at * 1000 > Date.now()) h.Authorization = "Bearer " + a.access_token; } catch (e) {}
+    var gid = localStorage.getItem("pastelo_gid");
+    fetch(SB_URL + "/rest/v1/rpc/duel_log_add", { method: "POST", headers: h, keepalive: true, body: JSON.stringify({
+      g: "blocuri", k: S.bot ? "bot" : S.kind || "match", c: S.bot ? null : S.code, an: myName(), ascore: S.myS || 0,
+      bn: S.opp ? S.opp.n : x().botName, bscore: S.oppS || 0, ff: !!forfeit, gd: gid && /^[0-9a-f-]{36}$/.test(gid) ? gid : null }) }).catch(function () {});
+  }
   var S = null;   // { ch, code, host, opp:{id,n}, seed, phase, t0, end, oppS, oppG, oppDone, myDone, myS, bot, re:{me,op} }
   var lobby = null, lobbyT = null;
 
@@ -146,7 +166,7 @@
         }
       });
       lobby.subscribe(function (s) {
-        if (s === "SUBSCRIBED") lobby.track({ w: 1, t: since });
+        if (s === "SUBSCRIBED") { lobby.track({ w: 1, t: since }); pres(true); }
         else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") offline();
       });
       function none() {
@@ -160,7 +180,7 @@
       lobbyT = setTimeout(none, LOBBY_WAIT * 1000);
     }, offline);
   }
-  function leaveLobby() { clearTimeout(lobbyT); lobbyT = null; if (lobby) { try { lobby.untrack(); sb.removeChannel(lobby); } catch (e) {} lobby = null; } }
+  function leaveLobby() { clearTimeout(lobbyT); lobbyT = null; if (lobby) { try { lobby.untrack(); sb.removeChannel(lobby); } catch (e) {} lobby = null; pres(true); } }
 
   // camere cu cod
   function makeRoom() { var c = code4(); enterRoom(c, true, true); }
@@ -187,7 +207,8 @@
 
   function enterRoom(code, host, byCode) {
     var t = x(); stopRoom();
-    S = { code: code, host: host, phase: "wait", oppS: 0, oppG: "", re: {} };
+    S = { code: code, host: host, kind: byCode ? "room" : "match", phase: "wait", oppS: 0, oppG: "", re: {} };
+    pres(true);
     if (host && byCode) showRoom(code); else busy(t.searching, "", [{ t: t.cancel, cls: "ghost", fn: stopAll }]);
     U().live();
     client().then(function () {
@@ -242,7 +263,7 @@
   function begin(sd) {
     if (!S || S.phase === "play" || S.phase === "count") return;
     var t = x();
-    S.phase = "count"; S.seed = sd; S.oppS = 0; S.oppG = ""; S.oppDone = false; S.myDone = false; S.oppGone = false; S.myS = 0;
+    S.phase = "count"; S.seed = sd; S.logged = false; S.oppS = 0; S.oppG = ""; S.oppDone = false; S.myDone = false; S.oppGone = false; S.myS = 0;
     U().hide();
     try { window.__pLe && window.__pLe(); } catch (e) {}
     window.__duelSeed = "lv" + sd;
@@ -259,7 +280,7 @@
   function play() {
     if (!S) return;
     var g = window.__pG && window.__pG(); if (g) g.busy = false;
-    S.phase = "play"; S.end = Date.now() + DUR * 1000;
+    S.phase = "play"; S.end = Date.now() + DUR * 1000; pres(true);
     var last = "";
     S.tick = setInterval(function () {
       if (!S) return;
@@ -268,7 +289,7 @@
       var g = window.__pG && window.__pG();
       if (g && S.phase === "play") {
         var gs = gridStr(g), sig = g.score + "|" + gs;
-        if (sig !== last) { last = sig; S.myS = g.score; if (S.bot) botStep(); else send({ k: "st", s: g.score, g: gs }); }
+        if (sig !== last) { last = sig; S.myS = g.score; if (S.bot) botStep(); else send({ k: "st", s: g.score, g: gs }); pres(); }
         drawHud();
       }
       if (S.bot) botTick();
@@ -294,7 +315,7 @@
   }
   function myEnd(score) {
     if (!S || S.myDone) return;
-    S.myDone = true; S.myS = score; S.phase = "doneMe";
+    S.myDone = true; S.myS = score; S.phase = "doneMe"; pres(true);
     if (!S.bot) send({ k: "end", s: score });
     var t = x();
     if (S.oppDone || S.oppGone) return finish();
@@ -316,6 +337,7 @@
     if (!S || S.phase === "result") return;
     clearInterval(S.tick); clearTimeout(S.wait);
     S.phase = "result"; hud().classList.remove("on");
+    logDuel(S.oppGone && !S.oppDone); pres(true);
     var t = x(), a = S.myS || 0, b = S.oppS || 0, forfeit = S.oppGone && !S.oppDone;
     var win = forfeit || a > b, draw = !forfeit && a === b;
     if (win) try { U().saveDuel("lv" + S.seed, { role: "live", won: 1, done: 1, sc: a, t: Date.now() }); } catch (e) {}
@@ -340,7 +362,7 @@
   // ---------- Botul Pastelo (când nu e nimeni online; scris clar că e bot) ----------
   function startBot() {
     stopAll();
-    S = { bot: true, opp: { n: x().botName }, phase: "wait", oppS: 0, oppG: "", re: {} };
+    S = { bot: true, kind: "bot", opp: { n: x().botName }, phase: "wait", oppS: 0, oppG: "", re: {} };
     var g = []; for (var i = 0; i < 64; i++) g.push(-1);
     S.bg = g; S.bnext = 0; S.btarget = 900 + Math.floor(Math.random() * 1300);
     begin(seedBot());
@@ -369,6 +391,7 @@
   function stopRoom() {
     if (S) { clearInterval(S.tick); clearTimeout(S.wait); if (S.ch) { try { S.ch.untrack(); sb.removeChannel(S.ch); } catch (e) {} } }
     S = null; cd(""); var h = document.getElementById("liveHud"); if (h) h.classList.remove("on");
+    if (window.__presDuel) pres(true);
   }
   function stopAll() { leaveLobby(); stopRoom(); }
 

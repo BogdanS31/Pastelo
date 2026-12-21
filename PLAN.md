@@ -135,3 +135,5 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - Doar Supabase Realtime (broadcast + presence), fără tabele. Testat cu un Realtime simulat între pagini; de testat pe două telefoane.
 - Următorul: Nuanțe live (cine aranjează primul aceeași grilă).
 - v151: indicator online la Duel live: „N jucători caută adversar acum” (prioritar) sau „N jucători online acum”, cu punct verde care pulsează, pe buton și în fereastră. Nu apare niciodată „0”. Doar privim canalele, fără să ne anunțăm.
+- v152: Admin actualizat. Taburi noi: „Dueluri” (camere active în direct cu scor și timp, cine caută adversar, dueluri pe zi, jurnalul duelurilor terminate, KPI aleator/cod/bot) și „Notificări” (abonați memento, trimise azi/total, erori, ore, limbi, fusuri, dispozitive; aplicația instalată). Prezentare: carduri „Duel live” și „Memento zilnic”. Online: etichete „aplicație” și „duel CXMW · 640:720” / „caută duel”. Buton Reîncarcă cu rotire.
+  Server: tabel duel_log + duel_log_add (anon, limită pe IP) + admin_duels + admin_push. Prezența include d (stare duel) și a (aplicație); guest_ping trimite app/push.
