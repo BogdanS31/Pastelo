@@ -16,6 +16,7 @@
     de: { p: "Dasselbe Gitter für beide, gleichzeitig. Wer es zuerst ordnet, gewinnt. Du siehst den Fortschritt des Gegners live.", shTxt: "Lass uns ein Live-Duell in Pastelo Farbtöne spielen! Code: {c}" },
     it: { p: "La stessa griglia per tutti e due, nello stesso momento. Vince chi la ordina per primo. Vedi in diretta i progressi dell'avversario.", shTxt: "Facciamo un duello dal vivo su Pastelo Tonalità! Codice: {c}" }
   };
+  var SAME = { ro: "În duel, grila are aceleași culori pentru amândoi", en: "In a duel, the grid has the same colors for both of you", ru: "В дуэли у сетки одинаковые цвета для обоих", es: "En el duelo, la cuadrícula tiene los mismos colores para los dos", pt: "No duelo, a grade tem as mesmas cores para os dois", fr: "En duel, la grille a les mêmes couleurs pour vous deux", de: "Im Duell hat das Gitter für beide dieselben Farben", it: "Nel duello la griglia ha gli stessi colori per tutti e due" };
   var CARD = {
     ro: { h: "Duel live", p: "Aceeași grilă pentru amândoi. Câștigă cine o aranjează primul.", btn: "Intră în duel" },
     en: { h: "Live duel", p: "The same grid for both of you. Whoever sorts it first wins.", btn: "Start a duel" },
@@ -59,7 +60,7 @@
       card.appendChild(b);
       f.parentNode.insertBefore(card, f.nextSibling);
     },
-    start: function (sd) { api().startDuel(sd); },
+    start: function (sd) { api().startDuel(sd); var c = (window.PL && PL.code) || "ro"; setTimeout(function () { window.PDUELUI.toast(SAME[c] || SAME.en); }, 400); },
     lock: function (on) { api().lock(on); },
     state: function () {
       var g = G(); if (!g || api().mode() !== "duel") return null;
