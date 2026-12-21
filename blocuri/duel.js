@@ -276,4 +276,6 @@
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  // pentru duelul live (live.js): aceeași fereastră și aceleași unelte
+  window.__duelUI = { show: show, hide: hide, esc: esc, icon: DUEL_ICON, share: share, live: live, leave: leave, toast: toast, saveDuel: saveDuel };
 })();

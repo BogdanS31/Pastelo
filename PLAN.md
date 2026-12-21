@@ -128,3 +128,9 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
 - v149: Blocuri – muzica mai calmă și mai încetă (filtru 1300 Hz, boluri de ~2x mai rare și mai încete, doar note joase, foșnet mai slab, volum ~0.3), direct spre ieșire, fără întăriri la linii/serii.
+
+## v150 – Duel live (Blocuri)
+- blocuri/live.js: buton „Duel live” în meniu. Caută adversar (cameră comună „pastelo-duel-lobby”, primii doi sunt puși împreună; după 25 s: Botul Pastelo, scris clar, sau mai aștepți), Creează cameră (cod de 4 litere + link ?live=COD), Intră cu cod. Camera plină la al treilea.
+- 3 minute, numărătoare 3-2-1, aceeași sămânță (primele piese identice), jos: timp, adversarul, scorul și tabla lui în mic, în direct. Ieșirea din joc = renunțare; adversarul câștigă. Revanșă când vor amândoi. Victoriile intră la insigna Duelist.
+- Doar Supabase Realtime (broadcast + presence), fără tabele. Testat cu un Realtime simulat între pagini; de testat pe două telefoane.
+- Următorul: Nuanțe live (cine aranjează primul aceeași grilă).

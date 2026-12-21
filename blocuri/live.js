@@ -1,0 +1,362 @@
+/* Pastelo Blocuri – Duel live (în același timp), prin Supabase Realtime (fără tabele: doar mesaje între cei doi).
+   - „Caută adversar”: camera comună „pastelo-duel-lobby”; primii doi care așteaptă sunt puși împreună.
+     Dacă nu e nimeni în 25 s, poți juca cu Botul Pastelo (scris clar că e bot) sau mai aștepți.
+   - „Creează cameră”: cod de 4 litere + link; „Intră cu cod”.
+   - Partida: 3 minute, aceleași reguli și aceeași sămânță pentru piese (primele piese sunt identice; apoi jocul alege piesele după tabla fiecăruia), aceleași reguli ca la Clasic.
+     Jos vezi adversarul în direct: numele, scorul și tabla lui în mic. Câștigă scorul mai mare la final.
+   - Scorurile nu sunt verificate pe server; e un joc între prieteni. Regula Pastelo: fără emoji. */
+(function () {
+  var SB_URL = "https://mauemhmteazflyitiwzg.supabase.co", SB_KEY = "sb_publishable_KUwR9UJUxF6gGnphZAk5vA_hm0ABMyX";
+  var DUR = 180, LOBBY_WAIT = 25;
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  var TX = {
+    ro: { btn: "Duel live", sub: "joacă în direct cu cineva", t: "Duel live", p: "3 minute, în același timp, cu aceleași reguli și aceleași prime piese. Vezi tabla adversarului în direct. Câștigă scorul mai mare.", find: "Caută adversar", make: "Creează cameră", join: "Intră cu cod", close: "Închide", cancel: "Anulează", searching: "Căutăm un adversar…", searchP: "Ține pagina deschisă. De obicei durează câteva secunde.", none: "Nu e nimeni acum", noneP: "Poți juca cu Botul Pastelo sau mai aștepți puțin.", bot: "Joacă cu Botul Pastelo", wait: "Mai aștept", roomT: "Camera ta", roomP: "Trimite codul sau linkul unui prieten. Duelul începe când intră.", sendLink: "Trimite linkul", waitFr: "Așteptăm prietenul…", codeT: "Intră cu cod", codeP: "Scrie codul de 4 litere primit de la prieten.", enter: "Intră", badCode: "Cod greșit.", full: "Camera e plină.", vs: "{a} vs {b}", ready: "Pregătește-te!", go: "Start!", you: "tu", left: "{n} a ieșit din duel.", doneMe: "Ai terminat cu {s}", doneMeP: "Așteptăm ca {n} să termine…", win: "Ai câștigat!", lose: "Ai pierdut", draw: "Egalitate!", rematch: "Revanșă", rematchW: "Așteptăm răspunsul…", rematchQ: "{n} vrea revanșa!", home: "Acasă", time: "Timpul a expirat", shTxt: "Hai la un duel live pe Pastelo Blocuri! Codul camerei: {c}", offline: "Nu ne putem conecta acum. Verifică internetul.", botName: "Botul Pastelo", player: "Jucător", forfeit: "Adversarul a ieșit. Victorie!" },
+    en: { btn: "Live duel", sub: "play live with someone", t: "Live duel", p: "3 minutes, at the same time, same rules and same first pieces. See your opponent's board live. Highest score wins.", find: "Find opponent", make: "Create room", join: "Join with code", close: "Close", cancel: "Cancel", searching: "Looking for an opponent…", searchP: "Keep this page open. It usually takes a few seconds.", none: "Nobody's here right now", noneP: "You can play the Pastelo Bot or wait a bit longer.", bot: "Play the Pastelo Bot", wait: "Keep waiting", roomT: "Your room", roomP: "Send the code or link to a friend. The duel starts when they join.", sendLink: "Send the link", waitFr: "Waiting for your friend…", codeT: "Join with code", codeP: "Enter the 4-letter code your friend sent you.", enter: "Join", badCode: "Wrong code.", full: "The room is full.", vs: "{a} vs {b}", ready: "Get ready!", go: "Go!", you: "you", left: "{n} left the duel.", doneMe: "You finished with {s}", doneMeP: "Waiting for {n} to finish…", win: "You won!", lose: "You lost", draw: "It's a draw!", rematch: "Rematch", rematchW: "Waiting for an answer…", rematchQ: "{n} wants a rematch!", home: "Home", time: "Time's up", shTxt: "Join me for a live duel on Pastelo Blocks! Room code: {c}", offline: "Can't connect right now. Check your internet.", botName: "Pastelo Bot", player: "Player", forfeit: "Your opponent left. Victory!" },
+    ru: { btn: "Живая дуэль", sub: "играй вживую с кем-то", t: "Живая дуэль", p: "3 минуты, одновременно, по одним правилам и с одинаковыми первыми фигурами. Поле соперника видно вживую. Побеждает больший счёт.", find: "Найти соперника", make: "Создать комнату", join: "Войти по коду", close: "Закрыть", cancel: "Отмена", searching: "Ищем соперника…", searchP: "Не закрывайте страницу. Обычно это пара секунд.", none: "Сейчас никого нет", noneP: "Можно сыграть с ботом Pastelo или подождать ещё.", bot: "Играть с ботом Pastelo", wait: "Подождать", roomT: "Ваша комната", roomP: "Отправьте другу код или ссылку. Дуэль начнётся, когда он войдёт.", sendLink: "Отправить ссылку", waitFr: "Ждём друга…", codeT: "Войти по коду", codeP: "Введите код из 4 букв от друга.", enter: "Войти", badCode: "Неверный код.", full: "Комната заполнена.", vs: "{a} против {b}", ready: "Приготовьтесь!", go: "Старт!", you: "вы", left: "{n} вышел из дуэли.", doneMe: "Ваш счёт: {s}", doneMeP: "Ждём, пока {n} закончит…", win: "Победа!", lose: "Поражение", draw: "Ничья!", rematch: "Реванш", rematchW: "Ждём ответа…", rematchQ: "{n} хочет реванш!", home: "Домой", time: "Время вышло", shTxt: "Давай сыграем живую дуэль в Pastelo! Код комнаты: {c}", offline: "Сейчас не удаётся подключиться. Проверьте интернет.", botName: "Бот Pastelo", player: "Игрок", forfeit: "Соперник вышел. Победа!" },
+    es: { btn: "Duelo en vivo", sub: "juega en directo con alguien", t: "Duelo en vivo", p: "3 minutos, a la vez, con las mismas reglas y las mismas primeras piezas. Ves el tablero del rival en directo. Gana la mayor puntuación.", find: "Buscar rival", make: "Crear sala", join: "Entrar con código", close: "Cerrar", cancel: "Cancelar", searching: "Buscando un rival…", searchP: "Mantén la página abierta. Suele tardar unos segundos.", none: "No hay nadie ahora", noneP: "Puedes jugar con el Bot de Pastelo o esperar un poco más.", bot: "Jugar con el Bot", wait: "Seguir esperando", roomT: "Tu sala", roomP: "Envía el código o el enlace a un amigo. El duelo empieza cuando entre.", sendLink: "Enviar el enlace", waitFr: "Esperando a tu amigo…", codeT: "Entrar con código", codeP: "Escribe el código de 4 letras que te envió tu amigo.", enter: "Entrar", badCode: "Código incorrecto.", full: "La sala está llena.", vs: "{a} vs {b}", ready: "¡Prepárate!", go: "¡Ya!", you: "tú", left: "{n} salió del duelo.", doneMe: "Terminaste con {s}", doneMeP: "Esperando a que {n} termine…", win: "¡Ganaste!", lose: "Perdiste", draw: "¡Empate!", rematch: "Revancha", rematchW: "Esperando respuesta…", rematchQ: "¡{n} quiere la revancha!", home: "Inicio", time: "Se acabó el tiempo", shTxt: "¡Juguemos un duelo en vivo en Pastelo Bloques! Código: {c}", offline: "No se puede conectar ahora. Revisa internet.", botName: "Bot de Pastelo", player: "Jugador", forfeit: "Tu rival salió. ¡Victoria!" },
+    pt: { btn: "Duelo ao vivo", sub: "jogue ao vivo com alguém", t: "Duelo ao vivo", p: "3 minutos, ao mesmo tempo, com as mesmas regras e as mesmas primeiras peças. Veja o tabuleiro do rival ao vivo. Vence a maior pontuação.", find: "Procurar rival", make: "Criar sala", join: "Entrar com código", close: "Fechar", cancel: "Cancelar", searching: "Procurando um rival…", searchP: "Mantenha a página aberta. Costuma levar alguns segundos.", none: "Ninguém agora", noneP: "Você pode jogar com o Bot do Pastelo ou esperar mais um pouco.", bot: "Jogar com o Bot", wait: "Continuar esperando", roomT: "Sua sala", roomP: "Envie o código ou o link a um amigo. O duelo começa quando ele entrar.", sendLink: "Enviar o link", waitFr: "Esperando seu amigo…", codeT: "Entrar com código", codeP: "Digite o código de 4 letras que seu amigo enviou.", enter: "Entrar", badCode: "Código errado.", full: "A sala está cheia.", vs: "{a} vs {b}", ready: "Prepare-se!", go: "Já!", you: "você", left: "{n} saiu do duelo.", doneMe: "Você terminou com {s}", doneMeP: "Esperando {n} terminar…", win: "Você venceu!", lose: "Você perdeu", draw: "Empate!", rematch: "Revanche", rematchW: "Esperando resposta…", rematchQ: "{n} quer revanche!", home: "Início", time: "O tempo acabou", shTxt: "Vamos jogar um duelo ao vivo no Pastelo Blocos! Código: {c}", offline: "Não foi possível conectar. Verifique a internet.", botName: "Bot do Pastelo", player: "Jogador", forfeit: "O rival saiu. Vitória!" },
+    fr: { btn: "Duel en direct", sub: "joue en direct avec quelqu'un", t: "Duel en direct", p: "3 minutes, en même temps, mêmes règles et mêmes premières pièces. Tu vois la grille de l'adversaire en direct. Le plus gros score gagne.", find: "Chercher un adversaire", make: "Créer un salon", join: "Rejoindre avec un code", close: "Fermer", cancel: "Annuler", searching: "On cherche un adversaire…", searchP: "Garde la page ouverte. Ça prend souvent quelques secondes.", none: "Personne pour l'instant", noneP: "Tu peux jouer contre le Bot Pastelo ou attendre encore un peu.", bot: "Jouer contre le Bot", wait: "Attendre encore", roomT: "Ton salon", roomP: "Envoie le code ou le lien à un ami. Le duel commence quand il arrive.", sendLink: "Envoyer le lien", waitFr: "On attend ton ami…", codeT: "Rejoindre avec un code", codeP: "Écris le code de 4 lettres reçu de ton ami.", enter: "Rejoindre", badCode: "Code incorrect.", full: "Le salon est plein.", vs: "{a} contre {b}", ready: "Prépare-toi !", go: "Partez !", you: "toi", left: "{n} a quitté le duel.", doneMe: "Tu as fini avec {s}", doneMeP: "On attend que {n} finisse…", win: "Tu as gagné !", lose: "Tu as perdu", draw: "Égalité !", rematch: "Revanche", rematchW: "En attente de réponse…", rematchQ: "{n} veut une revanche !", home: "Accueil", time: "Temps écoulé", shTxt: "Viens faire un duel en direct sur Pastelo Blocs ! Code : {c}", offline: "Connexion impossible. Vérifie internet.", botName: "Bot Pastelo", player: "Joueur", forfeit: "L'adversaire est parti. Victoire !" },
+    de: { btn: "Live-Duell", sub: "spiel live gegen jemanden", t: "Live-Duell", p: "3 Minuten, gleichzeitig, gleiche Regeln und dieselben ersten Teile. Du siehst das Brett des Gegners live. Die höhere Punktzahl gewinnt.", find: "Gegner suchen", make: "Raum erstellen", join: "Mit Code beitreten", close: "Schließen", cancel: "Abbrechen", searching: "Suche einen Gegner…", searchP: "Lass die Seite offen. Meist dauert es nur Sekunden.", none: "Gerade ist niemand da", noneP: "Du kannst gegen den Pastelo-Bot spielen oder noch etwas warten.", bot: "Gegen den Bot spielen", wait: "Weiter warten", roomT: "Dein Raum", roomP: "Schick den Code oder Link an einen Freund. Das Duell startet, wenn er beitritt.", sendLink: "Link senden", waitFr: "Warte auf deinen Freund…", codeT: "Mit Code beitreten", codeP: "Gib den 4-stelligen Code von deinem Freund ein.", enter: "Beitreten", badCode: "Falscher Code.", full: "Der Raum ist voll.", vs: "{a} gegen {b}", ready: "Mach dich bereit!", go: "Los!", you: "du", left: "{n} hat das Duell verlassen.", doneMe: "Du hast {s} erreicht", doneMeP: "Warte, bis {n} fertig ist…", win: "Gewonnen!", lose: "Verloren", draw: "Unentschieden!", rematch: "Revanche", rematchW: "Warte auf Antwort…", rematchQ: "{n} will eine Revanche!", home: "Start", time: "Zeit abgelaufen", shTxt: "Lass uns ein Live-Duell in Pastelo Blöcke spielen! Code: {c}", offline: "Gerade keine Verbindung. Prüfe dein Internet.", botName: "Pastelo-Bot", player: "Spieler", forfeit: "Dein Gegner ist weg. Sieg!" },
+    it: { btn: "Duello dal vivo", sub: "gioca in diretta con qualcuno", t: "Duello dal vivo", p: "3 minuti, nello stesso momento, stesse regole e stessi primi pezzi. Vedi il tabellone dell'avversario in diretta. Vince il punteggio più alto.", find: "Cerca avversario", make: "Crea stanza", join: "Entra con codice", close: "Chiudi", cancel: "Annulla", searching: "Cerchiamo un avversario…", searchP: "Tieni la pagina aperta. Di solito bastano pochi secondi.", none: "Ora non c'è nessuno", noneP: "Puoi giocare contro il Bot Pastelo o aspettare ancora un po'.", bot: "Gioca contro il Bot", wait: "Aspetto ancora", roomT: "La tua stanza", roomP: "Invia il codice o il link a un amico. Il duello inizia quando entra.", sendLink: "Invia il link", waitFr: "Aspettiamo il tuo amico…", codeT: "Entra con codice", codeP: "Scrivi il codice di 4 lettere ricevuto dall'amico.", enter: "Entra", badCode: "Codice errato.", full: "La stanza è piena.", vs: "{a} contro {b}", ready: "Preparati!", go: "Via!", you: "tu", left: "{n} ha lasciato il duello.", doneMe: "Hai finito con {s}", doneMeP: "Aspettiamo che {n} finisca…", win: "Hai vinto!", lose: "Hai perso", draw: "Pareggio!", rematch: "Rivincita", rematchW: "In attesa di risposta…", rematchQ: "{n} vuole la rivincita!", home: "Home", time: "Tempo scaduto", shTxt: "Facciamo un duello dal vivo su Pastelo Blocchi! Codice: {c}", offline: "Impossibile connettersi ora. Controlla internet.", botName: "Bot Pastelo", player: "Giocatore", forfeit: "L'avversario è uscito. Vittoria!" }
+  };
+  function x() { var c = (window.PL && PL.code) || "ro"; return TX[c] || TX.en; }
+  function f(s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] == null ? "" : o[k]; }); }
+  function U() { return window.__duelUI; }
+  function esc(t) { return U().esc(String(t)); }
+  function fmt(n) { return (n || 0).toLocaleString((window.PL && PL.loc) || "ro-RO"); }
+  function myName() { return String(get("lbName", "") || "").trim().slice(0, 18) || x().player; }
+  var myId = (function () { var v = ""; for (var i = 0; i < 12; i++) v += "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)]; return v; })();
+
+  // ---------- conexiune ----------
+  var sb = null;
+  function client() {
+    if (sb) return Promise.resolve(sb);
+    return new Promise(function (ok, no) {
+      function mk() { try { sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "pastelo-live" } }); ok(sb); } catch (e) { no(e); } }
+      if (window.supabase && window.supabase.createClient) return mk();
+      var s = document.createElement("script"); s.src = new URL("../shared/vendor/supabase.js?v=2.120.1", location.href).href;
+      s.onload = mk; s.onerror = no; document.head.appendChild(s);
+    });
+  }
+
+  // ---------- stare ----------
+  var S = null;   // { ch, code, host, opp:{id,n}, seed, phase, t0, end, oppS, oppG, oppDone, myDone, myS, bot, re:{me,op} }
+  var lobby = null, lobbyT = null;
+
+  function css() {
+    if (document.getElementById("liveCss")) return;
+    var st = document.createElement("style"); st.id = "liveCss";
+    st.textContent =
+      "#bLive{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550;display:flex;flex-direction:column;align-items:center}#bLive .lt{display:flex;align-items:center;gap:8px}#bLive .duelIc{width:24px;height:24px}" +
+      "#liveHud{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,420px);display:none;align-items:center;gap:10px;background:var(--card,#fff);border-radius:20px;box-shadow:0 8px 24px rgba(40,30,55,.18);padding:8px 12px;z-index:25;font-weight:800;color:var(--ink,#3d3550)}" +
+      "#liveHud.on{display:flex}#liveHud .tm{font-size:22px;font-weight:900;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}#liveHud .tm.lo{color:#e8687e}" +
+      "#liveHud .op{flex:1;min-width:0}#liveHud .op small{display:block;font-size:12px;color:var(--mut,#8a8398);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#liveHud .op b{font-size:20px;font-weight:900}#liveHud .op b.ahead{color:#e8687e}" +
+      "#liveHud .mb{display:grid;grid-template-columns:repeat(8,5px);gap:1px;padding:3px;border-radius:7px;background:var(--cell,#efe9f5)}#liveHud .mb i{width:5px;height:5px;border-radius:1.5px;background:transparent}" +
+      "#liveCd{position:fixed;inset:0;display:none;place-items:center;z-index:40;background:rgba(40,30,55,.25);pointer-events:none}#liveCd.on{display:grid}#liveCd b{font-size:96px;font-weight:900;color:#fff;text-shadow:0 6px 20px rgba(40,30,55,.35);animation:lcd .9s ease-out both}@keyframes lcd{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(1)}}" +
+      "#duelMod .lcode{font-size:40px;font-weight:900;letter-spacing:8px;margin:6px 0;color:var(--ink,#3d3550)}#duelMod .lin{width:100%;font:inherit;font-size:28px;font-weight:900;letter-spacing:8px;text-transform:uppercase;text-align:center;padding:10px;border-radius:14px;border:2px solid var(--cell);background:var(--bg);color:var(--ink);margin:6px 0}" +
+      "#duelMod .spin{width:42px;height:42px;margin:6px auto;border-radius:50%;border:4px solid var(--cell,#efe9f5);border-top-color:var(--p4,#a6a1e8);animation:lsp 1s linear infinite}@keyframes lsp{to{transform:rotate(360deg)}}";
+    document.head.appendChild(st);
+  }
+  function hud() {
+    var h = document.getElementById("liveHud");
+    if (!h) {
+      h = document.createElement("div"); h.id = "liveHud";
+      h.innerHTML = '<div class="tm">3:00</div><div class="op"><small></small><b>0</b></div><div class="mb"></div>';
+      var mb = h.querySelector(".mb"); for (var i = 0; i < 64; i++) mb.appendChild(document.createElement("i"));
+      document.body.appendChild(h);
+    }
+    return h;
+  }
+  function cd(txt) {
+    var c = document.getElementById("liveCd"); if (!c) { c = document.createElement("div"); c.id = "liveCd"; document.body.appendChild(c); }
+    if (!txt) { c.classList.remove("on"); return; }
+    c.innerHTML = "<b></b>"; c.firstChild.textContent = txt; c.classList.add("on");
+  }
+
+  // ---------- meniul ----------
+  function openMenu() {
+    var t = x();
+    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.t) + "</h3><p>" + esc(t.p) + "</p>", [
+      { t: t.find, cls: "dGo", keep: true, fn: findOpp },
+      { t: t.make, keep: true, fn: makeRoom },
+      { t: t.join, cls: "ghost", keep: true, fn: joinAsk },
+      { t: t.close, cls: "ghost", fn: function () {} }
+    ]);
+  }
+  function busy(title, p, btns) { U().show('<div class="spin"></div><h3>' + esc(title) + "</h3><p>" + esc(p || "") + "</p>", btns); }
+  function offline() { stopAll(); U().show("<h3>" + esc(x().offline) + "</h3>", [{ t: x().close, cls: "ghost", fn: function () {} }]); }
+  function code4() { var c = ""; for (var i = 0; i < 4; i++) c += "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)]; return c; }
+
+  // căutare adversar
+  function findOpp() {
+    var t = x(); stopAll();
+    busy(t.searching, t.searchP, [{ t: t.cancel, cls: "ghost", fn: stopAll }]);
+    client().then(function () {
+      var since = Date.now();
+      lobby = sb.channel("pastelo-duel-lobby", { config: { broadcast: { self: false }, presence: { key: myId } } });
+      lobby.on("broadcast", { event: "match" }, function (m) {
+        var d = m.payload || {}; if (d.b !== myId || !lobby) return;
+        leaveLobby(); enterRoom(d.code, false);
+      });
+      lobby.on("presence", { event: "sync" }, function () {
+        if (!lobby) return;
+        var st = lobby.presenceState(), all = [];
+        Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (p && p.w) all.push({ id: k, t: p.t }); });
+        all.sort(function (a, b) { return a.t - b.t || (a.id < b.id ? -1 : 1); });
+        var i = all.findIndex(function (p) { return p.id === myId; });
+        if (i >= 0 && i % 2 === 0 && all[i + 1]) {
+          var code = code4(), other = all[i + 1].id;
+          lobby.send({ type: "broadcast", event: "match", payload: { a: myId, b: other, code: code } });
+          setTimeout(function () { leaveLobby(); enterRoom(code, true); }, 300);
+        }
+      });
+      lobby.subscribe(function (s) {
+        if (s === "SUBSCRIBED") lobby.track({ w: 1, t: since });
+        else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") offline();
+      });
+      function none() {
+        if (!lobby) return;
+        U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.none) + "</h3><p>" + esc(t.noneP) + "</p>", [
+          { t: t.bot, cls: "dGo", fn: function () { leaveLobby(); startBot(); } },
+          { t: t.wait, keep: true, fn: function () { busy(t.searching, t.searchP, [{ t: t.cancel, cls: "ghost", fn: stopAll }]); lobbyT = setTimeout(none, LOBBY_WAIT * 1000); } },
+          { t: t.cancel, cls: "ghost", fn: stopAll }
+        ]);
+      }
+      lobbyT = setTimeout(none, LOBBY_WAIT * 1000);
+    }, offline);
+  }
+  function leaveLobby() { clearTimeout(lobbyT); lobbyT = null; if (lobby) { try { lobby.untrack(); sb.removeChannel(lobby); } catch (e) {} lobby = null; } }
+
+  // camere cu cod
+  function makeRoom() { var c = code4(); enterRoom(c, true, true); }
+  function joinAsk() {
+    var t = x();
+    U().show("<h3>" + esc(t.codeT) + "</h3><p>" + esc(t.codeP) + '</p><input class="lin" id="liveIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="msg" id="liveMsg"></p>', [
+      { t: t.enter, cls: "dGo", keep: true, fn: function () {
+        var v = (document.getElementById("liveIn").value || "").toUpperCase().replace(/[^A-Z]/g, "");
+        if (v.length !== 4) { document.getElementById("liveMsg").textContent = t.badCode; return; }
+        enterRoom(v, false, true);
+      } },
+      { t: t.cancel, cls: "ghost", fn: function () {} }
+    ]);
+    setTimeout(function () { var i = document.getElementById("liveIn"); if (i) i.focus(); }, 100);
+  }
+  function roomLink(c) { return new URL("index.html?live=" + c, location.href).href; }
+  function showRoom(c) {
+    var t = x();
+    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.roomT) + '</h3><div class="lcode">' + c + "</div><p>" + esc(t.roomP) + '</p><div class="spin"></div><p>' + esc(t.waitFr) + "</p>", [
+      { t: t.sendLink, cls: "dGo", keep: true, fn: function () { U().share(f(t.shTxt, { c: c }), roomLink(c)); } },
+      { t: t.cancel, cls: "ghost", fn: stopAll }
+    ]);
+  }
+
+  function enterRoom(code, host, byCode) {
+    var t = x(); stopRoom();
+    S = { code: code, host: host, phase: "wait", oppS: 0, oppG: "", re: {} };
+    if (host && byCode) showRoom(code); else busy(t.searching, "", [{ t: t.cancel, cls: "ghost", fn: stopAll }]);
+    U().live();
+    client().then(function () {
+      var me = S; if (!me) return;
+      var ch = sb.channel("pastelo-duel-" + code, { config: { broadcast: { self: false }, presence: { key: myId } } });
+      me.ch = ch;
+      ch.on("presence", { event: "sync" }, function () { if (S === me) onPresence(); });
+      ch.on("broadcast", { event: "m" }, function (m) { if (S === me) onMsg(m.payload || {}); });
+      ch.subscribe(function (s) {
+        if (s === "SUBSCRIBED") ch.track({ n: myName(), t: Date.now() });
+        else if ((s === "CHANNEL_ERROR" || s === "TIMED_OUT") && S === me && me.phase === "wait") offline();
+      });
+    }, offline);
+  }
+  function others() {
+    var st = S.ch.presenceState(), out = [];
+    Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (k !== myId && p) out.push({ id: k, n: p.n, t: p.t }); });
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+  function onPresence() {
+    var o = others(), t = x();
+    if (S.phase === "wait") {
+      if (!o.length) return;
+      // cine a intrat al treilea pleacă
+      var st = S.ch.presenceState(), all = Object.keys(st).map(function (k) { return { id: k, t: st[k][0].t }; }).sort(function (a, b) { return a.t - b.t; });
+      if (all.length > 2 && all.findIndex(function (p) { return p.id === myId; }) >= 2) { stopRoom(); U().show("<h3>" + esc(t.full) + "</h3>", [{ t: t.close, cls: "ghost", fn: function () {} }]); return; }
+      S.opp = o[0];
+      // gazda e cine a intrat primul în cameră
+      S.host = all[0].id === myId;
+      if (S.host) setTimeout(function () { if (S && S.phase === "wait") send({ k: "go", seed: seed(), n: myName() }), begin(S.lastSeed); }, 700);
+    } else if (S.phase === "play" || S.phase === "doneMe") {
+      if (!o.length && S.opp && !S.oppDone) { S.oppGone = true; U().toast(f(t.left, { n: S.opp.n })); if (S.phase === "doneMe") finish(); }
+    }
+  }
+  function seed() { var s = ""; for (var i = 0; i < 10; i++) s += "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]; S.lastSeed = s; return s; }
+  function send(o) { if (S && S.ch) try { S.ch.send({ type: "broadcast", event: "m", payload: o }); } catch (e) {} }
+  function onMsg(d) {
+    var t = x();
+    if (d.k === "go") { if (S.opp && d.n) S.opp.n = d.n; begin(d.seed); }
+    else if (d.k === "st") { S.oppS = d.s || 0; if (typeof d.g === "string") S.oppG = d.g; drawHud(); }
+    else if (d.k === "end") { S.oppS = d.s || 0; S.oppDone = true; drawHud(); if (S.phase === "doneMe") finish(); }
+    else if (d.k === "re") {
+      S.re.op = true;
+      if (S.re.me) { if (S.host) { S.re = {}; send({ k: "go", seed: seed(), n: myName() }); begin(S.lastSeed); } }
+      else if (S.phase === "result") U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(f(t.rematchQ, { n: S.opp.n })) + "</h3>", [
+        { t: t.rematch, cls: "dGo", keep: true, fn: askRematch }, { t: t.home, cls: "ghost", fn: goHome }]);
+    }
+  }
+
+  // ---------- partida ----------
+  function begin(sd) {
+    if (!S || S.phase === "play" || S.phase === "count") return;
+    var t = x();
+    S.phase = "count"; S.seed = sd; S.oppS = 0; S.oppG = ""; S.oppDone = false; S.myDone = false; S.oppGone = false; S.myS = 0;
+    U().hide();
+    try { window.__pLe && window.__pLe(); } catch (e) {}
+    window.__duelSeed = "lv" + sd;
+    window.__pstart("cls", 1);
+    var g = window.__pG && window.__pG(); if (g) g.busy = true;
+    var h = hud(); h.classList.add("on"); h.querySelector(".op small").textContent = S.opp ? S.opp.n : t.botName; drawHud(); h.querySelector(".tm").textContent = "3:00";
+    var n = 3; cd(String(n));
+    var iv = setInterval(function () {
+      n--; if (n > 0) cd(String(n));
+      else if (n === 0) cd(t.go);
+      else { clearInterval(iv); cd(""); play(); }
+    }, 900);
+  }
+  function play() {
+    if (!S) return;
+    var g = window.__pG && window.__pG(); if (g) g.busy = false;
+    S.phase = "play"; S.end = Date.now() + DUR * 1000;
+    var last = "";
+    S.tick = setInterval(function () {
+      if (!S) return;
+      var left = Math.max(0, Math.ceil((S.end - Date.now()) / 1000)), tm = hud().querySelector(".tm");
+      tm.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); tm.classList.toggle("lo", left <= 15);
+      var g = window.__pG && window.__pG();
+      if (g && S.phase === "play") {
+        var gs = gridStr(g), sig = g.score + "|" + gs;
+        if (sig !== last) { last = sig; S.myS = g.score; if (S.bot) botStep(); else send({ k: "st", s: g.score, g: gs }); }
+        drawHud();
+      }
+      if (S.bot) botTick();
+      // a ieșit din ecranul de joc (înapoi / acasă) în timpul duelului: renunță
+      var gs2 = document.getElementById("game");
+      if (S.phase === "play" && gs2 && !gs2.classList.contains("on") && getComputedStyle(gs2).display === "none") { stopAll(); return; }
+      if (left <= 0 && S.phase === "play") timeUp();
+    }, 250);
+  }
+  function gridStr(g) { return (g.grid || []).map(function (v) { return v >= 0 ? String(v % 6) : "."; }).join(""); }
+  function drawHud() {
+    if (!S) return;
+    var h = hud(), b = h.querySelector(".op b"); b.textContent = fmt(S.oppS);
+    var g = window.__pG && window.__pG(); b.classList.toggle("ahead", g && S.oppS > g.score);
+    var cells = h.querySelectorAll(".mb i"), s = S.oppG || "";
+    for (var i = 0; i < 64; i++) { var c = s.charAt(i); cells[i].style.background = c && c !== "." ? "var(--p" + c + ")" : "transparent"; }
+  }
+  function timeUp() {
+    var g = window.__pG && window.__pG();
+    if (g) { g.over = true; g.busy = true; }
+    U().toast(x().time);
+    myEnd(g ? g.score : S.myS);
+  }
+  function myEnd(score) {
+    if (!S || S.myDone) return;
+    S.myDone = true; S.myS = score; S.phase = "doneMe";
+    if (!S.bot) send({ k: "end", s: score });
+    var t = x();
+    if (S.oppDone || S.oppGone) return finish();
+    busy(f(t.doneMe, { s: fmt(score) }), f(t.doneMeP, { n: S.opp ? S.opp.n : t.botName }), []);
+    // dacă adversarul nu mai răspunde, nu așteptăm la nesfârșit
+    S.wait = setTimeout(function () { if (S && S.phase === "doneMe") { S.oppGone = true; finish(); } }, Math.max(8000, S.end - Date.now() + 8000));
+  }
+  // jocul s-a terminat singur (nu mai încap piese) → duel.js ne trimite aici
+  var origEnd = null;
+  function hookEnd() {
+    if (origEnd || !window.__duelEnd) return;
+    origEnd = window.__duelEnd;
+    window.__duelEnd = function (score, sd) {
+      if (S && sd === "lv" + S.seed) return myEnd(score);
+      return origEnd(score, sd);
+    };
+  }
+  function finish() {
+    if (!S || S.phase === "result") return;
+    clearInterval(S.tick); clearTimeout(S.wait);
+    S.phase = "result"; hud().classList.remove("on");
+    var t = x(), a = S.myS || 0, b = S.oppS || 0, forfeit = S.oppGone && !S.oppDone;
+    var win = forfeit || a > b, draw = !forfeit && a === b;
+    if (win) try { U().saveDuel("lv" + S.seed, { role: "live", won: 1, done: 1, sc: a, t: Date.now() }); } catch (e) {}
+    var on = S.opp ? S.opp.n : t.botName;
+    var html = '<div class="dIc">' + (window.PIC ? PIC(win ? "trophy" : draw ? "draw" : "sweat") : "") + "</div><h3>" + esc(forfeit ? t.forfeit : win ? t.win : draw ? t.draw : t.lose) + "</h3>" +
+      '<div class="vs"><div class="pl' + (a > b || forfeit ? " w" : "") + '"><small>' + esc(myName()) + " (" + esc(t.you) + ")</small><b>" + fmt(a) + "</b>" + (win && window.PIC ? "<i>" + PIC("crown") + "</i>" : "") + "</div>" +
+      '<span class="vsT">vs</span><div class="pl' + (b > a && !forfeit ? " w" : "") + '"><small>' + esc(on) + "</small><b>" + fmt(b) + "</b>" + (!win && !draw && window.PIC ? "<i>" + PIC("crown") + "</i>" : "") + "</div></div>";
+    var btns = [];
+    if (S.bot) btns.push({ t: t.rematch, cls: "dGo", fn: function () { startBot(); } });
+    else if (!S.oppGone) btns.push({ t: t.rematch, cls: "dGo", keep: true, fn: askRematch });
+    btns.push({ t: t.home, cls: "ghost", fn: goHome });
+    U().show(html, btns);
+  }
+  function askRematch() {
+    var t = x(); if (!S) return;
+    S.re.me = true; send({ k: "re" });
+    if (S.re.op && S.host) { S.re = {}; send({ k: "go", seed: seed(), n: myName() }); begin(S.lastSeed); return; }
+    busy(t.rematchW, "", [{ t: t.home, cls: "ghost", fn: goHome }]);
+  }
+  function goHome() { stopAll(); U().leave(); try { window.__pshow && window.__pshow("menu"); } catch (e) {} }
+
+  // ---------- Botul Pastelo (când nu e nimeni online; scris clar că e bot) ----------
+  function startBot() {
+    stopAll();
+    S = { bot: true, opp: { n: x().botName }, phase: "wait", oppS: 0, oppG: "", re: {} };
+    var g = []; for (var i = 0; i < 64; i++) g.push(-1);
+    S.bg = g; S.bnext = 0; S.btarget = 900 + Math.floor(Math.random() * 1300);
+    begin(seedBot());
+  }
+  function seedBot() { var s = ""; for (var i = 0; i < 10; i++) s += "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]; return s; }
+  function botStep() {}
+  function botTick() {
+    if (!S || !S.bot || S.phase !== "play" && S.phase !== "doneMe") return;
+    var now = Date.now(); if (now < S.bnext) return;
+    S.bnext = now + 1800 + Math.random() * 3200;
+    var g = S.bg, empty = []; for (var i = 0; i < 64; i++) if (g[i] < 0) empty.push(i);
+    // pune o „piesă” (3–5 pătrățele lipite)
+    var col = Math.floor(Math.random() * 6), start = empty[Math.floor(Math.random() * empty.length)], put = 0;
+    if (start != null) { var q = [start]; while (q.length && put < 3 + Math.floor(Math.random() * 3)) { var c = q.shift(); if (g[c] >= 0) continue; g[c] = col; put++; [c - 1, c + 1, c - 8, c + 8].forEach(function (n) { if (n >= 0 && n < 64 && Math.abs((n % 8) - (c % 8)) <= 1 && g[n] < 0) q.push(n); }); } }
+    // golește rândurile/coloanele pline (și, din când în când, una aproape plină, ca la un jucător)
+    var cleared = 0;
+    for (var r = 0; r < 8; r++) { var full = true; for (var k = 0; k < 8; k++) if (g[r * 8 + k] < 0) full = false; if (full || Math.random() < 0.08) { for (k = 0; k < 8; k++) g[r * 8 + k] = -1; cleared++; } }
+    for (var cc = 0; cc < 8; cc++) { var fc = true; for (var rr = 0; rr < 8; rr++) if (g[rr * 8 + cc] < 0) fc = false; if (fc) { for (rr = 0; rr < 8; rr++) g[rr * 8 + cc] = -1; cleared++; } }
+    var pace = S.btarget / (DUR / 3.4);
+    S.oppS += Math.round(put * 2 + cleared * pace * (0.6 + Math.random() * 0.8));
+    S.oppG = g.map(function (v) { return v >= 0 ? String(v) : "."; }).join("");
+    drawHud();
+    if (S.phase === "doneMe" && now > S.end) { S.oppDone = true; finish(); }
+  }
+
+  function stopRoom() {
+    if (S) { clearInterval(S.tick); clearTimeout(S.wait); if (S.ch) { try { S.ch.untrack(); sb.removeChannel(S.ch); } catch (e) {} } }
+    S = null; cd(""); var h = document.getElementById("liveHud"); if (h) h.classList.remove("on");
+  }
+  function stopAll() { leaveLobby(); stopRoom(); }
+
+  // ---------- butonul din meniu + linkul ?live=COD ----------
+  function init() {
+    if (!window.__duelUI || !window.__pstart) return setTimeout(init, 200);
+    css(); hookEnd();
+    var t = x(), zen = document.getElementById("bZen"), row = zen && zen.parentNode;
+    if (row && !document.getElementById("bLive")) {
+      var b = document.createElement("button"); b.className = "big sm"; b.id = "bLive";
+      b.innerHTML = '<span class="lt">' + U().icon + "<span></span></span><small></small>";
+      b.querySelector(".lt span").textContent = t.btn; b.querySelector("small").textContent = t.sub;
+      b.onclick = function () { try { window.__pLe && window.__pLe(); } catch (e) {} openMenu(); };
+      row.parentNode.insertBefore(b, row.nextSibling);
+    }
+    var m = /[?&]live=([A-Za-z]{4})/.exec(location.search);
+    if (m) {
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      setTimeout(function () { enterRoom(m[1].toUpperCase(), false, true); }, 600);
+    }
+    // ieșirea din joc în timpul duelului (înapoi / acasă) închide camera
+    addEventListener("pagehide", function () { stopAll(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  window.__live = { open: openMenu, stop: stopAll };
+})();
