@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f2">
+<title>Pastelo · Confidențialitate</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+  :root { --bg:#fbf7f2; --card:#fff; --ink:#3d3550; --mut:#6f6880; --soft:#f6f1ea; --sh:rgba(61,53,80,.08); }
+  :root[data-theme="dark"] { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#b3acc2; --soft:#332e42; --sh:rgba(0,0,0,.3); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#b3acc2; --soft:#332e42; --sh:rgba(0,0,0,.3); } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,sans-serif; font-size:15px; line-height:1.55; }
+  .wrap { max-width:720px; margin:0 auto; padding:max(18px,env(safe-area-inset-top)) 16px 60px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  header h1 { margin:0; font-size:24px; font-weight:900; }
+  .btn { border:0; background:var(--card); color:var(--ink); padding:10px 12px; border-radius:12px; box-shadow:0 1px 6px var(--sh); display:inline-flex; }
+  .btn svg { width:18px; height:18px; }
+  .lang { margin-left:auto; display:flex; gap:4px; }
+  .lang button { border:0; background:var(--card); color:var(--mut); font:800 13px "Nunito",sans-serif; padding:7px 10px; border-radius:10px; cursor:pointer; }
+  .lang button.on { background:var(--ink); color:var(--bg); }
+  .upd { color:var(--mut); font-size:13px; margin:0 0 14px; font-weight:700; }
+  .card { background:var(--card); border-radius:18px; padding:14px 18px; box-shadow:0 1px 6px var(--sh); margin-bottom:12px; }
+  h2 { font-size:16px; margin:2px 0 6px; font-weight:900; }
+  p, li { color:var(--mut); font-weight:600; margin:6px 0; }
+  ul { padding-left:20px; margin:4px 0; }
+  a { color:inherit; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="btn" href="../" aria-label="Pastelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+    <h1 data-l="ro">Confidențialitate</h1><h1 data-l="en" hidden>Privacy</h1>
+    <div class="lang"><button data-s="ro">RO</button><button data-s="en">EN</button></div>
+  </header>
+
+<div data-l="ro">
+  <p class="upd">Actualizat: 21 decembrie 2026</p>
+  <div class="card"><h2>Pe scurt</h2>
+    <p>Pastelo (playpastelo.com) este un set de jocuri gratuite în browser. Păstrăm cât mai puține date: doar cele de care e nevoie ca progresul tău să fie salvat și jocul să funcționeze. Nu vindem date și nu le folosim pentru reclame personalizate.</p>
+    <p>Responsabil: Bogdan Slobozianu, Republica Moldova. Contact: <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a>.</p></div>
+  <div class="card"><h2>Fără cont</h2>
+    <p>Poți juca fără cont. Progresul, setările și scorurile se păstrează doar pe dispozitivul tău (în memoria browserului). Ca să știm câți oameni joacă, dispozitivul trimite din când în când un rezumat anonim: un număr aleator al dispozitivului, numele ales în joc (dacă ai ales unul), limba și scorurile. Nu trimitem e-mail, adresă sau alte date despre tine.</p></div>
+  <div class="card"><h2>Cu cont</h2>
+    <ul>
+      <li><b>Adresa de e-mail</b> — ca să te poți conecta (primești un cod pe e-mail) și să-ți recuperezi contul.</li>
+      <li><b>Progresul din jocuri</b> — scoruri, serii, insigne, teme și setări, ca să le ai pe orice dispozitiv.</li>
+      <li><b>Limba</b> — ca e-mailurile să vină în limba ta.</li>
+      <li>Dacă te conectezi cu <b>Google</b>, primim de la Google doar numele, adresa de e-mail și poza de profil, nimic altceva.</li>
+    </ul>
+    <p>Temeiul: contractul (ne ceri să-ți păstrăm progresul) și interesul legitim (funcționarea și siguranța jocului).</p></div>
+  <div class="card"><h2>Cine ne ajută</h2>
+    <ul>
+      <li><b>Supabase</b> — păstrează conturile și progresul.</li>
+      <li><b>Resend</b> — trimite e-mailurile cu codul de conectare.</li>
+      <li><b>GitHub Pages</b> și <b>Cloudflare</b> — găzduiesc site-ul și domeniul; pot înregistra adresa IP în jurnale tehnice, pentru securitate.</li>
+      <li><b>Google</b> — doar dacă alegi conectarea cu Google.</li>
+    </ul>
+    <p>Unii dintre acești furnizori pot prelucra date în afara Moldovei și a UE, cu garanțiile prevăzute de lege.</p></div>
+  <div class="card"><h2>Cookie-uri și reclame</h2>
+    <p>Folosim memoria browserului doar pentru joc (progres, setări, conectare). Acum nu folosim cookie-uri de reclame sau de urmărire. Dacă vom adăuga reclame reale, te vom întreba înainte.</p></div>
+  <div class="card"><h2>Cât timp păstrăm datele</h2>
+    <p>Datele contului rămân cât timp ai contul. Îl poți șterge oricând din fereastra contului („Șterge contul”): se șterg adresa de e-mail și tot progresul. Rezumatele anonime ale jucătorilor fără cont se șterg la cerere sau când nu mai sunt folosite.</p></div>
+  <div class="card"><h2>Drepturile tale</h2>
+    <p>Poți cere oricând acces la datele tale, corectarea sau ștergerea lor, o copie a lor sau te poți opune prelucrării. Scrie-ne la <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a>. Ai și dreptul să te adresezi autorității pentru protecția datelor din țara ta.</p></div>
+  <div class="card"><h2>Vârsta</h2>
+    <p>Jocurile pot fi jucate de oricine. Pentru a crea un cont trebuie să ai cel puțin 16 ani sau acordul unui părinte.</p></div>
+</div>
+
+<div data-l="en" hidden>
+  <p class="upd">Updated: 21 December 2026</p>
+  <div class="card"><h2>In short</h2>
+    <p>Pastelo (playpastelo.com) is a set of free browser games. We keep as little data as possible: only what is needed to save your progress and run the games. We don't sell data or use it for personalised ads.</p>
+    <p>Controller: Bogdan Slobozianu, Republic of Moldova. Contact: <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a>.</p></div>
+  <div class="card"><h2>Without an account</h2>
+    <p>You can play without an account. Progress, settings and scores stay only on your device (in the browser's storage). So we know how many people play, the device occasionally sends an anonymous summary: a random device number, the name you chose in the game (if any), the language and your scores. We don't send your email, address or other personal details.</p></div>
+  <div class="card"><h2>With an account</h2>
+    <ul>
+      <li><b>Email address</b> — to sign in (you get a code by email) and recover your account.</li>
+      <li><b>Game progress</b> — scores, streaks, badges, themes and settings, so you have them on any device.</li>
+      <li><b>Language</b> — so emails come in your language.</li>
+      <li>If you sign in with <b>Google</b>, we only receive your name, email address and profile picture from Google.</li>
+    </ul>
+    <p>Legal basis: contract (you ask us to keep your progress) and legitimate interest (running and securing the games).</p></div>
+  <div class="card"><h2>Who helps us</h2>
+    <ul>
+      <li><b>Supabase</b> — stores accounts and progress.</li>
+      <li><b>Resend</b> — sends the sign-in code emails.</li>
+      <li><b>GitHub Pages</b> and <b>Cloudflare</b> — host the site and domain; they may log IP addresses in technical logs for security.</li>
+      <li><b>Google</b> — only if you choose to sign in with Google.</li>
+    </ul>
+    <p>Some of these providers may process data outside Moldova and the EU, with the safeguards required by law.</p></div>
+  <div class="card"><h2>Cookies and ads</h2>
+    <p>We use browser storage only for the games (progress, settings, sign-in). We currently use no advertising or tracking cookies. If we add real ads, we will ask you first.</p></div>
+  <div class="card"><h2>How long we keep data</h2>
+    <p>Account data is kept while you have an account. You can delete it at any time from the account window ("Delete account"): your email and all progress are removed. Anonymous summaries from players without an account are deleted on request or when no longer used.</p></div>
+  <div class="card"><h2>Your rights</h2>
+    <p>You can ask at any time to access, correct or delete your data, get a copy of it, or object to processing. Write to <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a>. You may also contact the data protection authority in your country.</p></div>
+  <div class="card"><h2>Age</h2>
+    <p>Anyone can play. To create an account you must be at least 16 or have a parent's consent.</p></div>
+</div>
+</div>
+<script>
+(function () {
+  try { var th = JSON.parse(localStorage.getItem("pst_uitheme") || '"auto"'); if (th !== "auto") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+  var k = "ro"; try { k = String(JSON.parse(localStorage.getItem("pst_lang") || '"ro"')).slice(0, 2); } catch (e) {}
+  if (/[?&]lang=en/.test(location.search)) k = "en";
+  function set(l) {
+    l = l === "ro" ? "ro" : "en";
+    document.documentElement.lang = l;
+    document.title = l === "ro" ? "Pastelo · Confidențialitate" : "Pastelo · Privacy";
+    document.querySelectorAll("[data-l]").forEach(function (e) { e.hidden = e.dataset.l !== l; });
+    document.querySelectorAll("[data-s]").forEach(function (b) { b.classList.toggle("on", b.dataset.s === l); });
+  }
+  document.querySelectorAll("[data-s]").forEach(function (b) { b.onclick = function () { set(b.dataset.s); }; });
+  set(k);
+})();
+</script>
+</body>
+</html>
