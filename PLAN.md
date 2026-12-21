@@ -33,6 +33,33 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [ ] Butonul „Reîncarcă” din panou: semn că se încarcă (rotire + „Actualizat”).
 - [ ] Topurile de azi (Blocuri, Nuanțe) să includă și invitații.
 
+## 3c. Hotărâri și idei din 21 decembrie (de parcurs împreună)
+
+**Domeniu și e-mail (în lucru)**
+- [ ] Cumpărat domeniul pe Cloudflare (variante: playpastelo.com, pastelogames.com, pastelo.games / pastelo.app).
+- [ ] Resend: domeniul adăugat (de preferat `mail.<domeniu>`), integrarea Resend → Supabase, expeditor „Pastelo”.
+- [ ] Eu: textul e-mailului cu cod de 6 cifre, limita de e-mailuri pe oră mărită, verificare în jurnalul Supabase.
+- Cloudflare mai poate da: redirecționare gratuită contact@domeniu → Gmail, Turnstile (anti-roboți la conectare), Workers pentru plăți reale mai târziu. Trimiterea de e-mailuri prin Cloudflare cere planul Workers Paid (~5 $/lună) — am ales Resend (gratuit: 100/zi, 3.000/lună).
+
+**Numele și marca (verificat în TMview pe 21 dec)**
+- Nicio marcă „PASTELO” pentru jocuri/aplicații (clasele 9, 28, 41, 42) nicăieri; la EUIPO nu există „Pastelo”; la AGEPI singura e expirată (EKON-91, vopsele); la OSIM „Pastelo” e pentru paste (clasele 30, 35).
+- Atenție: „PASTELOT” (Franța, Marie-France Pastelot, din 2009, clasele 9, 41, 42) — sună aproape la fel în franceză; contează doar pentru o marcă în toată UE.
+- [ ] Când proiectul devine serios: marcă „Pastelo” la AGEPI, clasele 9 și 41. Pentru marcă UE: întâi un consilier în proprietate intelectuală.
+- Proiecte asemănătoare: Puzzmo, MinCalc, Daypop (are și „Plus”), Inkwell Games; Nuanțe seamănă cu I Love Hue. Ce ne deosebește: limba română, stilul pastel unitar, calendarul și seria comune, insigne/teme/figurine, duelul prin link.
+
+**Browser sau aplicație — hotărât: browser acum**
+- [ ] Aplicație web instalabilă (PWA): iconiță pe ecranul principal, pe tot ecranul, merge fără internet, buton „Instalează Pastelo” + ghid pentru iPhone.
+- [ ] Notificări zilnice „provocarea te așteaptă” — după domeniul propriu.
+- [ ] Aplicații în App Store / Google Play mai târziu (Capacitor, din același cod), când sunt sute–mii de jucători zilnici.
+
+**Reclame — păstrăm doar reclamele alese de jucător (cu recompensă)**
+- [ ] Limită pe zi (5–8 reclame).
+- [ ] La provocarea zilei: semn mic de „ajutor” pe rezultat sau o singură reclamă pe zi.
+- [ ] Dacă rețeaua nu are reclamă: recompensa se dă oricum, o dată pe zi.
+- [ ] Fereastră de acord pentru cookie-uri (GDPR), odată cu pagina de confidențialitate.
+- [ ] Reclame reale: cerere la Google AdSense H5 Games Ads (beta; ajută domeniul propriu), rezervă AppLixir; o singură funcție de reclamă pentru toate jocurile.
+- Așteptări: ~3,6 $ la 1.000 de vizionări (global) — la început banii vin mai mult din Plus.
+
 ## 4. Mai spre final (înainte de lansarea mare / magazinele de aplicații)
 
 - [ ] **Numele organizației** — nedecis.
