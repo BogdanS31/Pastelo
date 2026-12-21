@@ -8,12 +8,15 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=160"></script>
-<script src="../shared/icons.js?v=160"></script>
-<script src="../shared/push.js?v=160" defer></script>
-<script src="../shared/account.js?v=160"></script>
-<script src="../shared/nozoom.js?v=160"></script>
-<script src="../shared/update.js?v=160" data-v="160"></script>
+<script src="../shared/lang.js?v=163"></script>
+<script src="../shared/icons.js?v=163"></script>
+<script src="../shared/duelui.js?v=163"></script>
+<script src="live.js?v=163"></script>
+<script src="../shared/live.js?v=163"></script>
+<script src="../shared/push.js?v=163" defer></script>
+<script src="../shared/account.js?v=163"></script>
+<script src="../shared/nozoom.js?v=163"></script>
+<script src="../shared/update.js?v=163" data-v="163"></script>
 <title>Nuanțe – joc de culori și degradeuri, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -28,12 +31,12 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/nuante.jpg">
 <meta name="description" content="Aranjează pătrățelele colorate într-un degradeu perfect. Joc de culori relaxant și gratuit în browser, cu o provocare nouă în fiecare zi care crește odată cu tine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=160">
-<script src="../shared/figurine.js?v=160"></script>
-<script src="../shared/plus.js?v=160"></script>
-<script src="../shared/shop.js?v=160"></script>
-<script src="../shared/calm.js?v=160"></script>
-<script src="../shared/share.js?v=160"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=163">
+<script src="../shared/figurine.js?v=163"></script>
+<script src="../shared/plus.js?v=163"></script>
+<script src="../shared/shop.js?v=163"></script>
+<script src="../shared/calm.js?v=163"></script>
+<script src="../shared/share.js?v=163"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -265,7 +268,8 @@
       h2: "Drag a tile onto another, or tap them one after the other, to swap them.", h3: "Tiles with a dot are fixed and help you find your way. Finish in as few moves as you can! The daily challenge grows step by step with your experience.",
       ok: "Got it", homeA: "Home", helpA: "How to play" }
   };
-  var L = (window.PL && PL.base === "ro") ? T.ro : (window.PL ? T.en : T.ro);
+  // ro și en sunt aici; celelalte 6 limbi vin din shared/i18n/<cod>.js (secțiunea "nu"), cu engleza ca rezervă
+  var L = window.PL ? PL.t(T, "nu") : T.ro;
   var NAME = (window.PI18N && PI18N.hub && PI18N.hub.shades) || (window.PL && PL.base === "en" ? "Shades" : "Nuanțe");
   if (!window.PL || PL.code !== "ro") document.title = "Pastelo – " + NAME; document.querySelector(".top h1 span").textContent = NAME;
 
@@ -526,7 +530,7 @@
   var peeking = false;
   function peeksLeft() { return 3 + (G.bonus || 0) - (G.peeks || 0); }
   function peekUI() {
-    var show = G && !G.done && !G.intro;
+    var show = G && !G.done && !G.intro && mode !== "duel";
     $("peekRow").hidden = !show;
     if (!show) return;
     var left = peeksLeft(), b = $("peekBtn");
@@ -626,7 +630,9 @@
     var r = board.getBoundingClientRect(), c = Math.floor((x - r.left + GAP / 2) / (S + GAP)), rr = Math.floor((y - r.top + GAP / 2) / (S + GAP));
     if (c < 0 || rr < 0 || c >= G.W || rr >= G.H) return -1; return rr * G.W + c;
   }
+  var duelLock = false;
   board.addEventListener("pointerdown", function (e) {
+    if (duelLock) return;
     if (G && G.intro && G.go) { G.go(); return; }   // atingere în timpul memorării: amestecă imediat
     if (peeking || paused) return;
     if (!G || G.done || G.intro || board.classList.contains("shuffling")) return;
@@ -670,10 +676,16 @@
   function start(m, fresh) {
     try { sessionStorage.setItem("pst_scr_nu", JSON.stringify({ m: m, d: dayKey() })); } catch (e) {}   // pentru reîncărcare
     gen++; introH.forEach(clearTimeout); introH = []; drag = null;   // un joc nou anulează tot ce rămăsese din cel vechi
-    mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on"); peeking = false; $("peek").classList.remove("on"); $("peekRow").hidden = true; clearInterval(adH); $("adMod").classList.remove("on");
+    duelLock = false; mode = m; sel = null; clearInterval(timerH); $("winMod").classList.remove("on"); peeking = false; $("peek").classList.remove("on"); $("peekRow").hidden = true; clearInterval(adH); $("adMod").classList.remove("on");
     document.querySelectorAll("#modeSeg button").forEach(function (b) { b.classList.toggle("on", b.dataset.m === m); });
     $("levels").hidden = m !== "free";
     document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
+    if (m === "duel") {
+      // duel live: aceeași grilă pentru amândoi (din sămânța camerei), mărime medie, fără „Vezi grila” și fără indicii
+      G = build(hash("duel-" + fresh), 1, false); G.duel = fresh; duelLock = true;
+      try { sessionStorage.removeItem("pst_scr_nu"); } catch (e) {}
+      intro(); return;
+    }
     if (m === "day") {
       var dk = dayKey(); var sk = skill(); G = build(hash("nuante-" + dk), sk.tt, true);
       var done = get("nu_day", null), cur = get("nu_cur", null);
@@ -711,6 +723,14 @@
     if (ms) requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.transition = "transform " + ms + "ms linear"; b.style.transform = "scaleX(0)"; }); });
   }
   function win() {
+    if (mode === "duel") {
+      G.done = true; duelLock = true; SND.win(); var td = Math.round(elapsed()); G.el = td; G.t0 = 0; clearInterval(timerH); status();
+      board.classList.add("solved");
+      if (!RM) tiles.forEach(function (tl) { var c = +tl.dataset.cell, r = Math.floor(c / G.W), k = c % G.W; tl.style.animationDelay = ((r + k) * 40) + "ms"; tl.classList.add("wave"); });
+      set("nu_games", get("nu_games", 0) + 1);
+      if (window.__nuDuelEnd) window.__nuDuelEnd();
+      return;
+    }
     G.done = true; SND.win(); peekUI(); var t = Math.round(elapsed()); G.el = t; G.t0 = 0; clearInterval(timerH); status();
     board.classList.add("solved");
     if (!RM) tiles.forEach(function (tl) { var c = +tl.dataset.cell, r = Math.floor(c / G.W), k = c % G.W; tl.style.animationDelay = ((r + k) * 40) + "ms"; tl.classList.add("wave"); });
@@ -882,6 +902,17 @@
   else showMenu();
   if (!get("nu_help", false)) { set("nu_help", true); setTimeout(openHelp, 400); }
 
+  // pentru Duel live (nuante/live.js + shared/live.js)
+  window.__nu = window.__nu || {};
+  window.__nuApi = {
+    startDuel: function (seed) { hideMenu(); $("winMod").classList.remove("on"); start("duel", seed); },
+    lock: function (on) { duelLock = !!on; if (!on && G && G.intro && G.go) G.go(); },
+    G: function () { return G; },
+    mode: function () { return mode; },
+    stop: function () { duelLock = true; if (G && !G.done) { G.el = elapsed(); G.t0 = 0; } clearInterval(timerH); clearSel(); },
+    menu: function () { duelLock = false; showMenu(); },
+    inMenu: function () { return $("menu").classList.contains("on"); }
+  };
   // pentru teste: ?test expune starea
   if (/[?&]test\b/.test(location.search)) window.__nu = { G: function () { return G; }, swap: swap, start: start };
 })();

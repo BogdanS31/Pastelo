@@ -125,7 +125,7 @@
   var NEED = {
     pts: { ro: "{n} puncte de duel", en: "{n} duel points", ru: "{n} очков дуэли", es: "{n} puntos de duelo", pt: "{n} pontos de duelo", fr: "{n} points de duel", de: "{n} Duellpunkte", it: "{n} punti duello" },
     bs: { ro: "Insigna Neînvins: {n} victorii la rând", en: "Unbeaten badge: {n} wins in a row", ru: "Значок «Непобедимый»: {n} побед подряд", es: "Insignia Invicto: {n} victorias seguidas", pt: "Insígnia Invicto: {n} vitórias seguidas", fr: "Badge Invaincu : {n} victoires d'affilée", de: "Abzeichen Unbesiegt: {n} Siege in Folge", it: "Badge Imbattuto: {n} vittorie di fila" },
-    cb: { ro: "Insigna Răsturnare: câștigă după −500", en: "Turnaround badge: win after −500", ru: "Значок «Перелом»: победа после −500", es: "Insignia Remontada: gana tras ir −500", pt: "Insígnia Virada: vença após −500", fr: "Badge Retournement : gagne après −500", de: "Abzeichen Wende: Sieg nach −500", it: "Badge Rimonta: vinci dopo −500" }
+    cb: { ro: "Insigna Răsturnare: câștigă după ce ai fost mult în urmă", en: "Turnaround badge: win after trailing far behind", ru: "Значок «Перелом»: победа после большого отставания", es: "Insignia Remontada: gana tras ir muy por detrás", pt: "Insígnia Virada: vença depois de ficar bem para trás", fr: "Badge Retournement : gagne après avoir été largement mené", de: "Abzeichen Wende: Sieg nach großem Rückstand", it: "Badge Rimonta: vinci dopo essere stato molto indietro" }
   };
   function needText(f) {
     if (!f || f.type !== "duel") return "";

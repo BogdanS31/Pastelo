@@ -8,13 +8,13 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=160"></script>
-<script src="shared/icons.js?v=160"></script>
-<script src="shared/pwa.js?v=160" defer></script>
-<script src="shared/push.js?v=160" defer></script>
-<script src="shared/account.js?v=160" data-hub></script>
-<script src="shared/nozoom.js?v=160"></script>
-<script src="shared/update.js?v=160" data-v="160"></script>
+<script src="shared/lang.js?v=163"></script>
+<script src="shared/icons.js?v=163"></script>
+<script src="shared/pwa.js?v=163" defer></script>
+<script src="shared/push.js?v=163" defer></script>
+<script src="shared/account.js?v=163" data-hub></script>
+<script src="shared/nozoom.js?v=163"></script>
+<script src="shared/update.js?v=163" data-v="163"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -29,8 +29,8 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=160">
-<script src="shared/figurine.js?v=160"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=163">
+<script src="shared/figurine.js?v=163"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -510,7 +510,7 @@
     { id: "live1", ro: ["Primul duel live", "Joacă un duel live cu alt jucător."], en: ["First live duel", "Play a live duel against another player."], ok: function (D) { return D.liveP > 0; } },
     { id: "liveW", tiers: [3, 15, 50], val: function (D) { return D.liveW; }, ro: ["Campion live", "Victorii în Duel live: {n}."], en: ["Live champion", "Live duel wins: {n}."] },
     { id: "liveSt", ro: ["Neînvins", "Câștigă 5 dueluri live la rând."], en: ["Unbeaten", "Win 5 live duels in a row."], ok: function (D) { return D.liveBs >= 5; }, prog: function (D) { return [D.liveBs, 5]; } },
-    { id: "liveCb", ro: ["Răsturnare", "Câștigă un duel live după ce ai fost în urmă cu cel puțin 500 de puncte."], en: ["Turnaround", "Win a live duel after trailing by at least 500 points."], ok: function (D) { return D.liveCb > 0; } },
+    { id: "liveCb", ro: ["Răsturnare", "Câștigă un duel live după ce ai fost mult în urmă (500 de puncte la Blocuri, o treime din grilă la Nuanțe)."], en: ["Turnaround", "Win a live duel after trailing far behind (500 points in Blocks, a third of the grid in Shades)."], ok: function (D) { return D.liveCb > 0; } },
     { id: "liveRe", ro: ["Revanșa", "Câștigă o revanșă în Duel live."], en: ["Payback", "Win a rematch in a live duel."], ok: function (D) { return D.liveRe > 0; } },
     { id: "quick", ro: ["Fulger", "Ghicește un cuvânt din 1 sau 2 încercări."], en: ["Lightning", "Guess a word in 1 or 2 tries."], ok: function (D) { return D.wQuick > 0; } },
     { id: "firstTry", ro: ["Din prima", "Ghicește un cuvânt din prima încercare."], en: ["First try", "Guess a word on your first try."], ok: function (D) { return D.wFirst > 0; } },
