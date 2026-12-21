@@ -116,7 +116,43 @@
     }, 0);
   }
   addEventListener("storage", function (e) { if (e.key === "pst_lang") syncLang(); });
-  function emit() { syncLang(); if (user && user.email) { try { localStorage.setItem(LAST, user.email); } catch (e) {} } listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
+  function banTxt() {
+    var k = curLang();
+    return ({ ro: ["Cont suspendat", "Contul tău a fost suspendat pentru încălcarea Termenilor.", "Motiv: ", "Dacă crezi că e o greșeală, scrie-ne la hello@playpastelo.com.", "Am înțeles"],
+      en: ["Account suspended", "Your account has been suspended for breaking the Terms.", "Reason: ", "If you think this is a mistake, write to hello@playpastelo.com.", "OK"],
+      ru: ["Аккаунт заблокирован", "Ваш аккаунт заблокирован за нарушение Условий.", "Причина: ", "Если это ошибка, напишите на hello@playpastelo.com.", "Понятно"],
+      es: ["Cuenta suspendida", "Tu cuenta ha sido suspendida por incumplir los Términos.", "Motivo: ", "Si crees que es un error, escribe a hello@playpastelo.com.", "Entendido"],
+      pt: ["Conta suspensa", "Sua conta foi suspensa por violar os Termos.", "Motivo: ", "Se acha que é um erro, escreva para hello@playpastelo.com.", "Entendi"],
+      fr: ["Compte suspendu", "Ton compte a été suspendu pour non-respect des Conditions.", "Motif : ", "Si tu penses que c'est une erreur, écris à hello@playpastelo.com.", "Compris"],
+      de: ["Konto gesperrt", "Dein Konto wurde wegen Verstoßes gegen die Bedingungen gesperrt.", "Grund: ", "Wenn du denkst, dass das ein Fehler ist, schreib an hello@playpastelo.com.", "Verstanden"],
+      it: ["Account sospeso", "Il tuo account è stato sospeso per violazione dei Termini.", "Motivo: ", "Se pensi sia un errore, scrivi a hello@playpastelo.com.", "Ho capito"] })[k] || null;
+  }
+  function showBan(reason) {
+    var t = banTxt() || banTxt.call(null) || ["Account suspended", "Your account has been suspended.", "Reason: ", "hello@playpastelo.com", "OK"];
+    ensureCss();
+    var m = document.createElement("div"); m.className = "accM on"; m.style.zIndex = 41;
+    m.innerHTML = '<div class="card">' + IC_WARN + '<h3></h3><p class="b1"></p><p class="b2" style="font-weight:700"></p><p class="b3" style="font-size:13px"></p><button class="big"></button></div>';
+    m.querySelector("h3").textContent = t[0]; m.querySelector(".b1").textContent = t[1];
+    m.querySelector(".b2").textContent = reason ? t[2] + reason : ""; m.querySelector(".b3").textContent = t[3];
+    m.querySelector("button").textContent = t[4];
+    m.querySelector("button").onclick = function () { m.remove(); };
+    document.body.appendChild(m);
+  }
+  var banChecked = null;
+  function banCheck() {
+    if (!user || !sb || banChecked === user.id) return;
+    banChecked = user.id;
+    setTimeout(function () {
+      sb.rpc("my_ban").then(function (r) {
+        if (r && r.data) {
+          var why = r.data.reason || "";
+          try { sb.auth.signOut({ scope: "local" }); } catch (e) {}
+          user = null; setMeta({}); emit(); showBan(why);
+        }
+      }, function () {});
+    }, 0);
+  }
+  function emit() { syncLang(); banCheck(); presUpdate(); if (user && user.email) { try { localStorage.setItem(LAST, user.email); } catch (e) {} } listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
 
   function fetchRow() {
     return sb.from("progress").select("data, updated_at").eq("user_id", user.id).maybeSingle()
@@ -312,7 +348,7 @@
         $("accVer").disabled = true; say(x.busy);
         sb.auth.verifyOtp(req).then(function (r) {
           $("accVer").disabled = false;
-          if (r.error) { say(navigator.onLine === false ? x.offline : x.badCode); return; }
+          if (r.error) { if (/banned/i.test((r.error.code || "") + " " + (r.error.message || ""))) { close && close(); showBan(""); return; } say(navigator.onLine === false ? x.offline : x.badCode); return; }
           setPending(null);
           user = r.data && r.data.user || user; render();
         });
@@ -377,11 +413,7 @@
       if (user || signedBefore || !window.fetch) return;
       var now = Date.now(), lastP = +localStorage.getItem("pastelo_gping") || 0;
       if (now - lastP < 10 * 60e3) return;
-      var gid = localStorage.getItem("pastelo_gid");
-      if (!gid || !/^[0-9a-f-]{36}$/.test(gid)) {
-        gid = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }));
-        localStorage.setItem("pastelo_gid", gid);
-      }
+      var gid = getGid();
       var J = function (k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
       var num = function (v) { return typeof v === "number" && isFinite(v) ? v : 0; };
       var ws = function (n) { var o = J("w_stats_ro" + n, null) || {}; return o; };
@@ -400,6 +432,32 @@
         body: JSON.stringify({ gid: gid, d: d }) }).catch(function () {});
     } catch (e) {}
   }
+
+  // „Online acum” pentru panoul de admin: fiecare pagină deschisă se anunță pe canalul Realtime „pastelo-online”
+  // (fără e-mail: tip cont/invitat, id, numele ales în joc, pagina, limba).
+  function getGid() {
+    var gid = localStorage.getItem("pastelo_gid");
+    if (!gid || !/^[0-9a-f-]{36}$/.test(gid)) {
+      gid = (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) { var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); }));
+      localStorage.setItem("pastelo_gid", gid);
+    }
+    return gid;
+  }
+  var pres = null, presT = Date.now();
+  function presPayload() {
+    var nm = ""; try { nm = String(JSON.parse(localStorage.getItem("pst_lbName") || '""') || "").slice(0, 24); } catch (e) {}
+    return { k: user ? "acc" : "gst", id: user ? user.id : getGid(), n: nm, p: IS_HUB ? "hub" : (location.pathname.split("/").filter(Boolean).slice(-1)[0] || "hub"), l: curLang(), t: presT };
+  }
+  function presStart() {
+    if (pres || !window.WebSocket) return;
+    lib().then(function () {
+      if (pres) return;
+      pres = sb.channel("pastelo-online", { config: { presence: { key: Math.random().toString(36).slice(2, 10) } } });
+      pres.subscribe(function (st) { if (st === "SUBSCRIBED") { try { pres.track(presPayload()); } catch (e) {} } });
+    }).catch(function () {});
+  }
+  function presUpdate() { if (pres) setTimeout(function () { try { pres.track(presPayload()); } catch (e) {} }, 0); }
+  setTimeout(presStart, 2500);
   setTimeout(guestPing, 4000);
   addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(); });
   window.PACC = { ask: ask,

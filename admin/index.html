@@ -73,6 +73,18 @@
   .gcard dt { color:var(--mut); font-weight:700; } .gcard dd { margin:0; font-weight:900; text-align:right; font-variant-numeric:tabular-nums; }
   .card h3 { margin:0 0 8px; font-size:13px; color:var(--mut); font-weight:800; }
   .bars { height:80px; }
+  .mod { position:fixed; inset:0; background:rgba(40,34,56,.45); display:none; align-items:center; justify-content:center; padding:16px; z-index:20; }
+  .mod.on { display:flex; }
+  .mcard { background:var(--card); border-radius:20px; padding:18px; width:min(560px,100%); max-height:88vh; overflow:auto; box-shadow:0 10px 40px rgba(0,0,0,.25); }
+  .mcard h3 { margin:0 0 4px; font-size:18px; font-weight:900; } .mut { color:var(--mut); font-weight:700; font-size:13px; margin:0 0 10px; }
+  .mcard dl { display:grid; grid-template-columns:auto 1fr; gap:5px 14px; margin:10px 0; font-size:14px; } .mcard dt { color:var(--mut); font-weight:700; } .mcard dd { margin:0; font-weight:800; word-break:break-all; }
+  .mcard textarea { width:100%; min-height:80px; border:0; border-radius:12px; background:var(--soft); color:var(--ink); font:700 14px "Nunito",sans-serif; padding:10px; resize:vertical; }
+  .row2 { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; flex-wrap:wrap; }
+  .btn.danger { background:#ff9eae; color:#3d2a3a; } .btn.ok { background:#a8e0c4; color:#24403a; }
+  .err { color:#e07a8c; font-weight:800; font-size:13px; min-height:1em; margin:8px 0 0; }
+  .ban { background:#ffd6dd !important; color:#a8324a !important; }
+  .mini { border:0; background:var(--soft); color:var(--ink); font:800 12px "Nunito",sans-serif; padding:6px 10px; border-radius:9px; cursor:pointer; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#5fd39a; margin-right:6px; box-shadow:0 0 0 3px rgba(95,211,154,.2); }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -92,7 +104,7 @@
 
   <main id="app" hidden>
     <nav class="cats" id="cats">
-      <button data-p="ov" class="on">Prezentare</button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
+      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
     </nav>
 
     <section class="pane on" data-p="ov">
@@ -103,6 +115,11 @@
         <div class="card chart"><h3>Conturi active · 30 de zile</h3><div class="bars" id="cAct"></div><div class="axis" id="aAct"></div></div>
       </div>
       <div class="card"><h3>Limbi</h3><div class="chips" id="dLang"></div><h3 style="margin-top:12px">Aspect și conectare</h3><div class="chips" id="dUi"></div></div>
+    </section>
+
+    <section class="pane" data-p="on">
+      <div class="kpis" id="onK"></div>
+      <div class="card"><h3>Jucători conectați acum · se actualizează singur</h3><div class="scroll"><table id="onT"></table></div></div>
     </section>
 
     <section class="pane" data-p="tops">
@@ -120,6 +137,13 @@
 
     <p class="foot" id="foot"></p>
   </main>
+  <div class="mod" id="pm"><div class="mcard" id="pmC"></div></div>
+  <div class="mod" id="bm"><div class="mcard">
+    <h3 id="bmT">Suspendă contul</h3><p id="bmP" class="mut"></p>
+    <textarea id="bmR" maxlength="300" placeholder="Motivul (îl vede jucătorul)"></textarea>
+    <div class="row2"><button class="btn" id="bmX">Anulează</button><button class="btn danger" id="bmOk">Suspendă</button></div>
+    <p id="bmE" class="err"></p>
+  </div></div>
 </div>
 
 <script src="../shared/vendor/supabase.js?v=2.120.1"></script>
@@ -173,7 +197,7 @@
         T.c.map(function (c) { return '<td class="n">' + fmt(r[c[1]]) + '</td>'; }).join("") + '</tr>'; }).join("");
   }
 
-  var UC = [["Jucător", "nm"], ["Creat", "created_at"], ["Activ", "updated_at"], ["Blocuri record", "b_best", 1], ["Partide", "b_games", 1], ["Cuvinte nivel", "w_level", 1], ["Nuanțe", "n_games", 1], ["Zile", "days_played", 1], ["Insigne", "badges", 1]];
+  var UC = [["Jucător", "nm"], ["Creat", "created_at"], ["Activ", "updated_at"], ["Blocuri record", "b_best", 1], ["Partide", "b_games", 1], ["Cuvinte nivel", "w_level", 1], ["Nuanțe", "n_games", 1], ["Zile", "days_played", 1], ["Insigne", "badges", 1], ["", "id"]];
   function drawUsers() {
     var q = $("q").value.trim().toLowerCase();
     var rows = (D.users || []).filter(function (r) { return !q || (r.nm || "").toLowerCase().indexOf(q) >= 0 || (r.email || "").toLowerCase().indexOf(q) >= 0; });
@@ -181,10 +205,11 @@
     
     $("users").innerHTML = '<tr>' + UC.map(function (c) { return '<th data-k="' + c[1] + '"' + (c[2] ? ' class="n"' : "") + '>' + c[0] + (SORT.k === c[1] ? (SORT.d > 0 ? " ↑" : " ↓") : "") + '</th>'; }).join("") + '</tr>' +
       rows.map(function (r) {
-        var tags = (r.plus ? '<span class="tag p">Plus</span>' : r.noads ? '<span class="tag">Fără reclame</span>' : "") + (r.confirmed ? "" : '<span class="tag">neconfirmat</span>') + '<span class="tag">' + esc(r.lang || "") + '</span>';
+        var tags = (r.banned ? '<span class="tag ban">suspendat</span>' : "") + (r.plus ? '<span class="tag p">Plus</span>' : r.noads ? '<span class="tag">Fără reclame</span>' : "") + (r.confirmed ? "" : '<span class="tag">neconfirmat</span>') + '<span class="tag">' + esc(r.lang || "") + '</span>';
         return '<tr><td><div class="who"><b>' + esc(r.nm || "(fără nume)") + tags + '</b><small>' + esc(r.email) + '</small></div></td><td>' + when(r.created_at) + '</td><td>' + when(r.updated_at) + '</td>' +
-          ["b_best", "b_games", "w_level", "n_games", "days_played", "badges"].map(function (k) { return '<td class="n">' + fmt(r[k]) + '</td>'; }).join("") + '</tr>';
+          ["b_best", "b_games", "w_level", "n_games", "days_played", "badges"].map(function (k) { return '<td class="n">' + fmt(r[k]) + '</td>'; }).join("") + '<td><button class="mini" data-u="' + esc(r.id) + '">Profil</button></td></tr>';
       }).join("");
+    $("users").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
     $("users").querySelectorAll("th").forEach(function (th) { th.onclick = function () { var k = th.dataset.k; SORT = { k: k, d: SORT.k === k ? -SORT.d : (k === "nm" ? 1 : -1) }; drawUsers(); }; });
   }
 
@@ -205,12 +230,87 @@
     $("guests").querySelectorAll("th").forEach(function (th) { th.onclick = function () { var k = th.dataset.k; GS = { k: k, d: GS.k === k ? -GS.d : (k === "nm" ? 1 : -1) }; drawGuests(); }; });
   }
 
+  // ---- Profil și suspendare ----
+  var PG = { hub: "Pagina principală", blocuri: "Blocuri", cuvinte: "Cuvinte", nuante: "Nuanțe", admin: "Admin", termeni: "Termeni", confidentialitate: "Confidențialitate", licente: "Licențe" };
+  function J(d, k) { try { var v = d[k]; return v == null ? null : (typeof v === "string" ? JSON.parse(v) : v); } catch (e) { return d[k]; } }
+  function profile(id) {
+    $("pmC").innerHTML = '<p class="mut">Se încarcă…</p>'; $("pm").classList.add("on");
+    sb.rpc("admin_user", { target: id }).then(function (r) {
+      if (r.error) { $("pmC").innerHTML = '<p class="err">' + esc(r.error.message) + '</p><div class="row2"><button class="btn" data-x>Închide</button></div>'; $("pmC").querySelector("[data-x]").onclick = function () { $("pm").classList.remove("on"); }; return; }
+      var u = r.data, d = u.data || {}, b = J(d, "pst_badges") || [], h = J(d, "pst_hist") || [];
+      var ws = function (n) { return J(d, "pst_w_stats_ro" + n) || {}; };
+      var rows = [
+        ["Nume în joc", J(d, "pst_lbName") || "–"], ["E-mail", u.email], ["Conectare", u.provider + (u.confirmed ? "" : " · neconfirmat")], ["Limba", u.lang || J(d, "pst_lang") || "–"],
+        ["Creat", new Date(u.created_at).toLocaleString("ro-RO")], ["Ultima conectare", u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString("ro-RO") : "–"], ["Ultima sincronizare", u.updated_at ? new Date(u.updated_at).toLocaleString("ro-RO") : "–"],
+        ["Blocuri", "record " + fmt(J(d, "pst_best")) + " · " + fmt(J(d, "pst_games")) + " partide · " + fmt(J(d, "pst_life")) + " linii"],
+        ["Cuvinte", "nivel " + fmt(J(d, "pst_w_level")) + " · " + fmt((ws(5).won || 0) + (ws(6).won || 0) + (ws(7).won || 0)) + "/" + fmt((ws(5).played || 0) + (ws(6).played || 0) + (ws(7).played || 0)) + " ghicite"],
+        ["Nuanțe", fmt(J(d, "pst_nu_games")) + " partide · nivel maxim " + fmt(J(d, "pst_nu_maxlv"))],
+        ["Zile jucate", fmt(h.length)], ["Insigne", fmt(b.length)], ["Plus / fără reclame", (J(d, "pst_plus") ? "Plus" : "–") + " / " + (J(d, "pst_noads") ? "da" : "–")], ["ID", u.id]];
+      var banB = u.is_admin ? '<span class="mut">Cont de administrator</span>' : u.ban ? '<button class="btn ok" data-unban>Ridică suspendarea</button>' : '<button class="btn danger" data-ban>Suspendă contul</button>';
+      $("pmC").innerHTML = '<h3>' + esc(J(d, "pst_lbName") || u.email) + (u.ban ? ' <span class="tag ban">suspendat</span>' : "") + '</h3>' +
+        (u.ban ? '<p class="mut">Suspendat la ' + new Date(u.ban.at).toLocaleString("ro-RO") + (u.ban.reason ? ' · motiv: ' + esc(u.ban.reason) : "") + '</p>' : "") +
+        '<dl>' + rows.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join("") + '</dl>' +
+        '<div class="row2"><button class="btn" data-x>Închide</button>' + banB + '</div><p class="err" id="pmE"></p>';
+      $("pmC").querySelector("[data-x]").onclick = function () { $("pm").classList.remove("on"); };
+      var bb = $("pmC").querySelector("[data-ban]"); if (bb) bb.onclick = function () { askBan(u); };
+      var ub = $("pmC").querySelector("[data-unban]"); if (ub) ub.onclick = function () { setBan(u.id, false, "", $("pmE")); };
+    });
+  }
+  function askBan(u) {
+    $("bmP").textContent = (u.email || "") + " — nu se mai poate conecta, e deconectat de pe toate dispozitivele, iar progresul îi e blocat. Datele nu se șterg; poți ridica suspendarea oricând.";
+    $("bmR").value = ""; $("bmE").textContent = ""; $("bm").classList.add("on"); $("bmR").focus();
+    $("bmX").onclick = function () { $("bm").classList.remove("on"); };
+    $("bmOk").onclick = function () { setBan(u.id, true, $("bmR").value.trim(), $("bmE")); };
+  }
+  function setBan(id, ban, why, errEl) {
+    sb.rpc("admin_set_ban", { target: id, ban: ban, why: why || null }).then(function (r) {
+      if (r.error) { errEl.textContent = /cannot_ban_admin/.test(r.error.message) ? "Contul de administrator nu poate fi suspendat." : r.error.message; return; }
+      $("bm").classList.remove("on"); load(); profile(id);
+    });
+  }
+  $("pm").addEventListener("click", function (e) { if (e.target === $("pm")) $("pm").classList.remove("on"); });
+
+  // ---- Online acum (Supabase Realtime Presence) ----
+  var onCh = null, ON = [];
+  function onStart() {
+    if (onCh) return;
+    onCh = sb.channel("pastelo-online", { config: { presence: { key: "admin-" + Math.random().toString(36).slice(2, 8) } } });
+    onCh.on("presence", { event: "sync" }, function () {
+      var st = onCh.presenceState(), seen = {}; ON = [];
+      Object.keys(st).forEach(function (k) { st[k].forEach(function (m) { if (!m.id) return; var key = m.id + "|" + m.p; if (seen[key]) { seen[key].tabs++; return; } m.tabs = 1; seen[key] = m; ON.push(m); }); });
+      ON.sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
+      drawOnline();
+    });
+    onCh.subscribe();
+  }
+  function since(t) { if (!t) return "–"; var m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 1 ? "acum" : m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min"; }
+  function drawOnline() {
+    var people = {}; ON.forEach(function (m) { people[m.k + m.id] = 1; });
+    var nP = Object.keys(people).length, nA = ON.filter(function (m) { return m.k === "acc"; }).map(function (m) { return m.id; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).length;
+    $("onN").textContent = nP;
+    var per = {}; ON.forEach(function (m) { per[m.p] = (per[m.p] || 0) + 1; });
+    var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
+    $("onK").innerHTML = K(nP, "Online acum", "#5fd39a") + K(nA, "Cu cont", "#c8b6ec") + K(nP - nA, "Invitați", "#d9d3e6") +
+      Object.keys(per).sort().map(function (p) { return K(per[p], PG[p] || p, "#aed4ef"); }).join("");
+    if (!ON.length) { $("onT").innerHTML = '<tr><td class="empty">Nimeni online în acest moment.</td></tr>'; return; }
+    var U = {}; ((D && D.users) || []).forEach(function (u) { U[u.id] = u; });
+    $("onT").innerHTML = '<tr><th>Jucător</th><th>Unde</th><th>De</th><th>Limba</th><th></th></tr>' + ON.map(function (m) {
+      var u = m.k === "acc" ? U[m.id] : null;
+      var nm = m.n || (u && u.nm) || (m.k === "acc" ? "(fără nume)" : "Invitat");
+      var sub = m.k === "acc" ? (u ? esc(u.email) : "cont") : "invitat · " + esc(String(m.id).slice(0, 8));
+      return '<tr><td><div class="who"><b><span class="dot"></span>' + esc(nm) + (u && u.banned ? '<span class="tag ban">suspendat</span>' : "") + '</b><small>' + sub + '</small></div></td><td>' + esc(PG[m.p] || m.p) + (m.tabs > 1 ? ' <span class="tag">' + m.tabs + ' file</span>' : "") + '</td><td>' + since(m.t) + '</td><td>' + esc(m.l || "") + '</td><td>' +
+        (m.k === "acc" ? '<button class="mini" data-u="' + esc(m.id) + '">Profil</button>' : "") + '</td></tr>';
+    }).join("");
+    $("onT").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
+  }
+  setInterval(function () { if (ON.length) drawOnline(); }, 30000);
+
   function draw() {
     var t = D.totals || {};
     var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
     $("kpi").innerHTML = K(fmt(t.accounts), "Conturi", "#c8b6ec") + K(fmt(G.total), "Invitați", "#d9d3e6") + K(fmt(t.active_today), "Conturi active azi", "#a8e0c4") +
       K(fmt(G.active_today), "Invitați activi azi", "#a8e0c4") + K(fmt(t.active_7d), "Conturi active 7 zile", "#aed4ef") + K(fmt(t.new_7d), "Conturi noi 7 zile", "#f4a9b8") +
-      K(fmt(t.confirmed), "E-mail confirmat", "#ffd2a8") + K(fmt(t.plus) + " / " + fmt(t.noads), "Plus / fără reclame", "#ffd29a");
+      K(fmt(t.confirmed), "E-mail confirmat", "#ffd2a8") + K(fmt(t.banned || 0), "Suspendate", "#ff9eae") + K(fmt(t.plus) + " / " + fmt(t.noads), "Plus / fără reclame", "#ffd29a");
     var pl = function (n) { n = +n || 0; return n === 1 ? "1 jucător" : fmt(n) + " jucători"; };
     var wr = t.w_played ? Math.round(t.w_won / t.w_played * 100) + "%" : "–";
     var gsum = function (k) { return (G.list || []).reduce(function (a, x) { return a + (+((x.data || {})[k]) || 0); }, 0); };
@@ -243,7 +343,7 @@
           if (/not_admin/.test(res.error.message || "")) return state("Acces refuzat", "Contul " + s.user.email + " nu are drept de administrator.", true);
           return state("Nu s-au putut încărca datele", res.error.message || "");
         }
-        D = res.data; draw();
+        D = res.data; draw(); onStart(); drawOnline();
       });
     }).catch(function (e) { state("Eroare", String(e && e.message || e)); });
   }
