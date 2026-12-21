@@ -7,11 +7,11 @@
 <script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display="none"}}</script>
 <link rel="icon" href="logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="logo/pastelo-icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=142"></script>
-<script src="shared/icons.js?v=142"></script>
-<script src="shared/account.js?v=142" data-hub></script>
-<script src="shared/nozoom.js?v=142"></script>
-<script src="shared/update.js?v=142" data-v="142"></script>
+<script src="shared/lang.js?v=143"></script>
+<script src="shared/icons.js?v=143"></script>
+<script src="shared/account.js?v=143" data-hub></script>
+<script src="shared/nozoom.js?v=143"></script>
+<script src="shared/update.js?v=143" data-v="143"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -26,8 +26,8 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=142">
-<script src="shared/figurine.js?v=142"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=143">
+<script src="shared/figurine.js?v=143"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -224,8 +224,11 @@
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; transition: .3s; z-index: 20; pointer-events: none; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .licL { text-align:center; margin:4px 0 18px; font-size:12px; } .licL a { color:var(--mut, #8a8399); text-decoration:none; opacity:.8; } .licL a:hover { text-decoration:underline; }
-  .about { max-width:560px; margin:26px auto 6px; padding:0 18px; color:var(--mut, #8a8399); font-size:13px; line-height:1.55; text-align:center; }
-  .about h2 { font-size:14px; margin:0 0 6px; color:var(--ink, #3d3550); }
+  .about { max-width:560px; margin:4px auto 0; padding:0 18px; color:var(--mut, #8a8399); font-size:13px; line-height:1.55; text-align:center; }
+  .about summary { list-style:none; cursor:pointer; font-size:12px; opacity:.75; padding:6px; display:inline-block; }
+  .about summary::-webkit-details-marker { display:none; }
+  .about[open] summary { opacity:1; }
+  .about h2 { font-size:14px; margin:6px 0 6px; color:var(--ink, #3d3550); }
   .about ul { list-style:none; padding:0; margin:6px 0 0; } .about li { margin:3px 0; } .about a { color:var(--ink, #3d3550); font-weight:800; text-decoration:none; }
 </style>
 <link rel="canonical" href="https://playpastelo.com/">
@@ -303,7 +306,9 @@
   <h3 class="sec"><span data-t="badgesT"></span><span id="bdCount"></span></h3>
   <div class="badgesWrap card"><div class="badges" id="badges"></div><div class="bdDots" id="bdDots"></div></div>
 
-  <section id="about" class="about">
+  <details id="about" class="about">
+    <summary id="aboutS">Despre Pastelo</summary>
+    <div id="aboutB">
     <h2>Jocuri zilnice gratuite, în browser</h2>
     <p>Pastelo adună jocuri mici și relaxante, în culori pale, fiecare cu o provocare nouă în fiecare zi. Le joci gratuit pe telefon sau pe calculator, fără instalare și fără cont.</p>
     <ul>
@@ -311,10 +316,11 @@
       <li><a href="blocuri/">Blocuri</a> — așază piesele pe tabla 8×8 și completează linii.</li>
       <li><a href="nuante/">Nuanțe</a> — aranjează culorile într-un degradeu perfect.</li>
     </ul>
-  </section>
+  </div>
+  </details>
   <footer data-t="footer"></footer>
   <p class="licL"><a href="termeni/" id="termA">Termeni</a> · <a href="confidentialitate/" id="privA">Confidențialitate</a> · <a href="licente/" id="licA">Licențe</a></p>
-  <script>(function(){var k0="ro";try{k0=String(JSON.parse(localStorage.getItem("pst_lang")||'"ro"')).slice(0,2)}catch(e){}if(k0!=="ro"){var ab=document.getElementById("about");if(ab){ab.innerHTML='<h2>Free daily games in your browser</h2><p>Pastelo is a set of small, relaxing games in pastel colours, each with a new challenge every day. Play free on your phone or computer, no install and no account needed.</p><ul><li><a href="cuvinte/">Words</a> — guess the word of the day.</li><li><a href="blocuri/">Blocks</a> — place pieces on the 8×8 board and clear lines.</li><li><a href="nuante/">Shades</a> — sort the colours into a perfect gradient.</li></ul>';}}})();</script>
+  <script>(function(){var k0="ro";try{k0=String(JSON.parse(localStorage.getItem("pst_lang")||'"ro"')).slice(0,2)}catch(e){}if(k0!=="ro"){var ab=document.getElementById("aboutB");if(ab){document.getElementById("aboutS").textContent="About Pastelo";ab.innerHTML='<h2>Free daily games in your browser</h2><p>Pastelo is a set of small, relaxing games in pastel colours, each with a new challenge every day. Play free on your phone or computer, no install and no account needed.</p><ul><li><a href="cuvinte/">Words</a> — guess the word of the day.</li><li><a href="blocuri/">Blocks</a> — place pieces on the 8×8 board and clear lines.</li><li><a href="nuante/">Shades</a> — sort the colours into a perfect gradient.</li></ul>';}}})();</script>
   <script>(function(){var k="ro";try{k=JSON.parse(localStorage.getItem("pst_lang")||'"ro"')}catch(e){}k=String(k).slice(0,2);var t={ro:"Licențe",en:"Licenses",ru:"Лицензии",es:"Licencias",pt:"Licenças",fr:"Licences",de:"Lizenzen",it:"Licenze"};var a=document.getElementById("licA");if(a)a.textContent=t[k]||t.en;var pv={ro:"Confidențialitate",en:"Privacy",ru:"Конфиденциальность",es:"Privacidad",pt:"Privacidade",fr:"Confidentialité",de:"Datenschutz",it:"Privacy"};var b=document.getElementById("privA");if(b)b.textContent=pv[k]||pv.en;var tm={ro:"Termeni",en:"Terms",ru:"Условия",es:"Términos",pt:"Termos",fr:"Conditions",de:"Bedingungen",it:"Termini"};var c=document.getElementById("termA");if(c)c.textContent=tm[k]||tm.en;})();</script>
 </div>
 
