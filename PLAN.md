@@ -152,3 +152,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - v166: Nuanțe duel – grila folosește una dintre cele 14 teme Pastelo (inclusiv cele din magazin), aleasă din sămânța camerei: aceeași pentru amândoi, alta la fiecare duel și revanșă. La început apare sus „Tema duelului: Sakura”, cu cele 6 culori și „aceeași pentru amândoi”. Restul ecranului rămâne în tema fiecăruia; tema nu se deblochează.
 - v167: punctele de duel afișate discret: pastilă mică pe fundal deschis, text gri, doar numărul îngroșat, un romb mic în culorile temei (în meniul duelului și pe ecranul de rezultat).
 - v168: Blocuri Aventură – la nivel complet nu mai apare brusc fereastra (era după 0,35 s): întâi „Nivel complet!” mare pe tablă, confetti în 6 locuri și jeleul bucuros, apoi fereastra după ~1,9 s. Duelul rămâne cu încheierea rapidă.
+
+## De făcut – Aventura nouă (notat 22 dec)
+- [ ] După ce jucătorul termină Aventura (toate nivelurile), trebuie să urmeze o Aventură nouă (alt set de niveluri, alte obiective).
+- [ ] Până apare următoarea: pe ecranul „Aventură terminată!” și în meniul Aventurii, un cronometru cu numărătoare inversă până la noua Aventură (zile / ore / minute), ca jucătorul să știe când să revină.
