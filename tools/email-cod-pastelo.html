@@ -1,0 +1,18 @@
+{{ $l := "en" }}{{ if .Data }}{{ with .Data.lang }}{{ $l = . }}{{ end }}{{ end }}
+<div style="font-family:Arial,Helvetica,sans-serif;background:#fbf7f2;padding:32px 16px;color:#3d3550">
+  <div style="max-width:420px;margin:0 auto;background:#ffffff;border-radius:20px;padding:28px 24px;text-align:center">
+    <div style="font-size:26px;font-weight:800;letter-spacing:.5px;margin-bottom:6px">
+      <span style="color:#f4a9b8">P</span><span style="color:#ffc99a">a</span><span style="color:#e3d98a">s</span><span style="color:#a8e0c4">t</span><span style="color:#aed4ef">e</span><span style="color:#c8b6ec">l</span><span style="color:#f4a9b8">o</span>
+    </div>
+    <p style="font-size:16px;margin:14px 0 6px;color:#3d3550">
+      {{ if eq $l "ro" }}Codul tău de conectare{{ else if eq $l "ru" }}Ваш код для входа{{ else if eq $l "es" }}Tu código de acceso{{ else if eq $l "pt" }}Seu código de acesso{{ else if eq $l "fr" }}Ton code de connexion{{ else if eq $l "de" }}Dein Anmeldecode{{ else if eq $l "it" }}Il tuo codice di accesso{{ else }}Your sign-in code{{ end }}
+    </p>
+    <div style="font-size:38px;font-weight:800;letter-spacing:8px;background:#f6f1ea;border-radius:14px;padding:14px 8px;margin:10px 0 16px;color:#3d3550">{{ .Token }}</div>
+    <p style="font-size:14px;line-height:1.5;color:#8a8399;margin:0">
+      {{ if eq $l "ro" }}Scrie codul în Pastelo, în fereastra de cont. Expiră într-o oră.{{ else if eq $l "ru" }}Введите код в окне аккаунта Pastelo. Он действует один час.{{ else if eq $l "es" }}Escribe el código en la ventana de cuenta de Pastelo. Caduca en una hora.{{ else if eq $l "pt" }}Digite o código na janela de conta do Pastelo. Ele expira em uma hora.{{ else if eq $l "fr" }}Saisis le code dans la fenêtre de compte de Pastelo. Il expire dans une heure.{{ else if eq $l "de" }}Gib den Code im Kontofenster von Pastelo ein. Er läuft in einer Stunde ab.{{ else if eq $l "it" }}Inserisci il codice nella finestra dell'account di Pastelo. Scade tra un'ora.{{ else }}Enter the code in the Pastelo account window. It expires in one hour.{{ end }}
+    </p>
+    <p style="font-size:12px;line-height:1.5;color:#b0a9bd;margin:18px 0 0">
+      {{ if eq $l "ro" }}Dacă nu ai cerut tu acest cod, ignoră e-mailul.{{ else if eq $l "ru" }}Если вы не запрашивали код, просто проигнорируйте это письмо.{{ else if eq $l "es" }}Si no pediste este código, ignora este correo.{{ else if eq $l "pt" }}Se você não pediu este código, ignore este e-mail.{{ else if eq $l "fr" }}Si tu n'as pas demandé ce code, ignore cet e-mail.{{ else if eq $l "de" }}Wenn du diesen Code nicht angefordert hast, ignoriere diese E-Mail.{{ else if eq $l "it" }}Se non hai richiesto questo codice, ignora questa email.{{ else }}If you didn't ask for this code, you can ignore this email.{{ end }}
+    </p>
+  </div>
+</div>

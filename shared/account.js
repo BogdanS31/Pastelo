@@ -238,7 +238,7 @@
       it: "Troppe email inviate in un'ora. Riprova tra circa un'ora. Se hai già un'email, usa il link della più recente." })[k] || "Too many emails sent this hour. Try again in about an hour.";
   }
   function sendCode(e) {
-    return sb.auth.signInWithOtp({ email: e, options: { emailRedirectTo: HUB, shouldCreateUser: true } }).then(function (r) { if (!r.error) return true; var e = r.error; return (e.status === 429 || /rate.?limit|over_email/i.test((e.code || "") + " " + (e.message || ""))) ? "limit" : false; }, function () { return false; });
+    return sb.auth.signInWithOtp({ email: e, options: { emailRedirectTo: HUB, shouldCreateUser: true, data: { lang: String((window.PL && (PL.base || PL.code)) || (function () { try { return JSON.parse(localStorage.getItem("pst_lang") || "\"ro\""); } catch (e) { return "ro"; } })()).slice(0, 2) } } }).then(function (r) { if (!r.error) return true; var e = r.error; return (e.status === 429 || /rate.?limit|over_email/i.test((e.code || "") + " " + (e.message || ""))) ? "limit" : false; }, function () { return false; });
   }
 
   function render() {
