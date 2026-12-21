@@ -16,7 +16,36 @@
     de: { p: "Dasselbe Gitter für beide, gleichzeitig. Wer es zuerst ordnet, gewinnt. Du siehst den Fortschritt des Gegners live.", shTxt: "Lass uns ein Live-Duell in Pastelo Farbtöne spielen! Code: {c}" },
     it: { p: "La stessa griglia per tutti e due, nello stesso momento. Vince chi la ordina per primo. Vedi in diretta i progressi dell'avversario.", shTxt: "Facciamo un duello dal vivo su Pastelo Tonalità! Codice: {c}" }
   };
-  var SAME = { ro: "În duel, grila are aceleași culori pentru amândoi", en: "In a duel, the grid has the same colors for both of you", ru: "В дуэли у сетки одинаковые цвета для обоих", es: "En el duelo, la cuadrícula tiene los mismos colores para los dos", pt: "No duelo, a grade tem as mesmas cores para os dois", fr: "En duel, la grille a les mêmes couleurs pour vous deux", de: "Im Duell hat das Gitter für beide dieselben Farben", it: "Nel duello la griglia ha gli stessi colori per tutti e due" };
+  // tema duelului: una dintre temele Pastelo (și cele din magazin), aleasă din sămânța camerei → aceeași pentru amândoi,
+  // alta la fiecare duel nou și la revanșă. Doar grila o folosește; restul ecranului rămâne în tema fiecăruia.
+  var THL = { ro: "Tema duelului", en: "Duel theme", ru: "Тема дуэли", es: "Tema del duelo", pt: "Tema do duelo", fr: "Thème du duel", de: "Duell-Thema", it: "Tema del duello" };
+  var SAME = { ro: "aceeași pentru amândoi", en: "the same for both of you", ru: "одинаковая для обоих", es: "la misma para los dos", pt: "a mesma para os dois", fr: "la même pour vous deux", de: "für beide gleich", it: "la stessa per tutti e due" };
+  function pickTheme(sd) {
+    var T = (window.PSHOP && PSHOP.themes) || [], h = 0; sd = String(sd || "");
+    for (var i = 0; i < sd.length; i++) h = (h * 31 + sd.charCodeAt(i)) >>> 0;
+    var th = T.length ? T[h % T.length] : null;
+    window.__duelPal = th ? th.colors : null;
+    return th;
+  }
+  function themeName(th) {
+    var P = window.PL, c = (P && P.code) || "ro";
+    if (c === "ro" || c === "en") return th[c] || th.ro;
+    var N = window.PI18N && PI18N.themes; return (th.id && N && N[th.id]) || th.en || th.ro;
+  }
+  function showTheme(th) {
+    if (!th) return;
+    var c = (window.PL && PL.code) || "ro", el = document.getElementById("nuDuelTh");
+    if (!el) {
+      el = document.createElement("div"); el.id = "nuDuelTh";
+      el.style.cssText = "position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:45;background:var(--card,#fff);color:var(--ink,#3d3550);border-radius:18px;padding:10px 16px;box-shadow:0 8px 24px rgba(40,30,55,.2);text-align:center;font-weight:800;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw";
+      document.body.appendChild(el);
+    }
+    el.innerHTML = '<div style="font-size:12px;color:var(--mut,#8a8398)"></div><b style="display:block;font-size:18px;font-weight:900;margin:1px 0 6px"></b><div style="display:flex;gap:4px;justify-content:center"></div><div style="font-size:11px;color:var(--mut,#8a8398);margin-top:5px"></div>';
+    el.children[0].textContent = THL[c] || THL.en; el.children[1].textContent = themeName(th); el.children[3].textContent = SAME[c] || SAME.en;
+    th.colors.forEach(function (col) { var i = document.createElement("i"); i.style.cssText = "width:18px;height:18px;border-radius:6px;background:" + col; el.children[2].appendChild(i); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.style.transform = "translate(-50%,0)"; }); });
+    clearTimeout(showTheme.h); showTheme.h = setTimeout(function () { el.style.transform = "translate(-50%,-140%)"; }, 4200);
+  }
   var CARD = {
     ro: { h: "Duel live", p: "Aceeași grilă pentru amândoi. Câștigă cine o aranjează primul.", btn: "Intră în duel" },
     en: { h: "Live duel", p: "The same grid for both of you. Whoever sorts it first wins.", btn: "Start a duel" },
@@ -60,7 +89,7 @@
       card.appendChild(b);
       f.parentNode.insertBefore(card, f.nextSibling);
     },
-    start: function (sd) { api().startDuel(sd); var c = (window.PL && PL.code) || "ro"; setTimeout(function () { window.PDUELUI.toast(SAME[c] || SAME.en); }, 400); },
+    start: function (sd) { var th = pickTheme(sd); api().startDuel(sd); showTheme(th); },
     lock: function (on) { api().lock(on); },
     state: function () {
       var g = G(); if (!g || api().mode() !== "duel") return null;
@@ -68,7 +97,7 @@
     },
     stopGame: function () { api().stop(); },
     onGameScreen: function () { return !api().inMenu(); },
-    resume: function (seed) { var g = G(); if (!(g && api().mode() === "duel" && g.duel === seed && !g.done && !api().inMenu())) api().startDuel(seed); api().lock(false); },
+    resume: function (seed) { pickTheme(seed); var g = G(); if (!(g && api().mode() === "duel" && g.duel === seed && !g.done && !api().inMenu())) api().startDuel(seed); api().lock(false); },
     onEnd: function (cb) { window.__nuDuelEnd = function () { var st = window.__liveGame.state(); cb(st ? st.score : 0, null); }; },
     home: function () { api().menu(); },
     fmtScore: function (n) { var g = G(); return (n || 0) + "/" + (g ? g.mov : "?"); },
