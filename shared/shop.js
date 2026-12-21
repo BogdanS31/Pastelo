@@ -226,7 +226,7 @@
     b.onclick = function () {
       if (on) return;
       if (o) PFIG.choose(f.id);
-      else if (f.type === "duel") { toast(PFIG.needText(f)); return; }
+      else if (f.type === "duel") { toast(PFIG.lockText(f)); return; }
       else if (f.type === "theme") { close("psFig"); paintTh(); open("psTh"); return; }
       else { PFIG.buy(f.id); toast(t.bought); }
       paintAvatar(); paintFig(); paintSet();

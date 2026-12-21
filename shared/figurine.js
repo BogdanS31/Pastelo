@@ -149,8 +149,11 @@
     (document.head || document.documentElement).appendChild(st);
   })();
   function rareClass(f) { f = typeof f === "string" ? byId(f) : f; return f && f.rare === "gold" ? "figGold" : f && f.rare === "diamond" ? "figDiamond" : ""; }
+  // la apăsarea pe o figurină de duel blocată: „Doar în Duel live · 300 puncte de duel (120/300)”
+  var ONLY = { ro: "Doar în Duel live", en: "Live duel only", ru: "Только в живой дуэли", es: "Solo en el duelo en vivo", pt: "Só no duelo ao vivo", fr: "Seulement en duel en direct", de: "Nur im Live-Duell", it: "Solo nel duello dal vivo" };
+  function lockText(f) { var c = (window.PL && PL.code) || "ro"; return (ONLY[c] || ONLY.en) + " · " + needText(f); }
   window.PFIG = {
-    list: FIGS, byId: byId, owned: owned, needText: needText, live: live, rareClass: rareClass, selected: selected, svg: svg, applyGame: applyGame,
+    list: FIGS, byId: byId, owned: owned, needText: needText, lockText: lockText, live: live, rareClass: rareClass, selected: selected, svg: svg, applyGame: applyGame,
     choose: function (id) { if (owned(id)) set("fig", id); },
     buy: function (id) { var L = get("figs", []) || []; if (L.indexOf(id) < 0) L.push(id); set("figs", L); set("fig", id); },
     forTheme: function (themeId) { for (var i = 0; i < FIGS.length; i++) if (FIGS[i].theme === themeId) return FIGS[i]; return null; },
