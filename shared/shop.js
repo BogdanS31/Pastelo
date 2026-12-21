@@ -215,7 +215,8 @@
   function figCard(f) {
     var t = x(), th = THEMES[cur()], d = document.createElement("div"), o = PFIG.owned(f.id), on = PFIG.selected().id === f.id;
     d.className = "psCard" + (on ? " on" : "");
-    d.innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b>"; d.querySelector("b").textContent = PFIG.name(f, L());
+    d.innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b>";
+    var rc = PFIG.rareClass && PFIG.rareClass(f); if (rc) d.classList.add(rc); d.querySelector("b").textContent = PFIG.name(f, L());
     var b = document.createElement("button"); b.className = "big";
     if (on) b.textContent = t.chosen;
     else if (o) b.textContent = t.choose;

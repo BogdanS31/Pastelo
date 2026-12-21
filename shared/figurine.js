@@ -68,13 +68,13 @@
            '<rect x="12.2" y="5" width="15.6" height="2.3" fill="#a8d8a0"/>' +
            '<g fill="#f5c6d6"><circle cx="26" cy="4.3" r="1.2"/><circle cx="27.6" cy="5.6" r="1.2"/><circle cx="26" cy="7" r="1.2"/><circle cx="24.4" cy="5.6" r="1.2"/></g><circle cx="26" cy="5.6" r=".9" fill="#f8e29a"/>' },
     // se câștigă doar în Duel live (contra altor jucători), nu se cumpără și nu vin cu Pastelo Plus
-    { id: "gladiator", type: "duel", need: { k: "pts", n: 300 }, ro: "Gladiator", en: "Gladiator",
+    { id: "gladiator", type: "duel", rare: "gold", need: { k: "pts", n: 300 }, ro: "Gladiator", en: "Gladiator",
       acc: '<path d="M18.6 3.6C17.6 -2.6 21.4 -8 27.6 -7.4 24.4 -5.6 23 -1.6 22 3.6z" fill="#f4a3a3"/><path d="M20.2 3.4C19.8 -0.8 22 -4.6 25.4 -5.6" stroke="#e58a8a" stroke-width=".7" fill="none"/><path d="M6.2 15.2C6.6 7 12.4 2.6 20 2.6s13.4 4.4 13.8 12.6h-3.6c-.4-1.6-1.4-2.6-3-2.6H12.8c-1.6 0-2.6 1-3 2.6z" fill="#d3d9e3" stroke="#9aa3b3" stroke-width=".8" stroke-linejoin="round"/><path d="M9 9.2C11.4 6 15.4 4.4 20 4.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".8"/><circle cx="11.4" cy="12.4" r=".8" fill="#9aa3b3"/><circle cx="28.6" cy="12.4" r=".8" fill="#9aa3b3"/><circle cx="20" cy="9" r=".8" fill="#9aa3b3"/>' },
-    { id: "hero", type: "duel", need: { k: "bs", n: 5, badge: "liveSt" }, ro: "Eroul neînvins", en: "Unbeaten hero",
+    { id: "hero", type: "duel", rare: "diamond", need: { k: "bs", n: 5, badge: "liveSt" }, ro: "Eroul neînvins", en: "Unbeaten hero",
       acc: '<path fill-rule="evenodd" d="M6.2 17.6C8 14 11.6 13.6 14 14.6c2.4 1 3.8 1.6 6 1.6s3.6-.6 6-1.6c2.4-1 6-.6 7.8 3-1 4.6-4.4 6.4-7.8 6.2-2.6-.2-4.2-1.8-6-1.8s-3.4 1.6-6 1.8c-3.4.2-6.8-1.6-7.8-6.2zM14 15.9c-1.9 0-3.3 1.4-3.3 3.1s1.4 3.6 3.3 3.6 3.3-1.9 3.3-3.6-1.4-3.1-3.3-3.1zM26 15.9c-1.9 0-3.3 1.4-3.3 3.1s1.4 3.6 3.3 3.6 3.3-1.9 3.3-3.6-1.4-3.1-3.3-3.1z" fill="#8f7fe0"/><path d="M6.4 17.4 1.2 15.2l3.2 4.4zM33.6 17.4l5.2-2.2-3.2 4.4z" fill="#8f7fe0"/><path d="M21.2 2.4 17.4 8.6h2.8l-1.4 4.6 4-6.6h-2.8z" fill="#ffd36b" stroke="#e8b04a" stroke-width=".4" stroke-linejoin="round"/>' },
-    { id: "champion", type: "duel", need: { k: "pts", n: 1500 }, ro: "Campion", en: "Champion",
+    { id: "champion", type: "duel", rare: "diamond", need: { k: "pts", n: 1500 }, ro: "Campion", en: "Champion",
       acc: '<path d="M8.6 20.5A14 14 0 0 1 16 -0.8M31.4 20.5A14 14 0 0 0 24 -0.8" stroke="#d9a62a" stroke-width=".9" fill="none"/><g fill="#f2c03c" stroke="#d9a62a" stroke-width=".4"><ellipse cx="14.8" cy="-0.5" rx="2.9" ry="1.25" transform="rotate(313 14.8 -0.5)"/><ellipse cx="11.8" cy="1.2" rx="2.9" ry="1.25" transform="rotate(299 11.8 1.2)"/><ellipse cx="9.3" cy="3.5" rx="2.9" ry="1.25" transform="rotate(285 9.3 3.5)"/><ellipse cx="7.4" cy="6.4" rx="2.9" ry="1.25" transform="rotate(271 7.4 6.4)"/><ellipse cx="6.3" cy="9.6" rx="2.9" ry="1.25" transform="rotate(257 6.3 9.6)"/><ellipse cx="6.0" cy="13.0" rx="2.9" ry="1.25" transform="rotate(243 6.0 13.0)"/><ellipse cx="25.2" cy="-0.5" rx="2.9" ry="1.25" transform="rotate(407 25.2 -0.5)"/><ellipse cx="28.2" cy="1.2" rx="2.9" ry="1.25" transform="rotate(421 28.2 1.2)"/><ellipse cx="30.7" cy="3.5" rx="2.9" ry="1.25" transform="rotate(435 30.7 3.5)"/><ellipse cx="32.6" cy="6.4" rx="2.9" ry="1.25" transform="rotate(449 32.6 6.4)"/><ellipse cx="33.7" cy="9.6" rx="2.9" ry="1.25" transform="rotate(463 33.7 9.6)"/><ellipse cx="34.0" cy="13.0" rx="2.9" ry="1.25" transform="rotate(477 34.0 13.0)"/></g><path d="M20 -6.2l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#ffd96b" stroke="#e8b04a" stroke-width=".5"/>' },
-    { id: "phoenix", type: "duel", need: { k: "cb", n: 1, badge: "liveCb" }, ro: "Fenix", en: "Phoenix",
+    { id: "phoenix", type: "duel", rare: "gold", need: { k: "cb", n: 1, badge: "liveCb" }, ro: "Fenix", en: "Phoenix",
       acc: '<path d="M20 4.2C16.4 1 15.6 -3.6 17.4 -8.2c.6 3 2 4.6 2.6 5.2.2-3.2 1.8-6.4 4.6-8.4-.8 3.4-.2 6.6 1.4 8.6 1-1.6 2.8-2.6 4.6-2.8-1.6 2-2.2 4.6-1.8 7.2-1.6 1.6-5.6 2.6-8.8 2.6z" fill="#ff9f7a"/><path d="M20.4 3.4c-1.6-2-1.8-4.8-.6-7.2.6 1.8 1.6 2.8 2.4 3.2.4-1.8 1.4-3.4 2.8-4.4-.4 2.2 0 4.2 1 5.6.6-.8 1.4-1.2 2.4-1.4-.8 1.4-1 2.8-.8 4.2-1.8.8-5 1.2-7.2 0z" fill="#ffd36b"/><path d="M6.6 22.5 1.4 20.2l2.8 4.4-3.4.4 4.6 2.2zM33.4 22.5l5.2-2.3-2.8 4.4 3.4.4-4.6 2.2z" fill="#ff9f7a"/>' }
   ];
 
@@ -133,8 +133,24 @@
     var n = f.need.n.toLocaleString((window.PL && PL.loc) || "ro-RO");
     return (T[c] || T.en).replace("{n}", n) + " (" + have.toLocaleString((window.PL && PL.loc) || "ro-RO") + "/" + n + ")";
   }
+
+  // chenar strălucitor pentru figurinele rare (de duel): aur sau diamant, cu o lumină care trece încet
+  (function () {
+    if (document.getElementById("figRareCss")) return;
+    var st = document.createElement("style"); st.id = "figRareCss";
+    st.textContent =
+      ".figGold,.figDiamond{position:relative;border:2.5px solid transparent!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;background-size:100% 100%,300% 300%!important;animation:figShine 3.2s linear infinite}" +
+      ".figGold{background-image:linear-gradient(var(--bg,#fbf7f2),var(--bg,#fbf7f2)),linear-gradient(120deg,#e8a92a,#ffe27a,#fff8dc,#f2c03c,#ffd35c,#fff3c4,#e8a92a)!important;box-shadow:0 0 0 1px rgba(255,214,90,.35),0 0 12px rgba(242,192,60,.55)}" +
+      ".figDiamond{background-image:linear-gradient(var(--bg,#fbf7f2),var(--bg,#fbf7f2)),linear-gradient(120deg,#8fd3f4,#e8f8ff,#ffffff,#b9a7ff,#9fe8ff,#ffffff,#8fd3f4)!important;box-shadow:0 0 0 1px rgba(170,225,255,.45),0 0 14px rgba(140,210,255,.6)}" +
+      ".figGold.on,.figDiamond.on{outline:3px solid var(--p4,#a6a1e8);outline-offset:2px}" +
+      ".pins .figGold.on,.pins .figDiamond.on{box-shadow:0 0 0 3px var(--p4),0 0 12px rgba(242,192,60,.5)}" +
+      "@keyframes figShine{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}" +
+      "@media (prefers-reduced-motion:reduce){.figGold,.figDiamond{animation:none}}";
+    (document.head || document.documentElement).appendChild(st);
+  })();
+  function rareClass(f) { f = typeof f === "string" ? byId(f) : f; return f && f.rare === "gold" ? "figGold" : f && f.rare === "diamond" ? "figDiamond" : ""; }
   window.PFIG = {
-    list: FIGS, byId: byId, owned: owned, needText: needText, live: live, selected: selected, svg: svg, applyGame: applyGame,
+    list: FIGS, byId: byId, owned: owned, needText: needText, live: live, rareClass: rareClass, selected: selected, svg: svg, applyGame: applyGame,
     choose: function (id) { if (owned(id)) set("fig", id); },
     buy: function (id) { var L = get("figs", []) || []; if (L.indexOf(id) < 0) L.push(id); set("figs", L); set("fig", id); },
     forTheme: function (themeId) { for (var i = 0; i < FIGS.length; i++) if (FIGS[i].theme === themeId) return FIGS[i]; return null; },
