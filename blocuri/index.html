@@ -21,17 +21,17 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/blocuri.jpg">
 <meta name="description" content="Joc cu blocuri gratuit în browser: așază piesele pe tabla 8×8, completează linii și coloane și bate provocarea zilei cu 3 stele. Teme pastel, duel cu prietenii, fără instalare.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=148"></script>
-<script src="../shared/icons.js?v=148"></script>
-<script src="tablouri.js?v=148"></script>
-<script src="../shared/calm.js?v=148"></script>
-<script src="../shared/push.js?v=148" defer></script>
-<script src="../shared/account.js?v=148"></script>
-<script src="../shared/nozoom.js?v=148"></script>
-<script src="../shared/update.js?v=148" data-v="148"></script>
-<link rel="stylesheet" href="../shared/fonts.css?v=148">
-<script src="../shared/figurine.js?v=148"></script>
-<script src="../shared/plus.js?v=148"></script>
+<script src="../shared/lang.js?v=149"></script>
+<script src="../shared/icons.js?v=149"></script>
+<script src="tablouri.js?v=149"></script>
+<script src="../shared/calm.js?v=149"></script>
+<script src="../shared/push.js?v=149" defer></script>
+<script src="../shared/account.js?v=149"></script>
+<script src="../shared/nozoom.js?v=149"></script>
+<script src="../shared/update.js?v=149" data-v="149"></script>
+<link rel="stylesheet" href="../shared/fonts.css?v=149">
+<script src="../shared/figurine.js?v=149"></script>
+<script src="../shared/plus.js?v=149"></script>
 <style>
 
 :root{--bg:#fbf7f2;--card:#fff;--ink:#4a4458;--mut:#726b85;--cell:#eee8e0;--sh:rgba(120,100,140,.16);
@@ -1209,19 +1209,25 @@ void main(){
   });
 })();
 </script>
-<script src="duel.js?v=148"></script>
-<script src="goal.js?v=148"></script>
-<script src="../shared/share.js?v=148"></script>
+<script src="duel.js?v=149"></script>
+<script src="goal.js?v=149"></script>
+<script src="../shared/share.js?v=149"></script>
 <script>
 /* Blocuri: muzica de fundal e acum cea calmă, de meditație (shared/calm.js), în locul celei ritmate.
    Trece prin același volum de muzică al jocului (deci butonul, volumul și efectele de tensiune rămân). */
 window.__calm = true;
 (function () {
-  var eng = null;
+  var eng = null, out = null;
   function on() { try { return JSON.parse(localStorage.getItem("pst_mus") || "true") !== false; } catch (e) { return true; } }
   function tick() {
     var pa = window.__pa; if (!pa || !pa.c || !window.PCALM) return;
-    if (!eng) { var g = pa.c.createGain(); g.gain.value = 1.6; g.connect(pa.m); eng = PCALM.create(pa.c, g); }
+    if (!eng) {
+      // direct spre ieșire (nu prin bus-ul de muzică al jocului), ca liniile și seriile să nu o mai întărească sau înfunde brusc
+      out = pa.c.createGain(); out.gain.value = 0; out.connect(pa.c.destination);
+      eng = PCALM.create(pa.c, out, { cutoff: 1300, bowls: 1.8, bowlVol: 0.6, noise: 0.6, low: true });
+    }
+    var v = typeof window.__pmv === "number" ? window.__pmv : 1;
+    out.gain.setTargetAtTime(on() ? 0.3 * Math.max(0, Math.min(1, v)) : 0, pa.c.currentTime, 0.4);
     var want = on() && !document.hidden && pa.c.state === "running";
     if (want) eng.start(); else eng.stop();
   }

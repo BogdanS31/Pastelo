@@ -23,12 +23,15 @@
     return b;
   }
 
-  function create(ac, dest) {
+  // opt (toate opționale): cutoff = cât de „deschis” sună (Hz), bowls = cât de des bolurile (1 = normal, 2 = de 2 ori mai rar),
+  // bowlVol = tăria bolurilor, noise = tăria foșnetului
+  function create(ac, dest, opt) {
+    opt = opt || {};
     var out = ac.createGain(); out.gain.value = 0; out.connect(dest);
     var dry = ac.createGain(); dry.gain.value = 0.55; dry.connect(out);
     var verb = ac.createConvolver(); verb.buffer = impulse(ac, 4.5);
     var wet = ac.createGain(); wet.gain.value = 0.75; verb.connect(wet); wet.connect(out);
-    var bus = ac.createBiquadFilter(); bus.type = "lowpass"; bus.frequency.value = 2400; bus.Q.value = 0.3;
+    var bus = ac.createBiquadFilter(); bus.type = "lowpass"; bus.frequency.value = opt.cutoff || 2400; bus.Q.value = 0.3;
     bus.connect(dry); bus.connect(verb);
     var timer = null, nextBar = 0, nextBowl = 0, step = 0, noise = null, on = false;
 
@@ -59,8 +62,8 @@
     function startNoise() {
       noise = ac.createBufferSource(); noise.buffer = brown(ac, 8); noise.loop = true;
       var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420;
-      var g = ac.createGain(); g.gain.value = 0.018;
-      var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.07; lg.gain.value = 0.012;
+      var nv = opt.noise == null ? 1 : opt.noise; var g = ac.createGain(); g.gain.value = 0.018 * nv;
+      var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.07; lg.gain.value = 0.012 * nv;
       lfo.connect(lg); lg.connect(g.gain); lfo.start(); noise._lfo = lfo;
       noise.connect(lp); lp.connect(g); g.connect(out); noise.start();
     }
@@ -71,8 +74,8 @@
       while (nextBar < now + 2) { bar(nextBar); nextBar += BAR; }
       if (nextBowl < now) nextBowl = now + 2;
       while (nextBowl < now + 2) {
-        bowl(PENTA[Math.floor(Math.random() * PENTA.length)], nextBowl, 0.05 + Math.random() * 0.03);
-        nextBowl += 5 + Math.random() * 8;
+        bowl(PENTA[Math.floor(Math.random() * (opt.low ? 6 : PENTA.length))], nextBowl, (0.05 + Math.random() * 0.03) * (opt.bowlVol == null ? 1 : opt.bowlVol));
+        nextBowl += (5 + Math.random() * 8) * (opt.bowls || 1);
       }
     }
     return {
