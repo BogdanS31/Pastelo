@@ -8,13 +8,13 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=169"></script>
-<script src="shared/icons.js?v=169"></script>
-<script src="shared/pwa.js?v=169" defer></script>
-<script src="shared/push.js?v=169" defer></script>
-<script src="shared/account.js?v=169" data-hub></script>
-<script src="shared/nozoom.js?v=169"></script>
-<script src="shared/update.js?v=169" data-v="169"></script>
+<script src="shared/lang.js?v=170"></script>
+<script src="shared/icons.js?v=170"></script>
+<script src="shared/pwa.js?v=170" defer></script>
+<script src="shared/push.js?v=170" defer></script>
+<script src="shared/account.js?v=170" data-hub></script>
+<script src="shared/nozoom.js?v=170"></script>
+<script src="shared/update.js?v=170" data-v="170"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -29,8 +29,11 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=169">
-<script src="shared/figurine.js?v=169"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=170">
+<script src="shared/figurine.js?v=170"></script>
+<script src="shared/duelui.js?v=170"></script>
+<script>window.PFRIENDS_GAME = "hub";</script>
+<script src="shared/friends.js?v=170"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -201,7 +204,9 @@
   .bdBig { width: 96px; height: 96px; margin: 4px auto; }
 
   /* setări */
-  #admBtn { color: var(--ink); text-decoration: none; margin-right: 8px; } #admBtn svg { width: 22px; height: 22px; } #admBtn[hidden] { display: none; }
+  #admBtn { color: var(--ink); text-decoration: none; background: var(--cell); border-radius: 14px; padding: 10px 12px; margin-bottom: 6px; font-weight: 800; } #admBtn[hidden] { display: none; }
+  #admBtn .admL { display: flex; align-items: center; gap: 10px; } #admBtn .admL svg { width: 20px; height: 20px; } #admBtn .admGo { width: 18px; height: 18px; color: var(--mut); }
+  .top #frBtn { margin-right: 8px; }
   .gear { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .set .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--cell); text-align: left; font-weight: 700; }
   .set .row:last-of-type { border-bottom: 0; }
@@ -261,7 +266,6 @@
       <span class="who"><b><span id="meName"></span> <span class="plusTag" id="plusTag" hidden>Plus</span></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
       <span class="mini" id="meBd" aria-hidden="true"></span>
     </button>
-    <a class="ico" id="admBtn" href="admin/" hidden aria-label="Panou admin" title="Panou admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 15v-2M12 15v-5M15 15v-3"/></svg></a>
     <button class="ico" id="setBtn"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
 
@@ -361,6 +365,7 @@
 
 <div class="mod" id="setMod"><div class="card set">
   <h3 data-t="settings"></h3>
+  <a class="row admRow" id="admBtn" href="admin/" hidden><span class="admL"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 15v-2M12 15v-5M15 15v-3"/></svg>Panou admin</span><svg class="admGo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
   <div class="row"><span data-t="sLang"></span><select id="segLang" class="lsel" aria-label="Language"></select></div>
   <div class="row"><span data-t="sTheme"></span><div class="seg" id="segTheme"><button data-v="auto" data-t="thAuto"></button><button data-v="light" data-t="thLight"></button><button data-v="dark" data-t="thDark"></button></div></div>
   <div class="row"><span data-t="sSfx"></span><button class="tg" data-k="sfx" data-def="1"></button></div>

@@ -530,8 +530,13 @@
     }
     var m = /[?&]live=([A-Za-z]{4})/.exec(location.search);
     if (m) {
+      var hm = /[?&]host=1/.test(location.search), fw = /[?&]fw=([^&]+)/.exec(location.search), fwN = "";
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
-      setTimeout(function () { enterRoom(m[1].toUpperCase(), false, true); }, 600);
+      try { fwN = fw ? decodeURIComponent(fw[1]).slice(0, 24) : ""; } catch (e) {}
+      setTimeout(function () {
+        if (hm) window.__live.host(m[1].toUpperCase(), fwN && window.PFRIENDS_WAIT ? window.PFRIENDS_WAIT(fwN) : "");
+        else enterRoom(m[1].toUpperCase(), false, true);
+      }, 600);
     }
     setTimeout(watch, 2500);
     // ieșirea din joc în timpul duelului (înapoi / acasă) închide camera
