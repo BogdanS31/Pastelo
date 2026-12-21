@@ -1,6 +1,6 @@
 # Pastelo — plan (ce a rămas de făcut)
 
-Actualizat: 19 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
+Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 
 ## 1. Necesar înainte să intre alți jucători
 
@@ -27,6 +27,12 @@ Actualizat: 19 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 
 - [ ] Blocuri: comparația cu ceilalți jucători la provocarea zilei (scorurile în Supabase, „mai mult decât X% dintre jucătorii de azi”, clasamentul zilei). Ținta cu stele e gata (v82).
 
+## 3b. Panou admin
+
+- [ ] **Ban / unban și profilul complet al unui jucător** — schimbarea în baza de date e pregătită (tabel `bans`, blocare progres prin RLS, `banned_until` în auth, funcțiile `admin_set_ban` și `admin_user`), dar a fost respinsă la aprobare pe 20 dec. Așteaptă acordul.
+- [ ] Butonul „Reîncarcă” din panou: semn că se încarcă (rotire + „Actualizat”).
+- [ ] Topurile de azi (Blocuri, Nuanțe) să includă și invitații.
+
 ## 4. Mai spre final (înainte de lansarea mare / magazinele de aplicații)
 
 - [ ] **Numele organizației** — nedecis.
@@ -42,6 +48,10 @@ Actualizat: 19 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - Sub-joc Cuvinte cu diacritice (am hotărât: nu acum).
 
 ## Rezolvate recent
+
+- Panou admin `/admin/` cu categorii (conturi, invitați, topuri, grafice), buton doar pentru contul de admin, jucătorii fără cont trimit un rezumat anonim (20 dec, v120–127).
+- Ultimul e-mail ținut minte la reconectare; mesaj clar la limita de e-mailuri (20 dec, v122, v125).
+- Blocuri: reclama pentru rotiri doar la 0 (cu Plus oricând, tot prin reclamă), buton play la rotiri, rotirile se salvează imediat, aspect luminos/întunecat în setări (20 dec, v113–119).
 
 - Conturi cu e-mail (link + cod), progres salvat în cont, alegere la conflict, ștergere cont (19 dec, v47–48).
 - Baza de date Supabase configurată prin conector: tabel `progress` cu RLS, funcția `delete_my_account` (19 dec).
