@@ -41,7 +41,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [x] E-mail cu cod (8 cifre) în 8 limbi, după limba contului; testat (21 dec). hello@playpastelo.com redirecționat în Gmail prin Cloudflare Email Routing.
 - [x] Conectare cu Google (21 dec, v132) — funcționează. Ecranul Google arată încă domeniul Supabase: verificarea Branding cere site pe domeniul propriu.
 - [x] Pagina de confidențialitate /confidentialitate/ (21 dec, v131).
-- [ ] **Mutat site-ul pe playpastelo.com** (GitHub Pages + Cloudflare DNS), apoi: Search Console (verificare DNS), Branding în Google cu playpastelo.com, URL-urile din Supabase (Site URL + redirect), linkurile og: și HUB din cod.
+- [x] **Site-ul mutat pe https://playpastelo.com** (21 dec, v133): GitHub Pages + Cloudflare DNS, HTTPS, Search Console confirmat (TXT google-site-verification — nu se șterge), Branding Google verificat și publicat, URL-urile din Supabase.
 - Cloudflare mai poate da: redirecționare gratuită contact@domeniu → Gmail, Turnstile (anti-roboți la conectare), Workers pentru plăți reale mai târziu. Trimiterea de e-mailuri prin Cloudflare cere planul Workers Paid (~5 $/lună) — am ales Resend (gratuit: 100/zi, 3.000/lună).
 
 **Numele și marca (verificat în TMview pe 21 dec)**
@@ -79,7 +79,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
   - Verificate și ocupate sau riscante: Plumdrop (personaj Disney), Plaivo (aplicație + firmă), Dailyplay (DailyPlay.ai), DevPlayFun (DevPlay/Devsisters, Dev.Play București), BSdev (mai multe firme), Daily Develop (daily.dev), Jellybloc/Gummybloc, Hueberry, SLBBPlay (sens vulgar în argou).
   - Rămase: **Bogslo Studio** (de verificat amănunțit), Slobo Games, Mochibloc Studio, Pastelix Games, Dailyo Games (apropiat de „Daylo”).
 - [ ] **Numele „Pastelo”**: există un joc de gătit „Pastelo” pe Steam (LOBO House Interactive / Team Loom, lansare neanunțată). Pentru site nu e o problemă; de decis înainte de Steam / App Store / Google Play. De verificat mărcile la EUIPO și AGEPI.
-- [ ] **Domeniu propriu** pentru site (în loc de bogdans31.github.io) — se leagă de punctul cu e-mailul.
+- [x] **Domeniu propriu** pentru site (playpastelo.com, 21 dec) (în loc de bogdans31.github.io) — se leagă de punctul cu e-mailul.
 - [ ] **Plăți reale** (Fără reclame, Plus, teme, figurine): acum sunt doar demonstrative. Plata reală cere Stripe sau Lemon Squeezy și verificare pe server; cumpărăturile trebuie ținute în Supabase, nu în progresul pe care îl poate modifica jucătorul.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
 
