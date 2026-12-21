@@ -286,8 +286,49 @@
       de: "Zu viele E-Mails in dieser Stunde. Versuch es in etwa einer Stunde erneut. Wenn du schon eine E-Mail hast, nutze den Link aus der neuesten.",
       it: "Troppe email inviate in un'ora. Riprova tra circa un'ora. Se hai già un'email, usa il link della più recente." })[k] || "Too many emails sent this hour. Try again in about an hour.";
   }
+  // Cloudflare Turnstile: verificare anti-robot înainte de trimiterea codului pe e-mail (de obicei invizibilă)
+  var TS_KEY = "0x4AAAAAAG7J7KbfdFYHv2rk", tsLoad = null, tsBox = null, tsId = null, tsTok = null, tsWait = [], tsFail = false;
+  function tsFlush(t) { var w = tsWait; tsWait = []; w.forEach(function (f) { f(t); }); }
+  function tsScript() {
+    if (window.turnstile) return Promise.resolve();
+    if (tsLoad) return tsLoad;
+    tsLoad = new Promise(function (res, rej) {
+      var sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true;
+      sc.onload = function () { res(); }; sc.onerror = function () { tsLoad = null; rej(new Error("ts")); };
+      document.head.appendChild(sc);
+    });
+    return tsLoad;
+  }
+  function tsMount(el) {
+    tsBox = el; tsTok = null; tsId = null;
+    tsScript().then(function () {
+      if (!tsBox || !document.body.contains(tsBox)) return;
+      try {
+        tsId = turnstile.render(tsBox, {
+          sitekey: TS_KEY, appearance: "interaction-only", size: "flexible", language: curLang(),
+          theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "auto",
+          callback: function (t) { tsTok = t; tsFail = false; tsFlush(t); },
+          "expired-callback": function () { tsTok = null; }, "error-callback": function () { tsTok = null; tsFail = true; tsFlush(null); }
+        });
+      } catch (e) { tsFail = true; tsFlush(null); }
+    }).catch(function () { tsFail = true; tsFlush(null); });
+  }
+  function tsToken() {
+    if (tsTok) { var t = tsTok; tsTok = null; return Promise.resolve(t); }
+    if (tsFail || !tsBox) return Promise.resolve(null);
+    return new Promise(function (res) {
+      var done = false, fin = function (t) { if (done) return; done = true; tsTok = null; res(t || null); };
+      tsWait.push(fin);
+      setTimeout(function () { fin(null); }, 12000);
+    });
+  }
+  function tsReset() { try { if (window.turnstile && tsId != null) turnstile.reset(tsId); } catch (e) {} }
   function sendCode(e) {
-    return sb.auth.signInWithOtp({ email: e, options: { emailRedirectTo: HUB, shouldCreateUser: true, data: { lang: String((window.PL && (PL.base || PL.code)) || (function () { try { return JSON.parse(localStorage.getItem("pst_lang") || "\"ro\""); } catch (e) { return "ro"; } })()).slice(0, 2) } } }).then(function (r) { if (!r.error) return true; var e = r.error; return (e.status === 429 || /rate.?limit|over_email/i.test((e.code || "") + " " + (e.message || ""))) ? "limit" : false; }, function () { return false; });
+    return tsToken().then(function (tok) { return sendCode2(e, tok); }).then(function (r) { tsReset(); return r; }, function (er) { tsReset(); throw er; });
+  }
+  function sendCode2(e, tok) {
+    return sb.auth.signInWithOtp({ email: e, options: { captchaToken: tok || undefined, emailRedirectTo: HUB, shouldCreateUser: true, data: { lang: String((window.PL && (PL.base || PL.code)) || (function () { try { return JSON.parse(localStorage.getItem("pst_lang") || "\"ro\""); } catch (e) { return "ro"; } })()).slice(0, 2) } } }).then(function (r) { if (!r.error) return true; var e = r.error; return (e.status === 429 || /rate.?limit|over_email/i.test((e.code || "") + " " + (e.message || ""))) ? "limit" : false; }, function () { return false; });
   }
 
   function render() {
@@ -301,14 +342,14 @@
         '<div class="pasteRow"><input id="accCode" type="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="' + x.code + '">' +
         (navigator.clipboard && navigator.clipboard.readText ? '<button class="big ghost" id="accPaste">' + x.paste + "</button>" : "") + "</div>" +
         '<button class="big" id="accVer">' + x.verify + '</button><p class="msg" id="accMsg"></p>' +
-        '<button class="lnk" id="accRe">' + x.resend + '</button> &nbsp; <button class="lnk" id="accOther">' + x.other + '</button><button class="big ghost" id="accClose">' + x.close + "</button>";
+        '<div id="accTs" style="display:flex;justify-content:center;margin:6px 0 0"></div><button class="lnk" id="accRe">' + x.resend + '</button> &nbsp; <button class="lnk" id="accOther">' + x.other + '</button><button class="big ghost" id="accClose">' + x.close + "</button>";
     } else {
       h = IC_CLOUD + "<h3>" + x.title + "</h3><p>" + x.pitch + "</p>" +
         (CFG.google ? '<button class="big prov" id="accG">' + IC_G + x.google + "</button>" : "") +
         (CFG.apple ? '<button class="big prov" id="accA">' + IC_A + x.apple + "</button>" : "") +
         (CFG.google || CFG.apple ? '<div class="or">' + x.or + "</div>" : "") +
         '<input id="accMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="' + x.email + '" value="' + esc(lastMail()) + '">' +
-        '<button class="big" id="accSend">' + x.send + '</button><p class="msg" id="accMsg"></p><p class="tiny">' + x.privacy + '</p><button class="big ghost" id="accClose">' + x.close + "</button>";
+        '<div id="accTs" style="display:flex;justify-content:center;margin:6px 0 0"></div><button class="big" id="accSend">' + x.send + '</button><p class="msg" id="accMsg"></p><p class="tiny">' + x.privacy + '</p><button class="big ghost" id="accClose">' + x.close + "</button>";
     }
     c.innerHTML = h;
     var $ = function (id) { return document.getElementById(id); }, say = function (s) { $("accMsg").textContent = s; };
@@ -357,6 +398,7 @@
       $("accCode").onkeydown = function (ev) { if (ev.key === "Enter") ver(); };
       $("accCode").oninput = function () { if (/token=|token%3D/i.test(this.value)) ver(); };
       if ($("accPaste")) $("accPaste").onclick = function () { navigator.clipboard.readText().then(function (t) { $("accCode").value = (t || "").trim(); if ($("accCode").value) ver(); }, function () { $("accCode").focus(); }); };
+      tsMount($("accTs"));
       $("accRe").onclick = function () { say(x.busy); sendCode(pe).then(function (ok) { say(ok === true ? x.resent : ok === "limit" ? LIM() : x.err); }); };
       $("accOther").onclick = function () { setPending(null); render(); };
       setTimeout(function () { try { $("accCode").focus(); } catch (e) {} }, 50);
@@ -372,6 +414,7 @@
         });
       };
       $("accSend").onclick = send;
+      tsMount($("accTs"));
       $("accMail").onkeydown = function (ev) { if (ev.key === "Enter") send(); };
       if ($("accG")) $("accG").onclick = function () { sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HUB } }); };
       if ($("accA")) $("accA").onclick = function () { sb.auth.signInWithOAuth({ provider: "apple", options: { redirectTo: HUB } }); };
