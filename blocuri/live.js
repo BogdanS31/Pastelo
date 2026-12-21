@@ -251,6 +251,13 @@
   function onMsg(d) {
     var t = x();
     if (d.k === "go") { if (S.opp && d.n) S.opp.n = d.n; begin(d.seed); }
+    else if (d.k === "quit") {
+      // adversarul a apăsat „Renunță”: victorie pe loc
+      if (S.phase === "result" || S.oppDone && S.myDone) return;
+      S.awayAt = 0; S.oppGone = true;
+      if (!S.myDone) { var gq = window.__pG && window.__pG(); if (gq) { gq.over = true; gq.busy = true; } S.myDone = true; S.myS = gq ? gq.score : S.myS; }
+      cd(""); finish();
+    }
     else if (d.k === "hi") {
       if (S.awayAt) { S.awayAt = 0; U().toast(f(t.back, { n: S.opp ? S.opp.n : "" })); }
       var g0 = window.__pG && window.__pG();
@@ -294,11 +301,28 @@
     var t = x(), nm = r.opp && r.opp.n || t.botName;
     U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.resT) + '</h3><p id="liveRes"></p>', [
       { t: t.resB, cls: "dGo", fn: function () { clearInterval(resT); resume(r); } },
-      { t: t.giveUp, cls: "ghost", fn: function () { clearInterval(resT); clearRs(); paintOnline(); } }
+      { t: t.giveUp, cls: "ghost", fn: function () { clearInterval(resT); giveUp(r); } }
     ]);
     function tick() { var el = document.getElementById("liveRes"), left = (r.until - Date.now()) / 1000; if (!el || left <= 0) { clearInterval(resT); if (left <= 0) { clearRs(); U().hide(); } return; } el.textContent = f(t.resP, { n: nm, s: mmss(left) }); }
     clearInterval(resT); tick(); resT = setInterval(tick, 500);
     return true;
+  }
+  // „Renunță”: îi spunem adversarului pe loc, ca să primească victoria imediat
+  function giveUp(r) {
+    clearRs(); paintOnline();
+    if (!r || r.bot || !r.code) return;
+    client().then(function () {
+      var ch = sb.channel("pastelo-duel-" + r.code, { config: { broadcast: { self: false } } }), done = false;
+      function bye() { if (done) return; done = true; try { sb.removeChannel(ch); } catch (e) {} }
+      ch.subscribe(function (st) {
+        if (st !== "SUBSCRIBED") return;
+        var m = { type: "broadcast", event: "m", payload: { k: "quit", id: r.id } };
+        try { ch.send(m); } catch (e) {}
+        setTimeout(function () { try { ch.send(m); } catch (e) {} }, 600);
+        setTimeout(bye, 1500);
+      });
+      setTimeout(bye, 8000);
+    }, function () {});
   }
   function resume(r) {
     stopAll();
