@@ -60,6 +60,16 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [ ] Reclame reale: cerere la Google AdSense H5 Games Ads (beta; ajută domeniul propriu), rezervă AppLixir; o singură funcție de reclamă pentru toate jocurile.
 - Așteptări: ~3,6 $ la 1.000 de vizionări (global) — la început banii vin mai mult din Plus.
 
+**Pastelo Plus — să conteze în toate jocurile**
+- Acum: Fără reclame 2,99 €; Plus 4,99 € (plată unică: toate temele și figurinele, fără reclame, +2 rotiri la Blocuri în afara provocării zilei, insigna Plus); teme/figurine 0,99 € bucata. Prețul rămâne.
+- [ ] Arhiva provocărilor trecute (orice zi, în toate jocurile) — inclusă în Plus. Prima de făcut.
+- [ ] Un indiciu în plus pe zi în Cuvinte și Nuanțe pentru Plus. Tot de făcut acum.
+- [ ] Statistici detaliate (progres în timp, cea mai bună zi, comparația cu ceilalți).
+- [ ] Tablouri și teme noi lunar, incluse în Plus; jocurile noi cu câteva zile mai devreme.
+- [ ] Text clar: „fără reclame impuse; vizionezi doar când vrei o recompensă”.
+- [ ] Mai târziu, cu plăți reale: Plus anual (~9–15 €/an) pentru arhivă, statistici, conținut lunar; prețuri adaptate pe țări (MD/RO mai mici).
+- Cumpărăturile trebuie ținute pe server (acum sunt doar pe dispozitiv) — vezi „Plăți reale”.
+
 ## 4. Mai spre final (înainte de lansarea mare / magazinele de aplicații)
 
 - [ ] **Numele organizației** — nedecis.
