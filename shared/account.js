@@ -103,7 +103,20 @@
   // ultimul e-mail folosit pe acest dispozitiv: rămâne și după ieșirea din cont, ca să fie gata completat la reconectare
   var LAST = "pastelo_last_email";
   function lastMail() { try { return localStorage.getItem(LAST) || ""; } catch (e) { return ""; } }
-  function emit() { if (user && user.email) { try { localStorage.setItem(LAST, user.email); } catch (e) {} } listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
+  // limba din contul Supabase (user_metadata.lang) ține pasul cu limba aleasă în joc, ca e-mailurile cu cod să vină în limba jucătorului
+  function curLang() { try { return String((window.PL && (PL.base || PL.code)) || JSON.parse(localStorage.getItem("pst_lang") || '"ro"')).slice(0, 2); } catch (e) { return "ro"; } }
+  var langSyncing = false;
+  function syncLang() {
+    if (!user || !sb || langSyncing) return;
+    var l = curLang(), m = user.user_metadata || {};
+    if (!l || m.lang === l) return;
+    langSyncing = true;
+    setTimeout(function () {
+      try { sb.auth.updateUser({ data: { lang: l } }).then(function (r) { langSyncing = false; if (r && r.data && r.data.user) user = r.data.user; }, function () { langSyncing = false; }); } catch (e) { langSyncing = false; }
+    }, 0);
+  }
+  addEventListener("storage", function (e) { if (e.key === "pst_lang") syncLang(); });
+  function emit() { syncLang(); if (user && user.email) { try { localStorage.setItem(LAST, user.email); } catch (e) {} } listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
 
   function fetchRow() {
     return sb.from("progress").select("data, updated_at").eq("user_id", user.id).maybeSingle()
