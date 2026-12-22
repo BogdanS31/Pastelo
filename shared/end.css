@@ -12,7 +12,7 @@
 #over .card .eaP[style*="none"], #endMod .card .eaP[style*="none"], #winMod .card .eaP[style*="none"],
 #over .card .eaS[style*="none"], #endMod .card .eaS[style*="none"], #winMod .card .eaS[style*="none"] { display: none; }
 /* când nu există un pas următor, „Trimite” devine butonul principal */
-#over .card .eaP[style*="none"] ~ #oDuel[style*="none"] ~ .eaS, #endMod .card .eaP[style*="none"] ~ .eaS { background: var(--p4, #a6a1e8); color: #2f2940; opacity: 1; min-height: 50px; margin-top: 10px; font-size: 16.5px; }
+#over .card #oN[style*="none"] ~ #oDuel[style*="none"] ~ .eaS, #endMod .card .eaP[style*="none"] ~ .eaS { background: var(--p4, #a6a1e8); color: #2f2940; opacity: 1; min-height: 50px; margin-top: 10px; font-size: 16.5px; }
 .eaP:active, .eaS:active, .eaC:active { transform: scale(.97) !important; }
 @media (hover: hover) { #over .eaS:hover, #endMod .eaS:hover, #winMod .eaS:hover { background: var(--cell); opacity: 1; } .eaP:hover { filter: brightness(1.04); } .eaC:hover { filter: brightness(.96); } }
 .eaS::before, .eaP.eaN::after { content: ""; width: 20px; height: 20px; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }

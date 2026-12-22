@@ -103,6 +103,7 @@
     ".advT{display:flex;gap:8px;justify-content:center}.advT span{min-width:58px;padding:8px 6px;border-radius:16px;color:#3d3550;font-size:11px;font-weight:800}.advT b{display:block;font-size:22px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}" +
     ".advT span:nth-child(1){background:var(--p0)}.advT span:nth-child(2){background:var(--p1)}.advT span:nth-child(3){background:var(--p2)}.advT span:nth-child(4){background:var(--p4)}" +
     ".lv{position:relative}.lv .dn{position:absolute;top:-4px;right:-4px;width:22px;height:22px}.lv.cur{outline:3px solid var(--ink);outline-offset:-3px}" +
+    "#advFin{display:grid;place-items:center;margin:-4px 0 2px}#advFin svg{animation:advPop .6s cubic-bezier(.3,1.6,.5,1) both .1s}@keyframes advPop{from{transform:scale(0) rotate(-25deg)}}#oT+p.advP{margin:4px 0 6px;font-weight:800;color:var(--ink)}" +
     "#oAdv{margin:4px 0 14px;text-align:center}#oAdv small{display:block;font-weight:800;color:var(--mut);font-size:13px;margin-bottom:8px}" +
     ".lv small{display:flex;align-items:center;gap:3px}.gic{width:15px;height:15px;flex:none}";
   document.head.appendChild(css);
@@ -156,6 +157,35 @@
     if (!done && a === count) { var z = document.createElement("div"); z.className = "advC"; z.innerHTML = "<small></small><div></div>"; z.querySelector("small").textContent = t.next.replace("{n}", name(count + 1)); el.appendChild(z); clock(z.querySelector("div")); }
   }
 
+  // finalul unei aventuri: medalie cu fulg de confetti, numele aventurii și confetti peste fereastră
+  var FT = { ro: "Ai trecut toate cele {k} niveluri din „{n}”!", en: "You cleared all {k} levels of “{n}”!", ru: "Все уровни приключения «{n}» пройдены: {k}!", es: "¡Has superado los {k} niveles de «{n}»!", pt: "Você passou todos os {k} níveis de “{n}”!", fr: "Tu as réussi les {k} niveaux de « {n} » !", de: "Du hast alle {k} Level von „{n}“ geschafft!", it: "Hai superato tutti i {k} livelli di «{n}»!" };
+  var CUPS = '<svg viewBox="0 0 96 96" width="92" height="92" aria-hidden="true"><path d="M30 8h14l8 26-12 6zM66 8H52l-8 26 12 6z" fill="#c8b6ec"/><path d="M30 8h7l9 29-6 3z" fill="#a996d8"/><circle cx="48" cy="60" r="29" fill="#efb52e"/><circle cx="48" cy="58" r="29" fill="#ffd66e"/><circle cx="48" cy="58" r="21" fill="#fff0c2"/><circle cx="40" cy="55" r="3.300" fill="#3d3550"/><circle cx="56" cy="55" r="3.300" fill="#3d3550"/><path d="M42 62q6 6 12 0" fill="none" stroke="#3d3550" stroke-width="3" stroke-linecap="round"/><circle cx="34.500" cy="62" r="3" fill="#ff8fa3" opacity=".6"/><circle cx="61.500" cy="62" r="3" fill="#ff8fa3" opacity=".6"/></svg>';
+  function finale(a) {
+    var h = document.getElementById("oT"); if (!h) return;
+    var d = document.createElement("div"); d.id = "advFin"; d.innerHTML = CUPS + "<p></p>";
+    d.lastChild.textContent = (FT[(window.PL && PL.code) || "ro"] || FT.en).replace("{k}", size(a)).replace("{n}", name(a));
+    h.insertAdjacentElement("beforebegin", d); var m = d.lastChild; m.className = "advP"; h.insertAdjacentElement("afterend", m); d.msg = m;
+    var t0 = Date.now(), iv = setInterval(function () {   // confetti pornește când apare fereastra
+      var o = document.getElementById("over"); if (!d.isConnected || Date.now() - t0 > 6000) return clearInterval(iv);
+      if (o && o.classList.contains("on")) { clearInterval(iv); rain(); }
+    }, 100);
+  }
+  function rain() {
+    if (document.body.classList.contains("lite") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var c = document.createElement("canvas"), r = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight, g = c.getContext("2d");
+    c.width = W * r; c.height = H * r; c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400"; document.body.appendChild(c); g.scale(r, r);
+    var col = ["#f4a9b8", "#ffd2a8", "#ffe39a", "#a8e0c4", "#a9d6f2", "#c8b6ec"], P = [], t0 = performance.now(), last = t0;
+    for (var i = 0; i < 130; i++) { var s = i % 2 ? 1 : -1; P.push({ x: s > 0 ? -10 : W + 10, y: H * (.35 + Math.random() * .3), vx: s * (120 + Math.random() * 420), vy: -(260 + Math.random() * 460), s: 6 + Math.random() * 7, a: Math.random() * 6.28, w: (Math.random() - .5) * 9, c: col[i % 6], d: Math.random() * 900 }); }
+    (function f(now) {
+      var dt = Math.min(.04, (now - last) / 1000), t = now - t0; last = now; g.clearRect(0, 0, W, H);
+      P.forEach(function (p) {
+        if (t < p.d) return; p.vy += 620 * dt; p.vy = Math.min(p.vy, 210); p.vx *= 1 - 1.1 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.w * dt;
+        g.save(); g.globalAlpha = Math.max(0, Math.min(1, (4600 - t) / 900)); g.translate(p.x, p.y); g.rotate(p.a); g.scale(1, .55 + .45 * Math.cos(p.a * 1.7)); g.fillStyle = p.c; g.beginPath(); if (g.roundRect) g.roundRect(-p.s / 2, -p.s / 2, p.s, p.s, p.s * .3); else g.rect(-p.s / 2, -p.s / 2, p.s, p.s); g.fill(); g.restore();
+      });
+      if (t < 4600) requestAnimationFrame(f); else c.remove();
+    })(t0);
+  }
+
   window.__ADV = {
     levels: levels, paint: paint, last: isLast, local: local, gicon: gicon, label: function (k) { return T()[k]; },
     reset: function () { view = 0; },
@@ -165,8 +195,10 @@
     over: function (c, win) {
       var b = document.getElementById("oN"), box = document.getElementById("oAdv"), t = T();
       if (box) { box.innerHTML = ""; box.style.display = "none"; }
+      var fo = document.getElementById("advFin"); if (fo) { if (fo.msg) fo.msg.remove(); fo.remove(); }
       if (!win || c.mode !== "adv" || !isLast(c.lv)) return;
       view = 0; if (window.PSEL) PSEL.set("adv", null);
+      finale(advOf(c.lv));
       if (c.lv < levels.length) { b.textContent = t.go.replace("{n}", name(advOf(c.lv) + 1)); return; }
       if (box) { box.style.display = ""; box.innerHTML = "<small></small><div></div>"; box.firstChild.textContent = t.inn; clock(box.lastChild); }
     },
