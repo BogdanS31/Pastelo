@@ -150,20 +150,83 @@
       ".figGlG>svg,.figGlD>svg,#mas[data-gl=gold],#mas[data-gl=diamond]{overflow:visible;filter:drop-shadow(0 0 1px var(--g2)) drop-shadow(0 0 1px var(--g1)) drop-shadow(0 0 4px var(--g1))}" +
       ".figGlG>svg,.figGlD>svg{animation:figGl 2.4s ease-in-out infinite}" +
       "@keyframes figGl{50%{filter:drop-shadow(0 0 1.5px var(--g2)) drop-shadow(0 0 1.5px var(--g1)) drop-shadow(0 0 9px var(--g1))}}" +
+      "#mas,#mJel,#psAv,#modAv{cursor:pointer;touch-action:manipulation;pointer-events:auto}" +
       "@media (prefers-reduced-motion:reduce){.figGold,.figDiamond,.figGlG>svg,.figGlD>svg{animation:none}}";
     (document.head || document.documentElement).appendChild(st);
   })();
   // pune / scoate conturul strălucitor pe elementul care conține figurina ; mascota din Blocuri are data-gl
   function glow(el, id) {
-    if (!el) return; var f = byId(id), k = f && f.rare;
+    if (!el) return; var f = byId(id), k = f && f.rare; el.setAttribute("data-fig", id);
     el.classList.toggle("figGlG", k === "gold"); el.classList.toggle("figGlD", k === "diamond");
   }
   function rareClass(f) { f = typeof f === "string" ? byId(f) : f; return f && f.rare === "gold" ? "figGold" : f && f.rare === "diamond" ? "figDiamond" : ""; }
   // la apăsarea pe o figurină de duel blocată: „Doar în Duel live · 300 puncte de duel (120/300)”
   var ONLY = { ro: "Doar în Duel live", en: "Live duel only", ru: "Только в живой дуэли", es: "Solo en el duelo en vivo", pt: "Só no duelo ao vivo", fr: "Seulement en duel en direct", de: "Nur im Live-Duell", it: "Solo nel duello dal vivo" };
   function lockText(f) { var c = (window.PL && PL.code) || "ro"; return (ONLY[c] || ONLY.en) + " · " + needText(f); }
+  // ---------- atingi figurina → reacționează ----------
+  // Sare, se învârte, se turtește sau clatină (pe rând), cu mici forme desenate în jur și un sunet scurt.
+  // Figurinele rare au efectul lor: aur (stele și scântei), diamant (fulgere și cristale). 5 atingeri repezi → explozie mare.
+  var SH = {
+    heart: '<path d="M12 20S4 14.6 4 9.2C4 6.4 6.1 4.5 8.4 4.5c1.6 0 2.9.9 3.6 2.2.7-1.3 2-2.2 3.6-2.2 2.3 0 4.4 1.9 4.4 4.7C20 14.6 12 20 12 20z"/>',
+    star: '<path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 16.8 6.4 20.1l1.4-6.3L3 9.5l6.4-.6z"/>',
+    bolt: '<path d="M13.5 2L5 13.5h5.5L9.5 22 19 9.8h-6z"/>',
+    gem: '<path d="M7 4h10l4 6-9 11L3 10z"/>',
+    dot: '<circle cx="12" cy="12" r="6"/>'
+  };
+  function kinds(f) {
+    if (f.id === "phoenix") return [["star", "dot"], ["#ff8a5c", "#ffb84d", "#ffd86b"]];
+    if (f.rare === "gold") return [["star", "dot"], ["#ffd24a", "#f0b429", "#ffe9a3"]];
+    if (f.id === "hero") return [["bolt", "gem"], ["#7fd6ff", "#a08cff", "#ffd24a"]];
+    if (f.rare === "diamond") return [["gem", "star"], ["#7fd6ff", "#a08cff", "#c9f1ff"]];
+    return [["heart", "star"], ["#ffb2c8", "#ffe28a", "#9de5c8", "#a6a1e8"]];
+  }
+  var actx = null, pk = { n: 0, t: 0, i: 0 };
+  function boop(big) {
+    try {
+      if (get("sfx", true) === false) return; var v = get("sfxVol", 1); v = typeof v === "number" ? v : 1; if (!v) return;
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume();
+      var t = actx.currentTime, up = Math.min(pk.n, 5);
+      (big ? [523, 659, 784, 1047] : [440 * Math.pow(1.122, up)]).forEach(function (fr, i) {
+        var o = actx.createOscillator(), g = actx.createGain(), s = t + i * .07; o.type = "sine";
+        o.frequency.setValueAtTime(fr, s); o.frequency.exponentialRampToValueAtTime(fr * 1.5, s + .09);
+        g.gain.setValueAtTime(.0001, s); g.gain.exponentialRampToValueAtTime(.12 * v, s + .015); g.gain.exponentialRampToValueAtTime(.0001, s + .2);
+        o.connect(g); g.connect(actx.destination); o.start(s); o.stop(s + .22);
+      });
+    } catch (e) {}
+  }
+  var MOVES = [
+    [{ transform: "none" }, { transform: "scale(1.15,.8)", offset: .15 }, { transform: "translateY(-55%) scale(.92,1.1)", offset: .45 }, { transform: "scale(1.12,.86)", offset: .75 }, { transform: "none" }],
+    [{ transform: "none" }, { transform: "rotate(-16deg)", offset: .2 }, { transform: "rotate(14deg)", offset: .45 }, { transform: "rotate(-9deg)", offset: .7 }, { transform: "none" }],
+    [{ transform: "none" }, { transform: "scale(1.35,.6)", offset: .25 }, { transform: "scale(.82,1.25)", offset: .55 }, { transform: "scale(1.08,.94)", offset: .8 }, { transform: "none" }],
+    [{ transform: "none" }, { transform: "translateY(-30%) rotate(180deg) scale(1.1)", offset: .5 }, { transform: "rotate(360deg)" }]
+  ];
+  function poke(el, id) {
+    var sv = el.tagName.toLowerCase() === "svg" ? el : el.querySelector("svg"); if (!sv || !sv.animate) return;
+    var now = Date.now(), f = byId(id || selected().id), K = kinds(f), still = false;
+    try { still = matchMedia("(prefers-reduced-motion: reduce)").matches || get("lite", false) === true; } catch (e) {}
+    pk.n = now - pk.t < 900 ? pk.n + 1 : 1; pk.t = now;
+    var big = pk.n >= 5; if (big) pk.n = 0;
+    boop(big); try { if (get("vib", true) !== false && navigator.vibrate) navigator.vibrate(big ? [12, 40, 18] : 8); } catch (e) {}
+    if (pk.a) try { pk.a.cancel(); } catch (e) {}
+    pk.a = sv.animate(still ? [{ transform: "none" }, { transform: "scale(1.08)" }, { transform: "none" }] : MOVES[big ? 3 : pk.i++ % 3], { duration: big ? 800 : 560, easing: "ease-out" });
+    if (still) return;
+    var r = sv.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = Math.max(34, r.width * .8) * (big ? 1.9 : 1), n = big ? 18 : 7;
+    for (var i = 0; i < n; i++) (function (i) {
+      var d = document.createElement("div"), z = (big ? 12 : 9) + Math.random() * 8, an = Math.PI * 2 * i / n + Math.random() * .5, q = R * (.75 + Math.random() * .5);
+      d.style.cssText = "position:fixed;z-index:310;pointer-events:none;left:" + (cx - z / 2) + "px;top:" + (cy - z / 2) + "px;width:" + z + "px;height:" + z + "px";
+      d.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" style="display:block;fill:' + K[1][i % K[1].length] + '">' + SH[K[0][i % K[0].length]] + "</svg>";
+      document.body.appendChild(d);
+      var x = Math.cos(an) * q, y = Math.sin(an) * q;
+      d.animate([{ transform: "translate(0,0) scale(.3)", opacity: 0 }, { transform: "translate(" + x * .6 + "px," + y * .6 + "px) scale(1.1)", opacity: 1, offset: .35 }, { transform: "translate(" + x + "px," + (y + 14) + "px) rotate(" + (Math.random() * 160 - 80) + "deg) scale(.5)", opacity: 0 }], { duration: 650 + Math.random() * 350, easing: "cubic-bezier(.2,.7,.4,1)", fill: "both" }).onfinish = function () { d.remove(); };
+    })(i);
+  }
+  // mascota din Blocuri, jeleul din meniul Cuvinte, figurina din antet și cea mare din profil
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("#mas, #mJel, #psAv, #modAv"); if (el) poke(el, el.getAttribute("data-fig"));
+  });
+
   window.PFIG = {
-    list: FIGS, byId: byId, owned: owned, needText: needText, lockText: lockText, live: live, rareClass: rareClass, glow: glow, selected: selected, svg: svg, applyGame: applyGame,
+    list: FIGS, byId: byId, owned: owned, needText: needText, lockText: lockText, live: live, rareClass: rareClass, glow: glow, poke: poke, selected: selected, svg: svg, applyGame: applyGame,
     choose: function (id) { if (owned(id)) set("fig", id); },
     buy: function (id) { var L = get("figs", []) || []; if (L.indexOf(id) < 0) L.push(id); set("figs", L); set("fig", id); },
     forTheme: function (themeId) { for (var i = 0; i < FIGS.length; i++) if (FIGS[i].theme === themeId) return FIGS[i]; return null; },
