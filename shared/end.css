@@ -1,0 +1,33 @@
+/* Pastelo – ecranele de final (Blocuri, Cuvinte, Nuanțe), minimalist: un singur buton plin (pasul următor),
+   „Trimite” ca rând simplu cu pictogramă, iar reia / acasă ca cercuri mici. Se încarcă după stilurile jocului.
+   Pictogramele sunt desenate de noi și puse prin mask, ca textele scrise din cod să nu le șteargă. */
+#over .card, #endMod .card, #winMod .card { position: relative; }
+#over .card .eaP, #endMod .card .eaP, #winMod .card .eaP,
+#over .card .eaS, #endMod .card .eaS, #winMod .card .eaS {
+  display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; max-width: none; min-height: 50px; margin: 10px 0 0; padding: 11px 20px;
+  border: 0; border-radius: 999px; box-shadow: none; font-weight: 800; font-size: 16.5px; line-height: 1.2; transition: transform .12s, background .15s, opacity .15s;
+}
+#over .card .eaP, #endMod .card .eaP, #winMod .card .eaP { background: var(--p4, #a6a1e8); color: #2f2940; }
+#over .card .eaS, #endMod .card .eaS, #winMod .card .eaS { min-height: 44px; margin-top: 4px; background: none; color: var(--ink); font-size: 15.5px; opacity: .85; }
+#over .card .eaP[style*="none"], #endMod .card .eaP[style*="none"], #winMod .card .eaP[style*="none"],
+#over .card .eaS[style*="none"], #endMod .card .eaS[style*="none"], #winMod .card .eaS[style*="none"] { display: none; }
+/* când nu există un pas următor, „Trimite” devine butonul principal */
+#over .card .eaP[style*="none"] ~ #oDuel[style*="none"] ~ .eaS, #endMod .card .eaP[style*="none"] ~ .eaS { background: var(--p4, #a6a1e8); color: #2f2940; opacity: 1; min-height: 50px; margin-top: 10px; font-size: 16.5px; }
+.eaP:active, .eaS:active, .eaC:active { transform: scale(.97) !important; }
+@media (hover: hover) { #over .eaS:hover, #endMod .eaS:hover, #winMod .eaS:hover { background: var(--cell); opacity: 1; } .eaP:hover { filter: brightness(1.04); } .eaC:hover { filter: brightness(.96); } }
+.eaS::before, .eaP.eaN::after { content: ""; width: 20px; height: 20px; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+.eaS { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V4.500M7.8 8.3 12 4l4.2 4.300M5 13v4.500A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.500V13'/%3E%3C/svg%3E"); }
+.eaP { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13.500M12.5 6l6 6-6 6'/%3E%3C/svg%3E"); }
+/* reia și acasă: cercuri mici, neutre */
+#over .card .eaR, #endMod .card .eaR, #winMod .card .eaR { display: flex; justify-content: center; gap: 14px; width: 100%; margin: 10px 0 0; }
+#over .card .eaC, #endMod .card .eaC, #winMod .card .eaC { flex: none; width: 50px; height: 50px; min-width: 0; padding: 0; margin: 0 !important; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--cell); color: var(--ink); box-shadow: none; }
+#over .eaC .ic, #over .eaC svg, #endMod .eaC svg, #winMod .eaC svg { width: 23px; height: 23px; }
+/* duelul cu un prieten (doar în Blocuri, la Clasic) */
+#over .card #oDuel { background: var(--p4, #a6a1e8); color: #2f2940; box-shadow: none; border-radius: 999px; min-height: 50px; max-width: none; margin: 10px 0 0; font-size: 16.5px; }
+/* Cuvinte: „Închide” devine × în colț */
+#endMod #closeBtn { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; margin: 0; padding: 0; font-size: 0; border-radius: 50%; background: none; color: var(--mut); display: grid; place-items: center; }
+#endMod #closeBtn::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--x) center / contain no-repeat; mask: var(--x) center / contain no-repeat; --x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5 5 19'/%3E%3C/svg%3E"); }
+@media (orientation: landscape) and (max-height: 560px) {
+  #over .card .eaP, #endMod .card .eaP, #winMod .card .eaP { min-height: 42px; margin-top: 6px; } #over .card .eaS, #endMod .card .eaS, #winMod .card .eaS { min-height: 38px; }
+  #over .card .eaR, #endMod .card .eaR, #winMod .card .eaR { margin-top: 4px; } #over .card .eaC, #endMod .card .eaC, #winMod .card .eaC { width: 42px; height: 42px; }
+}

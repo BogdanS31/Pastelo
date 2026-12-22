@@ -8,23 +8,23 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=207"></script>
-<script src="../shared/lang.js?v=207"></script>
-<script src="../shared/icons.js?v=207"></script>
-<script src="../shared/duelui.js?v=207"></script>
-<script src="live.js?v=207"></script>
-<script src="../shared/live.js?v=207"></script>
+<script src="../shared/leave.js?v=208"></script>
+<script src="../shared/lang.js?v=208"></script>
+<script src="../shared/icons.js?v=208"></script>
+<script src="../shared/duelui.js?v=208"></script>
+<script src="live.js?v=208"></script>
+<script src="../shared/live.js?v=208"></script>
 <script>window.PFRIENDS_GAME = "nuante";</script>
-<script src="../shared/friends.js?v=207"></script>
-<script src="../shared/push.js?v=207" defer></script>
-<script src="../shared/account.js?v=207"></script>
-<script src="../shared/names.js?v=207" defer></script>
-<script src="../shared/plusx.js?v=207"></script>
-<script src="../shared/daytop.js?v=207" defer></script>
-<script src="../shared/feedback.js?v=207" defer></script>
-<script src="../shared/newsletter.js?v=207" defer></script>
-<script src="../shared/nozoom.js?v=207"></script>
-<script src="../shared/update.js?v=207" data-v="207"></script>
+<script src="../shared/friends.js?v=208"></script>
+<script src="../shared/push.js?v=208" defer></script>
+<script src="../shared/account.js?v=208"></script>
+<script src="../shared/names.js?v=208" defer></script>
+<script src="../shared/plusx.js?v=208"></script>
+<script src="../shared/daytop.js?v=208" defer></script>
+<script src="../shared/feedback.js?v=208" defer></script>
+<script src="../shared/newsletter.js?v=208" defer></script>
+<script src="../shared/nozoom.js?v=208"></script>
+<script src="../shared/update.js?v=208" data-v="208"></script>
 <title>Nuanțe – joc de culori și degradeuri, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -39,12 +39,12 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/nuante.jpg">
 <meta name="description" content="Aranjează pătrățelele colorate într-un degradeu perfect. Joc de culori relaxant și gratuit în browser, cu o provocare nouă în fiecare zi care crește odată cu tine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=207">
-<script src="../shared/figurine.js?v=207"></script>
-<script src="../shared/plus.js?v=207"></script>
-<script src="../shared/shop.js?v=207"></script>
-<script src="../shared/calm.js?v=207"></script>
-<script src="../shared/share.js?v=207"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=208">
+<script src="../shared/figurine.js?v=208"></script>
+<script src="../shared/plus.js?v=208"></script>
+<script src="../shared/shop.js?v=208"></script>
+<script src="../shared/calm.js?v=208"></script>
+<script src="../shared/share.js?v=208"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -179,7 +179,8 @@
 </style>
 <link rel="canonical" href="https://playpastelo.com/nuante/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Nuanțe", "url": "https://playpastelo.com/nuante/", "description": "Joc de culori: aranjează nuanțele într-un degradeu perfect. Provocare zilnică.", "genre": ["Puzzle", "Color puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/nuante.jpg"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=207">
+<link rel="stylesheet" href="../shared/land.css?v=208">
+<link rel="stylesheet" href="../shared/end.css?v=208">
 </head>
 <body class="pgN">
 <div class="app">
@@ -227,9 +228,9 @@
   <p id="winP"></p>
   <div class="stats"><div><small id="sMovesL"></small><b id="sMoves">0</b></div><div><small id="sTimeL"></small><b id="sTime">0:00</b></div></div>
   <div id="pdRes"></div>
-  <button class="big" id="shareBtn"></button>
-  <button class="big ghost" id="againBtn"></button>
-  <button class="big ghost" id="homeBtn2"></button>
+  <button class="big eaP eaN" id="againBtn"></button>
+  <button class="big eaS" id="shareBtn"></button>
+  <div class="eaR"><button class="big eaC" id="homeBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></button></div>
 </div></div>
 
 <div class="mod" id="helpMod"><div class="card help">
@@ -839,7 +840,7 @@
   document.querySelector('[data-m="day"]').textContent = L.day; document.querySelector('[data-m="free"]').textContent = L.free;
   document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; });
   $("newT").textContent = L.fresh; $("peekT").textContent = L.peek; $("sMovesL").textContent = L.moves; $("sTimeL").textContent = L.time;
-  $("shareBtn").textContent = L.share; $("homeBtn2").textContent = L.menu;
+  $("shareBtn").textContent = L.share; $("homeBtn2").setAttribute("aria-label", L.menu); $("homeBtn2").title = L.menu;
   $("helpT").textContent = L.helpT; $("h1").textContent = L.h1; $("h2").textContent = L.h2; $("h3").textContent = L.h3; $("helpOk").textContent = L.ok;
   var NSET = { ro: "Setări", ru: "Настройки", es: "Ajustes", pt: "Configurações", fr: "Réglages", de: "Einstellungen", it: "Impostazioni" }[window.PL ? PL.code : "ro"] || "Settings";
   $("mSet").setAttribute("aria-label", NSET); if (window.PL && PL.code !== "ro") $("mBack").setAttribute("aria-label", (window.PI18N && PI18N.share && PI18N.share.hub) || "All games");
