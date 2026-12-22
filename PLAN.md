@@ -131,6 +131,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v199: Blocuri: Aventura 2 „Zăpada” (15 niveluri, obiective noi: serie, linii duble, amestecuri; pietre în desene) + aventură nouă pe întâi ale fiecărei luni, construită automat (blocuri/aventuri.js), cu numărătoare inversă în meniu și la final.
 - v149: Blocuri – muzica mai calmă și mai încetă (filtru 1300 Hz, boluri de ~2x mai rare și mai încete, doar note joase, foșnet mai slab, volum ~0.3), direct spre ieșire, fără întăriri la linii/serii.
 
 ## v150 – Duel live (Blocuri)
@@ -158,8 +159,8 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - v168: Blocuri Aventură – la nivel complet nu mai apare brusc fereastra (era după 0,35 s): întâi „Nivel complet!” mare pe tablă, confetti în 6 locuri și jeleul bucuros, apoi fereastra după ~1,9 s. Duelul rămâne cu încheierea rapidă.
 
 ## De făcut – Aventura nouă (notat 22 dec)
-- [ ] După ce jucătorul termină Aventura (toate nivelurile), trebuie să urmeze o Aventură nouă (alt set de niveluri, alte obiective).
-- [ ] Până apare următoarea: pe ecranul „Aventură terminată!” și în meniul Aventurii, un cronometru cu numărătoare inversă până la noua Aventură (zile / ore / minute), ca jucătorul să știe când să revină.
+- [x] (v199) După ce jucătorul termină Aventura (toate nivelurile), trebuie să urmeze o Aventură nouă (alt set de niveluri, alte obiective).
+- [x] (v199) Până apare următoarea: pe ecranul „Aventură terminată!” și în meniul Aventurii, un cronometru cu numărătoare inversă până la noua Aventură (zile / ore / minute), ca jucătorul să știe când să revină.
 - v198: Blocuri: sunetul pieselor nu se mai taie brusc (note mai lungi, cu stingere rotunjită până la zero); la fel la combinații, nivel câștigat și final de joc.
 - v197: Blocuri fără sunet pe dispozitivele la 48 kHz: ecoul era fixat la 44,1 kHz și oprea tot sunetul → se adaptează la rata dispozitivului. Muzica pornește lin imediat la intrarea în meniul jocului (evenimentul „pastelo-audio” din shared/leave.js; unde browserul cere, la prima atingere) și se stinge rotunjit în 1,1 s la ieșire. Sunetul oprit de sistem (apel, blocare) se reia la atingere.
 - v196: admin → Server: stare generală, verificare live din browser (site, conturi, date, dueluri live; la 30 s), istoric pe 24 h / 7 / 30 zile, căderi și reveniri, conexiuni, spațiu, tabele, sarcini automate, linkuri de stare la furnizori. Server: server_tick (pg_cron la 5 min) + srv_checks / srv_incidents, admin_server; alertă push doar către admin la 2 eșecuri la rând și la revenire (push-daily, mod „alert”). Dacă pică Supabase cu totul, alerta vine abia la revenire.
