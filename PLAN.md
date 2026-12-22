@@ -137,6 +137,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v221: logo nou „P zâmbăreț” peste tot (pictograme, aplicație, notificări, imagini de partajare cu playpastelo.com, e-mailuri); tools/logo.py
 - v220: subsol aranjat: buton Suport (deschide feedback), instalare, linkuri legale, copyright; favicon.ico + PNG pentru Google (SVG nu e acceptat acolo)
 - v219: E-mailul cu noutăți: ca la memento, „Activat” + link mic „Oprește” (Setări și fereastra contului)
 - v218: pagina nu mai poate rămâne fără stil: fișierele care nu ajung se cer din nou, iar service worker-ul are copie de rezervă și din versiunea dinainte

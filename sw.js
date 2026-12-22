@@ -2,7 +2,7 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "220", CACHE = "pastelo-" + V;
+var V = "221", CACHE = "pastelo-" + V;
 var PRE = [
 "/",
 "/blocuri/",
@@ -133,7 +133,7 @@ self.addEventListener("fetch", function (e) {
 self.addEventListener("push", function (e) {
   var d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { t: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.t || "Pastelo", {
-    body: d.b || "", icon: "/logo/pastelo-icon-192.png", badge: "/logo/pastelo-badge-96.png",
+    body: d.b || "", icon: "/logo/pastelo-icon-192.png?v=3", badge: "/logo/pastelo-badge-96.png?v=3",
     tag: "pastelo-daily", renotify: false, data: { url: d.u || "/" }
   }));
 });
