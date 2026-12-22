@@ -2,7 +2,7 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "217", CACHE = "pastelo-" + V;
+var V = "218", CACHE = "pastelo-" + V;
 var PRE = [
 "/",
 "/blocuri/",
@@ -68,7 +68,9 @@ var PRE = [
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     // câte unul, ca un fișier lipsă să nu oprească instalarea
-    return Promise.all(PRE.map(function (u) { return c.add(new Request(u, { cache: "reload" })).catch(function () {}); }));
+    return Promise.all(PRE.map(function (u) { return c.add(new Request(u, { cache: "reload" })).catch(function () {
+      return caches.match(u, { ignoreSearch: true }).then(function (o) { return o && c.put(u, o); });   // n-a venit: păstrăm copia din versiunea dinainte
+    }).catch(function () {}); }));
   }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
@@ -86,7 +88,7 @@ function put(req, res) {
 }
 function fallback(req) {
   return caches.open(CACHE).then(function (c) {
-    return c.match(req, { ignoreSearch: true }).then(function (r) {
+    return c.match(req, { ignoreSearch: true }).then(function (r) { return r || caches.match(req, { ignoreSearch: true }); }).then(function (r) {   // și în memoria altei versiuni (în timpul actualizării)
       if (r || req.mode !== "navigate") return r || Response.error();
       var p = new URL(req.url).pathname.replace(/index\.html$/, "");
       return c.match(p, { ignoreSearch: true }).then(function (r2) { return r2 || c.match("/"); });
@@ -116,7 +118,11 @@ self.addEventListener("fetch", function (e) {
   var versioned = /[?&]v=/.test(u.search) && req.cache !== "reload" && req.cache !== "no-store";
   e.respondWith(
     (versioned ? caches.match(req) : Promise.resolve(null)).then(function (hit) {
-      return hit || fetch(req).then(function (r) { return put(req, r); }).catch(function () { return fallback(req); });
+      if (hit) return hit;
+      // răspuns greșit sau rețea întreruptă: mai încercăm o dată, apoi copia din memorie (altfel pagina rămâne fără stil)
+      function get() { return fetch(req).then(function (r) { if (!r.ok && r.status !== 0 && r.status !== 304) throw r; return put(req, r); }); }
+      return get().catch(function () { return new Promise(function (w) { setTimeout(w, 350); }).then(get); })
+        .catch(function (bad) { return fallback(req).then(function (r) { return r && r.type !== "error" ? r : bad instanceof Response ? bad : Response.error(); }); });
     })
   );
 });
