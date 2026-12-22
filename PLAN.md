@@ -23,6 +23,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [x] **Joc nou: Nuanțe** — demo publicat pe 19 dec (v64).
 - [ ] Nuanțe: traducerea textelor din joc în cele 6 limbi (acum ro + en), sunete, partajare ca imagine.
 - [ ] Următoarele jocuri posibile: Fire, Pictograme.
+- [ ] **Idee de joc: Suma 10** (notat 22 dec) — detaliile vin de la Bogdan mai târziu.
 - [ ] **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
 
 - [ ] Blocuri: comparația cu ceilalți jucători la provocarea zilei (scorurile în Supabase, „mai mult decât X% dintre jucătorii de azi”, clasamentul zilei). Ținta cu stele e gata (v82).
