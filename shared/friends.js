@@ -244,6 +244,7 @@
     UI().show('<div class="dIc frInvIc">' + (r.game === "nuante" ? IC_N : IC_B) + "</div><h3>" + esc(f(t.rgT, { g: t["g_" + r.game] })) + '</h3><p id="frRg"></p>', [
       { t: t.rgB, cls: "dGo frYes-" + r.game, fn: function () { clearInterval(rgT); location.href = new URL(base + r.game + "/index.html?resume=1", location.href).href; } },
       { t: t.rgNo, cls: "ghost", fn: function () { clearInterval(rgT); quitOther(r); } }]);
+    lockModal();
     function tick() { var el = document.getElementById("frRg"), left = (r.until - Date.now()) / 1000; if (!el || left <= 0) { clearInterval(rgT); if (left <= 0) UI().hide(); return; } el.textContent = f(t.rgP, { n: nm, s: mmss(left) }); }
     clearInterval(rgT); tick(); rgT = setInterval(tick, 500);
     return true;
@@ -265,6 +266,7 @@
       setTimeout(bye, 8000);
     }, function () {});
   }
+  function lockModal() { var m = document.getElementById("duelMod"); if (m) m.setAttribute("data-lock", "1"); }
   function askInvite(iv) {
     var t = x(), n = iv.p ? iv.p.n : iv.n;
     if (window.__live && window.__live.busy()) return;    // ești deja într-un duel
@@ -272,6 +274,7 @@
     UI().show('<div class="dIc frInvIc">' + (iv.game === "nuante" ? IC_N : IC_B) + "</div><h3>" + esc(f(t.invT, { n: n })) + "</h3><p>" + esc(f(t.invP, { g: t["g_" + iv.game] || iv.game })) + "</p>", [
       { t: t.invYes, cls: "dGo frYes-" + (iv.game === "nuante" ? "nuante" : "blocuri"), fn: function () { answerInvite(iv, true); } },
       { t: t.invNo, cls: "ghost", fn: function () { answerInvite(iv, false); } }]);
+    lockModal();
   }
   function answerInvite(iv, ok) {
     rpc("invite_answer", { iid: +iv.id, ok: ok }).then(function (r) {

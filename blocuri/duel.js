@@ -131,12 +131,13 @@
     if (document.getElementById("duelMod")) return;
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
     var m = document.createElement("div"); m.className = "mod"; m.id = "duelMod"; m.innerHTML = '<div class="card"></div>';
-    m.addEventListener("click", function (e) { if (e.target === m) hide(); });
+    m.addEventListener("click", function (e) { if (e.target === m && !m.hasAttribute("data-lock")) hide(); });  // data-lock: fereastra se închide doar din butoane
     document.body.appendChild(m);
   }
   function show(html, btns) {
     ensure();
     var m = document.getElementById("duelMod"), c = m.querySelector(".card");
+    m.removeAttribute("data-lock");
     c.innerHTML = html;
     btns.forEach(function (b) {
       var el = document.createElement("button"); el.className = "big" + (b.cls ? " " + b.cls : ""); el.textContent = b.t; if (b.ic && window.PIC) el.insertAdjacentHTML("afterbegin", PIC(b.ic) + " ");

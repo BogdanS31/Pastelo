@@ -321,6 +321,7 @@
       { t: t.resB, cls: "dGo", fn: function () { clearInterval(resT); resume(r); } },
       { t: t.giveUp, cls: "ghost", fn: function () { clearInterval(resT); giveUp(r); } }
     ]);
+    var dm = document.getElementById("duelMod"); if (dm) dm.setAttribute("data-lock", "1");   // doar din butoane
     function tick() { var el = document.getElementById("liveRes"), left = (r.until - Date.now()) / 1000; if (!el || left <= 0) { clearInterval(resT); if (left <= 0) { clearRs(); U().hide(); } return; } el.textContent = f(t.resP, { n: nm, s: mmss(left) }); }
     clearInterval(resT); tick(); resT = setInterval(tick, 500);
     return true;
