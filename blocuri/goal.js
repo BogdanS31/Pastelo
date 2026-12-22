@@ -91,6 +91,7 @@
     // 0 stele: prima țintă; 1 stea: pragul pentru a doua; 2 stele: pragul pentru a treia
     w.lastChild.textContent = T["s" + n].replace("{b}", nf(n === 0 ? s[0] : s[1])).replace("{c}", nf(s[2]));
     oS.insertAdjacentElement("afterend", w);
+    if (window.PDAY && c.score > 0) { var pb = document.createElement("div"); w.appendChild(pb); PDAY.result(pb, { g: "blocuri", v: "", a: Math.max(c.score, (get("day", {}) || {}).best || 0), b: Math.max(c.moves || 0, Math.ceil(Math.max(c.score, (get("day", {}) || {}).best || 0) / 50000)) }); }
   };
   // curăță rândul de stele când jocul nu e provocarea zilei
   setInterval(function () { var G = window.__pG && window.__pG(), o = document.getElementById("dgOver"); if (o && G && G.mode !== "day") o.remove(); }, 1000);
