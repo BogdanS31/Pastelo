@@ -37,7 +37,7 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".plM{position:fixed;inset:0;z-index:68;background:rgba(40,30,55,.42);display:flex;align-items:center;justify-content:center;padding:14px;animation:plIn .2s}@keyframes plIn{from{opacity:0}}" +
+    ".plM{position:fixed;inset:0;z-index:940;background:rgba(40,30,55,.42);display:flex;align-items:center;justify-content:center;padding:14px;animation:plIn .2s}@keyframes plIn{from{opacity:0}}" +
     ".plC{width:min(95vw,410px);max-height:min(92dvh,720px);overflow:auto;background:var(--card,#fff);color:var(--ink);border-radius:26px;padding:20px 16px 16px;box-shadow:0 20px 60px rgba(40,30,60,.3);text-align:center}" +
     ".plC h3{margin:0 0 4px;font-size:21px;font-weight:900}.plC p{margin:0 0 10px;color:var(--mut);font-weight:700;font-size:13.5px;line-height:1.35}" +
     ".plMh{display:flex;align-items:center;gap:8px;margin:6px 0 8px}.plMh b{flex:1;font-size:16px;font-weight:900;text-transform:capitalize}.plMh button{width:38px;height:38px;border:0;border-radius:13px;background:var(--cell);color:var(--ink);display:grid;place-items:center}.plMh button:disabled{opacity:.3}" +
@@ -63,7 +63,8 @@
   function modal(label) {
     var m = document.createElement("div"); m.className = "plM"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", label);
     m.innerHTML = '<div class="plC"></div>'; var dn = false;
-    m.close = function () { m.remove(); removeEventListener("keydown", esc); }; function esc(e) { if (e.key === "Escape") m.close(); }
+    var under = [].filter.call(document.querySelectorAll(".mod.on"), function (e) { return e.style.visibility !== "hidden"; }); under.forEach(function (e) { e.style.visibility = "hidden"; });   // o singură fereastră pe ecran
+    m.close = function () { m.remove(); under.forEach(function (e) { e.style.visibility = ""; }); removeEventListener("keydown", esc); }; function esc(e) { if (e.key === "Escape") m.close(); }
     m.addEventListener("pointerdown", function (e) { dn = e.target === m; }); m.addEventListener("click", function (e) { if (e.target === m && dn) m.close(); });
     addEventListener("keydown", esc); document.body.appendChild(m); return m;
   }
