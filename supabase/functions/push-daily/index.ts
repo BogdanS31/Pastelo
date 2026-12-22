@@ -60,8 +60,20 @@ Deno.serve(async (req) => {
       await rest("push_keys?id=eq.1", { method: "PATCH", body: JSON.stringify({ pub: vapid.pub, priv: vapid.priv }) });
     }
     // provocare la duel de la un prieten: notificare imediată pe dispozitivele lui (dacă are memento-ul pornit)
-    let body: { invite?: number; fbdone?: number } = {};
+    let body: { invite?: number; fbdone?: number; alert?: { t: string; b: string } } = {};
     try { body = await req.json(); } catch (_) { body = {}; }
+    // alertă despre server (server_tick): doar pe dispozitivele administratorului
+    if (body.alert) {
+      const adm: { user_id: string }[] = await rest("admins?select=user_id");
+      if (!adm.length) return Response.json({ alert: 0 });
+      const subs: { endpoint: string; p256dh: string; auth: string }[] = await rest("push_subs?user_id=in.(" + adm.map((a) => a.user_id).join(",") + ")&fails=lt.5&select=endpoint,p256dh,auth");
+      let sentN = 0;
+      for (const s of subs) {
+        let st = 0; try { st = await sendPush(s, JSON.stringify({ t: String(body.alert.t).slice(0, 80), b: String(body.alert.b).slice(0, 200), u: "/admin/?tab=srv" }), vapid!, "mailto:hello@playpastelo.com", 3600); } catch (_) { st = 0; }
+        if (st >= 200 && st < 300) sentN++;
+      }
+      return Response.json({ alert: subs.length, sent: sentN });
+    }
     if (body.fbdone) {
       const f = (await rest("feedback?id=eq." + Number(body.fbdone) + "&select=id,kind,user_id,gid,lang,status"))[0];
       if (!f || f.status !== "done") return Response.json({ fbdone: 0 });

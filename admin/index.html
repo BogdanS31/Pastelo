@@ -93,6 +93,13 @@
   .fbI .fbRe { margin-top:6px; font-size:13px; background:#e7f7ee; color:#24724c; border-radius:10px; padding:6px 10px; }
   .fbI .fbD { font-size:12px; color:var(--mut); word-break:break-all; } .fbI .fbA { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
   .tag.bug { background:#ffd9e0; color:#b23a55; } .tag.idea { background:#d9f3e4; color:#2f8a5c; } .tag.other { background:#e6e0f8; color:#5a4a9a; }
+  .sdot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#c9c3d6; margin-left:4px; } .sdot.ok { background:#4cc38a; } .sdot.bad { background:#ef5b72; } .sdot.warn { background:#f2b43c; }
+  #svHead { display:flex; align-items:center; gap:14px; } #svHead .sdot { width:20px; height:20px; margin:0; flex:none; } #svHead b { display:block; font-size:20px; font-weight:900; } #svHead span { color:var(--mut); font-weight:700; font-size:14px; }
+  .svL { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); } .svL div { background:var(--soft); border-radius:12px; padding:10px 12px; font-weight:800; font-size:14px; } .svL small { display:block; color:var(--mut); font-weight:700; }
+  .svR { margin-top:12px; } .svR .t { display:flex; justify-content:space-between; gap:8px; font-weight:800; font-size:14px; } .svR .t small { color:var(--mut); font-weight:700; text-align:right; }
+  .svB { display:grid; grid-template-columns:repeat(24,1fr); gap:3px; margin-top:5px; } .svB i { height:26px; border-radius:4px; background:var(--soft); } .svB i.ok { background:#8edbb4; } .svB i.warn { background:#f6cf7d; } .svB i.bad { background:#f08a9b; }
+  .svI { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--soft); font-weight:700; font-size:14px; } .svI:first-child { border-top:0; } .svI small { color:var(--mut); display:block; }
+  .svBar { height:12px; border-radius:8px; background:var(--soft); overflow:hidden; margin:4px 0 6px; } .svBar i { display:block; height:100%; border-radius:8px; background:#8edbb4; }
   .mini { border:0; background:var(--soft); color:var(--ink); font:800 12px "Nunito",sans-serif; padding:6px 10px; border-radius:9px; cursor:pointer; }
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#5fd39a; margin-right:6px; box-shadow:0 0 0 3px rgba(95,211,154,.2); }
   #susT td { white-space:normal; min-width:110px; vertical-align:top; }
@@ -118,7 +125,7 @@
 
   <main id="app" hidden>
     <nav class="cats" id="cats">
-      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="duel">Dueluri <em id="duN">0</em></button><button data-p="push">Notificări <em id="puN"></em></button><button data-p="fb">Feedback <em id="fbN"></em></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
+      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="duel">Dueluri <em id="duN">0</em></button><button data-p="push">Notificări <em id="puN"></em></button><button data-p="fb">Feedback <em id="fbN"></em></button><button data-p="srv">Server <i class="sdot" id="srvDot"></i></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
     </nav>
 
     <section class="pane on" data-p="ov">
@@ -164,6 +171,18 @@
         <div class="tabs" id="fbF"><button data-f="new" class="on">Noi <em></em></button><button data-f="done">Rezolvate <em></em></button><button data-f="all">Toate <em></em></button><button data-f="bug">Probleme <em></em></button><button data-f="idea">Idei <em></em></button><button data-f="other">Altceva <em></em></button></div>
         <div id="fbL"></div>
         <p class="mut" style="margin:8px 0 0">Vin din butonul „Scrie-ne” din setările fiecărui joc. Cu fiecare mesaj vin și pagina, limba, versiunea și dispozitivul. Cel mult 5 mesaje pe oră de la același jucător. Când apeși „Rezolvat”, jucătorul vede la următoarea intrare în joc că mesajul lui a fost rezolvat (plus răspunsul tău, dacă l-ai scris) și primește o notificare dacă are memento-ul pornit.</p>
+      </div>
+    </section>
+
+    <section class="pane" data-p="srv">
+      <div class="card" id="svHead"></div>
+      <div class="card"><h3>Verificare acum, din browserul tău · la fiecare 30 s</h3><div class="svL" id="svLive"></div></div>
+      <div class="card"><h3>Ultimele 24 de ore · verificat automat la 5 minute</h3><div id="svHist"></div><p class="mut" id="svNote" style="margin:10px 0 0"></p></div>
+      <div class="card"><h3>Căderi și reveniri</h3><div id="svInc"></div></div>
+      <div class="kpis" id="svK"></div>
+      <div class="two">
+        <div class="card"><h3>Spațiu în baza de date</h3><div id="svDisk"></div><div class="scroll"><table id="svT"></table></div></div>
+        <div class="card"><h3>Sarcini automate</h3><div id="svCron"></div><h3 style="margin-top:16px">Stare la furnizori</h3><div class="fbA"><a class="mini" href="https://status.supabase.com" target="_blank" rel="noopener">Supabase (conturi, date)</a> <a class="mini" href="https://www.githubstatus.com" target="_blank" rel="noopener">GitHub (paginile)</a> <a class="mini" href="https://www.cloudflarestatus.com" target="_blank" rel="noopener">Cloudflare (domeniul)</a></div></div>
       </div>
     </section>
 
@@ -213,6 +232,8 @@
     if (s < 60) return "acum"; if (s < 3600) return Math.floor(s / 60) + " min"; if (s < 86400) return Math.floor(s / 3600) + " h";
     if (s < 86400 * 30) return Math.floor(s / 86400) + " z"; return new Date(t).toLocaleDateString("ro-RO");
   }
+  // când datele nu se încarcă: arătăm direct ce parte a serverului răspunde și ce nu
+  function down() { live().then(function () { var e = $("stLive"); if (!e) { e = document.createElement("div"); e.id = "stLive"; e.className = "svL"; e.style.cssText = "margin-top:16px;text-align:left"; $("stP").after(e); } e.innerHTML = liveHtml(); }); }
   function state(t, p, go) { $("app").hidden = true; $("state").hidden = false; $("stT").textContent = t; $("stP").textContent = p || ""; $("stGo").hidden = !go; $("reload").hidden = true; }
   function tile(v, l, c) { return '<div class="tile"><i style="background:' + c + '"></i><b>' + v + '</b><span>' + esc(l) + '</span></div>'; }
   function who(r) { return '<div class="who"><b>' + esc(r.nm || "(fără nume)") + (r.guest ? '<span class="tag">invitat</span>' : "") + '</b><small>' + esc(r.email || "") + '</small></div>'; }
@@ -474,6 +495,74 @@
     };
   }
 
+  // ---- Server ----
+  // „Verificare acum” rulează din browser și merge chiar dacă baza de date a căzut; istoricul vine din server_tick (pg_cron, la 5 minute).
+  var SV = null, SVE = "", LV = {}, SVN = { site: "Site-ul (pagini)", auth: "Conectarea la conturi", rest: "Salvarea progresului", fn: "Notificările", db: "Baza de date" };
+  function ago(t) { var m = Math.round((Date.now() - new Date(t)) / 60000); return m < 1 ? "acum" : m < 60 ? "acum " + m + " min" : m < 2880 ? "acum " + Math.round(m / 60) + " h" : "acum " + Math.round(m / 1440) + " zile"; }
+  function dur(ms) { var m = Math.max(1, Math.round(ms / 60000)); return m < 60 ? m + " min" : m < 2880 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : Math.floor(m / 1440) + " zile " + Math.floor(m % 1440 / 60) + " h"; }
+  function mb(b) { return b > 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.round(b / 1024) + " KB"; }
+  function probe(k, run) {
+    var t0 = performance.now(), to = new Promise(function (_, no) { setTimeout(function () { no(new Error("nu a răspuns în 10 s")); }, 10000); });
+    return Promise.race([run(), to]).then(function (x) { LV[k] = { ok: true, ms: Math.round(performance.now() - t0), x: x }; }, function (e) { LV[k] = { ok: false, e: /fetch|load failed/i.test(e.message || "") ? "nu se poate ajunge la el" : e.message || "eroare" }; }).then(function () { if (D) drawSrv(); });
+  }
+  function okR(r) { if (!r.ok) throw new Error("cod " + r.status); return r; }
+  function live() {
+    return Promise.all([
+      probe("site", function () { return fetch("../version.json?m=" + Date.now(), { cache: "no-store" }).then(okR).then(function (r) { return r.json(); }).then(function (j) { return "versiunea " + j.v; }); }),
+      probe("auth", function () { return fetch(SB_URL + "/auth/v1/health", { headers: { apikey: SB_KEY }, cache: "no-store" }).then(okR).then(function () { return ""; }); }),
+      probe("rest", function () { return fetch(SB_URL + "/rest/v1/rpc/push_pub", { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: "{}" }).then(okR).then(function () { return ""; }); }),
+      probe("rt", function () { return new Promise(function (ok, no) {
+        var ch = sb.channel("pastelo-admin-ping-" + Math.random().toString(36).slice(2, 8));
+        ch.subscribe(function (st) { if (st === "SUBSCRIBED") { ok(""); setTimeout(function () { sb.removeChannel(ch); }, 0); } else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT") { no(new Error("nu se conectează")); setTimeout(function () { sb.removeChannel(ch); }, 0); } });
+      }); })
+    ]);
+  }
+  function liveHtml() {
+    return [["site", SVN.site], ["auth", SVN.auth], ["rest", SVN.rest], ["rt", "Duelurile live"]].map(function (q) {
+      var v = LV[q[0]], c = !v ? "" : !v.ok ? "bad" : v.ms > 2500 ? "warn" : "ok";
+      return '<div><i class="sdot ' + c + '"></i> ' + q[1] + "<small>" + (!v ? "se verifică…" : v.ok ? v.ms + " ms" + (v.x ? " · " + esc(v.x) : "") : esc(v.e)) + "</small></div>";
+    }).join("");
+  }
+  function drawSrv() {
+    var bad = [], names = { site: SVN.site, auth: SVN.auth, rest: SVN.rest, rt: "Duelurile live" };
+    Object.keys(LV).forEach(function (k) { if (!LV[k].ok) bad.push(names[k]); });
+    var opn = SV ? (SV.inc || []).filter(function (i) { return !i.end_at; }) : [];
+    opn.forEach(function (i) { if (bad.indexOf(SVN[i.svc]) < 0) bad.push(SVN[i.svc]); });
+    var stale = SV && SV.svc && SV.svc.site && new Date(SV.now) - new Date(SV.svc.site.last.at) > 16 * 60e3;
+    var any = Object.keys(LV).length, c = !any ? "" : bad.length ? "bad" : SVE || stale ? "warn" : "ok";
+    $("srvDot").className = "sdot " + c;
+    $("svHead").innerHTML = '<i class="sdot ' + c + '"></i><div><b>' + (!any ? "Se verifică…" : bad.length ? "Problemă: " + esc(bad.join(", ")) : c === "warn" ? "Merge, dar verificările automate lipsesc" : "Totul funcționează") + "</b><span>" +
+      (SV ? "Baza de date e pornită de " + dur(new Date(SV.now) - new Date(SV.up)) + " · " : "") + "verificat la " + new Date().toLocaleTimeString("ro-RO") + "</span></div>";
+    $("svLive").innerHTML = liveHtml();
+    if (!SV) { $("svHist").innerHTML = '<p class="mut">' + esc(SVE || "Se încarcă…") + "</p>"; return; }
+    var S = SV.svc || {}, pc = function (v) { return v == null ? "–" : String(v).replace(".", ",") + "%"; };
+    $("svHist").innerHTML = ["site", "auth", "rest", "fn"].filter(function (k) { return S[k]; }).map(function (k) {
+      var q = S[k];
+      return '<div class="svR"><div class="t"><span>' + SVN[k] + "</span><small>" + pc(q.u24) + " azi · " + pc(q.u7) + " în 7 zile · " + pc(q.u30) + ' în 30 zile</small></div><div class="svB">' +
+        (q.hrs || []).map(function (h) { var cl = !h.n ? "" : !h.bad ? "ok" : h.bad >= h.n / 2 ? "bad" : "warn"; return '<i class="' + cl + '" title="' + new Date(h.h).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" }) + (h.n ? " · " + (h.n - h.bad) + "/" + h.n + " reușite" : " · fără date") + '"></i>'; }).join("") + "</div></div>";
+    }).join("") || '<p class="mut">Primele rezultate apar în câteva minute.</p>';
+    $("svNote").textContent = "Fiecare pătrat e o oră: verde = bine, galben = câteva eșecuri, roșu = căzut, gri = fără date. " + (SV.since ? "Se măsoară din " + new Date(SV.since).toLocaleString("ro-RO") + ". " : "") +
+      (SV.alertto ? "La o cădere primești notificare pe " + SV.alertto + (SV.alertto === 1 ? " dispozitiv." : " dispozitive.") : "Ca să primești notificare la o cădere, pornește „Memento zilnic” în Setări, conectat cu acest cont.");
+    $("svInc").innerHTML = (SV.inc || []).map(function (i) {
+      return '<div class="svI"><i class="sdot ' + (i.end_at ? "ok" : "bad") + '"></i><div>' + esc(SVN[i.svc] || i.svc) + " · " + (i.end_at ? "a lipsit " + dur(new Date(i.end_at) - new Date(i.start_at)) : "căzut de " + dur(Date.now() - new Date(i.start_at))) + "<small>" + new Date(i.start_at).toLocaleString("ro-RO") + (i.note ? " · " + esc(i.note) : "") + "</small></div></div>";
+    }).join("") || '<p class="mut">Nicio cădere înregistrată.</p>';
+    var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; }, w = function (r) { return r > .85 ? "#ff9eae" : r > .6 ? "#ffd2a8" : "#a8e0c4"; };
+    var onl = ON.length;
+    $("svK").innerHTML = K(SV.conn + " / " + SV.maxconn, "Conexiuni la baza de date", w(SV.conn / SV.maxconn)) + K(onl + " / 200", "Conexiuni live (plan gratuit)", w(onl / 200)) + K(fmt(SV.mau) + " / 50.000", "Conturi active în 30 zile", w(SV.mau / 50000)) +
+      K(pc(SV.hit), "Citiri din memorie (bine peste 95%)", SV.hit >= 95 ? "#a8e0c4" : "#ffd2a8") + K(fmt(SV.commits), "Operații reușite", "#aed4ef") + K(fmt(SV.rollbacks), "Operații anulate", "#d9d3e6") + K(fmt(SV.deadlocks), "Blocaje", SV.deadlocks ? "#ffd2a8" : "#a8e0c4") + K(esc(SV.ver), "Versiunea PostgreSQL", "#c8b6ec");
+    var lim = 500 * 1048576, pcD = SV.size / lim;
+    $("svDisk").innerHTML = "<b>" + mb(SV.size) + '</b> <span class="mut">din 500 MB (plan gratuit) · ' + (pcD * 100).toFixed(1).replace(".", ",") + '%</span><div class="svBar"><i style="width:' + Math.max(1, Math.min(100, pcD * 100)) + "%;background:" + w(pcD) + '"></i></div>';
+    $("svT").innerHTML = "<tr><th>Tabel</th><th>Rânduri</th><th>Mărime</th></tr>" + (SV.tables || []).slice(0, 12).map(function (t) { return "<tr><td>" + esc(t.n) + "</td><td>" + fmt(t.r) + "</td><td>" + mb(t.b) + "</td></tr>"; }).join("");
+    var CN = { "pastelo-push-daily": "Memento zilnic (din oră în oră)", "pastelo-server-tick": "Verificarea serverului (la 5 min)" };
+    $("svCron").innerHTML = (SV.cron || []).map(function (j) { var good = j.on && j.st !== "failed"; return '<div class="svI"><i class="sdot ' + (!j.last ? "" : good ? "ok" : "bad") + '"></i><div>' + esc(CN[j.n] || j.n) + "<small>" + (j.last ? "ultima rulare " + ago(j.last) + (good ? " · reușită" : " · eșuată: " + esc(j.msg)) : "nu a rulat încă") + (j.fail ? " · " + j.fail + " eșecuri în 24 h" : "") + "</small></div></div>"; }).join("");
+  }
+  var svBusy = false;
+  function loadSrv() {
+    if (svBusy) return; svBusy = true;
+    Promise.all([live(), sb.rpc("admin_server").then(function (r) { if (r.error) { SVE = "Datele din baza de date nu pot fi citite: " + (r.error.message || ""); } else { SV = r.data; SVE = ""; } if (D) drawSrv(); }, function (e) { SVE = "Baza de date nu răspunde."; })]).then(function () { svBusy = false; drawSrv(); }, function () { svBusy = false; drawSrv(); });
+  }
+  setInterval(function () { if (!document.hidden && D && document.querySelector('.pane.on[data-p="srv"]')) loadSrv(); }, 30000);
+
   function drawPush() {
     var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
     var P = PU || {};
@@ -516,7 +605,7 @@
     chips("dUi", u);
     $("gkpi").innerHTML = K(fmt(G.total), "Invitați în total", "#d9d3e6") + K(fmt(G.active_today), "Activi azi", "#a8e0c4") + K(fmt(G.active_7d), "Activi 7 zile", "#aed4ef") + K(fmt(G.new_7d), "Noi 7 zile", "#f4a9b8");
     $("cN").textContent = fmt(t.accounts);
-    drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush(); drawFb(); drawNews();
+    drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush(); drawFb(); drawNews(); drawSrv(); loadSrv();
     $("foot").textContent = "Conturi: datele de la ultima sincronizare. Invitați: rezumat trimis anonim de dispozitiv, cel mult o dată la 10 minute. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
     $("state").hidden = true; $("app").hidden = false; $("reload").hidden = false;
   }
@@ -530,11 +619,11 @@
         var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null; FB = (rr[5] && rr[5].data) || null; NL = (rr[6] && rr[6].data) || null;
         if (res.error) {
           if (/not_admin/.test(res.error.message || "")) return state("Acces refuzat", "Contul " + s.user.email + " nu are drept de administrator.", true);
-          return state("Nu s-au putut încărca datele", res.error.message || "");
+          down(); return state("Nu s-au putut încărca datele", res.error.message || "");
         }
         D = res.data; draw(); onStart(); drawOnline();
       });
-    }).catch(function (e) { state("Eroare", String(e && e.message || e)); });
+    }).catch(function (e) { state("Eroare", String(e && e.message || e)); down(); });
   }
   document.querySelectorAll("#cats button").forEach(function (b) { b.onclick = function () {
     document.querySelectorAll("#cats button").forEach(function (x) { x.classList.toggle("on", x === b); });
@@ -542,7 +631,7 @@
     try { sessionStorage.setItem("pst_admTab", b.dataset.p); } catch (e) {}
     scrollTo(0, 0);
   }; });
-  try { var tb = sessionStorage.getItem("pst_admTab"); if (tb) { var bb = document.querySelector('#cats button[data-p="' + tb + '"]'); bb && bb.click(); } } catch (e) {}
+  try { var tb = (/[?&]tab=(\w+)/.exec(location.search) || [])[1] || sessionStorage.getItem("pst_admTab"); if (tb) { var bb = document.querySelector('#cats button[data-p="' + tb + '"]'); bb && bb.click(); } } catch (e) {}
   $("q").addEventListener("input", function () { if (D) drawUsers(); });
   $("gq").addEventListener("input", function () { if (D) drawGuests(); });
   $("reload").onclick = function () { var b = $("reload"); b.disabled = true; b.classList.add("busy"); load(); setTimeout(function () { b.disabled = false; b.classList.remove("busy"); }, 900); };
