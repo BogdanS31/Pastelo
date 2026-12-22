@@ -8,15 +8,16 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=190"></script>
-<script src="shared/icons.js?v=190"></script>
-<script src="shared/pwa.js?v=190" defer></script>
-<script src="shared/push.js?v=190" defer></script>
-<script src="shared/account.js?v=190" data-hub></script>
-<script src="shared/feedback.js?v=190" defer></script>
-<script src="shared/newsletter.js?v=190" defer></script>
-<script src="shared/nozoom.js?v=190"></script>
-<script src="shared/update.js?v=190" data-v="190"></script>
+<script src="shared/lang.js?v=191"></script>
+<script src="shared/icons.js?v=191"></script>
+<script src="shared/pwa.js?v=191" defer></script>
+<script src="shared/push.js?v=191" defer></script>
+<script src="shared/account.js?v=191" data-hub></script>
+<script src="shared/names.js?v=191" defer></script>
+<script src="shared/feedback.js?v=191" defer></script>
+<script src="shared/newsletter.js?v=191" defer></script>
+<script src="shared/nozoom.js?v=191"></script>
+<script src="shared/update.js?v=191" data-v="191"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -31,13 +32,13 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=190">
-<script src="shared/figurine.js?v=190"></script>
-<script src="shared/plus.js?v=190"></script>
-<script src="shared/shop.js?v=190"></script>
-<script src="shared/duelui.js?v=190"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=191">
+<script src="shared/figurine.js?v=191"></script>
+<script src="shared/plus.js?v=191"></script>
+<script src="shared/shop.js?v=191"></script>
+<script src="shared/duelui.js?v=191"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=190"></script>
+<script src="shared/friends.js?v=191"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -347,6 +348,7 @@
   <h3 data-t="profile"></h3>
   <span class="av" id="modAv"></span>
   <label class="nameBox"><input id="nameIn" maxlength="14" autocomplete="off" enterkeyhint="done"><span class="pen" aria-hidden="true"></span></label>
+  <div class="nmMsg" id="nameMsg" aria-live="polite"></div>
   <div class="swatches" id="sw"></div>
   <button class="thPill" id="thPill" type="button"></button>
   <div class="pinT" data-t="figT"></div>
@@ -1034,16 +1036,23 @@
     pick = get("avatar", 0); buildSwatches();
     pickFig = curFig(); drawAvatars(COLORS[pick] || COLORS[0], pickFig, true); buildFigs();
     pickPins = pinned(get("badges", [])); renderPins();
+    $("nameMsg").textContent = "";
     $("nameIn").value = get("lbName", ""); $("nameIn").placeholder = t().guest;
     var pen = document.querySelector(".nameBox .pen"); if (pen && !pen.firstChild && window.PIC) pen.innerHTML = PIC("pencil");
     $("meMod").classList.add("on");
   });
+  addEventListener("pastelo-name", function () { render(false); if (!$("meMod").classList.contains("on")) $("nameIn").value = get("lbName", ""); });
+  $("nameIn").addEventListener("input", function () { $("nameMsg").textContent = ""; });
   $("saveMe").addEventListener("click", function () {
     var nm = $("nameIn").value.replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 14);
+    // numele trebuie să fie liber (shared/names.js); fără internet se salvează și se verifică mai târziu
+    if (window.PNAMES) PNAMES.check($("nameIn"), $("nameMsg"), nm, saveMe); else saveMe(nm);
+  });
+  function saveMe(nm) {
     set("lbName", nm); set("avatar", pick); set("pinned", pickPins.slice(0, 3));
     if (window.PFIG) PFIG.choose(pickFig);
     $("meMod").classList.remove("on"); render(false);
-  });
+  }
 
   document.querySelectorAll(".mod").forEach(function (m) {
     // profilul se închide doar din butoane (Salvează / Închide), nu din spațiul gol din jur

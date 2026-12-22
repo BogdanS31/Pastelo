@@ -576,6 +576,7 @@
   })();
   window.__nudge = nudgeShow;
   window.PACC = { ask: ask,
+    gid: function () { return getGid(); }, api: { url: SB_URL, key: SB_KEY },   // pentru shared/names.js
     // clientul Supabase cu sesiunea contului (pentru prieteni: shared/friends.js)
     client: function () { return lib().then(function () { return sb; }); },
     open: open,
