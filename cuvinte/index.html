@@ -8,16 +8,16 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=196"></script>
-<script src="../shared/lang.js?v=196"></script>
-<script src="../shared/icons.js?v=196"></script>
-<script src="../shared/push.js?v=196" defer></script>
-<script src="../shared/account.js?v=196"></script>
-<script src="../shared/names.js?v=196" defer></script>
-<script src="../shared/feedback.js?v=196" defer></script>
-<script src="../shared/newsletter.js?v=196" defer></script>
-<script src="../shared/nozoom.js?v=196"></script>
-<script src="../shared/update.js?v=196" data-v="196"></script>
+<script src="../shared/leave.js?v=197"></script>
+<script src="../shared/lang.js?v=197"></script>
+<script src="../shared/icons.js?v=197"></script>
+<script src="../shared/push.js?v=197" defer></script>
+<script src="../shared/account.js?v=197"></script>
+<script src="../shared/names.js?v=197" defer></script>
+<script src="../shared/feedback.js?v=197" defer></script>
+<script src="../shared/newsletter.js?v=197" defer></script>
+<script src="../shared/nozoom.js?v=197"></script>
+<script src="../shared/update.js?v=197" data-v="197"></script>
 <title>Cuvântul zilei – joc de cuvinte în română | Pastelo Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -32,11 +32,11 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/cuvinte.jpg">
 <meta name="description" content="Ghicește cuvântul zilei în română, cu 5, 6 și 7 litere, asemănător cu Wordle. Gratuit, fără instalare, cu indicii și niveluri fără sfârșit. Joacă acum pe Pastelo.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=196">
-<script src="../shared/figurine.js?v=196"></script>
-<script src="../shared/plus.js?v=196"></script>
-<script src="../shared/shop.js?v=196"></script>
-<script src="../shared/share.js?v=196"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=197">
+<script src="../shared/figurine.js?v=197"></script>
+<script src="../shared/plus.js?v=197"></script>
+<script src="../shared/shop.js?v=197"></script>
+<script src="../shared/share.js?v=197"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -191,7 +191,7 @@
 </style>
 <link rel="canonical" href="https://playpastelo.com/cuvinte/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Cuvinte", "url": "https://playpastelo.com/cuvinte/", "description": "Joc zilnic de cuvinte în limba română: ghicește cuvântul zilei de 5, 6 și 7 litere.", "genre": ["Word game", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/cuvinte.jpg"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=196">
+<link rel="stylesheet" href="../shared/land.css?v=197">
 </head>
 <body class="pgC">
 <div class="app">
@@ -947,7 +947,7 @@
   // (sus = corect, mijloc = în alt loc, surd = lipsă), arpegiu la câștig. Muzica: acorduri liniștite de pian electric,
   // ca într-o bibliotecă, cu note rare de celestă, ca să te poți gândi la cuvânt.
   var SND = (function () {
-    var ac = null, sfxG, musG, musOn = false, timer = null, nextT = 0, step = 0;
+    var ac = null, sfxG, musG, musOn = false, musAt = 0, timer = null, nextT = 0, step = 0;
     function vol(k) { var v = get(k, 1); return typeof v === "number" ? Math.max(0, Math.min(1, v)) : 1; }
     function ok(k) { return get(k, true) !== false; }
     function ctx() {
@@ -964,7 +964,7 @@
     function levels() {
       if (!ac) return;
       sfxG.gain.setTargetAtTime(ok("sfx") ? 0.55 * vol("sfxVol") : 0, ac.currentTime, 0.02);
-      musG.gain.setTargetAtTime(musOn ? 0.16 * vol("musVol") : 0, ac.currentTime, 0.3);
+      musG.gain.setTargetAtTime(musOn ? 0.16 * vol("musVol") : 0, ac.currentTime, musOn && ac.currentTime - musAt < 3 ? 1.1 : 0.3);   // la început crește încet
     }
     function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
     // marimbă / plăcuță de lemn: sinus + armonica a 4-a care se stinge repede
@@ -1038,7 +1038,7 @@
       var want = ok("mus") && vol("musVol") > 0 && !document.hidden;
       if (want && !musOn) {
         if (!ctx()) return; if (ac.state === "suspended") ac.resume();
-        musOn = true; nextT = Math.max(nextT, ac.currentTime + 0.1); schedule(); timer = setInterval(schedule, 400);
+        musOn = true; musAt = ac.currentTime; nextT = Math.max(nextT, ac.currentTime + 0.1); schedule(); timer = setInterval(schedule, 400);
       } else if (!want && musOn) { musOn = false; clearInterval(timer); timer = null; }
       levels();
     };
@@ -1046,6 +1046,7 @@
   })();
   // muzica pornește la prima atingere sau tastă (browserele nu permit sunet înainte)
   function firstGesture() { SND.music(); window.removeEventListener("pointerdown", firstGesture); window.removeEventListener("keydown", firstGesture); }
+  addEventListener("pastelo-audio", function () { if (get("mus", true) !== false) SND.music(); });   // la intrare sau la prima atingere (shared/leave.js)
   window.addEventListener("pointerdown", firstGesture); window.addEventListener("keydown", firstGesture);
   document.addEventListener("visibilitychange", function () { SND.music(); });
 

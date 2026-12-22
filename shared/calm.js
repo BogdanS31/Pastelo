@@ -33,12 +33,13 @@
     var wet = ac.createGain(); wet.gain.value = 0.75; verb.connect(wet); wet.connect(out);
     var bus = ac.createBiquadFilter(); bus.type = "lowpass"; bus.frequency.value = opt.cutoff || 2400; bus.Q.value = 0.3;
     bus.connect(dry); bus.connect(verb);
-    var timer = null, nextBar = 0, nextBowl = 0, step = 0, noise = null, on = false;
+    var timer = null, nextBar = 0, nextBowl = 0, step = 0, noise = null, on = false, first = true;
 
     function voice(m, t, len, g, type, det) {
+      var at = first ? 2.2 : 4.5;   // primul acord se aude mai repede, tot lin
       var o = ac.createOscillator(), a = ac.createGain();
       o.type = type || "sine"; o.frequency.value = hz(m); o.detune.value = det || 0;
-      a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(g, t + 4.5);
+      a.gain.setValueAtTime(0.0001, t); a.gain.linearRampToValueAtTime(g, t + at);
       a.gain.setValueAtTime(g, t + len - 1); a.gain.linearRampToValueAtTime(0.0001, t + len + 4.5);
       o.connect(a); a.connect(bus); o.start(t); o.stop(t + len + 4.7);
     }
@@ -57,7 +58,7 @@
       voice(c[0] - 12, t, BAR, 0.05, "sine");             // tonul grav
       voice(c[0], t, BAR, 0.035, "sine", 3);
       c.slice(1).forEach(function (m, i) { voice(m, t + i * 0.35, BAR, 0.022, i % 2 ? "triangle" : "sine", i % 2 ? 5 : -5); });
-      step++;
+      step++; first = false;
     }
     function startNoise() {
       noise = ac.createBufferSource(); noise.buffer = brown(ac, 8); noise.loop = true;
@@ -88,7 +89,7 @@
       stop: function () {
         if (!on) return; on = false; clearInterval(timer); timer = null;
         out.gain.cancelScheduledValues(ac.currentTime); out.gain.setTargetAtTime(0, ac.currentTime, 0.4);
-        nextBar = 0; nextBowl = 0;
+        nextBar = 0; nextBowl = 0; first = true;
       },
       get on() { return on; },
       // un bol singur, pentru efecte (rând terminat, câștig)

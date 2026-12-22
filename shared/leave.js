@@ -4,11 +4,14 @@
    - la suspend() (aplicația pusă deoparte): volumul coboară întâi, apoi se oprește; la resume() revine lin.
    Pentru salturile din cod: PLEAVE(url) în loc de location.href = url. */
 (function () {
-  var OUT = 0.6, all = [];   // secunde de stingere
+  var OUT = 1.1, all = [];   // secunde de stingere
   var N = window.AudioContext || window.webkitAudioContext;
   function ramp(c, v, sec) {
     var g = c.__pm && c.__pm.gain, t = c.currentTime; if (!g) return;
-    try { var now = g.value; g.cancelScheduledValues(t); g.setValueAtTime(now, t); g.linearRampToValueAtTime(v, t + sec); } catch (e) {}
+    try { var now = g.value; g.cancelScheduledValues(t); g.setValueAtTime(now, t); 
+      if (v < now) { var q = new Float32Array(32); for (var i = 0; i < 32; i++) q[i] = v + (now - v) * Math.pow(1 - i / 31, 2); g.setValueCurveAtTime(q, t, sec); }   // se stinge rotunjit, fără capăt brusc
+      else g.linearRampToValueAtTime(v, t + sec);
+    } catch (e) {}
   }
   if (N) try {
     var P = class extends N {
@@ -25,9 +28,23 @@
   } catch (e) {}
 
   var leaving = false, veil = null;
+  // ---------- pornirea ----------
+  // „pastelo-audio” spune jocului să pornească muzica: imediat la intrare (dacă browserul permite sunet fără atingere),
+  // altfel la prima atingere / tastă oriunde în pagină. Tot aici reluăm sunetul oprit de sistem (apel, blocarea ecranului).
+  function running() { return all.some(function (c) { return c.state === "running"; }); }
+  function kick() {
+    if (document.hidden || leaving) return;
+    all.forEach(function (c) { if (c.state !== "running" && c.state !== "closed") { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } });
+    if (!running()) dispatchEvent(new Event("pastelo-audio"));
+  }
+  ["pointerdown", "touchend", "click", "keydown"].forEach(function (n) { addEventListener(n, kick, { capture: true, passive: true }); });
+  function auto() { setTimeout(function () { if (!document.hidden) dispatchEvent(new Event("pastelo-audio")); }, 60); }
+  if (document.readyState === "complete") auto(); else addEventListener("load", auto);
+
   function leave(url) {
     if (leaving) return; leaving = true;
-    var loud = all.some(function (c) { return c.state === "running"; }), still = false;
+    var loud = running(), still = false;
+    try { if (localStorage.getItem("pst_mus") === "false" || localStorage.getItem("pst_musVol") === "0") loud = false; } catch (e) {}
     try { still = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
     all.forEach(function (c) { ramp(c, 0, OUT); });
     var ms = loud ? OUT * 1000 + 30 : 180;
