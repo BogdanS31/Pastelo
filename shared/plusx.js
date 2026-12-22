@@ -77,6 +77,8 @@
   // o.g: "b" | "n" | "w"; o.play(zi)
   function archive(o) {
     var t = T(), m = modal(t.arcT), c = m.firstChild, last = today(1), P = plus(), cur = new Date(last + "T12:00"); cur.setDate(1);
+    var sl = window.PSEL && PSEL.get("arc_" + o.g); if (sl && sl.d === last) cur = new Date(sl.m + "-01T12:00");   // luna la care rămăsese
+    function go(d) { cur = d; if (window.PSEL) PSEL.set("arc_" + o.g, { d: last, m: key(d).slice(0, 7) }); draw(); }
     function done(k) {
       var a = (get("arc", {}) || {})[k], b = (get("dlog", {}) || {})[k];
       if (o.g !== "w") return !!((a && a[o.g]) || (b && b[o.g]));
@@ -88,7 +90,7 @@
       c.querySelector("h3").textContent = t.arcT; c.querySelector("p").textContent = t.arcP;
       var b = c.querySelectorAll(".plMh button"); b[0].innerHTML = arrow(-1); b[1].innerHTML = arrow(1); b[0].setAttribute("aria-label", t.prev); b[1].setAttribute("aria-label", t.next);
       b[0].disabled = key(new Date(y, mo, 1)) <= START; b[1].disabled = key(new Date(y, mo + 1, 1)) > last;
-      b[0].onclick = function () { cur = new Date(y, mo - 1, 1); draw(); }; b[1].onclick = function () { cur = new Date(y, mo + 1, 1); draw(); };
+      b[0].onclick = function () { go(new Date(y, mo - 1, 1)); }; b[1].onclick = function () { go(new Date(y, mo + 1, 1)); };
       c.querySelector(".plMh b").textContent = cur.toLocaleDateString(loc(), { month: "long", year: "numeric" });
       var g = c.querySelector(".plG"); t.wd.forEach(function (w) { var s = document.createElement("small"); s.textContent = w; g.appendChild(s); });
       for (var i = 0; i < off; i++) g.appendChild(document.createElement("span"));

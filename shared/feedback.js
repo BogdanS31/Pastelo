@@ -41,6 +41,7 @@
   function open() {
     css(); closeOthers();
     var t = x(), m = document.getElementById("fbMod");
+    kind = (window.PSEL && PSEL.get("fb")) || kind;
     if (!m) { m = document.createElement("div"); m.id = "fbMod"; m.setAttribute("role", "dialog"); m.innerHTML = '<div class="fbCard"></div>'; document.body.appendChild(m); m.addEventListener("click", function (e) { if (e.target === m) hide(); }); }
     var mail = "";
     try { var u = window.PACC && PACC.user && PACC.user(); mail = (u && u.email) || localStorage.getItem("pastelo_last_email") || ""; } catch (e) {}
@@ -56,7 +57,7 @@
     try { var dr = sessionStorage.getItem("pst_fb_draft"); if (dr) ta.value = dr; } catch (e) {}
     function cnt() { c.querySelector("#fbN").textContent = ta.value.length + " / 2000"; try { sessionStorage.setItem("pst_fb_draft", ta.value); } catch (e) {} }
     cnt(); ta.oninput = cnt;
-    [].forEach.call(c.querySelectorAll(".fbSeg button"), function (b) { b.onclick = function () { kind = b.getAttribute("data-k"); [].forEach.call(c.querySelectorAll(".fbSeg button"), function (z) { z.classList.toggle("on", z === b); }); ph(); }; });
+    [].forEach.call(c.querySelectorAll(".fbSeg button"), function (b) { b.onclick = function () { kind = b.getAttribute("data-k"); if (window.PSEL) PSEL.set("fb", kind); [].forEach.call(c.querySelectorAll(".fbSeg button"), function (z) { z.classList.toggle("on", z === b); }); ph(); }; });
     c.querySelector("#fbNo").onclick = hide;
     c.querySelector("#fbGo").onclick = send;
     m.classList.add("on");

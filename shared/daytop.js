@@ -98,7 +98,12 @@
 
   // vars: [[cod, text], …] pentru jocurile cu mai multe variante pe zi (Cuvinte: 5/6/7 litere)
   function open(o) {
-    var t = T(), off = 0, v = o.v || "", m = document.createElement("div"); m.className = "pdMod"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", t.t);
+    var t = T(), off = 0, v = o.v || "";
+    // din meniu: redeschidem ce era ales ultima dată (ziua ține doar până la miezul nopții); de pe ecranul de final, varianta tocmai jucată
+    var sl = o.a == null && window.PSEL && PSEL.get("top_" + o.g);
+    if (sl) { if (sl.d === day(0)) off = sl.off ? 1 : 0; (o.vars || []).forEach(function (x) { if (x[1] === sl.v) v = x[0]; }); }
+    function keep() { var c = (o.vars || []).filter(function (x) { return x[0] === v; })[0]; if (window.PSEL) PSEL.set("top_" + o.g, { off: off, d: day(0), v: c ? c[1] : "" }); }
+    var m = document.createElement("div"); m.className = "pdMod"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", t.t);
     m.innerHTML = '<div class="pdCard"><h3>' + CUP + '<span></span></h3><p class="sub"></p><div class="pdSeg"></div><div class="pdL"></div><p class="pdN"></p><button type="button" class="pdX"></button></div>';
     var q = function (s) { return m.querySelector(s); }, seg = q(".pdSeg"), L = q(".pdL");
     q("h3 span").textContent = t.t; q(".pdX").textContent = t.close; q(".pdN").textContent = hasName() ? "" : t.noname;
@@ -111,8 +116,8 @@
     function bt(tx, on, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = tx; b.className = on ? "on" : ""; b.onclick = fn; seg.appendChild(b); }
     var req = 0;
     function load() {
-      seg.innerHTML = ""; bt(t.today, !off, function () { off = 0; load(); }); bt(t.yest, off === 1, function () { off = 1; load(); });
-      (o.vars || []).forEach(function (x) { bt(x[1], x[0] === v, function () { v = x[0]; load(); }); });
+      seg.innerHTML = ""; bt(t.today, !off, function () { off = 0; keep(); load(); }); bt(t.yest, off === 1, function () { off = 1; keep(); load(); });
+      (o.vars || []).forEach(function (x) { bt(x[1], x[0] === v, function () { v = x[0]; keep(); load(); }); });
       L.innerHTML = '<div class="pdE"></div>'; L.firstChild.textContent = t.load; q(".sub").textContent = o.g === "nuante" ? f(t.lvl, { v: v }) : ""; var my = ++req;
       rpc("day_board", { g: o.g, v: v, d: day(off) }).then(function (r) {
         if (my !== req) return; var top = (r && r.top) || [];

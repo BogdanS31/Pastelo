@@ -143,6 +143,12 @@
   }, true);
   window.addEventListener("resize", closePop);
   window.PL.pick = enhance;
+  // ultima alegere făcută într-un meniu (clasament, arhivă, aventuri…): PSEL.get(nume) / PSEL.set(nume, valoare)
+  window.PSEL = {
+    all: function () { try { return JSON.parse(localStorage.getItem("pastelo_sel")) || {}; } catch (e) { return {}; } },
+    get: function (k) { return this.all()[k]; },
+    set: function (k, v) { try { var o = this.all(); o[k] = v; localStorage.setItem("pastelo_sel", JSON.stringify(o)); } catch (e) {} }
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 
   if (base !== code) {

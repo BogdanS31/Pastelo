@@ -131,14 +131,15 @@
   var view = 0;
   function paint(el, o) {
     var t = T(), max = levels.length, done = o.lvl > max, cur = Math.min(o.lvl, max);
-    if (!view) view = advOf(cur);
+    if (!view) { var sl = window.PSEL && PSEL.get("adv"); view = sl && sl.l === o.lvl ? sl.v : advOf(cur); }   // aventura la care rămăsese, cât timp nivelul e același
+    function keep() { if (window.PSEL) PSEL.set("adv", { v: view, l: o.lvl }); }
     var a = view, f = first(a), n = size(a), k = Math.max(0, Math.min(n, o.lvl - f));
     el.innerHTML = "";
     var h = document.createElement("div"); h.className = "advH";
     h.innerHTML = "<button></button><div class=mid><small></small><b></b><div class=bar><i></i></div></div><button></button>";
     var bs = h.querySelectorAll("button"); bs[0].innerHTML = ar(-1); bs[1].innerHTML = ar(1);
     bs[0].setAttribute("aria-label", t.prev); bs[1].setAttribute("aria-label", t.nxt); bs[0].disabled = a <= 1; bs[1].disabled = a >= count;
-    bs[0].onclick = function () { view--; paint(el, o); }; bs[1].onclick = function () { view++; paint(el, o); };
+    bs[0].onclick = function () { view--; keep(); paint(el, o); }; bs[1].onclick = function () { view++; keep(); paint(el, o); };
     h.querySelector("small").textContent = t.adv.replace("{n}", a) + " · " + k + "/" + n; h.querySelector("b").textContent = name(a);
     h.querySelector("i").style.width = 100 * k / n + "%";
     el.appendChild(h);
@@ -165,7 +166,7 @@
       var b = document.getElementById("oN"), box = document.getElementById("oAdv"), t = T();
       if (box) { box.innerHTML = ""; box.style.display = "none"; }
       if (!win || c.mode !== "adv" || !isLast(c.lv)) return;
-      view = 0;
+      view = 0; if (window.PSEL) PSEL.set("adv", null);
       if (c.lv < levels.length) { b.textContent = t.go.replace("{n}", name(advOf(c.lv) + 1)); return; }
       if (box) { box.style.display = ""; box.innerHTML = "<small></small><div></div>"; box.firstChild.textContent = t.inn; clock(box.lastChild); }
     },
