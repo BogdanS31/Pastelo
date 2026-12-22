@@ -156,6 +156,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## De făcut – Aventura nouă (notat 22 dec)
 - [ ] După ce jucătorul termină Aventura (toate nivelurile), trebuie să urmeze o Aventură nouă (alt set de niveluri, alte obiective).
 - [ ] Până apare următoarea: pe ecranul „Aventură terminată!” și în meniul Aventurii, un cronometru cu numărătoare inversă până la noua Aventură (zile / ore / minute), ca jucătorul să știe când să revină.
+- v183: butonul „Scrie-ne: problemă sau idee” în setările tuturor paginilor (shared/feedback.js): Problemă / Idee / Altceva, mesaj, e-mail opțional, se trimit și pagina, limba, versiunea, dispozitivul; max 5/oră. Tabel feedback + RPC feedback_send; Panou admin → Feedback (filtre, Răspunde pe e-mail, Rezolvat). Confidențialitate: secțiune nouă.
 - v182: potrivire după experiență la „Caută adversar” (Blocuri și Nuanțe): rating = puncte de duel + experiența în joc; se caută întâi cineva apropiat, marja crește la fiecare 3 s, după ~12 s te potrivește cu oricine e în căutare (apoi botul la 25 s, ca înainte).
 - v181: Nuanțe: la schimbarea greutății (Ușor/Mediu/Greu) meniul rămâne pe loc, nu mai sare sus.
 - v180: provocarea între prieteni fără cod de cameră: cel care provoacă vede „Provocare trimisă” (pictograma jocului, „Așteptăm pe X…”, Anulează retrage provocarea → prietenul e anunțat); cel provocat vede „Intri în duel cu X”. RPC invite_cancel.

@@ -86,6 +86,11 @@
   .btn.danger { background:#ff9eae; color:#3d2a3a; } .btn.ok { background:#a8e0c4; color:#24403a; }
   .err { color:#e07a8c; font-weight:800; font-size:13px; min-height:1em; margin:8px 0 0; }
   .ban { background:#ffd6dd !important; color:#a8324a !important; }
+  .fbI { border:1px solid var(--soft); border-radius:14px; padding:12px; margin-top:10px; } .fbI.done { opacity:.55; }
+  .fbI .fbH { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; color:var(--mut); font-weight:700; }
+  .fbI .fbH b { color:var(--ink); } .fbI .fbM { white-space:pre-wrap; word-break:break-word; margin:8px 0; font-weight:700; }
+  .fbI .fbD { font-size:12px; color:var(--mut); word-break:break-all; } .fbI .fbA { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .tag.bug { background:#ffd9e0; color:#b23a55; } .tag.idea { background:#d9f3e4; color:#2f8a5c; } .tag.other { background:#e6e0f8; color:#5a4a9a; }
   .mini { border:0; background:var(--soft); color:var(--ink); font:800 12px "Nunito",sans-serif; padding:6px 10px; border-radius:9px; cursor:pointer; }
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#5fd39a; margin-right:6px; box-shadow:0 0 0 3px rgba(95,211,154,.2); }
   #susT td { white-space:normal; min-width:110px; vertical-align:top; }
@@ -111,7 +116,7 @@
 
   <main id="app" hidden>
     <nav class="cats" id="cats">
-      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="duel">Dueluri <em id="duN">0</em></button><button data-p="push">Notificări <em id="puN"></em></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
+      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="duel">Dueluri <em id="duN">0</em></button><button data-p="push">Notificări <em id="puN"></em></button><button data-p="fb">Feedback <em id="fbN"></em></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
     </nav>
 
     <section class="pane on" data-p="ov">
@@ -146,6 +151,15 @@
         <div class="card"><h3>Fus orar</h3><div class="chips" id="puZ"></div><h3 style="margin-top:12px">Dispozitiv (serviciul de notificări)</h3><div class="chips" id="puS"></div></div>
       </div>
       <div class="card"><h3>Aplicația instalată</h3><div class="kpis" id="appK"></div><p class="mut" style="margin:8px 0 0">„Online acum” vine din jucătorii conectați în acest moment; „invitați” din rezumatul trimis de dispozitiv (doar de la versiunea 152 încoace).</p></div>
+    </section>
+
+    <section class="pane" data-p="fb">
+      <div class="card">
+        <h3>Mesaje de la jucători</h3>
+        <div class="tabs" id="fbF"><button data-f="new" class="on">Noi</button><button data-f="all">Toate</button><button data-f="bug">Probleme</button><button data-f="idea">Idei</button><button data-f="other">Altceva</button></div>
+        <div id="fbL"></div>
+        <p class="mut" style="margin:8px 0 0">Vin din butonul „Scrie-ne” din setările fiecărui joc. Cu fiecare mesaj vin și pagina, limba, versiunea și dispozitivul. Cel mult 5 mesaje pe oră de la același jucător.</p>
+      </div>
     </section>
 
     <section class="pane" data-p="sus">
@@ -311,7 +325,7 @@
       var st = onCh.presenceState(), seen = {}; ON = [];
       Object.keys(st).forEach(function (k) { st[k].forEach(function (m) { if (!m.id) return; var key = m.id + "|" + m.p; if (seen[key]) { seen[key].tabs++; return; } m.tabs = 1; seen[key] = m; ON.push(m); }); });
       ON.sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
-      drawOnline(); if (D) { drawDuels(); drawPush(); }
+      drawOnline(); if (D) { drawDuels(); drawPush(); drawFb(); }
     });
     onCh.subscribe();
   }
@@ -410,6 +424,33 @@
     }).join("");
   }
   // ---- Notificări (memento zilnic) + aplicația instalată ----
+  // ---- Feedback (butonul „Scrie-ne”) ----
+  var FB = null, FBF = "new";
+  function drawFb() {
+    var L = (FB && FB.list) || [];
+    $("fbN").textContent = FB && FB.open ? fmt(FB.open) : "";
+    var K = { bug: "Problemă", idea: "Idee", other: "Altceva" };
+    var rows = L.filter(function (f) { return FBF === "all" ? true : FBF === "new" ? f.status === "new" : f.kind === FBF; });
+    $("fbL").innerHTML = rows.length ? rows.map(function (f) {
+      var who = f.uname ? esc(f.uname) + (f.uemail ? " · " + esc(f.uemail) : "") : "invitat";
+      return '<div class="fbI' + (f.status === "done" ? " done" : "") + '"><div class="fbH"><span class="tag ' + esc(f.kind) + '">' + K[f.kind] + '</span><b>' + who + '</b><span>' + new Date(f.created_at).toLocaleString("ro-RO") + '</span>' + (f.lang ? '<span class="tag">' + esc(f.lang) + '</span>' : "") + (f.ver ? '<span class="tag">v' + esc(f.ver) + '</span>' : "") + '</div>' +
+        '<div class="fbM">' + esc(f.msg) + '</div>' +
+        '<div class="fbD">' + esc(f.page || "") + (f.ua ? " · " + esc(f.ua) : "") + '</div>' +
+        '<div class="fbA">' + (f.email ? '<a class="mini" href="mailto:' + esc(f.email) + '?subject=' + encodeURIComponent("Pastelo – răspuns la mesajul tău") + '">Răspunde: ' + esc(f.email) + '</a>' : "") +
+        (f.user_id ? '<button class="mini" data-u="' + esc(f.user_id) + '">Profil</button>' : "") +
+        '<button class="mini" data-fb="' + f.id + '" data-st="' + (f.status === "done" ? "new" : "done") + '">' + (f.status === "done" ? "Redeschide" : "Rezolvat") + '</button></div></div>';
+    }).join("") : '<p class="mut">Niciun mesaj aici.</p>';
+    $("fbL").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
+    $("fbL").querySelectorAll("[data-fb]").forEach(function (b) { b.onclick = function () {
+      b.disabled = true;
+      sb.rpc("admin_feedback_set", { fid: +b.dataset.fb, st: b.dataset.st }).then(function () {
+        L.forEach(function (f) { if (String(f.id) === b.dataset.fb) f.status = b.dataset.st; });
+        FB.open = L.filter(function (f) { return f.status === "new"; }).length; drawFb();
+      });
+    }; });
+  }
+  document.querySelectorAll("#fbF button").forEach(function (b) { b.onclick = function () { FBF = b.dataset.f; document.querySelectorAll("#fbF button").forEach(function (x) { x.classList.toggle("on", x === b); }); drawFb(); }; });
+
   function drawPush() {
     var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
     var P = PU || {};
@@ -452,7 +493,7 @@
     chips("dUi", u);
     $("gkpi").innerHTML = K(fmt(G.total), "Invitați în total", "#d9d3e6") + K(fmt(G.active_today), "Activi azi", "#a8e0c4") + K(fmt(G.active_7d), "Activi 7 zile", "#aed4ef") + K(fmt(G.new_7d), "Noi 7 zile", "#f4a9b8");
     $("cN").textContent = fmt(t.accounts);
-    drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush();
+    drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush(); drawFb();
     $("foot").textContent = "Conturi: datele de la ultima sincronizare. Invitați: rezumat trimis anonim de dispozitiv, cel mult o dată la 10 minute. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
     $("state").hidden = true; $("app").hidden = false; $("reload").hidden = false;
   }
@@ -462,8 +503,8 @@
       var s = r.data && r.data.session;
       if (!s) { $("who").textContent = "Pastelo"; return state("Nu ești conectat", "Conectează-te pe pagina principală cu contul de administrator, apoi revino aici.", true); }
       $("who").textContent = s.user.email;
-      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_duels").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_push").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
-        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null;
+      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_duels").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_push").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_feedback").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
+        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null; FB = (rr[5] && rr[5].data) || null;
         if (res.error) {
           if (/not_admin/.test(res.error.message || "")) return state("Acces refuzat", "Contul " + s.user.email + " nu are drept de administrator.", true);
           return state("Nu s-au putut încărca datele", res.error.message || "");
