@@ -59,6 +59,8 @@
   window.__liveGame = {
     game: "nuante", lobby: "pastelo-nuduel-lobby", room: "pastelo-nuduel-", rsKey: "pastelo_live_rs_nu", race: true, tx: TX,
     ready: function () { return !!(window.__nuApi && window.PDUELUI); },
+    // experiența în Nuanțe: treapta de dificultate atinsă + grile rezolvate
+    skill: function () { var k = null, g = 0; try { k = JSON.parse(localStorage.getItem("pst_nu_skill") || "null"); g = +JSON.parse(localStorage.getItem("pst_nu_games") || "0") || 0; } catch (e) {} return Math.round(((k && k.x) || 0) * 90) + Math.min(300, g * 3); },
     get ui() { return window.PDUELUI; },
     // în meniul Nuanțe: un card propriu, ca „Provocarea zilei” și „Joc liber”, în culorile temei
     addButton: function (b) {

@@ -67,7 +67,7 @@
       bn: S.opp ? S.opp.n : x().botName, bscore: S.oppS || 0, ff: !!forfeit, gd: gid && /^[0-9a-f-]{36}$/.test(gid) ? gid : null }) }).catch(function () {});
   }
   var S = null;   // { ch, code, host, opp:{id,n}, seed, phase, t0, end, oppS, oppG, oppDone, myDone, myS, bot, re:{me,op} }
-  var lobby = null, lobbyT = null;
+  var lobby = null, lobbyT = null, lobbyM = null;
 
   function css() {
     if (document.getElementById("liveCss")) return;
@@ -157,6 +157,32 @@
   function offline() { stopAll(); U().show("<h3>" + esc(x().offline) + "</h3>", [{ t: x().close, cls: "ghost", fn: function () {} }]); }
   function code4() { var c = ""; for (var i = 0; i < 4; i++) c += "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)]; return c; }
 
+  // ---------- potrivire după experiență ----------
+  // Fiecare jucător din căutare își anunță un „rating”: punctele de duel + experiența în jocul respectiv.
+  // Se caută întâi cineva apropiat; marja crește cu timpul de așteptare, iar după ~12 s ești potrivit cu oricine e acolo.
+  function rating() {
+    var r = 0;
+    try { var L = JSON.parse(localStorage.getItem("pst_live") || "null"); r += Math.min(1500, (L && L.pts) || 0); } catch (e) {}
+    try { r += Math.max(0, Math.min(1000, A.skill ? +A.skill() || 0 : 0)); } catch (e) {}
+    return Math.round(r);
+  }
+  var STEP = 3000;   // timpul se socotește în pași de 3 s, ca toți jucătorii din căutare să ajungă la aceeași pereche
+  function tol(p, now) { var w = Math.floor((now - p.t) / STEP) * STEP / 1000; return w >= 12 ? Infinity : 150 + w * 60; }
+  function pairs(all, now) {
+    var used = {}, out = [];
+    all.forEach(function (a, i) {
+      if (used[a.id]) return;
+      var best = null, bd = Infinity;
+      for (var j = i + 1; j < all.length; j++) {
+        var b = all[j]; if (used[b.id]) continue;
+        var d = Math.abs((a.r || 0) - (b.r || 0));
+        if (d <= Math.max(tol(a, now), tol(b, now)) && d < bd) { best = b; bd = d; }
+      }
+      if (best) { used[a.id] = used[best.id] = 1; out.push([a.id, best.id]); }
+    });
+    return out;
+  }
+
   // căutare adversar
   function findOpp() {
     var t = x(); stopAll();
@@ -168,20 +194,25 @@
         var d = m.payload || {}; if (d.b !== myId || !lobby) return;
         leaveLobby(); enterRoom(d.code, false);
       });
-      lobby.on("presence", { event: "sync" }, function () {
-        if (!lobby) return;
+      var matched = false;
+      function tryMatch() {
+        if (!lobby || matched) return;
         var st = lobby.presenceState(), all = [];
-        Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (p && p.w) all.push({ id: k, t: p.t }); });
+        Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (p && p.w) all.push({ id: k, t: p.t, r: p.r || 0 }); });
         all.sort(function (a, b) { return a.t - b.t || (a.id < b.id ? -1 : 1); });
-        var i = all.findIndex(function (p) { return p.id === myId; });
-        if (i >= 0 && i % 2 === 0 && all[i + 1]) {
-          var code = code4(), other = all[i + 1].id;
-          lobby.send({ type: "broadcast", event: "match", payload: { a: myId, b: other, code: code } });
+        // cel care a intrat primul din pereche creează camera și îl cheamă pe celălalt
+        var pr = pairs(all, Math.floor(Date.now() / STEP) * STEP).filter(function (q) { return q[0] === myId; })[0];
+        if (pr) {
+          matched = true;
+          var code = code4();
+          lobby.send({ type: "broadcast", event: "match", payload: { a: myId, b: pr[1], code: code } });
           setTimeout(function () { leaveLobby(); enterRoom(code, true); }, 300);
         }
-      });
+      }
+      lobby.on("presence", { event: "sync" }, tryMatch);
+      lobbyM = setInterval(tryMatch, STEP);
       lobby.subscribe(function (s) {
-        if (s === "SUBSCRIBED") { lobby.track({ w: 1, t: since }); pres(true); }
+        if (s === "SUBSCRIBED") { lobby.track({ w: 1, t: since, r: rating() }); pres(true); }
         else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") offline();
       });
       function none() {
@@ -195,7 +226,7 @@
       lobbyT = setTimeout(none, LOBBY_WAIT * 1000);
     }, offline);
   }
-  function leaveLobby() { clearTimeout(lobbyT); lobbyT = null; if (lobby) { try { lobby.untrack(); sb.removeChannel(lobby); } catch (e) {} lobby = null; pres(true); } }
+  function leaveLobby() { clearTimeout(lobbyT); lobbyT = null; clearInterval(lobbyM); lobbyM = null; if (lobby) { try { lobby.untrack(); sb.removeChannel(lobby); } catch (e) {} lobby = null; pres(true); } }
 
   // camere cu cod
   function makeRoom() { var c = code4(); enterRoom(c, true, true); }

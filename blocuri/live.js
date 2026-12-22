@@ -6,6 +6,8 @@
   window.__liveGame = {
     game: "blocuri", lobby: "pastelo-duel-lobby", room: "pastelo-duel-", rsKey: "pastelo_live_rs",
     ready: function () { return !!(window.__duelUI && window.__pstart && window.__duelEnd); },
+    // experiența în Blocuri pentru potrivirea adversarului: partide jucate + recordul
+    skill: function () { var g = 0, b = 0; try { g = +JSON.parse(localStorage.getItem("pst_games") || "0") || 0; b = +JSON.parse(localStorage.getItem("pst_best") || "0") || 0; } catch (e) {} return Math.min(600, g * 3) + Math.min(400, Math.round(Math.log10(b + 1) * 70)); },
     get ui() { return window.__duelUI; },
     addButton: function (b) { var zen = document.getElementById("bZen"), row = zen && zen.parentNode; if (row) row.parentNode.insertBefore(b, row.nextSibling); },
     beforeOpen: function () { try { window.__pLe && window.__pLe(); } catch (e) {} },
