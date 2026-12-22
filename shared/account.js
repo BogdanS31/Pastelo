@@ -352,6 +352,8 @@
         '<div id="accTs" style="display:flex;justify-content:center;margin:6px 0 0"></div><button class="big" id="accSend">' + x.send + '</button><p class="msg" id="accMsg"></p><p class="tiny">' + x.privacy + '</p><button class="big ghost" id="accClose">' + x.close + "</button>";
     }
     c.innerHTML = h;
+    // newsletter (shared/newsletter.js): bifa la conectare / comutatorul în cont
+    try { if (window.PNEWS) PNEWS.mount(c, !!user); } catch (e) {}
     var $ = function (id) { return document.getElementById(id); }, say = function (s) { $("accMsg").textContent = s; };
     $("accClose").onclick = close;
     if (user) {

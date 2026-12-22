@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://mauemhmteazflyitiwzg.supabase.co wss://mauemhmteazflyitiwzg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f2">
+<link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml">
+<title>Pastelo · Dezabonare</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+  :root { --bg:#fbf7f2; --card:#fff; --ink:#3d3550; --mut:#8a8399; --soft:#f6f1ea; --sh:rgba(61,53,80,.08); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#a49db4; --soft:#332e42; --sh:rgba(0,0,0,.3); } }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,sans-serif; padding:20px; }
+  .card { width:min(92vw,420px); background:var(--card); border-radius:24px; padding:26px 22px; box-shadow:0 8px 30px var(--sh); text-align:center; }
+  h1 { font-size:22px; font-weight:900; margin:8px 0 6px; } p { color:var(--mut); font-weight:700; margin:6px 0 14px; }
+  .ic { width:64px; height:64px; margin:0 auto; } a.b { display:block; border-radius:16px; padding:13px; font-weight:900; text-decoration:none; color:#3d3550; background:linear-gradient(90deg,#a6a1e8,#7ec8e3); }
+  .spin { width:34px; height:34px; border-radius:50%; border:4px solid var(--soft); border-top-color:#a6a1e8; animation:s 1s linear infinite; margin:10px auto; } @keyframes s { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="card" id="c"><div class="spin"></div></div>
+<script>
+(function () {
+  var T = {
+    ro: { ok: "Te-ai dezabonat", okP: "Nu mai primești e-mailuri despre jocuri noi. Te poți abona din nou oricând, din contul tău.", bad: "Linkul nu e valid", badP: "Poate a expirat sau a fost copiat incomplet. Poți opri e-mailurile și din contul tău, în joc.", err: "Nu s-a putut acum", errP: "Verifică internetul și deschide linkul din nou.", home: "Mergi la Pastelo" },
+    en: { ok: "You're unsubscribed", okP: "You won't get emails about new games anymore. You can subscribe again any time from your account.", bad: "This link isn't valid", badP: "It may be incomplete. You can also turn emails off from your account in the game.", err: "Couldn't do that now", errP: "Check your internet and open the link again.", home: "Go to Pastelo" },
+    ru: { ok: "Вы отписались", okP: "Письма о новых играх больше не придут. Подписаться снова можно в аккаунте.", bad: "Ссылка недействительна", badP: "Возможно, она скопирована не полностью. Письма можно отключить и в аккаунте в игре.", err: "Сейчас не получилось", errP: "Проверьте интернет и откройте ссылку снова.", home: "Перейти в Pastelo" },
+    es: { ok: "Te has dado de baja", okP: "Ya no recibirás correos sobre juegos nuevos. Puedes volver a suscribirte desde tu cuenta.", bad: "El enlace no es válido", badP: "Puede estar incompleto. También puedes desactivar los correos desde tu cuenta en el juego.", err: "No se pudo ahora", errP: "Revisa internet y abre el enlace de nuevo.", home: "Ir a Pastelo" },
+    pt: { ok: "Inscrição cancelada", okP: "Você não receberá mais e-mails sobre jogos novos. Pode se inscrever de novo na sua conta.", bad: "Link inválido", badP: "Pode estar incompleto. Também dá para desativar os e-mails na sua conta, no jogo.", err: "Não foi possível agora", errP: "Verifique a internet e abra o link de novo.", home: "Ir para o Pastelo" },
+    fr: { ok: "Tu es désinscrit", okP: "Tu ne recevras plus d'e-mails sur les nouveaux jeux. Tu peux te réinscrire depuis ton compte.", bad: "Lien non valide", badP: "Il est peut-être incomplet. Tu peux aussi couper les e-mails depuis ton compte, dans le jeu.", err: "Impossible pour l'instant", errP: "Vérifie internet et rouvre le lien.", home: "Aller sur Pastelo" },
+    de: { ok: "Abgemeldet", okP: "Du bekommst keine E-Mails über neue Spiele mehr. Du kannst sie in deinem Konto wieder einschalten.", bad: "Ungültiger Link", badP: "Er ist vielleicht unvollständig. Du kannst E-Mails auch in deinem Konto im Spiel abschalten.", err: "Gerade nicht möglich", errP: "Prüfe dein Internet und öffne den Link erneut.", home: "Zu Pastelo" },
+    it: { ok: "Disiscrizione completata", okP: "Non riceverai più email sui giochi nuovi. Puoi riscriverti dal tuo account.", bad: "Link non valido", badP: "Forse è incompleto. Puoi disattivare le email anche dal tuo account nel gioco.", err: "Non è stato possibile ora", errP: "Controlla internet e riapri il link.", home: "Vai a Pastelo" }
+  };
+  var q = new URLSearchParams(location.search), lg = (q.get("l") || (navigator.language || "en")).slice(0, 2).toLowerCase();
+  var t = T[lg] || T.en; document.documentElement.lang = T[lg] ? lg : "en";
+  var c = document.getElementById("c");
+  function show(ok, h, p) {
+    c.innerHTML = '<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="' + (ok ? "#c9f0dc" : "#ffd9e0") + '"/>' + (ok ? '<path d="M20 33l8 8 16-18" fill="none" stroke="#3fae7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M24 24l16 16M40 24 24 40" stroke="#d1546e" stroke-width="5" stroke-linecap="round"/>') + "</svg><h1></h1><p></p>" + '<a class="b" href="../"></a>';
+    c.querySelector("h1").textContent = h; c.querySelector("p").textContent = p; c.querySelector("a").textContent = t.home;
+  }
+  var tok = q.get("t") || "";
+  if (!/^[0-9a-f-]{36}$/i.test(tok)) return show(false, t.bad, t.badP);
+  try { history.replaceState(null, "", location.pathname + (q.get("l") ? "?l=" + q.get("l") : "")); } catch (e) {}
+  fetch("https://mauemhmteazflyitiwzg.supabase.co/rest/v1/rpc/newsletter_unsub", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: "sb_publishable_KUwR9UJUxF6gGnphZAk5vA_hm0ABMyX" },
+    body: JSON.stringify({ t: tok })
+  }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (v) {
+    if (v === true) show(true, t.ok, t.okP); else show(false, t.bad, t.badP);
+  }, function () { show(false, t.err, t.errP); });
+})();
+</script>
+</body>
+</html>

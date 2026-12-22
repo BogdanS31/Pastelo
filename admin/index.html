@@ -148,6 +148,9 @@
 
     <section class="pane" data-p="push">
       <div class="kpis" id="puK"></div>
+      <div class="card"><h3>Newsletter · e-mail când apar jocuri noi</h3><div class="kpis" id="nlK"></div><div class="chips" id="nlL" style="margin-top:10px"></div>
+        <div class="fbA" style="margin-top:10px"><button class="mini" id="nlCopy">Copiază adresele</button><button class="mini" id="nlCsv">Descarcă CSV (cu linkuri de dezabonare)</button></div>
+        <p class="mut" style="margin:8px 0 0">Doar jucătorii cu cont care au bifat singuri. În fiecare e-mail pune linkul de dezabonare al persoanei (coloana din CSV): https://playpastelo.com/dezabonare/?t=…</p></div>
       <div class="two">
         <div class="card"><h3>Ora memento-ului (ora locală a jucătorului)</h3><div class="chips" id="puH"></div><h3 style="margin-top:12px">Limbă</h3><div class="chips" id="puL"></div></div>
         <div class="card"><h3>Fus orar</h3><div class="chips" id="puZ"></div><h3 style="margin-top:12px">Dispozitiv (serviciul de notificări)</h3><div class="chips" id="puS"></div></div>
@@ -327,7 +330,7 @@
       var st = onCh.presenceState(), seen = {}; ON = [];
       Object.keys(st).forEach(function (k) { st[k].forEach(function (m) { if (!m.id) return; var key = m.id + "|" + m.p; if (seen[key]) { seen[key].tabs++; return; } m.tabs = 1; seen[key] = m; ON.push(m); }); });
       ON.sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
-      drawOnline(); if (D) { drawDuels(); drawPush(); drawFb(); }
+      drawOnline(); if (D) { drawDuels(); drawPush(); drawFb(); drawNews(); }
     });
     onCh.subscribe();
   }
@@ -458,6 +461,19 @@
   }
   document.querySelectorAll("#fbF button").forEach(function (b) { b.onclick = function () { FBF = b.dataset.f; document.querySelectorAll("#fbF button").forEach(function (x) { x.classList.toggle("on", x === b); }); drawFb(); }; });
 
+  var NL = null;
+  function drawNews() {
+    var N = NL || { on: 0, off: 0, list: [] }, K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
+    $("nlK").innerHTML = K(fmt(N.on), "Abonați", "#a8e0c4") + K(fmt(N.off), "Dezabonați", "#ffd2a8");
+    var by = {}; (N.list || []).forEach(function (r) { var k = r.lang || "?"; by[k] = (by[k] || 0) + 1; }); chips("nlL", by);
+    $("nlCopy").onclick = function () { var t = (N.list || []).map(function (r) { return r.email; }).join(", "); try { navigator.clipboard.writeText(t); $("nlCopy").textContent = "Copiat (" + (N.list || []).length + ")"; } catch (e) { prompt("Adrese:", t); } };
+    $("nlCsv").onclick = function () {
+      var rows = [["email", "lang", "since", "unsubscribe"]].concat((N.list || []).map(function (r) { return [r.email, r.lang || "", r.since || "", "https://playpastelo.com/dezabonare/?t=" + r.token + "&l=" + (r.lang || "en")]; }));
+      var csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "pastelo-newsletter.csv"; a.click();
+    };
+  }
+
   function drawPush() {
     var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
     var P = PU || {};
@@ -500,7 +516,7 @@
     chips("dUi", u);
     $("gkpi").innerHTML = K(fmt(G.total), "Invitați în total", "#d9d3e6") + K(fmt(G.active_today), "Activi azi", "#a8e0c4") + K(fmt(G.active_7d), "Activi 7 zile", "#aed4ef") + K(fmt(G.new_7d), "Noi 7 zile", "#f4a9b8");
     $("cN").textContent = fmt(t.accounts);
-    drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush(); drawFb();
+    drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush(); drawFb(); drawNews();
     $("foot").textContent = "Conturi: datele de la ultima sincronizare. Invitați: rezumat trimis anonim de dispozitiv, cel mult o dată la 10 minute. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
     $("state").hidden = true; $("app").hidden = false; $("reload").hidden = false;
   }
@@ -510,8 +526,8 @@
       var s = r.data && r.data.session;
       if (!s) { $("who").textContent = "Pastelo"; return state("Nu ești conectat", "Conectează-te pe pagina principală cu contul de administrator, apoi revino aici.", true); }
       $("who").textContent = s.user.email;
-      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_duels").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_push").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_feedback").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
-        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null; FB = (rr[5] && rr[5].data) || null;
+      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_duels").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_push").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_feedback").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_newsletter").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
+        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null; FB = (rr[5] && rr[5].data) || null; NL = (rr[6] && rr[6].data) || null;
         if (res.error) {
           if (/not_admin/.test(res.error.message || "")) return state("Acces refuzat", "Contul " + s.user.email + " nu are drept de administrator.", true);
           return state("Nu s-au putut încărca datele", res.error.message || "");

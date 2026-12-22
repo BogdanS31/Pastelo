@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /dezabonare/
 
 Sitemap: https://playpastelo.com/sitemap.xml
