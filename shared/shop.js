@@ -290,7 +290,7 @@
     document.querySelectorAll(".psMod [data-close]").forEach(function (b) { var id = b.getAttribute("data-close"); if (id && $(id)) b.onclick = function () { close(id); }; });
     $("psSetX").onclick = function () { close("psSet"); };
     $("psAct").style.display = opt.onRestart ? "" : "none";
-    $("psHome").onclick = function () { if (opt.onMenu) { document.querySelectorAll(".psMod.on").forEach(function (m) { m.classList.remove("on"); }); opt.onMenu(); } else location.href = opt.home || "../index.html"; };
+    $("psHome").onclick = function () { if (opt.onMenu) { document.querySelectorAll(".psMod.on").forEach(function (m) { m.classList.remove("on"); }); opt.onMenu(); } else (window.PLEAVE || function (u) { location.href = u; })(opt.home || "../index.html"); };
     $("psRestart").onclick = function () { close("psSet"); opt.onRestart && opt.onRestart(); };
     document.querySelectorAll("#psLang button").forEach(function (b) { b.onclick = function () { if (opt.setLang) opt.setLang(b.dataset.v); paintSet(); paintAvatar(); }; });
     document.querySelectorAll("#psLook button").forEach(function (b) {

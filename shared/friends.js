@@ -22,6 +22,7 @@
   function x() { var c = (window.PL && PL.code) || "ro"; return TX[c] || TX.en; }
   function f(s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] == null ? "" : o[k]; }); }
   function esc(t) { var d = document.createElement("i"); d.textContent = String(t == null ? "" : t); return d.innerHTML; }
+  function go(u) { if (window.PLEAVE) PLEAVE(u); else location.href = u; }
   function UI() { return window.__duelUI || window.PDUELUI; }
   function signed() { try { return !!localStorage.getItem("pastelo_sb_auth"); } catch (e) { return false; } }
 
@@ -189,7 +190,7 @@
       rpc("invite_send", { other: p.id, g: g, c: c }).then(function (iid) {
         return ping(p.id, { k: "inv", id: iid, game: g, code: c }).then(function () { return iid; });
       }).then(function (iid) {
-        location.href = new URL(g + "/index.html?live=" + c + "&host=1&inv=" + iid + "&fu=" + p.id + "&fw=" + encodeURIComponent(p.n), document.baseURI).href;
+        go(new URL(g + "/index.html?live=" + c + "&host=1&inv=" + iid + "&fu=" + p.id + "&fw=" + encodeURIComponent(p.n), document.baseURI).href);
       }, function () { UI().toast(t.err); });
       return;
     }
@@ -241,7 +242,7 @@
     var t = x(), nm = r.opp && r.opp.n || t.bot, base = GAME === "hub" ? "" : "../";
     css();
     UI().show('<div class="dIc frInvIc">' + (r.game === "nuante" ? IC_N : IC_B) + "</div><h3>" + esc(f(t.rgT, { g: t["g_" + r.game] })) + '</h3><p id="frRg"></p>', [
-      { t: t.rgB, cls: "dGo frYes-" + r.game, fn: function () { clearInterval(rgT); location.href = new URL(base + r.game + "/index.html?resume=1", location.href).href; } },
+      { t: t.rgB, cls: "dGo frYes-" + r.game, fn: function () { clearInterval(rgT); go(new URL(base + r.game + "/index.html?resume=1", location.href).href); } },
       { t: t.rgNo, cls: "ghost", fn: function () { clearInterval(rgT); quitOther(r); } }]);
     lockModal();
     function tick() { var el = document.getElementById("frRg"), left = (r.until - Date.now()) / 1000; if (!el || left <= 0) { clearInterval(rgT); if (left <= 0) UI().hide(); return; } el.textContent = f(t.rgP, { n: nm, s: mmss(left) }); }
@@ -300,7 +301,7 @@
       UI().hide();
       var nn = iv.p ? iv.p.n : iv.n || "";
       if (r.game === GAME && window.__live) joinFriend(r.code, nn, r.game);
-      else location.href = new URL((GAME === "hub" ? "" : "../") + r.game + "/index.html?live=" + r.code + "&jn=" + encodeURIComponent(nn), location.href).href;
+      else go(new URL((GAME === "hub" ? "" : "../") + r.game + "/index.html?live=" + r.code + "&jn=" + encodeURIComponent(nn), location.href).href);
     }, function () { UI().toast(x().err); });
   }
   // canalul meu: provocări și cereri primite pe loc
