@@ -39,6 +39,17 @@ const INV: Record<string, { t: string; b: string; g: Record<string, string> }> =
   it: { t: "{n} ti sfida a duello!", b: "Duello dal vivo a {g}. Entra entro 10 minuti.", g: { blocuri: "Blocchi", nuante: "Tonalità" } },
 };
 
+const FBD: Record<string, { t: string; bug: string; idea: string; other: string }> = {
+  ro: { t: "Mulțumim pentru mesaj!", bug: "Problema pe care ne-ai trimis-o a fost rezolvată.", idea: "Am citit ideea ta. Vezi răspunsul în joc.", other: "Ți-am răspuns la mesaj. Vezi în joc." },
+  en: { t: "Thanks for your message!", bug: "The problem you reported has been fixed.", idea: "We read your idea. See our reply in the game.", other: "We replied to your message. See it in the game." },
+  ru: { t: "Спасибо за сообщение!", bug: "Проблема, о которой вы писали, исправлена.", idea: "Мы прочитали вашу идею. Ответ — в игре.", other: "Мы ответили на ваше сообщение. Смотрите в игре." },
+  es: { t: "¡Gracias por tu mensaje!", bug: "El problema que nos enviaste está resuelto.", idea: "Leímos tu idea. Mira la respuesta en el juego.", other: "Respondimos a tu mensaje. Míralo en el juego." },
+  pt: { t: "Obrigado pela mensagem!", bug: "O problema que você enviou foi resolvido.", idea: "Lemos sua ideia. Veja a resposta no jogo.", other: "Respondemos à sua mensagem. Veja no jogo." },
+  fr: { t: "Merci pour ton message !", bug: "Le problème que tu nous as signalé est réglé.", idea: "Nous avons lu ton idée. Vois la réponse dans le jeu.", other: "Nous avons répondu à ton message. Vois-le dans le jeu." },
+  de: { t: "Danke für deine Nachricht!", bug: "Das gemeldete Problem ist behoben.", idea: "Wir haben deine Idee gelesen. Die Antwort steht im Spiel.", other: "Wir haben dir geantwortet. Sieh im Spiel nach." },
+  it: { t: "Grazie per il messaggio!", bug: "Il problema che ci hai segnalato è stato risolto.", idea: "Abbiamo letto la tua idea. Vedi la risposta nel gioco.", other: "Abbiamo risposto al tuo messaggio. Guardalo nel gioco." },
+};
+
 Deno.serve(async (req) => {
   try {
     const row = (await rest("push_keys?id=eq.1&select=*"))[0];
@@ -49,8 +60,26 @@ Deno.serve(async (req) => {
       await rest("push_keys?id=eq.1", { method: "PATCH", body: JSON.stringify({ pub: vapid.pub, priv: vapid.priv }) });
     }
     // provocare la duel de la un prieten: notificare imediată pe dispozitivele lui (dacă are memento-ul pornit)
-    let body: { invite?: number } = {};
+    let body: { invite?: number; fbdone?: number } = {};
     try { body = await req.json(); } catch (_) { body = {}; }
+    if (body.fbdone) {
+      const f = (await rest("feedback?id=eq." + Number(body.fbdone) + "&select=id,kind,user_id,gid,lang,status"))[0];
+      if (!f || f.status !== "done") return Response.json({ fbdone: 0 });
+      const ors: string[] = [];
+      if (f.user_id) ors.push("user_id.eq." + f.user_id);
+      if (f.gid && /^[0-9a-f-]{36}$/.test(f.gid)) ors.push("gid.eq." + f.gid);
+      if (!ors.length) return Response.json({ fbdone: 0 });
+      const subs: { endpoint: string; p256dh: string; auth: string; lang: string }[] = await rest("push_subs?or=(" + ors.join(",") + ")&fails=lt.5&select=endpoint,p256dh,auth,lang");
+      let sentN = 0;
+      for (const s of subs) {
+        const m = FBD[(s.lang || f.lang || "en").slice(0, 2)] || FBD.en;
+        const payload = { t: m.t, b: (m as Record<string, string>)[f.kind] || m.other, u: "/?fb=1" };
+        let st = 0; try { st = await sendPush(s, JSON.stringify(payload), vapid!, "mailto:hello@playpastelo.com", 24 * 3600); } catch (_) { st = 0; }
+        if (st === 404 || st === 410) await rest("rpc/push_mark", { method: "POST", body: JSON.stringify({ ep: s.endpoint, st }) }).catch(() => {});
+        if (st >= 200 && st < 300) sentN++;
+      }
+      return Response.json({ fbdone: subs.length, sent: sentN });
+    }
     if (body.invite) {
       const inv = (await rest("duel_invites?id=eq." + Number(body.invite) + "&select=*"))[0];
       if (!inv || inv.status !== "pending") return Response.json({ invite: 0 });

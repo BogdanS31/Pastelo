@@ -89,6 +89,8 @@
   .fbI { border:1px solid var(--soft); border-radius:14px; padding:12px; margin-top:10px; } .fbI.done { opacity:.55; }
   .fbI .fbH { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; color:var(--mut); font-weight:700; }
   .fbI .fbH b { color:var(--ink); } .fbI .fbM { white-space:pre-wrap; word-break:break-word; margin:8px 0; font-weight:700; }
+  .fbI .fbRp { width:100%; box-sizing:border-box; margin-top:8px; border:1px solid var(--soft); border-radius:10px; padding:8px 10px; font:700 13px "Nunito",sans-serif; background:var(--card); color:var(--ink); }
+  .fbI .fbRe { margin-top:6px; font-size:13px; background:#e7f7ee; color:#24724c; border-radius:10px; padding:6px 10px; }
   .fbI .fbD { font-size:12px; color:var(--mut); word-break:break-all; } .fbI .fbA { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
   .tag.bug { background:#ffd9e0; color:#b23a55; } .tag.idea { background:#d9f3e4; color:#2f8a5c; } .tag.other { background:#e6e0f8; color:#5a4a9a; }
   .mini { border:0; background:var(--soft); color:var(--ink); font:800 12px "Nunito",sans-serif; padding:6px 10px; border-radius:9px; cursor:pointer; }
@@ -158,7 +160,7 @@
         <h3>Mesaje de la jucători</h3>
         <div class="tabs" id="fbF"><button data-f="new" class="on">Noi <em></em></button><button data-f="done">Rezolvate <em></em></button><button data-f="all">Toate <em></em></button><button data-f="bug">Probleme <em></em></button><button data-f="idea">Idei <em></em></button><button data-f="other">Altceva <em></em></button></div>
         <div id="fbL"></div>
-        <p class="mut" style="margin:8px 0 0">Vin din butonul „Scrie-ne” din setările fiecărui joc. Cu fiecare mesaj vin și pagina, limba, versiunea și dispozitivul. Cel mult 5 mesaje pe oră de la același jucător.</p>
+        <p class="mut" style="margin:8px 0 0">Vin din butonul „Scrie-ne” din setările fiecărui joc. Cu fiecare mesaj vin și pagina, limba, versiunea și dispozitivul. Cel mult 5 mesaje pe oră de la același jucător. Când apeși „Rezolvat”, jucătorul vede la următoarea intrare în joc că mesajul lui a fost rezolvat (plus răspunsul tău, dacă l-ai scris) și primește o notificare dacă are memento-ul pornit.</p>
       </div>
     </section>
 
@@ -438,6 +440,8 @@
       return '<div class="fbI' + (f.status === "done" ? " done" : "") + '"><div class="fbH"><span class="tag ' + esc(f.kind) + '">' + K[f.kind] + '</span><b>' + who + '</b><span>' + new Date(f.created_at).toLocaleString("ro-RO") + '</span>' + (f.lang ? '<span class="tag">' + esc(f.lang) + '</span>' : "") + (f.ver ? '<span class="tag">v' + esc(f.ver) + '</span>' : "") + '</div>' +
         '<div class="fbM">' + esc(f.msg) + '</div>' +
         '<div class="fbD">' + esc(f.page || "") + (f.ua ? " · " + esc(f.ua) : "") + '</div>' +
+        (f.reply ? '<div class="fbRe"><b>Răspunsul tău:</b> ' + esc(f.reply) + '</div>' : "") +
+        (f.status === "done" ? '<div class="fbD">' + (f.notified ? "Jucătorul a văzut că e rezolvat." : "Jucătorul va vedea mesajul „rezolvat” la următoarea intrare în joc.") + '</div>' : '<input class="fbRp" maxlength="600" placeholder="Răspuns pentru jucător (opțional) – îl vede în joc când apeși Rezolvat">') +
         '<div class="fbA">' + (f.email ? '<a class="mini" href="mailto:' + esc(f.email) + '?subject=' + encodeURIComponent("Pastelo – răspuns la mesajul tău") + '">Răspunde: ' + esc(f.email) + '</a>' : "") +
         (f.user_id ? '<button class="mini" data-u="' + esc(f.user_id) + '">Profil</button>' : "") +
         '<button class="mini" data-fb="' + f.id + '" data-st="' + (f.status === "done" ? "new" : "done") + '">' + (f.status === "done" ? "Redeschide" : "Rezolvat") + '</button></div></div>';
@@ -445,8 +449,9 @@
     $("fbL").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
     $("fbL").querySelectorAll("[data-fb]").forEach(function (b) { b.onclick = function () {
       b.disabled = true;
-      sb.rpc("admin_feedback_set", { fid: +b.dataset.fb, st: b.dataset.st }).then(function () {
-        L.forEach(function (f) { if (String(f.id) === b.dataset.fb) f.status = b.dataset.st; });
+      var inp = b.closest(".fbI").querySelector(".fbRp"), rp = inp ? inp.value.trim() : "";
+      sb.rpc("admin_feedback_set", { fid: +b.dataset.fb, st: b.dataset.st, rp: rp || null }).then(function () {
+        L.forEach(function (f) { if (String(f.id) === b.dataset.fb) { f.status = b.dataset.st; if (rp) f.reply = rp; f.notified = false; } });
         FB.open = L.filter(function (f) { return f.status === "new"; }).length; drawFb();
       });
     }; });
