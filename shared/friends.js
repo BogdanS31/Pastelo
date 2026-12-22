@@ -54,6 +54,10 @@
       "#duelMod .frG-blocuri{background:linear-gradient(135deg,#d6f0f8,#e4e0fc)}#duelMod .frG-nuante{background:linear-gradient(90deg,#ffd1e0,#ffe2b8,#d9f2c4,#c9ecf5,#d8d2fb)}" +
       "#duelMod .frGi{flex:none;display:grid;gap:2px;width:38px;height:38px;padding:5px;border-radius:11px;background:rgba(255,255,255,.75)}#duelMod .frGb{grid-template-columns:repeat(3,1fr)}#duelMod .frGn{grid-template-columns:repeat(2,1fr)}#duelMod .frGi i{border-radius:3px}#duelMod .frGn i{border-radius:5px}" +
       "#duelMod .frG:hover .frGb i:nth-child(odd){transform:scale(.85)}#duelMod .frGi i{transition:transform .25s}#duelMod .frG:hover .frGn i:nth-child(1){transform:translate(100%,0)}#duelMod .frG:hover .frGn i:nth-child(2){transform:translate(-100%,0)}" +
+      "#duelMod .frInvIc{height:auto;margin-bottom:6px}#duelMod .frInvIc .frGi{width:68px;height:68px;padding:9px;gap:4px;border-radius:18px;margin:0 auto;background:var(--cell,#efe9f5);box-shadow:0 4px 10px rgba(60,40,90,.12)}#duelMod .frInvIc .frGb i{border-radius:5px;animation:frBl 2.6s infinite}#duelMod .frInvIc .frGn i{border-radius:9px}#duelMod .frInvIc .frGn i:nth-child(1){animation:frSa 2.6s infinite}#duelMod .frInvIc .frGn i:nth-child(4){animation:frSb 2.6s infinite}" +
+      "#duelMod .frInvIc .frGb i:nth-child(2){animation-delay:.1s}#duelMod .frInvIc .frGb i:nth-child(4){animation-delay:.2s}#duelMod .frInvIc .frGb i:nth-child(5){animation-delay:.3s}#duelMod .frInvIc .frGb i:nth-child(6){animation-delay:.4s}#duelMod .frInvIc .frGb i:nth-child(8){animation-delay:.5s}#duelMod .frInvIc .frGb i:nth-child(9){animation-delay:.6s}" +
+      "@keyframes frBl{0%,10%{transform:scale(.4);opacity:.3}25%,75%{transform:scale(1);opacity:1}90%,100%{transform:scale(.4);opacity:.3}}@keyframes frSa{0%,30%{transform:none}50%,80%{transform:translate(calc(100% + 4px),calc(100% + 4px))}}@keyframes frSb{0%,30%{transform:none}50%,80%{transform:translate(calc(-100% - 4px),calc(-100% - 4px))}}" +
+      "#duelMod .card .big.frYes-blocuri{background:linear-gradient(135deg,#bfe6f3,#d4cdfb)!important}#duelMod .card .big.frYes-nuante{background:linear-gradient(90deg,#ffd1e0,#ffe2b8,#d9f2c4,#c9ecf5,#d8d2fb)!important}" +
       "#duelMod .frEmpty{color:var(--mut,#8a8398);font-size:13px;font-weight:700;margin:4px 0}#duelMod .frMsg{min-height:18px;font-size:13px;font-weight:800;margin:6px 0 0;color:var(--ink,#3d3550)}";
     document.head.appendChild(st);
   }
@@ -222,8 +226,9 @@
   function askInvite(iv) {
     var t = x(), n = iv.p ? iv.p.n : iv.n;
     if (window.__live && window.__live.busy()) return;    // ești deja într-un duel
-    UI().show('<div class="dIc">' + (window.__duelUI ? window.__duelUI.icon : window.PDUELUI ? PDUELUI.icon : "") + "</div><h3>" + esc(f(t.invT, { n: n })) + "</h3><p>" + esc(f(t.invP, { g: t["g_" + iv.game] || iv.game })) + "</p>", [
-      { t: t.invYes, cls: "dGo", fn: function () { answerInvite(iv, true); } },
+    css();
+    UI().show('<div class="dIc frInvIc">' + (iv.game === "nuante" ? IC_N : IC_B) + "</div><h3>" + esc(f(t.invT, { n: n })) + "</h3><p>" + esc(f(t.invP, { g: t["g_" + iv.game] || iv.game })) + "</p>", [
+      { t: t.invYes, cls: "dGo frYes-" + (iv.game === "nuante" ? "nuante" : "blocuri"), fn: function () { answerInvite(iv, true); } },
       { t: t.invNo, cls: "ghost", fn: function () { answerInvite(iv, false); } }]);
   }
   function answerInvite(iv, ok) {

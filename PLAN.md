@@ -156,6 +156,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## De făcut – Aventura nouă (notat 22 dec)
 - [ ] După ce jucătorul termină Aventura (toate nivelurile), trebuie să urmeze o Aventură nouă (alt set de niveluri, alte obiective).
 - [ ] Până apare următoarea: pe ecranul „Aventură terminată!” și în meniul Aventurii, un cronometru cu numărătoare inversă până la noua Aventură (zile / ore / minute), ca jucătorul să știe când să revină.
+- v176: fereastra „X te provoacă!” are pictograma jocului (Blocuri / Nuanțe, animată) și butonul „Intră în duel” în culorile jocului.
 - v175: buton „Refuză” la provocările din lista Prieteni (dispare pe loc, cel care provoacă e anunțat).
 - v174: iconița Prieteni direct în HTML-ul paginii principale (apare imediat) + verificare care o pune la loc dacă lipsește; service worker-ul verifică paginile mereu la site (no-cache), ca telefonul să nu rămână cu o versiune veche.
 - v173: refuzul provocării: cel care provoacă vede „Ana a refuzat provocarea” (fereastră cu jeleu trist, butoane Prieteni / Închide), camera se închide. Vine pe loc prin canal sau, dacă nu, prin verificare la 4 s (RPC invite_status).
