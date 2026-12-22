@@ -8,15 +8,19 @@
   body.pgB { padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
   .pgB #app { max-width: 900px; }
   .pgB #game { padding: 8px 12px; }
-  .pgB #game.on { display: grid; grid-template-columns: minmax(170px, 1fr) auto minmax(120px, 1fr); grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+  .pgB #game.on { display: grid; grid-template-columns: minmax(186px, 1fr) auto minmax(120px, 1fr); grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 3fr); column-gap: 14px; align-items: center; }
   .pgB #mid { display: contents; }
-  .pgB #game .top { grid-column: 1; grid-row: 1 / 3; align-self: end; display: grid; grid-template-columns: 44px 44px 1fr 44px; gap: 8px 10px; margin: 0; }
+  .pgB #game .top { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: 44px 44px 1fr 44px; gap: 8px 10px; margin: 0; }
   .pgB #game .top .tsp { display: none; }
   .pgB #game .top #gBack { grid-column: 1; grid-row: 1; } .pgB #game .top #tc { grid-column: 2; grid-row: 1; } .pgB #game .top .gb { grid-column: 4; grid-row: 1; }
-  .pgB #game .top .hs { grid-column: 1 / -1; grid-row: 2; padding: 6px 0 2px; }
-  .pgB #score { font-size: 42px; }
+  .pgB #game .top .hs { grid-column: 1 / -1; grid-row: 2; padding: 16px 0 0; }
+  /* inima din spatele scorului: mai mică, ca să nu urce peste butoane și să nu coboare peste „Record” */
+  .pgB #heart { height: 104px; width: min(var(--hw, 130px), 176px); top: 62px; }
+  .pgB #game .rec { margin-top: 20px; white-space: nowrap; }
+  .pgB #score { font-size: 38px; }
   .pgB #goal { grid-column: 1; grid-row: 3; margin: 6px 0 0; }
-  .pgB #strk { grid-column: 1; grid-row: 4; align-self: start; margin: 10px 0 0; padding-left: 40px; gap: 10px; }
+  .pgB #strk { grid-column: 1; grid-row: 4; align-self: start; margin: 10px 0 0; padding: 0 12px 0 40px; gap: 10px; white-space: nowrap; }
+  .pgB #strk.hot { font-size: 16px; }
   .pgB #bw { grid-column: 2; grid-row: 1 / -1; }
   .pgB #tray { grid-column: 3; grid-row: 1 / -1; flex-direction: column; width: 100%; max-width: 200px; height: 100%; margin: 0; justify-self: center; }
   .pgB #tray .slot { width: 100%; min-height: 0; }
