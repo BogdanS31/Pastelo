@@ -31,3 +31,8 @@
   #over .card .eaP, #endMod .card .eaP, #winMod .card .eaP { min-height: 42px; margin-top: 6px; } #over .card .eaS, #endMod .card .eaS, #winMod .card .eaS { min-height: 38px; }
   #over .card .eaR, #endMod .card .eaR, #winMod .card .eaR { margin-top: 4px; } #over .card .eaC, #endMod .card .eaC, #winMod .card .eaC { width: 42px; height: 42px; }
 }
+/* Blocuri: „Continuă partida” e pasul principal; provocarea unui prieten devine neutră cât timp e afișat */
+#over #oCt { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.500v13a1 1 0 0 0 1.500.9l10-6.500a1 1 0 0 0 0-1.700l-10-6.600A1 1 0 0 0 8 5.500z'/%3E%3C/svg%3E"); }
+#over #oCt::before { content: ""; width: 17px; height: 17px; flex: none; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+#over .card #oCt:not([style*="none"]) ~ #oDuel { background: var(--cell); color: var(--ink); }
+#over .card #oCt:not([style*="none"]) ~ .eaS { background: none !important; color: var(--ink) !important; min-height: 44px !important; margin-top: 4px !important; font-size: 15.5px !important; opacity: .85 !important; }
