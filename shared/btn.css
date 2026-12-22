@@ -33,3 +33,5 @@ html #fbMod .fbGo, html #fbMod .fbNo { min-height: 46px; padding: 10px 18px; bor
 html #fbMod .fbNo { background: transparent; min-height: 40px; margin-top: 4px; }
 html #ppW .ppB button { padding: 11px; font-size: 15px; font-weight: 800; }
 @media (orientation: landscape) and (max-height: 560px) { html .big:not(.ti *):not(.fi *):not(.psCard *):not(.psAct *):not(.eaR *) { min-height: 40px; } html .big, html .big.sm { padding-top: 7px; padding-bottom: 7px; } }
+/* „Vibrații” apare doar unde chiar merge (telefoane Android); clasa e pusă din <head> */
+html.noVib .row:has(#tVib), html.noVib .row:has(#psVib), html.noVib .row:has([data-k="vib"]) { display: none !important; }
