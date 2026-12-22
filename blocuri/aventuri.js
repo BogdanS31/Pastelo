@@ -60,9 +60,14 @@
     }
     return out;
   }
+  // Aventuri lucrate de mână și aprobate de Bogdan: HAND[numărul aventurii] = 15 niveluri (exact 15), scrise ca A2, de exemplu
+  //   HAND[4] = [lv([L(8)]), lv([S(8)], "inima"), …];
+  // Dacă lipsește o lună, apare aventura construită automat de gen(). Nu se schimbă o aventură deja apărută (jucătorii sunt la mijlocul ei).
+  // 3 = ianuarie 2027, 4 = februarie 2027, … Desenele noi se adaugă în PAT. Greutatea se verifică cu tools/advsim.py.
+  var HAND = {};
   function relDate(a) { return new Date(FIRST.y, FIRST.m + a - 3, 1); }   // a ≥ 3
   var now = new Date(), count = 2; while (relDate(count + 1) <= now) count++;
-  var levels = A1.concat(A2), i; for (i = 3; i <= count; i++) levels = levels.concat(gen(i));
+  var levels = A1.concat(A2), i; for (i = 3; i <= count; i++) levels = levels.concat(HAND[i] || gen(i));
 
   // ---------- texte ----------
   // numele: Aventura 1, apoi după luna în care apar (2 = decembrie 2026)

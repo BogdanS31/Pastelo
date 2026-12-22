@@ -356,3 +356,10 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Anti-trișare nivel 2 (v139): tabel flags + trigger pe progress (pst_check) și pe guests: record Blocuri >250k sau >120×linii+3000, scor zi >40k, partide > 3+2/min între sincronizări, Nuanțe zi <4 mutări sau <8 s, Cuvinte ≥10 câștigate cu ≥60% din prima, +8 insigne deodată. Un semnal pe tip/zi. Admin: categoria „Suspecți” (admin_flags, admin_resolve_flag); nimic nu se blochează automat.
 - Securitate (v140): guest_ping limitat la 30 de invitați noi/oră/adresă IP (tabel rl_ip, req_ip din antetele cererii); CSP în toate paginile (doar scripturi proprii, conexiuni doar către Supabase, fără object/base/form externe), referrer strict, protecție anti-încadrare (frame-busting). Testat: zero încălcări CSP pe toate paginile.
 - Turnstile (v141): verificare anti-robot la trimiterea codului pe e-mail (site key 0x4AAAAAAG7J7KbfdFYHv2rk, mod interaction-only, captchaToken la signInWithOtp, reset după fiecare folosire, fără blocare dacă scriptul nu se încarcă). CSP permite challenges.cloudflare.com. De activat în Supabase → Attack Protection cu Secret Key.
+
+## Aventura lunară din Blocuri (v204)
+
+- Pe 24 ale fiecărei luni, o sarcină programată îi propune lui Bogdan aventura lunii următoare; se publică DOAR după ce el o aprobă în acea conversație.
+- Numărul aventurii: ianuarie 2027 = 3, februarie 2027 = 4, … (a = 3 + luni trecute din ianuarie 2027). Numele lunii sunt în `TX` din `blocuri/aventuri.js`.
+- Unde se scrie: `HAND[a]` în `blocuri/aventuri.js` (exact 15 niveluri, format explicat acolo; desene noi în `PAT`). Fără `HAND[a]` apare aventura automată din `gen(a)`.
+- Verificare: `tools/advsim.py`. Publicare: `bash tools/bump.sh <versiunea din version.json + 1>`, un rând nou în PLAN.md (`- vN: …`, deasupra ultimei versiuni), commit și push pe main.

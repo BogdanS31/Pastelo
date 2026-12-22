@@ -1,0 +1,10 @@
+#!/bin/bash
+# folosire: bump.sh 36  → setează versiunea în version.json și în cele 3 pagini
+# + pune ?v=N la toate fișierele locale .js/.css (shared/ și duel.js), ca browserele (mai ales cel din Telegram) să nu folosească fișiere vechi din memorie
+cd "$(dirname "$0")/.."
+V=$1
+printf '{"v":"%s"}\n' "$V" > version.json
+sed -i -E "s/(update\.js(\?v=[0-9]+)?\" data-v=\")[0-9]+/\1$V/" index.html blocuri/index.html cuvinte/index.html nuante/index.html
+sed -i -E "s#((src|href)=\"(\.\./)?(shared/)?[a-z]+\.(js|css))(\?v=[0-9]+)?\"#\1?v=$V\"#g" index.html blocuri/index.html cuvinte/index.html nuante/index.html
+grep -o 'update.js?v=[0-9]*" data-v="[0-9]*"' index.html blocuri/index.html cuvinte/index.html nuante/index.html
+python3 tools/mksw.py "$V"
