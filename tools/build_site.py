@@ -3,7 +3,7 @@
 import os, re, shutil
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = os.path.join(root, "dist")
 DIRS = ["admin", "blocuri", "confidentialitate", "cuvinte", "dezabonare", "licente", "logo", "nuante", "og", "shared", "termeni"]
-FILES = ["index.html", "404.html", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js", "version.json"]
+FILES = ["index.html", "404.html", "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js", "version.json"]
 shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
 for d in DIRS: shutil.copytree(os.path.join(root, d), os.path.join(out, d), ignore=shutil.ignore_patterns(".*", "*.md"))
 for f in FILES: shutil.copy2(os.path.join(root, f), out)
