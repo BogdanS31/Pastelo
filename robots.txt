@@ -1,3 +1,4 @@
+# Pastelo
 User-agent: *
 Allow: /
 Disallow: /admin/

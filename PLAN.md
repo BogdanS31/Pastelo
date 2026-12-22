@@ -84,10 +84,9 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [x] **Domeniu propriu** pentru site (playpastelo.com, 21 dec) (în loc de bogdans31.github.io) — se leagă de punctul cu e-mailul.
 - [ ] **Mutarea găzduirii de pe GitHub Pages pe Cloudflare** (începută 23 dec 2026). Motive: regulile GitHub Pages nu permit găzduirea afacerilor online; repo-ul trebuie să fie public. Cloudflare recomandă acum Workers cu fișiere statice (nu Pages); fișierele statice sunt gratuite și nelimitate.
   - [x] Pregătit și testat local: `wrangler.jsonc`, `tools/build_site.py` (face `dist/` fără PLAN, NOTE, tools, supabase), `tools/cloudflare_headers.txt`, `404.html`.
-  - [ ] Bogdan: Cloudflare → Workers & Pages → Create → import din GitHub → doar repo-ul Pastelo → nume „pastelo”, build command gol, deploy command `npx wrangler deploy`.
-  - [ ] Test pe adresa …workers.dev (conectarea cu cont nu merge acolo, e normal).
-  - [ ] Domeniul: Worker → Settings → Domains & Routes → Custom Domain playpastelo.com; înainte se șterg din DNS cele 4 A și CNAME www ale GitHub (NU cele de e-mail / Resend). www → redirecționare.
-  - [ ] Verificare: conturi, Google, notificări, duel, PWA, e-mail. Abia apoi oprim GitHub Pages; repo privat dacă vrem. Întoarcere: se pun la loc cele 4 A (185.199.108–111.153) + CNAME www → bogdans31.github.io.
+  - [x] 23 dec: proiectul „pastelo” legat de GitHub, publicat; site-ul live trece prin ruta `playpastelo.com/*` (Fail open → GitHub ca rezervă). DNS neschimbat. Revenire: se șterge ruta (Worker → Domains).
+  - [ ] De verificat câteva zile: conturi, Google, cod pe e-mail, notificări, duel, PWA.
+  - [ ] Apoi: Custom Domain în loc de rută, redirecționare www → playpastelo.com, oprit GitHub Pages, repo privat dacă vrem. Nu se ating MX, TXT, send, rsend.
 - [ ] **Plăți reale** (Fără reclame, Plus, teme, figurine): acum sunt doar demonstrative. Plata reală cere Stripe sau Lemon Squeezy și verificare pe server; cumpărăturile trebuie ținute în Supabase, nu în progresul pe care îl poate modifica jucătorul.
   - **Verificat 23 dec 2026:** Lemon Squeezy se închide (31 mar 2027), Stripe nu acceptă Moldova. Candidat: **Paddle** (vânzător oficial: încasează și plătește TVA-ul); rezervă: Polar.
   - Ordinea: 1) formă legală (întrebat contabil / FISC: antreprenor independent sau SRL; regimul de freelancer nu permite vânzarea de produse digitale ca atare); 2) mutare pe Cloudflare Pages; 3) cont Paddle + aprobarea domeniului; 4) cumpărături în Supabase, date de webhook; 5) termeni; 6) teste; 7) resetarea cumpărăturilor de probă.
