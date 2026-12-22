@@ -536,8 +536,9 @@
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
       try { fwN = fw ? decodeURIComponent(fw[1]).slice(0, 24) : ""; } catch (e) {}
       setTimeout(function () {
-        if (hm) window.__live.host(m[1].toUpperCase(), fwN && window.PFRIENDS_WAIT ? window.PFRIENDS_WAIT(fwN) : "");
-        else enterRoom(m[1].toUpperCase(), false, true);
+        if (hm && window.PFRIENDS_HOST && fwN) window.PFRIENDS_HOST(m[1].toUpperCase(), fwN);
+        else if (hm) window.__live.host(m[1].toUpperCase(), "");
+        else if (!(window.PFRIENDS_JOIN && window.PFRIENDS_JOIN(m[1].toUpperCase()))) enterRoom(m[1].toUpperCase(), false, true);
       }, 600);
     }
     setTimeout(watch, 2500);
@@ -554,7 +555,12 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.__live = { open: openMenu, stop: stopAll,
     // pentru prieteni: gazda unei camere cu un cod ales; intrarea într-o cameră
-    host: function (c, waitText) { stopAll(); enterRoom(c, true, true); if (waitText) { var p = document.querySelector("#duelMod .card p:last-of-type"); if (p) p.textContent = waitText; } },
-    join: function (c) { stopAll(); enterRoom(c, false, true); },
+    // html: fereastra proprie (provocare între prieteni: fără cod de cameră); onCancel: la „Anulează”
+    host: function (c, waitText, html, onCancel) {
+      stopAll(); enterRoom(c, true, true);
+      if (html) { U().show(html + '<div class="spin"></div><p>' + esc(waitText || "") + "</p>", [{ t: x().cancel, cls: "ghost", fn: function () { stopAll(); if (onCancel) onCancel(); } }]); return; }
+      if (waitText) { var p = document.querySelector("#duelMod .card p:last-of-type"); if (p) p.textContent = waitText; }
+    },
+    join: function (c, html) { stopAll(); enterRoom(c, false, true); if (html) U().show(html + '<div class="spin"></div>', [{ t: x().cancel, cls: "ghost", fn: stopAll }]); },
     code: code4, busy: function () { return !!(S || lobby); }, dbg: function () { return S && S.ch ? { me: myId, keys: Object.keys(S.ch.presenceState()), away: S.awayAt } : null; } };
 })();
