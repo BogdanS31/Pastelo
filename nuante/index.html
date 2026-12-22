@@ -8,17 +8,17 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/lang.js?v=180"></script>
-<script src="../shared/icons.js?v=180"></script>
-<script src="../shared/duelui.js?v=180"></script>
-<script src="live.js?v=180"></script>
-<script src="../shared/live.js?v=180"></script>
+<script src="../shared/lang.js?v=181"></script>
+<script src="../shared/icons.js?v=181"></script>
+<script src="../shared/duelui.js?v=181"></script>
+<script src="live.js?v=181"></script>
+<script src="../shared/live.js?v=181"></script>
 <script>window.PFRIENDS_GAME = "nuante";</script>
-<script src="../shared/friends.js?v=180"></script>
-<script src="../shared/push.js?v=180" defer></script>
-<script src="../shared/account.js?v=180"></script>
-<script src="../shared/nozoom.js?v=180"></script>
-<script src="../shared/update.js?v=180" data-v="180"></script>
+<script src="../shared/friends.js?v=181"></script>
+<script src="../shared/push.js?v=181" defer></script>
+<script src="../shared/account.js?v=181"></script>
+<script src="../shared/nozoom.js?v=181"></script>
+<script src="../shared/update.js?v=181" data-v="181"></script>
 <title>Nuanțe – joc de culori și degradeuri, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -33,12 +33,12 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/nuante.jpg">
 <meta name="description" content="Aranjează pătrățelele colorate într-un degradeu perfect. Joc de culori relaxant și gratuit în browser, cu o provocare nouă în fiecare zi care crește odată cu tine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=180">
-<script src="../shared/figurine.js?v=180"></script>
-<script src="../shared/plus.js?v=180"></script>
-<script src="../shared/shop.js?v=180"></script>
-<script src="../shared/calm.js?v=180"></script>
-<script src="../shared/share.js?v=180"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=181">
+<script src="../shared/figurine.js?v=181"></script>
+<script src="../shared/plus.js?v=181"></script>
+<script src="../shared/shop.js?v=181"></script>
+<script src="../shared/calm.js?v=181"></script>
+<script src="../shared/share.js?v=181"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -861,7 +861,7 @@
   } else $("setBtn").style.display = "none";
 
   // ---------- meniul jocului ----------
-  function showMenu() {
+  function showMenu(keepScroll) {
     try { sessionStorage.removeItem("pst_scr_nu"); } catch (e) {}
     if (G && G.t0 && !G.done) { G.el = elapsed(); G.t0 = 0; save(); }
     clearInterval(timerH); $("winMod").classList.remove("on");
@@ -879,12 +879,15 @@
     // mica grilă-degradeu de sus, în culorile temei
     var C = corners(rng(hash("nuante-" + dk))), gEl = $("mGrid"); gEl.innerHTML = "";
     for (var i = 0; i < 15; i++) { var t = document.createElement("i"); t.style.background = colorAt(C, (i % 5) / 4, Math.floor(i / 5) / 2); t.style.animationDelay = (i * 25) + "ms"; gEl.appendChild(t); }
-    $("menu").classList.add("on"); $("menu").scrollTop = 0;
+    // la schimbarea greutății (Ușor/Mediu/Greu) pagina rămâne unde era
+    var sy = $("menu").scrollTop, wy = window.scrollY;
+    $("menu").classList.add("on");
+    if (keepScroll) { $("menu").scrollTop = sy; if (window.scrollY !== wy) window.scrollTo(0, wy); } else $("menu").scrollTop = 0;
   }
   function hideMenu() { $("menu").classList.remove("on"); }
   $("mDayGo").onclick = function () { hideMenu(); start("day"); };
   $("mFreeGo").onclick = function () { hideMenu(); start("free", true); };
-  $("mLv").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (!b) return; level = +b.dataset.l; set("nu_lv", level); showMenu(); });
+  $("mLv").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (!b) return; level = +b.dataset.l; set("nu_lv", level); showMenu(true); });
   $("mHelp").onclick = openHelp;
   $("mSet").onclick = function () { if (window.PSHOP) PSHOP.openSettings(); };
   $("home").onclick = function (e) { e.preventDefault(); showMenu(); };
