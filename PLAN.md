@@ -24,7 +24,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [ ] Nuanțe: traducerea textelor din joc în cele 6 limbi (acum ro + en), sunete, partajare ca imagine.
 - [ ] Următoarele jocuri posibile: Fire, Pictograme.
 - [ ] **Idee de joc: Suma 10** (notat 22 dec) — detaliile vin de la Bogdan mai târziu.
-- [ ] **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
+- [x] (v201) **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
 
 - [x] (v200, în toate jocurile) Blocuri: comparația cu ceilalți jucători la provocarea zilei (scorurile în Supabase, „mai mult decât X% dintre jucătorii de azi”, clasamentul zilei). Ținta cu stele e gata (v82).
 
@@ -131,6 +131,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v201: Cuvinte în toate cele 8 limbi (18 liste noi, tastaturi pentru rusă, germană, franceză, spaniolă), setările și magazinul din Cuvinte și Nuanțe traduse complet, „Despre Pastelo” în 8 limbi; statisticile de cuvinte adună toate limbile; e-mailurile folosesc limba exactă a contului.
 - v200: Comparația la provocarea zilei în toate cele trei jocuri: „mai bine decât X% dintre jucătorii de azi”, locul, clasamentul zilei (azi / ieri). Server: tabel day_scores, funcții day_submit / day_board; numele vin din player_names; shared/daytop.js.
 - v199: Blocuri: Aventura 2 „Zăpada” (15 niveluri, obiective noi: serie, linii duble, amestecuri; pietre în desene) + aventură nouă pe întâi ale fiecărei luni, construită automat (blocuri/aventuri.js), cu numărătoare inversă în meniu și la final.
 - v149: Blocuri – muzica mai calmă și mai încetă (filtru 1300 Hz, boluri de ~2x mai rare și mai încete, doar note joase, foșnet mai slab, volum ~0.3), direct spre ieșire, fără întăriri la linii/serii.

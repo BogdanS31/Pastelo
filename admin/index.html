@@ -310,7 +310,7 @@
     sb.rpc("admin_user", { target: id }).then(function (r) {
       if (r.error) { $("pmC").innerHTML = '<p class="err">' + esc(r.error.message) + '</p><div class="row2"><button class="btn" data-x>Închide</button></div>'; $("pmC").querySelector("[data-x]").onclick = function () { $("pm").classList.remove("on"); }; return; }
       var u = r.data, d = u.data || {}, b = J(d, "pst_badges") || [], h = J(d, "pst_hist") || [];
-      var ws = function (n) { return J(d, "pst_w_stats_ro" + n) || {}; };
+      var ws = function (n) { var o = { played: 0, won: 0 }; ["ro", "en", "ru", "es", "pt", "fr", "de", "it"].forEach(function (l) { var s = J(d, "pst_w_stats_" + l + n) || {}; o.played += +s.played || 0; o.won += +s.won || 0; }); return o; };
       var rows = [
         ["Nume în joc", J(d, "pst_lbName") || "–"], ["E-mail", u.email], ["Conectare", u.provider + (u.confirmed ? "" : " · neconfirmat")], ["Limba", u.lang || J(d, "pst_lang") || "–"],
         ["Creat", new Date(u.created_at).toLocaleString("ro-RO")], ["Ultima conectare", u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString("ro-RO") : "–"], ["Ultima sincronizare", u.updated_at ? new Date(u.updated_at).toLocaleString("ro-RO") : "–"],

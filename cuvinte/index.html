@@ -8,17 +8,17 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=200"></script>
-<script src="../shared/lang.js?v=200"></script>
-<script src="../shared/icons.js?v=200"></script>
-<script src="../shared/push.js?v=200" defer></script>
-<script src="../shared/account.js?v=200"></script>
-<script src="../shared/names.js?v=200" defer></script>
-<script src="../shared/daytop.js?v=200" defer></script>
-<script src="../shared/feedback.js?v=200" defer></script>
-<script src="../shared/newsletter.js?v=200" defer></script>
-<script src="../shared/nozoom.js?v=200"></script>
-<script src="../shared/update.js?v=200" data-v="200"></script>
+<script src="../shared/leave.js?v=201"></script>
+<script src="../shared/lang.js?v=201"></script>
+<script src="../shared/icons.js?v=201"></script>
+<script src="../shared/push.js?v=201" defer></script>
+<script src="../shared/account.js?v=201"></script>
+<script src="../shared/names.js?v=201" defer></script>
+<script src="../shared/daytop.js?v=201" defer></script>
+<script src="../shared/feedback.js?v=201" defer></script>
+<script src="../shared/newsletter.js?v=201" defer></script>
+<script src="../shared/nozoom.js?v=201"></script>
+<script src="../shared/update.js?v=201" data-v="201"></script>
 <title>Cuvântul zilei – joc de cuvinte în română | Pastelo Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -33,11 +33,11 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/cuvinte.jpg">
 <meta name="description" content="Ghicește cuvântul zilei în română, cu 5, 6 și 7 litere, asemănător cu Wordle. Gratuit, fără instalare, cu indicii și niveluri fără sfârșit. Joacă acum pe Pastelo.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=200">
-<script src="../shared/figurine.js?v=200"></script>
-<script src="../shared/plus.js?v=200"></script>
-<script src="../shared/shop.js?v=200"></script>
-<script src="../shared/share.js?v=200"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=201">
+<script src="../shared/figurine.js?v=201"></script>
+<script src="../shared/plus.js?v=201"></script>
+<script src="../shared/shop.js?v=201"></script>
+<script src="../shared/share.js?v=201"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -87,7 +87,7 @@
   @keyframes bounce { 30% { transform: translateY(-14px); } 55% { transform: translateY(2px); } 75% { transform: translateY(-4px); } }
 
   /* mesaj scurt */
-  .toast { position: absolute; top: 4px; left: 50%; transform: translate(-50%, -8px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; white-space: nowrap; }
+  .toast { position: absolute; top: 4px; max-width: 94vw; width: max-content; text-align: center; left: 50%; transform: translate(-50%, -8px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 5; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
   /* tastatura */
@@ -125,6 +125,7 @@
   .kr { display: flex; gap: 5px; justify-content: center; }
   .key { flex: 1; max-width: 44px; height: 54px; border-radius: 10px; background: var(--cell); font-weight: 800; font-size: 17px; text-transform: uppercase; box-shadow: 0 2px 0 rgba(0,0,0,.06); }
   .key.wide { max-width: 68px; flex: 1.5; font-size: 13px; }
+  .wideKb .kr { gap: 3px; } .wideKb .key { font-size: 15px; border-radius: 8px; padding: 0; } .wideKb .key.wide { font-size: 11px; }
   .key:active { transform: translateY(2px); }
   .key.ok { background: var(--ok); color: var(--tile-ink); } .key.near { background: var(--near); color: var(--tile-ink); } .key.no { background: var(--no); opacity: .7; }
 
@@ -192,7 +193,7 @@
 </style>
 <link rel="canonical" href="https://playpastelo.com/cuvinte/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Cuvinte", "url": "https://playpastelo.com/cuvinte/", "description": "Joc zilnic de cuvinte în limba română: ghicește cuvântul zilei de 5, 6 și 7 litere.", "genre": ["Word game", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/cuvinte.jpg"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=200">
+<link rel="stylesheet" href="../shared/land.css?v=201">
 </head>
 <body class="pgC">
 <div class="app">
@@ -288,6 +289,7 @@
   <button class="big" id="helpClose"></button>
 </div></div>
 
+<script src="limbi.js?v=201"></script>
 <script>
 (function () {
   var ROWS = 6;
@@ -370,8 +372,10 @@
 
   // ---------- stare ----------
   var th = get("uitheme", "auto"); if (th !== "auto") document.documentElement.setAttribute("data-theme", th);
-  // Cuvinte are deocamdată liste doar în română și engleză; celelalte limbi joacă în engleză
-  var lang = window.PL ? PL.base : get("lang", "ro") === "en" ? "en" : "ro";
+  // fiecare limbă are listele ei de cuvinte; textele pentru ru, es, pt, fr, de, it sunt în limbi.js
+  if (window.PCUV) Object.keys(PCUV).forEach(function (l) { T[l] = Object.assign({}, T.en, PCUV[l]); });
+  T.ro.set = "Setări"; T.en.set = "Settings"; T.ro.home = "Acasă"; T.en.home = "Home"; T.ro.over = "O luăm de la capăt"; T.en.over = "Starting over";
+  var lang = window.PL ? PL.code : get("lang", "ro"); if (!T[lang]) lang = "en";
   var n = get("w_level", 5); if ([5, 6, 7].indexOf(n) < 0) n = 5;
   var lists = {}, answer = "", valid = null;
   var S = null;           // { d, guesses: [], done, won }
@@ -379,6 +383,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   function t() { return T[lang]; }
+  function up(c) { return c === "ß" ? c : c.toUpperCase(); }
   function stateKey() { return mode === "lv" ? "wlv_" + lang : "w_" + lang + n; }
 
   // ---------- liste de cuvinte ----------
@@ -388,7 +393,7 @@
     // fișierele .js merg și când pagina e deschisă direct de pe calculator
     return new Promise(function (ok, fail) {
       var sc = document.createElement("script");
-      sc.src = "liste/" + k + ".js"; sc.onload = ok; sc.onerror = fail;
+      sc.src = "liste/" + k + ".js?v=200"; sc.onload = ok; sc.onerror = fail;
       document.head.appendChild(sc);
     }).then(function () {
       var j = window.PASTELO_WORDS[k];
@@ -416,16 +421,19 @@
     fitBoard();
   }
 
-  var KB = ["qwertyuiop", "asdfghjkl", "<zxcvbnm>"];
+  var KB = ({ ru: ["йцукенгшщзхъ", "фывапролджэ", "<ячсмитьбю>"], es: ["qwertyuiop", "asdfghjklñ", "<zxcvbnm>"], de: ["qwertzuiopü", "asdfghjklöä", "<yxcvbnmß>"], fr: ["azertyuiop", "qsdfghjklm", "<wxcvbn>"] })[lang] || ["qwertyuiop", "asdfghjkl", "<zxcvbnm>"];
+  var LETTER = lang === "ru" ? /^[а-я]$/ : lang === "es" ? /^[a-zñ]$/ : lang === "de" ? /^[a-zäöüß]$/ : /^[a-z]$/;
+  // tastatura calculatorului: literele cu accent devin litera de bază (é → e), ё → е
+  function plain(k) { if (LETTER.test(k)) return k; if (k === "ё") return "е"; var b = k.normalize ? k.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : k; return LETTER.test(b) ? b : k; }
   function buildKb() {
-    var kb = $("kb"); kb.innerHTML = "";
+    var kb = $("kb"); kb.innerHTML = ""; kb.classList.toggle("wideKb", KB[0].length > 10);
     KB.forEach(function (line) {
       var r = document.createElement("div"); r.className = "kr";
       line.split("").forEach(function (ch) {
         var k = document.createElement("button"); k.className = "key";
         if (ch === "<") { k.className += " wide"; k.textContent = t().enter; k.dataset.k = "Enter"; }
         else if (ch === ">") { k.className += " wide"; k.textContent = "⌫"; k.dataset.k = "Backspace"; k.setAttribute("aria-label", "Backspace"); }
-        else { k.textContent = ch; k.dataset.k = ch; }
+        else { k.textContent = ch; k.dataset.k = ch; if (ch === "ß") k.style.textTransform = "none"; }
         r.appendChild(k);
       });
       kb.appendChild(r);
@@ -451,7 +459,7 @@
       (function (tl, ch, cls, i) {
         if (ch === " ") ch = "";
         tl.textContent = ch || "";
-        tl.className = "tile" + (ch ? " filled" : "");
+        tl.className = "tile" + (ch ? " filled" : ""); tl.style.textTransform = ch === "ß" ? "none" : "";
         if (!res) return;
         if (animate) {
           tl.style.animationDelay = (i * 0.22) + "s";
@@ -525,7 +533,7 @@
     var msg = "";
     if (!H.ex.length) {
       // litere care nu sunt în cuvânt, încă neîncercate
-      var pool = "qwertyuiopasdfghjklzxcvbnm".split("").filter(function (c) { return answer.indexOf(c) < 0 && !known[c]; });
+      var pool = KB.join("").replace(/[<>]/g, "").split("").filter(function (c) { return answer.indexOf(c) < 0 && !known[c]; });
       pool.sort(function () { return Math.random() - .5; }); H.ex = pool.slice(0, Math.min(6, pool.length));
       if (H.ex.length) msg = x.hEx.replace("{k}", H.ex.length);
     }
@@ -533,7 +541,7 @@
       var cand = []; for (var i = 0; i < n; i++) if (!greens[i] && H.rv.indexOf(i) < 0) cand.push(i);
       if (cand.length <= 1) { if (cand.length === 1 && H.rv.length) openLast(); else toast(x.hNone); return; }   // ultima literă: doar cu reclamă
       var p = cand[Math.floor(Math.random() * cand.length)]; H.rv.push(p);
-      msg = x.hRv.replace("{p}", p + 1).replace("{c}", answer[p].toUpperCase());
+      msg = x.hRv.replace("{p}", p + 1).replace("{c}", up(answer[p]));
     }
     H.u = (H.u || 0) + 1; set(stateKey(), S);
     paintKeys(); toast(msg, 2400); SND.key && SND.key();
@@ -572,7 +580,7 @@
     $("title").textContent = x.title;
     $("back").setAttribute("aria-label", x.back);
     $("helpBtn").setAttribute("aria-label", x.help);
-    $("setBtn").setAttribute("aria-label", lang === "ro" ? "Setări" : "Settings");
+    $("setBtn").setAttribute("aria-label", x.set);
     if (window.PSHOP) PSHOP.paintAvatar();
     if (mode === "lv" && S && S.lv) {
       $("lvNum").textContent = x.level.replace("{l}", S.lv);
@@ -587,17 +595,20 @@
     $("helpClose").textContent = x.ok;
     $("sPlayedL").textContent = x.played; $("sWinL").textContent = x.winPct; $("sStrL").textContent = x.streak;
     $("shareBtn").textContent = x.share; $("closeBtn").textContent = x.close;
-    $("endHome").setAttribute("aria-label", lang === "ro" ? "Acasă" : "Home");
+    $("endHome").setAttribute("aria-label", x.home);
   }
 
   // instrucțiunile arată culorile exacte ale temei active (pătrățele colorate, nu nume de culori)
   function paintHelpColors() {
     var x = t(), chip = function (c) { return '<i class="chip ' + c + '"></i>'; };
     ["hT", "h1", "h4"].forEach(function (id) { $(id).textContent = x[id]; });
+    // exemplele din instrucțiuni, în limba jucătorului
+    var EX = { ro: ["carte", "lumea"], en: ["plant", "house"], ru: ["книга", "осень"], es: ["playa", "mundo"], pt: ["praia", "mundo"], fr: ["plage", "monde"], de: ["blume", "sonne"], it: ["piano", "mondo"] }[lang];
+    if (EX) document.querySelectorAll("#helpMod .ex").forEach(function (e, i) { [].forEach.call(e.children, function (tl, k) { tl.textContent = EX[i][k]; }); });
     $("helpClose").textContent = x.ok;
     ["h2", "h3"].forEach(function (id) { $(id).innerHTML = x[id].replace("{ok}", chip("ok")).replace("{near}", chip("near")).replace("{no}", chip("no")); });
     var th = window.PSHOP && PSHOP.themes[+get("theme", 0)] || null;
-    $("hTh").textContent = th ? x.hTh.replace("{t}", th[lang] || th.ro) : "";
+    $("hTh").textContent = th ? x.hTh.replace("{t}", (window.PL && ((PL.sec("themes") || {})[th.id] || (PL.sec("blk") || {})["theme." + String(th.en).toLowerCase()])) || th[lang] || (lang === "ro" ? th.ro : th.en) || th.ro) : "";
   }
 
   function toast(msg, ms) {
@@ -741,7 +752,7 @@
     $("mLvB").textContent = x.nextMs.replace("{l}", nx);
     $("mLvGo").textContent = st.lv > 1 || (st.guesses && st.guesses.length) ? x.cont.replace("{l}", st.lv) : x.start;
     $("mHelp").textContent = "? " + x.help;
-    $("mBack").setAttribute("aria-label", x.hubL);
+    $("mBack").setAttribute("aria-label", x.hubL); $("mSet").setAttribute("aria-label", x.set); $("setBtn").setAttribute("aria-label", x.set); $("back").setAttribute("aria-label", x.back); $("helpBtn").setAttribute("aria-label", x.help); $("endHome").setAttribute("aria-label", x.home); $("endRe").setAttribute("aria-label", x.over); $("title").textContent = x.title;
   }
   function showMenu() {
     try { sessionStorage.removeItem("pst_scr_w"); } catch (e) {}
@@ -761,9 +772,9 @@
     if (busy || !S || S.done) return;
     if (k === "Enter") return submit();
     if (k === "Backspace") { if (!cur) return; cur = cur.slice(0, -1).replace(/ +$/, ""); SND.del(); }
-    else if (/^[a-z]$/.test(k) && S.hint && (S.hint.ex || []).indexOf(k) >= 0) { toast(t().hDead.replace("{c}", k.toUpperCase())); return; }   // literă scoasă de indiciu: nu se mai poate pune
-    else if (/^[a-z]$/.test(k) && cur.indexOf(" ") >= 0) { cur = cur.replace(" ", k); SND.key(); }   // întâi se umple primul loc gol
-    else if (/^[a-z]$/.test(k) && cur.length < n) { cur += k; SND.key(); }
+    else if (LETTER.test(k) && S.hint && (S.hint.ex || []).indexOf(k) >= 0) { toast(t().hDead.replace("{c}", up(k))); return; }   // literă scoasă de indiciu: nu se mai poate pune
+    else if (LETTER.test(k) && cur.indexOf(" ") >= 0) { cur = cur.replace(" ", k); SND.key(); }   // întâi se umple primul loc gol
+    else if (LETTER.test(k) && cur.length < n) { cur += k; SND.key(); }
     else return;
     S.cur = cur; set(stateKey(), S);
     paintRow(S.guesses.length, cur, null, false);
@@ -852,7 +863,7 @@
   }
 
   function share() {
-    var x = t(), loc = lang === "en" ? "en-GB" : "ro-RO";
+    var x = t(), loc = window.PL ? PL.loc : lang === "en" ? "en-GB" : "ro-RO";
     var date = new Date().toLocaleDateString(loc, { day: "numeric", month: "short" }).replace(".", "");
     var blocks = [], title, d;
     if (review) {
@@ -941,7 +952,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (document.querySelector(".mod.on")) { if (e.key === "Escape") document.querySelectorAll(".mod.on").forEach(function (m) { m.classList.remove("on"); }); return; }
-    var k = e.key === "Enter" || e.key === "Backspace" ? e.key : e.key.toLowerCase();
+    var k = e.key === "Enter" || e.key === "Backspace" ? e.key : plain(e.key.toLowerCase());
     press(k);
   });
   $("levels").addEventListener("click", function (e) {
@@ -1058,7 +1069,7 @@
 
   // Pastelo: setări, teme și magazin comune cu Blocuri (shared/shop.js)
   PSHOP.init({
-    getLang: function () { return lang; },
+    getLang: function () { return window.PL ? PL.base : lang; },
     setLang: function (v) { if (busy || v === lang) return; lang = v; set("lang", lang); if ($("menu").classList.contains("on")) renderMenu(); else start(); },
     toast: function (m, ms) { toast(m, ms); },
     audio: true,
@@ -1076,7 +1087,7 @@
       set(stateKey(), S);
       ["endMod"].forEach(function (id) { $(id).classList.remove("on"); });
       renderAll(); renderTexts(); SND.del();
-      toast(lang === "ro" ? "O luăm de la capăt" : "Starting over");
+      toast(t().over);
   }
   $("setBtn").addEventListener("click", function () { if (!busy) PSHOP.openSettings(); });
   $("helpBtn").addEventListener("click", function () { paintHelpColors(); $("helpMod").classList.add("on"); });

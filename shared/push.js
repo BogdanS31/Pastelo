@@ -44,7 +44,7 @@
     var today = dayKey(0), y = dayKey(1);
     var day = g("day") || {}, wday = g("wday") || {}, nu = g("nu_day") || {};
     var tasks = (day.last === today ? 1 : 0) + (nu.d === today ? 1 : 0);
-    [5, 6, 7].forEach(function (n) { if (["ro", "en"].some(function (l) { var s = g("w_" + l + n); return s && s.d === today && s.done; })) tasks++; });
+    [5, 6, 7].forEach(function (n) { if (["ro", "en", "ru", "es", "pt", "fr", "de", "it"].some(function (l) { var s = g("w_" + l + n); return s && s.d === today && s.done; })) tasks++; });
     var bS = (day.last === today || day.last === y) ? (day.streak || 0) : 0, wS = (wday.last === today || wday.last === y) ? (wday.streak || 0) : 0;
     var playedToday = day.last === today || wday.last === today;
     return { dday: tasks >= 5 ? today : null, stk: Math.max(bS, wS), sd: playedToday ? today : y };

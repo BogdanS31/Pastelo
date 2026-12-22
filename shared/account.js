@@ -104,7 +104,7 @@
   var LAST = "pastelo_last_email";
   function lastMail() { try { return localStorage.getItem(LAST) || ""; } catch (e) { return ""; } }
   // limba din contul Supabase (user_metadata.lang) ține pasul cu limba aleasă în joc, ca e-mailurile cu cod să vină în limba jucătorului
-  function curLang() { try { return String((window.PL && (PL.base || PL.code)) || JSON.parse(localStorage.getItem("pst_lang") || '"ro"')).slice(0, 2); } catch (e) { return "ro"; } }
+  function curLang() { try { return String((window.PL && PL.code) || JSON.parse(localStorage.getItem("pst_lang") || '"ro"')).slice(0, 2); } catch (e) { return "ro"; } }
   var langSyncing = false;
   function syncLang() {
     if (!user || !sb || langSyncing) return;
@@ -276,7 +276,7 @@
   function pending() { try { var p = JSON.parse(localStorage.getItem(PEND_KEY)); return p && Date.now() - p.t < 36e5 ? p : null; } catch (e) { return null; } }
   function setPending(e) { try { if (e) localStorage.setItem(PEND_KEY, JSON.stringify({ e: e, t: Date.now() })); else localStorage.removeItem(PEND_KEY); } catch (er) {} }
   function LIM() {
-    var k = (window.PL && (PL.base || PL.code)) || "ro"; k = String(k).slice(0, 2);
+    var k = (window.PL && PL.code) || "ro"; k = String(k).slice(0, 2);
     return ({ ro: "Am trimis prea multe e-mailuri într-o oră. Încearcă din nou peste aproximativ o oră. Dacă ai deja un e-mail, folosește linkul din cel mai nou.",
       en: "Too many emails sent this hour. Try again in about an hour. If you already have an email, use the link in the newest one.",
       ru: "Слишком много писем за час. Попробуйте примерно через час. Если письмо уже пришло, используйте ссылку из самого нового.",
@@ -328,7 +328,7 @@
     return tsToken().then(function (tok) { return sendCode2(e, tok); }).then(function (r) { tsReset(); return r; }, function (er) { tsReset(); throw er; });
   }
   function sendCode2(e, tok) {
-    return sb.auth.signInWithOtp({ email: e, options: { captchaToken: tok || undefined, emailRedirectTo: HUB, shouldCreateUser: true, data: { lang: String((window.PL && (PL.base || PL.code)) || (function () { try { return JSON.parse(localStorage.getItem("pst_lang") || "\"ro\""); } catch (e) { return "ro"; } })()).slice(0, 2) } } }).then(function (r) { if (!r.error) return true; var e = r.error; return (e.status === 429 || /rate.?limit|over_email/i.test((e.code || "") + " " + (e.message || ""))) ? "limit" : false; }, function () { return false; });
+    return sb.auth.signInWithOtp({ email: e, options: { captchaToken: tok || undefined, emailRedirectTo: HUB, shouldCreateUser: true, data: { lang: String((window.PL && PL.code) || (function () { try { return JSON.parse(localStorage.getItem("pst_lang") || "\"ro\""); } catch (e) { return "ro"; } })()).slice(0, 2) } } }).then(function (r) { if (!r.error) return true; var e = r.error; return (e.status === 429 || /rate.?limit|over_email/i.test((e.code || "") + " " + (e.message || ""))) ? "limit" : false; }, function () { return false; });
   }
 
   function render() {
@@ -461,7 +461,7 @@
       var gid = getGid();
       var J = function (k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
       var num = function (v) { return typeof v === "number" && isFinite(v) ? v : 0; };
-      var ws = function (n) { var o = J("w_stats_ro" + n, null) || {}; return o; };
+      var ws = function (n) { var o = { played: 0, won: 0 }; ["ro", "en", "ru", "es", "pt", "fr", "de", "it"].forEach(function (l) { var s = J("w_stats_" + l + n, null) || {}; o.played += num(s.played); o.won += num(s.won); }); return o; };   // toate limbile
       var b = J("badges", []), h = J("hist", []);
       var d = {
         nm: String(J("lbName", "") || "").slice(0, 24), lang: String(J("lang", "") || "").slice(0, 5),

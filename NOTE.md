@@ -192,7 +192,7 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - **Selectorul de limbă:** în setările din Blocuri (`#lSel`) și de pe pagina principală (`#segLang`) e un `select.lsel` ascuns.
   - `lang.js` îl transformă automat într-un buton pastel cu o listă proprie (`.lpBtn`, `.lpPop`): etichete colorate RO, EN…, bifă la limba curentă, taste ↑↓ și Esc.
   - Prima atingere în afara listei închide doar lista.
-- **Cuvinte** are încă doar ro/en: celelalte limbi joacă în engleză (`lang = PL.base`). Descrierea de pe pagina principală spune asta.
+- **Cuvinte** (v201) are liste și texte proprii în toate cele 8 limbi: `cuvinte/limbi.js` (texte) și `cuvinte/liste/<limbă>-<5|6|7>.js`. Listele noi: frecvențe din wordfreq (CC BY-SA 4.0), verificate cu dicționarele Hunspell, apoi curățate manual. Accentele se scot (ñ în spaniolă și ä ö ü ß în germană rămân litere; ё = е).
 - Rusa are pluralul corect pentru „очко/очка/очков” în duel.
 
 ## Calendarul zilelor jucate (pst_hist)

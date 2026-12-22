@@ -64,9 +64,18 @@
     it: {"colors": "Tema colori", "close": "Chiudi", "apply": "Applica", "applied": "Applicato ✓", "thT": "Temi", "thP": "Scegli i colori con cui giochi. Temi nuovi: 0,99 € l'uno, o tutti con Pastelo Plus.", "mine": "I tuoi temi", "lockS": "Si sbloccano giocando a Blocchi (linee eliminate)", "more": "Altri temi", "unlock": "Si sblocca con {u} linee eliminate in Blocchi ({l}/{u})", "plusAll": "Tutti i temi con Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus attivo ✓", "bonus": "Figurina in regalo: ", "shT": "Senza pubblicità", "demo": "Versione di prova: qui verrà collegato il pagamento reale."}
   };
 
+  // restul ferestrei de setări și al magazinului (Cuvinte, Nuanțe)
+  var KEYS = ["set", "lang", "look", "auto", "light", "dark", "fig", "vib", "sfx", "mus", "vol", "home", "restart", "noads", "fT", "fP", "fMine", "fBuy", "fTheme", "withT", "choose", "chosen"], MORE = {"ru": ["Настройки", "Язык", "Оформление", "Авто", "Светлое", "Тёмное", "Фигурка", "Вибрация", "Звуки", "Музыка", "Громкость", "Меню игры", "Заново", "Без рекламы", "Фигурки", "Аксессуары для вашего желе на всём сайте. 0,99 € за штуку, некоторые идут в подарок с темами.", "Ваши фигурки", "Можно купить", "Вместе с темами", "С темой ", "Выбрать", "Выбрана ✓"],
+    "es": ["Ajustes", "Idioma", "Apariencia", "Auto", "Claro", "Oscuro", "Figura", "Vibración", "Sonidos", "Música", "Volumen", "Menú del juego", "Reiniciar", "Sin anuncios", "Figuras", "Accesorios para tu gelatina en todo el sitio. 0,99 € cada uno; algunos vienen de regalo con los temas.", "Tus figuras", "A la venta", "Vienen con los temas", "Con el tema ", "Elegir", "Elegida ✓"],
+    "pt": ["Configurações", "Idioma", "Aparência", "Auto", "Claro", "Escuro", "Figura", "Vibração", "Sons", "Música", "Volume", "Menu do jogo", "Recomeçar", "Sem anúncios", "Figuras", "Acessórios para sua gelatina em todo o site. 0,99 € cada; alguns vêm de presente com os temas.", "Suas figuras", "À venda", "Vêm com os temas", "Com o tema ", "Escolher", "Escolhida ✓"],
+    "fr": ["Réglages", "Langue", "Apparence", "Auto", "Clair", "Sombre", "Figurine", "Vibrations", "Sons", "Musique", "Volume", "Menu du jeu", "Recommencer", "Sans publicité", "Figurines", "Des accessoires pour ta gelée sur tout le site. 0,99 € pièce ; certains sont offerts avec les thèmes.", "Tes figurines", "À acheter", "Fournies avec les thèmes", "Avec le thème ", "Choisir", "Choisie ✓"],
+    "de": ["Einstellungen", "Sprache", "Darstellung", "Auto", "Hell", "Dunkel", "Figur", "Vibration", "Töne", "Musik", "Lautstärke", "Spielmenü", "Neu starten", "Ohne Werbung", "Figuren", "Zubehör für dein Gelee auf der ganzen Seite. Je 0,99 €; manches gibt es zu Themen geschenkt.", "Deine Figuren", "Zu kaufen", "Kommen mit Themen", "Mit dem Thema ", "Wählen", "Gewählt ✓"],
+    "it": ["Impostazioni", "Lingua", "Aspetto", "Auto", "Chiaro", "Scuro", "Figurina", "Vibrazione", "Suoni", "Musica", "Volume", "Menu del gioco", "Ricomincia", "Senza pubblicità", "Figurine", "Accessori per la tua gelatina in tutto il sito. 0,99 € l'uno; alcuni sono in regalo con i temi.", "Le tue figurine", "In vendita", "Insieme ai temi", "Con il tema ", "Scegli", "Scelta ✓"]};
+  Object.keys(MORE).forEach(function (l) { KEYS.forEach(function (k, i) { TR[l][k] = MORE[l][i]; }); });
+
   var opt = {};
   function L() { return opt.getLang ? opt.getLang() : window.PL ? PL.base : (get("lang", "ro") === "en" ? "en" : "ro"); }
-  function lc() { var c = window.PL && PL.code; return c && TR[c] && (opt.hub || window.PFRIENDS_GAME === "nuante") ? c : ""; }
+  function lc() { var c = window.PL && PL.code; return c && TR[c] ? c : ""; }
   var XC = null;
   function x() {
     var c = lc(); if (!c) return TX[L()];
@@ -185,7 +194,7 @@
       r.classList.toggle("off", get(r.dataset.t, true) === false);
       r.setAttribute("aria-label", t.vol + " " + t[r.dataset.t].toLowerCase());
     });
-    $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›" + (window.PPLUS && PPLUS.isNew() ? '<em class="psNew">' + (L() === "en" ? "New" : "Nou") + "</em>" : ""); $("psThPick").querySelector("b").textContent = tname(th);
+    $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›" + (window.PPLUS && PPLUS.isNew() ? '<em class="psNew">' + (window.PL ? PL.x("New", "Nou") : "Nou") + "</em>" : ""); $("psThPick").querySelector("b").textContent = tname(th);
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
     // „Reîncepe” doar când se poate; săgeata spre meniul jocului apare mereu în joc (nu și când setările sunt deschise din meniu)
     var canR = !!opt.onRestart && (!opt.canRestart || opt.canRestart()), canM = !!opt.onMenu && (!opt.inGame || opt.inGame());

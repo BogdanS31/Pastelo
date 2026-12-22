@@ -6,6 +6,7 @@ pre = ["/", "/blocuri/", "/cuvinte/", "/nuante/", "/manifest.webmanifest"]
 for d in ["shared", "blocuri", "cuvinte", "nuante", "logo"]:
     for dp, dn, fn in os.walk(os.path.join(root, d)):
         for f in sorted(fn):
+            if "/liste" in dp.replace(os.sep, "/"): continue   # listele de cuvinte se păstrează la prima folosire (doar limba jucătorului)
             if f.endswith((".js", ".css", ".woff2", ".png", ".svg")) and "logo-mare" not in f and not f.startswith("pastelo-logo"):
                 pre.append("/" + os.path.relpath(os.path.join(dp, f), root).replace(os.sep, "/"))
 tpl = open(os.path.join(root, "tools", "sw.tpl.js")).read()

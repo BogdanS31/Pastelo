@@ -49,7 +49,7 @@ L = {
 "hub": {
 "sub": "Kleine Spiele, jeden Tag.", "todayT": "Heutige Aufgaben", "next": "Neue Aufgaben in {t}", "allDone": "Heute alles geschafft! Wieder da in {t}",
 "daily": "Heute spielen", "blocks": "Blöcke", "blocksDesc": "Teile legen, Reihen löschen, Combos aneinanderreihen.",
-"words": "Wörter", "wordsDesc": "Errate das Wort des Tages: 5, 6 oder 7 Buchstaben.", "wordsNote": "Vorerst nur auf Englisch", "play": "Spielen",
+"words": "Wörter", "wordsDesc": "Errate das Wort des Tages: 5, 6 oder 7 Buchstaben.", "play": "Spielen",
 "doneToday": "✓ Heute gespielt · {n} Punkte", "notYet": "Die heutige Aufgabe wartet", "wordsDone": "Heute: {k}/3 Level geschafft",
 "badgesT": "Abzeichen", "footer": "Pastelo · minimalistische Spiele", "profile": "Dein Profil", "level": "Level", "gamesN": "Spiele",
 "save": "Speichern", "close": "Schließen", "guest": "Spieler", "lvl": "Level {n}", "toNext": "Noch {x} XP bis Level {n}",

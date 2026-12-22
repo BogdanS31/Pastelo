@@ -49,7 +49,7 @@ L = {
 "hub": {
 "sub": "De petits jeux, chaque jour.", "todayT": "Défis du jour", "next": "Nouveaux défis dans {t}", "allDone": "Tout est fait aujourd'hui ! Revenez dans {t}",
 "daily": "Jouer aujourd'hui", "blocks": "Blocs", "blocksDesc": "Posez des pièces, effacez des lignes, enchaînez les combos.",
-"words": "Mots", "wordsDesc": "Devinez le mot du jour : 5, 6 ou 7 lettres.", "wordsNote": "Pour l'instant, uniquement en anglais", "play": "Jouer",
+"words": "Mots", "wordsDesc": "Devinez le mot du jour : 5, 6 ou 7 lettres.", "play": "Jouer",
 "doneToday": "✓ Joué aujourd'hui · {n} points", "notYet": "Le défi du jour vous attend", "wordsDone": "Aujourd'hui : {k}/3 niveaux terminés",
 "badgesT": "Badges", "footer": "Pastelo · jeux minimalistes", "profile": "Votre profil", "level": "Niveau", "gamesN": "Parties",
 "save": "Enregistrer", "close": "Fermer", "guest": "Joueur", "lvl": "Niveau {n}", "toNext": "Encore {x} XP jusqu'au niveau {n}",
