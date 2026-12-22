@@ -219,6 +219,7 @@
     if (lk && window.PIC) b.insertAdjacentHTML("afterbegin", PIC("lock") + " ");
     b.onclick = function () {
       if (lk) { toast(tx.unlock.replace(/\{u\}/g, t.unlock).replace("{l}", life())); return; }
+      if (!o && window.PPAY && PPAY.real()) { PPAY.buy("theme:" + t.id, function () { set("theme", n); applyTheme(); paintTh(); paintSet(); if (opt.onChange) opt.onChange(true); toast(tx.bought); }); return; }
       if (!o) {
         var Ls = get("themes", []) || []; if (Ls.indexOf(t.id) < 0) Ls.push(t.id); set("themes", Ls);
         if (fg) { PFIG.choose(fg.id); toast(tx.bonus + PFIG.name(fg, L()) + "!"); }
@@ -256,6 +257,7 @@
       if (o) PFIG.choose(f.id);
       else if (f.type === "duel") { toast(PFIG.lockText(f)); return; }
       else if (f.type === "theme") { close("psFig"); paintTh(); open("psTh"); return; }
+      else if (window.PPAY && PPAY.real()) { PPAY.buy("fig:" + f.id, function () { PFIG.choose(f.id); toast(t.bought); paintAvatar(); paintFig(); paintSet(); }); return; }
       else { PFIG.buy(f.id); toast(t.bought); }
       paintAvatar(); paintFig(); paintSet();
     };
@@ -323,8 +325,8 @@
     $("psThPick").onclick = openThemes;
     $("psFigPick").onclick = function () { paintFig(); open("psFig"); };
     $("psAds").onclick = function () { paintShop(); open("psShop"); };
-    $("psBuy1").onclick = function () { set("noads", true); toast(x().on); paintShop(); paintSet(); };
-    $("psBuy2").onclick = buyPlus;
+    $("psBuy1").onclick = function () { var go = function () { set("noads", true); toast(x().on); paintShop(); paintSet(); }; if (window.PPAY) PPAY.buy("noads", go); else go(); };
+    $("psBuy2").onclick = function () { if (window.PPAY) PPAY.buy("plus", buyPlus); else buyPlus(); };
     $("psThPlus").onclick = function () { paintShop(); open("psShop"); };
     $("psFigPlus").onclick = function () { paintShop(); open("psShop"); };
     applyTheme(); dots();

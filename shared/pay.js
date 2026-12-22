@@ -1,0 +1,152 @@
+/* Pastelo – cumpărături (Plus, fără reclame, teme, figurine), ținute pe server, legate de cont.
+   CFG.mode:
+     "demo" – ca până acum: butoanele activează direct, fără plată. Cadourile din admin se adaugă peste.
+     "test" – plată de probă Paddle, doar în browserele care au deschis o dată pagina cu ?paytest=1 (ieșire: ?paytest=0).
+              Serverul acceptă plățile de probă doar pentru contul de administrator.
+     "live" – plată reală; tot ce e deblocat vine din my_purchases(), nu din memoria browserului.
+   Aici nu stă niciun secret: token-ul Paddle „client-side” e făcut să fie public. */
+(function () {
+  var CFG = { mode: "demo", sandbox: true, token: "", prices: {} };   // prices: { plus: "pri_…", noads: "pri_…", "theme:retro": "pri_…" }
+  var OWN = "pastelo_own", FLAG = "pastelo_paytest", AUTH = "pastelo_sb_auth", PADDLE = "https://cdn.paddle.com/paddle/v2/paddle.js";
+
+  var PREM = ["retro", "classic", "sakura", "autumn", "winter", "candy", "arcade", "garden"];
+  // [cont necesar, buton da, buton nu, se pregătește, se confirmă, întârzie, eroare]
+  var TX = {
+    ro: ["Ca să nu pierzi ce cumperi, ai nevoie de un cont Pastelo. Durează un minut.", "Conectează-mă", "Mai târziu", "Se deschide plata…", "Plata a trecut, se activează…", "Plata a trecut. Activarea durează puțin mai mult; o găsești în cont în câteva minute.", "Plata nu s-a putut deschide. Încearcă din nou."],
+    en: ["To keep what you buy, you need a Pastelo account. It takes a minute.", "Sign in", "Later", "Opening checkout…", "Payment received, activating…", "Payment received. Activation is taking a bit longer; it will be in your account in a few minutes.", "Couldn't open checkout. Please try again."],
+    ru: ["Чтобы не потерять покупку, нужен аккаунт Pastelo. Это займёт минуту.", "Войти", "Позже", "Открываем оплату…", "Оплата прошла, активируем…", "Оплата прошла. Активация займёт чуть больше времени: покупка появится в аккаунте через несколько минут.", "Не удалось открыть оплату. Попробуйте ещё раз."],
+    es: ["Para no perder lo que compras, necesitas una cuenta de Pastelo. Es solo un minuto.", "Iniciar sesión", "Más tarde", "Abriendo el pago…", "Pago recibido, activando…", "Pago recibido. La activación tarda un poco más; estará en tu cuenta en unos minutos.", "No se pudo abrir el pago. Inténtalo de nuevo."],
+    pt: ["Para não perder o que você compra, é preciso ter uma conta Pastelo. Leva um minuto.", "Entrar", "Mais tarde", "Abrindo o pagamento…", "Pagamento recebido, ativando…", "Pagamento recebido. A ativação está demorando um pouco mais; estará na sua conta em alguns minutos.", "Não foi possível abrir o pagamento. Tente de novo."],
+    fr: ["Pour ne pas perdre tes achats, il te faut un compte Pastelo. Cela prend une minute.", "Me connecter", "Plus tard", "Ouverture du paiement…", "Paiement reçu, activation…", "Paiement reçu. L'activation prend un peu plus de temps ; tu la retrouveras dans ton compte dans quelques minutes.", "Impossible d'ouvrir le paiement. Réessaie."],
+    de: ["Damit deine Käufe nicht verloren gehen, brauchst du ein Pastelo-Konto. Das dauert eine Minute.", "Anmelden", "Später", "Zahlung wird geöffnet…", "Zahlung erhalten, wird aktiviert…", "Zahlung erhalten. Die Aktivierung dauert etwas länger; in ein paar Minuten ist alles in deinem Konto.", "Die Zahlung konnte nicht geöffnet werden. Bitte versuch es noch einmal."],
+    it: ["Per non perdere i tuoi acquisti ti serve un account Pastelo. Ci vuole un minuto.", "Accedi", "Più tardi", "Apertura del pagamento…", "Pagamento ricevuto, attivazione…", "Pagamento ricevuto. L'attivazione richiede un po' più di tempo; la troverai nel tuo account tra qualche minuto.", "Impossibile aprire il pagamento. Riprova."]
+  };
+  function T(i) { return (TX[(window.PL && PL.code) || "en"] || TX.en)[i]; }
+  function raw(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function get(k, d) { var v = raw("pst_" + k); return v === null ? d : v; }
+  function toast(s) {
+    var t = document.getElementById("toast"); if (!t) return;
+    t.textContent = s; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("on"); }, 4000);
+  }
+
+  try {
+    var qp = new URLSearchParams(location.search).get("paytest");
+    if (qp === "1") localStorage.setItem(FLAG, "1"); else if (qp === "0") localStorage.removeItem(FLAG);
+  } catch (e) {}
+  function real() { return CFG.mode === "live" || (CFG.mode === "test" && raw(FLAG) === 1); }
+  function localUid() { var a = raw(AUTH); return (a && a.user && a.user.id) || null; }
+
+  function has(list, s) { return list.indexOf(s) >= 0; }
+  function pick(list, p) { return list.filter(function (s) { return s.indexOf(p) === 0; }).map(function (s) { return s.slice(p.length); }); }
+  // scrie ce are contul în cheile citite de jocuri; old = ce știam înainte (în demo scoatem doar ce a dat serverul și apoi a retras)
+  function apply(list, old) {
+    var b = JSON.stringify([get("plus", false), get("noads", false), get("themes", []), get("figs", [])]);
+    if (real()) {
+      put("pst_plus", has(list, "plus")); put("pst_noads", has(list, "plus") || has(list, "noads"));
+      put("pst_themes", pick(list, "theme:")); put("pst_figs", pick(list, "fig:"));
+      try { localStorage.removeItem("pst_free"); } catch (e) {}
+    } else {
+      var gone = (old || []).filter(function (s) { return !has(list, s); });
+      if (has(list, "plus")) { put("pst_plus", true); put("pst_noads", true); }
+      else if (has(gone, "plus")) { put("pst_plus", false); if (!has(list, "noads")) put("pst_noads", false); }
+      if (has(list, "noads")) put("pst_noads", true); else if (has(gone, "noads") && !has(list, "plus")) put("pst_noads", false);
+      [["themes", "theme:"], ["figs", "fig:"]].forEach(function (x) {
+        var add = pick(list, x[1]), rm = pick(gone, x[1]); if (!add.length && !rm.length) return;
+        var cur = (get(x[0], []) || []).filter(function (i) { return !has(rm, i); });
+        add.forEach(function (i) { if (!has(cur, i)) cur.push(i); }); put("pst_" + x[0], cur);
+      });
+    }
+    var ch = b !== JSON.stringify([get("plus", false), get("noads", false), get("themes", []), get("figs", [])]);
+    // tema aleasă nu mai e a lui → tema de bază (temele cu plată sunt de la poziția 5, în ordinea din shop.js)
+    var th = PREM[get("theme", 0) - 5];
+    if ((ch || real()) && th && !get("plus", false) && !has(get("themes", []) || [], th)) put("pst_theme", 0);
+    if (ch) { try { dispatchEvent(new Event("pastelo-own")); } catch (e) {} }
+    return ch;
+  }
+
+  // la pornire, din ultima stare știută pentru contul conectat (merge și fără internet)
+  (function () {
+    var o = raw(OWN), u = localUid(), mine = o && u && o.uid === u ? o.skus || [] : [];
+    if (real() || mine.length) apply(mine, mine);
+  })();
+
+  function sync() {
+    var A = window.PACC, u = A && A.user(); if (!u) return Promise.resolve(null);
+    return A.client().then(function (sb) { return sb.rpc("my_purchases"); }).then(function (r) {
+      if (!r || r.error || !Array.isArray(r.data)) return null;
+      if (!A.user() || A.user().id !== u.id) return null;   // s-a schimbat contul între timp
+      var o = raw(OWN), old = o && o.uid === u.id ? o.skus || [] : [];
+      put(OWN, { uid: u.id, skus: r.data }); apply(r.data, old);
+      return r.data;
+    }, function () { return null; });
+  }
+  var last;
+  if (window.PACC) PACC.onChange(function (u) {
+    var id = u ? u.id : null; if (id === last) return; last = id;
+    // în afara apelului de autentificare, altfel biblioteca Supabase se blochează
+    if (id) setTimeout(sync, 0);
+    else { try { localStorage.removeItem(OWN); } catch (e) {} if (real()) apply([], []); }
+  });
+
+  var pad = null;
+  function paddle() {
+    if (pad) return pad;
+    pad = new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = PADDLE; s.async = true;
+      s.onload = function () {
+        try {
+          if (CFG.sandbox) Paddle.Environment.set("sandbox");
+          Paddle.Initialize({ token: CFG.token, eventCallback: function (e) { if (e && cb) cb(e); } });
+          res(Paddle);
+        } catch (e) { rej(e); }
+      };
+      s.onerror = function () { rej(new Error("paddle")); };
+      document.head.appendChild(s);
+    });
+    pad.catch(function () { pad = null; });
+    return pad;
+  }
+  var cb = null, busy = false;
+  // așteaptă confirmarea serverului (mesajul Paddle ajunge de obicei în câteva secunde)
+  function wait(sku, done) {
+    var end = Date.now() + 90000; toast(T(4));
+    (function step() {
+      sync().then(function (l) {
+        if (l && has(l, sku)) { busy = false; done(); return; }
+        if (Date.now() > end) { busy = false; toast(T(5)); return; }
+        setTimeout(step, 2500);
+      });
+    })();
+  }
+  function buy(sku, done) {
+    done = done || function () {};
+    if (!real()) { done(); return; }
+    if (busy) return;
+    var A = window.PACC, u = A && A.user();
+    // conectat, dar biblioteca de cont încă se încarcă: mai așteptăm puțin
+    if (!u && A && localUid() && (buy.n = (buy.n || 0) + 1) < 16) { setTimeout(function () { buy(sku, done); }, 250); return; }
+    buy.n = 0;
+    if (!u) { if (A) A.ask(T(0), T(1), T(2), true).then(function (y) { if (y) A.open(); }); return; }
+    if (!CFG.token || !CFG.prices[sku]) { toast(T(6)); return; }
+    busy = true; toast(T(3));
+    // are deja produsul (cumpărat pe alt dispozitiv)? atunci nu mai plătește
+    sync().then(function (l) {
+      if (l && (has(l, sku) || has(l, "plus"))) { busy = false; done(); return; }
+      return paddle().then(function (P) {
+        var paid = false;
+        cb = function (e) {
+          if (e.name === "checkout.completed") { paid = true; cb = null; try { P.Checkout.close(); } catch (x) {} wait(sku, done); }
+          else if (e.name === "checkout.closed" && !paid) { cb = null; busy = false; }
+        };
+        var dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+        P.Checkout.open({
+          items: [{ priceId: CFG.prices[sku], quantity: 1 }], customData: { user_id: u.id }, customer: u.email ? { email: u.email } : undefined,
+          settings: { displayMode: "overlay", theme: dark ? "dark" : "light", locale: (window.PL && PL.code) || "en" }
+        });
+      });
+    }).catch(function () { busy = false; cb = null; toast(T(6)); });
+  }
+
+  window.PPAY = { real: real, buy: buy, sync: sync };
+})();

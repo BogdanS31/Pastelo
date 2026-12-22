@@ -330,11 +330,24 @@
       var banB = u.is_admin ? '<span class="mut">Cont de administrator</span>' : u.ban ? '<button class="btn ok" data-unban>Ridică suspendarea</button>' : '<button class="btn danger" data-ban>Suspendă contul</button>';
       $("pmC").innerHTML = '<h3>' + esc(J(d, "pst_lbName") || u.email) + (u.ban ? ' <span class="tag ban">suspendat</span>' : "") + '</h3>' +
         (u.ban ? '<p class="mut">Suspendat la ' + new Date(u.ban.at).toLocaleString("ro-RO") + (u.ban.reason ? ' · motiv: ' + esc(u.ban.reason) : "") + '</p>' : "") +
-        '<dl>' + rows.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join("") + '</dl>' +
+        '<dl>' + rows.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join("") + '<dt>Cumpărături</dt><dd id="pmB">…</dd></dl>' +
         '<div class="row2"><button class="btn" data-x>Închide</button>' + banB + '</div><p class="err" id="pmE"></p>';
       $("pmC").querySelector("[data-x]").onclick = function () { $("pm").classList.remove("on"); };
+      buys(u.id);
       var bb = $("pmC").querySelector("[data-ban]"); if (bb) bb.onclick = function () { askBan(u); };
       var ub = $("pmC").querySelector("[data-unban]"); if (ub) ub.onclick = function () { setBan(u.id, false, "", $("pmE")); };
+    });
+  }
+  // cumpărăturile de pe server + Plus oferit cadou
+  function buys(id, p) {
+    (p || sb.rpc("admin_buys", { target: id })).then(function (r) {
+      var e = $("pmB"); if (!e) return;
+      if (r.error) { e.textContent = "nu s-au încărcat"; return; }
+      var L = r.data || [], nm = function (s) { return s === "plus" ? "Pastelo Plus" : s === "noads" ? "Fără reclame" : s.replace("theme:", "Tema ").replace("fig:", "Figurina "); };
+      var g = L.some(function (b) { return b.sku === "plus" && b.src === "gift"; });
+      e.innerHTML = (L.length ? L.map(function (b) { return esc(nm(b.sku)) + " · " + (b.src === "gift" ? "cadou" : b.amount != null ? (b.amount / 100).toFixed(2) + " " + esc(b.currency || "") : "plătit") + (b.env === "test" ? " · probă" : "") + (b.status === "refunded" ? " · rambursat" : "") + " · " + new Date(b.at).toLocaleDateString("ro-RO"); }).join("<br>") : "niciuna") +
+        '<br><button class="mini" id="pmG" style="margin-top:6px">' + (g ? "Retrage Plus oferit cadou" : "Oferă Plus cadou") + '</button>';
+      $("pmG").onclick = function () { this.disabled = true; buys(id, sb.rpc("admin_gift", { target: id, s: "plus", g: !g })); };
     });
   }
   function askBan(u) {

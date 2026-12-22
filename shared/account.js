@@ -230,11 +230,11 @@
   var box = null, msgTimer = null;
   var IC_WARN = '<svg class="accIc" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 46h28a10 10 0 0 0 1-19.9A14 14 0 0 0 20 24a11 11 0 0 0-2 22z" fill="var(--p3,#ffb2c8)"/><circle cx="27" cy="35" r="2.6" fill="var(--ink,#3a3047)"/><circle cx="39" cy="35" r="2.6" fill="var(--ink,#3a3047)"/><path d="M28.5 42q4.5-3 9 0" stroke="var(--ink,#3a3047)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M22 28.5l5 2M42 28.5l-5 2" stroke="var(--ink,#3a3047)" stroke-width="2.2" stroke-linecap="round"/></svg>';
   // întrebare cu Da / Nu, desenată în pagină → Promise<true|false>
-  function ask(msg, okT, noT) {
+  function ask(msg, okT, noT, soft) {   // soft = întrebare obișnuită (nor vesel, buton simplu), nu avertisment
     ensureCss();
     return new Promise(function (res) {
       var m = document.createElement("div"); m.className = "accM on"; m.style.zIndex = 40;
-      m.innerHTML = '<div class="card">' + IC_WARN + '<p style="color:var(--ink);font-size:16px;font-weight:700;margin:4px 0 16px"></p><button class="big" data-ok style="background:#ff9eae;color:#3d2a33"></button><button class="big" data-no style="margin-top:10px;background:var(--cell);color:var(--ink)"></button></div>';
+      m.innerHTML = '<div class="card">' + (soft ? IC_CLOUD : IC_WARN) + '<p style="color:var(--ink);font-size:16px;font-weight:700;margin:4px 0 16px"></p><button class="big" data-ok' + (soft ? "" : ' style="background:#ff9eae;color:#3d2a33"') + '></button><button class="big" data-no style="margin-top:10px;background:var(--cell);color:var(--ink)"></button></div>';
       m.querySelector("p").textContent = msg; m.querySelector("[data-ok]").textContent = okT; m.querySelector("[data-no]").textContent = noT;
       function done(v) { m.remove(); document.removeEventListener("keydown", key); res(v); }
       function key(e) { if (e.key === "Escape") done(false); }

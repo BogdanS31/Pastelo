@@ -375,3 +375,10 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 ## Găzduirea pe Cloudflare (pregătită 23 dec 2026)
 - `wrangler.jsonc` rulează `tools/build_site.py`, care face folderul `dist/` (ignorat de git) doar cu fișierele site-ului și scurtează adresele `…/index.html`. Un folder nou de joc se adaugă în `DIRS` din build_site.py, altfel nu apare pe Cloudflare.
 - Antetele (cache, securitate) sunt în `tools/cloudflare_headers.txt`. Test local: `npx wrangler dev`.
+
+## Cumpărături pe server (v224)
+- Tabele `purchases` + `pay_events`, funcții `pay_apply` (doar service_role), `my_purchases`, `admin_buys`, `admin_gift`; sursa: tools/server/purchases.sql. Edge function `paddle-webhook` (verify_jwt false, verifică semnătura singură); fără secrete răspunde 503 `not_configured`.
+- `shared/pay.js`: `CFG.mode` = demo / test / live. Acum **demo**: butoanele activează direct, ca înainte; cadourile din admin se adaugă peste.
+- În `live`, ce are jucătorul vine numai de pe server; Plus-ul demo de pe dispozitive dispare la prima deschidere, iar cumpărarea cere cont.
+- Pentru modul de probă Paddle: (1) cont sandbox; (2) produse, iar pe fiecare PREȚ custom_data `{"sku":"plus"}` / `noads` / `theme:<id>` / `fig:<id>`; (3) Notifications → URL https://mauemhmteazflyitiwzg.supabase.co/functions/v1/paddle-webhook cu transaction.completed, adjustment.created, adjustment.updated; (4) utilizatorul pune singur secretul în Supabase ca PADDLE_WEBHOOK_SECRET_TEST; (5) în CFG: token client-side + prețuri, mode "test"; (6) CSP: de deschis domeniile Paddle (script/frame/connect/style/img) în cele 4 pagini, altfel paddle.js e blocat; (7) se testează cu ?paytest=1 din contul de administrator (plățile de probă nu dau nimic altor conturi).
+- Înainte de live: termeni, rambursări, confidențialitate (păstrăm evidența plății și după ștergerea contului), PADDLE_WEBHOOK_SECRET, sandbox: false.
