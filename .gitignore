@@ -1,1 +1,4 @@
 *.whl
+dist/
+.wrangler/
+node_modules/

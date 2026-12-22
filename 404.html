@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Pastelo · 404</title>
+<link rel="icon" href="/logo/pastelo-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/fonts.css">
+<style>
+  :root { --bg:#fbf7f2; --ink:#3d3550; --mut:#8a8399; } @media (prefers-color-scheme: dark) { :root { --bg:#1f1c28; --ink:#f1edf7; --mut:#a49db4; } }
+  body { margin:0; min-height:100dvh; display:grid; place-content:center; justify-items:center; gap:10px; padding:20px; box-sizing:border-box; background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,sans-serif; text-align:center; }
+  .t { display:grid; grid-template-columns:repeat(3,34px); gap:6px; margin-bottom:8px; } .t i { height:34px; border-radius:10px; } h1 { margin:0; font-size:24px; font-weight:900; } p { margin:0 0 10px; color:var(--mut); font-weight:600; }
+  a { background:#a6a1e8; color:#2f2940; font-weight:800; text-decoration:none; padding:11px 26px; border-radius:999px; }
+</style>
+</head>
+<body>
+<div class="t" aria-hidden="true"><i style="background:#7ec8e3"></i><i style="background:#9de5c8"></i><i style="background:#c3d9ff"></i><i style="background:#f6a9bd"></i><i></i><i style="background:#ffd36b"></i><i style="background:#e0f0a8"></i><i style="background:#a6a1e8"></i><i style="background:#7ec8e3"></i></div>
+<h1 id="h">Pagina nu există</h1><p id="p">Poate s-a mutat sau adresa e greșită.</p><a href="/" id="a">La jocuri</a>
+<script>
+(function () {
+  var T = { en: ["Page not found", "It may have moved, or the address is wrong.", "To the games"], ru: ["Страница не найдена", "Возможно, она переехала или адрес неверный.", "К играм"], es: ["Página no encontrada", "Puede que se haya movido o que la dirección sea incorrecta.", "A los juegos"], pt: ["Página não encontrada", "Talvez tenha mudado de lugar ou o endereço esteja errado.", "Para os jogos"], fr: ["Page introuvable", "Elle a peut-être été déplacée ou l'adresse est incorrecte.", "Vers les jeux"], de: ["Seite nicht gefunden", "Vielleicht wurde sie verschoben oder die Adresse ist falsch.", "Zu den Spielen"], it: ["Pagina non trovata", "Forse è stata spostata o l'indirizzo è sbagliato.", "Ai giochi"] };
+  var l; try { l = JSON.parse(localStorage.getItem("pst_lang")); } catch (e) {} l = l || (navigator.language || "en").slice(0, 2); if (l === "ro" || l === "mo") return;
+  var t = T[l] || T.en; document.documentElement.lang = T[l] ? l : "en"; ["h", "p", "a"].forEach(function (i, n) { document.getElementById(i).textContent = t[n]; });
+})();
+</script>
+</body>
+</html>

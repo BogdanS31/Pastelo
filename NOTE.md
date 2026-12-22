@@ -371,3 +371,7 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Aventura lunii se anunță singură pe 1, după 11:00 (rând `adv-N` în `news_items`). Maximum 60 de e-mailuri pe zi; nimeni nu primește de două ori (`news_sent`).
 - Joc nou (doar cu acordul lui Bogdan): insert în `news_items` cu key `game-<nume>`, kind `game`, data `{url:"/suma10/", t:{ro:{s,h,p,b}, en:{…}, …}}`, send_at, until.
 - Probă pe adresa adminului: panoul de admin, Notificări, „Trimite-mi o probă”.
+
+## Găzduirea pe Cloudflare (pregătită 23 dec 2026)
+- `wrangler.jsonc` rulează `tools/build_site.py`, care face folderul `dist/` (ignorat de git) doar cu fișierele site-ului și scurtează adresele `…/index.html`. Un folder nou de joc se adaugă în `DIRS` din build_site.py, altfel nu apare pe Cloudflare.
+- Antetele (cache, securitate) sunt în `tools/cloudflare_headers.txt`. Test local: `npx wrangler dev`.
