@@ -106,6 +106,13 @@
   .tag.live { background:#d8f3e5; color:#2f6b4f; } .tag.app { background:#e6defa; color:#4a3d78; }
   .btn.busy svg { animation:spin .8s linear infinite; } @keyframes spin { to { transform:rotate(360deg); } }
   .vsx { display:flex; align-items:center; gap:8px; } .vsx b { font-variant-numeric:tabular-nums; } .vsx .w { color:#2f8a5f; }
+  .gsC { padding:12px 14px; } .gsS { display:flex; flex-wrap:wrap; gap:2px 14px; margin:0 0 10px; font-size:12.5px; font-weight:700; color:var(--mut); } .gsS b { color:var(--ink); font-weight:900; }
+  .gsF { display:flex; gap:6px; margin-bottom:4px; } .gsF input[type=search] { flex:1; min-width:0; margin:0; padding:7px 11px; font-size:13px; border-radius:10px; } .gsF select { border:0; background:var(--soft); color:var(--ink); font:700 13px "Nunito",sans-serif; padding:7px 8px; border-radius:10px; }
+  .gsR { border-bottom:1px solid var(--line); } .gsR:last-of-type { border-bottom:0; }
+  .gsR summary { display:flex; align-items:baseline; gap:8px; padding:7px 2px; cursor:pointer; list-style:none; font-size:13.5px; } .gsR summary::-webkit-details-marker { display:none; }
+  .gsR summary b { flex:0 1 auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; } .gsR summary > span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mut); font-size:12px; font-weight:700; } .gsR time { color:var(--mut); font-size:12px; font-weight:700; white-space:nowrap; }
+  .gsR > div { display:flex; flex-wrap:wrap; gap:4px 14px; padding:0 2px 9px; font-size:12px; font-weight:700; color:var(--mut); } .gsR > div b { color:var(--ink); }
+  .gsM { display:block; margin:8px auto 0; }
   [hidden] { display:none !important; }
 </style>
 </head>
@@ -201,8 +208,9 @@
     </section>
 
     <section class="pane" data-p="gst">
-      <div class="kpis" id="gkpi"></div>
-      <div class="card"><input type="search" id="gq" placeholder="Caută după nume"><div class="scroll"><table id="guests"></table></div></div>
+      <div class="card gsC"><p class="gsS" id="gkpi"></p>
+        <div class="gsF"><input type="search" id="gq" placeholder="Caută după nume"><select id="gSort" aria-label="Ordonează"><option value="last_seen">Ultima vizită</option><option value="first_seen">Cei mai noi</option><option value="visits">Vizite</option><option value="b_games">Partide</option><option value="b_best">Record Blocuri</option><option value="w_level">Nivel Cuvinte</option><option value="nm">Nume</option></select></div>
+        <div id="guests"></div></div>
     </section>
 
     <p class="foot" id="foot"></p>
@@ -285,21 +293,22 @@
     $("users").querySelectorAll("th").forEach(function (th) { th.onclick = function () { var k = th.dataset.k; SORT = { k: k, d: SORT.k === k ? -SORT.d : (k === "nm" ? 1 : -1) }; drawUsers(); }; });
   }
 
-  var GC = [["Jucător", "nm"], ["Prima vizită", "first_seen"], ["Ultima vizită", "last_seen"], ["Vizite", "visits", 1], ["Blocuri record", "b_best", 1], ["Partide", "b_games", 1], ["Cuvinte nivel", "w_level", 1], ["Nuanțe", "n_games", 1], ["Zile", "days", 1], ["Insigne", "badges", 1]];
+  var gMax = 25;
   function drawGuests() {
     var q = $("gq").value.trim().toLowerCase();
     var rows = (G.list || []).map(function (x) { var d = x.data || {}, o = { id: x.id, first_seen: x.first_seen, last_seen: x.last_seen, visits: x.visits }; for (var k in d) o[k] = d[k]; o.nm = d.nm || ""; return o; })
       .filter(function (r) { return !q || r.nm.toLowerCase().indexOf(q) >= 0 || String(r.id).indexOf(q) === 0; });
     rows.sort(function (a, b) { var x = a[GS.k], y = b[GS.k]; if (x == null) x = ""; if (y == null) y = ""; return (x > y ? 1 : x < y ? -1 : 0) * GS.d; });
     $("gN").textContent = fmt(G.total || 0);
-    if (!rows.length) { $("guests").innerHTML = '<tr><td class="empty">Niciun invitat încă. Apar aici după ce cineva joacă fără cont pe versiunea nouă a site-ului.</td></tr>'; return; }
-    $("guests").innerHTML = '<tr>' + GC.map(function (c) { return '<th data-k="' + c[1] + '"' + (c[2] ? ' class="n"' : "") + '>' + c[0] + (GS.k === c[1] ? (GS.d > 0 ? " ↑" : " ↓") : "") + '</th>'; }).join("") + '</tr>' +
-      rows.map(function (r) {
-        var tags = (r.plus ? '<span class="tag p">Plus</span>' : "") + (r.lang ? '<span class="tag">' + esc(r.lang) + '</span>' : "");
-        return '<tr><td><div class="who"><b>' + esc(r.nm || "Invitat") + tags + '</b><small>' + esc(String(r.id).slice(0, 8)) + (r.page ? " · " + esc(r.page) : "") + '</small></div></td><td>' + when(r.first_seen) + '</td><td>' + when(r.last_seen) + '</td>' +
-          ["visits", "b_best", "b_games", "w_level", "n_games", "days", "badges"].map(function (k) { return '<td class="n">' + fmt(r[k]) + '</td>'; }).join("") + '</tr>';
-      }).join("");
-    $("guests").querySelectorAll("th").forEach(function (th) { th.onclick = function () { var k = th.dataset.k; GS = { k: k, d: GS.k === k ? -GS.d : (k === "nm" ? 1 : -1) }; drawGuests(); }; });
+    if (!rows.length) { $("guests").innerHTML = '<div class="empty">' + (q ? "Niciun invitat cu numele ăsta." : "Niciun invitat încă. Apar aici după ce cineva joacă fără cont.") + '</div>'; return; }
+    var open = {}; $("guests").querySelectorAll("details[open]").forEach(function (e) { open[e.dataset.g] = 1; });
+    $("guests").innerHTML = rows.slice(0, gMax).map(function (r) {
+      var st = []; if (+r.b_games) st.push(fmt(r.b_games) + (+r.b_games === 1 ? " partidă" : " partide")); if (+r.b_best) st.push("record " + fmt(r.b_best)); if (+r.w_level > 1) st.push("Cuvinte niv. " + fmt(r.w_level)); if (+r.n_games) st.push("Nuanțe " + fmt(r.n_games));
+      var dl = [["Prima vizită", when(r.first_seen)], ["Vizite", fmt(r.visits)], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Cod", esc(String(r.id).slice(0, 8))]];
+      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b><span>' + (st.join(" · ") || "doar a vizitat") + '</span><time>' + when(r.last_seen) + '</time></summary><div>' +
+        dl.map(function (x) { return '<span>' + x[0] + ' <b>' + x[1] + '</b></span>'; }).join("") + '</div></details>';
+    }).join("") + (rows.length > gMax ? '<button class="mini gsM" id="gMore">Arată încă ' + Math.min(25, rows.length - gMax) + ' din ' + (rows.length - gMax) + '</button>' : "");
+    if ($("gMore")) $("gMore").onclick = function () { gMax += 25; drawGuests(); };
   }
 
   // ---- Profil și suspendare ----
@@ -606,7 +615,7 @@
     var u = {}; Object.keys(D.ui || {}).forEach(function (k) { u[{ auto: "Automat", light: "Luminos", dark: "Întunecat" }[k] || k] = D.ui[k]; });
     Object.keys(D.providers || {}).forEach(function (k) { u["Conectare: " + ({ email: "e-mail", google: "Google", apple: "Apple" }[k] || k)] = D.providers[k]; });
     chips("dUi", u);
-    $("gkpi").innerHTML = K(fmt(G.total), "Invitați în total", "#d9d3e6") + K(fmt(G.active_today), "Activi azi", "#a8e0c4") + K(fmt(G.active_7d), "Activi 7 zile", "#aed4ef") + K(fmt(G.new_7d), "Noi 7 zile", "#f4a9b8");
+    $("gkpi").innerHTML = [[G.total, "în total"], [G.active_today, "activi azi"], [G.active_7d, "în 7 zile"], [G.new_7d, "noi în 7 zile"]].map(function (x) { return '<span><b>' + fmt(x[0]) + '</b> ' + x[1] + '</span>'; }).join("");
     $("cN").textContent = fmt(t.accounts);
     drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush(); drawFb(); drawNews(); drawSrv(); loadSrv();
     $("foot").textContent = "Conturi: datele de la ultima sincronizare. Invitați: rezumat trimis anonim de dispozitiv, cel mult o dată la 10 minute. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
@@ -636,7 +645,8 @@
   }; });
   try { var tb = (/[?&]tab=(\w+)/.exec(location.search) || [])[1] || sessionStorage.getItem("pst_admTab"); if (tb) { var bb = document.querySelector('#cats button[data-p="' + tb + '"]'); bb && bb.click(); } } catch (e) {}
   $("q").addEventListener("input", function () { if (D) drawUsers(); });
-  $("gq").addEventListener("input", function () { if (D) drawGuests(); });
+  $("gq").addEventListener("input", function () { gMax = 25; if (D) drawGuests(); });
+  $("gSort").addEventListener("change", function () { GS = { k: this.value, d: this.value === "nm" ? 1 : -1 }; gMax = 25; if (D) drawGuests(); });
   $("reload").onclick = function () { var b = $("reload"); b.disabled = true; b.classList.add("busy"); load(); setTimeout(function () { b.disabled = false; b.classList.remove("busy"); }, 900); };
   load();
 })();
