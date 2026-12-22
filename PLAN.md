@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## De făcut – Aventura nouă (notat 22 dec)
 - [ ] După ce jucătorul termină Aventura (toate nivelurile), trebuie să urmeze o Aventură nouă (alt set de niveluri, alte obiective).
 - [ ] Până apare următoarea: pe ecranul „Aventură terminată!” și în meniul Aventurii, un cronometru cu numărătoare inversă până la noua Aventură (zile / ore / minute), ca jucătorul să știe când să revină.
+- v192: figurina specială aleasă strălucește pe conturul ei (aur / diamant, PFIG.glow): în profil, în bara de sus, în meniul și antetul Cuvinte și mascota din Blocuri (acolo fără animație, pentru viteză).
 - v191: nume de joc unice (shared/names.js + tabelul player_names, RPC name_claim): contul sau dispozitivul invitatului rezervă numele; fără deosebire de majuscule, diacritice, spații; propune o variantă liberă; nume rezervate (admin, pastelo, moderator…); numele unui invitat inactiv 90 de zile se eliberează; trigger pe progress ca plasă de siguranță.
 - v190: tema de culori se alege și din profil (pagina principală): o pastilă mică sub culorile jeleului, care deschide fereastra de teme din shared/shop.js (opt.hub: pagina principală își păstrează culorile). Fereastra de teme tradusă și în ru, es, pt, fr, de, it; lacătul din ea micșorat.
 - v189: Blocuri pe lat: inima din spatele scorului mai mică (nu mai urcă peste butoane și nici peste „Record”), „Serie ×N” pe un singur rând, butonul de rotiri nu mai atinge tabla.

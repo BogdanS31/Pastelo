@@ -93,7 +93,7 @@
   }
   function paintAvatar() {
     var a = $("psAv"); if (!a || !window.PFIG) return;
-    a.innerHTML = PFIG.svg(PFIG.selected().id, THEMES[cur()].colors[0]);
+    a.innerHTML = PFIG.svg(PFIG.selected().id, THEMES[cur()].colors[0]); if (PFIG.glow) PFIG.glow(a, PFIG.selected().id);
     a.title = PFIG.name(PFIG.selected(), L());
   }
 

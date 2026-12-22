@@ -8,16 +8,16 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=191"></script>
-<script src="shared/icons.js?v=191"></script>
-<script src="shared/pwa.js?v=191" defer></script>
-<script src="shared/push.js?v=191" defer></script>
-<script src="shared/account.js?v=191" data-hub></script>
-<script src="shared/names.js?v=191" defer></script>
-<script src="shared/feedback.js?v=191" defer></script>
-<script src="shared/newsletter.js?v=191" defer></script>
-<script src="shared/nozoom.js?v=191"></script>
-<script src="shared/update.js?v=191" data-v="191"></script>
+<script src="shared/lang.js?v=192"></script>
+<script src="shared/icons.js?v=192"></script>
+<script src="shared/pwa.js?v=192" defer></script>
+<script src="shared/push.js?v=192" defer></script>
+<script src="shared/account.js?v=192" data-hub></script>
+<script src="shared/names.js?v=192" defer></script>
+<script src="shared/feedback.js?v=192" defer></script>
+<script src="shared/newsletter.js?v=192" defer></script>
+<script src="shared/nozoom.js?v=192"></script>
+<script src="shared/update.js?v=192" data-v="192"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -32,13 +32,13 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=191">
-<script src="shared/figurine.js?v=191"></script>
-<script src="shared/plus.js?v=191"></script>
-<script src="shared/shop.js?v=191"></script>
-<script src="shared/duelui.js?v=191"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=192">
+<script src="shared/figurine.js?v=192"></script>
+<script src="shared/plus.js?v=192"></script>
+<script src="shared/shop.js?v=192"></script>
+<script src="shared/duelui.js?v=192"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=191"></script>
+<script src="shared/friends.js?v=192"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -90,7 +90,7 @@
   /* steluța: albă cu contur închis, ca să se vadă pe fundalul galben-roz */
   .plusTag .pic { width: 12px; height: 12px; vertical-align: -1px; overflow: visible; }
   .plusTag .pic path, .plusTag .pic circle { fill: #fff; stroke: #3d3550; stroke-width: 1.6; stroke-linejoin: round; paint-order: stroke; }
-  .me.plus .av { filter: drop-shadow(0 0 0 #ffe28a) drop-shadow(0 0 3px #ffd36b); }
+  .me.plus .av:not(.figGlG):not(.figGlD) { filter: drop-shadow(0 0 0 #ffe28a) drop-shadow(0 0 3px #ffd36b); }
   .lvl { display: block; font-size: 12px; color: var(--mut); font-weight: 800; white-space: nowrap; }
 
   /* ---------- titlu ---------- */
@@ -994,8 +994,8 @@
   function curFig() { return window.PFIG ? PFIG.selected().id : "none"; }
   function drawAvatars(color, figId, modalOnly) {
     if (!window.PFIG) return;
-    if (!modalOnly) $("meAv").innerHTML = PFIG.svg(curFig(), color);
-    $("modAv").innerHTML = PFIG.svg(figId || curFig(), color);
+    if (!modalOnly) { $("meAv").innerHTML = PFIG.svg(curFig(), color); PFIG.glow($("meAv"), curFig()); }
+    $("modAv").innerHTML = PFIG.svg(figId || curFig(), color); PFIG.glow($("modAv"), figId || curFig());
   }
   function buildFigs() {
     var box = $("figPick"), color = COLORS[pick] || COLORS[0], keep = box.scrollLeft, sel = null;

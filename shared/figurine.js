@@ -114,7 +114,7 @@
   function applyGame() {
     var m = document.getElementById("mas"); if (!m) return;
     var old = m.querySelector(".acc"); if (old) old.remove();
-    var f = selected(); if (!f.acc) return;
+    var f = selected(); m.setAttribute("data-gl", f.rare || ""); if (!f.acc) return;
     var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
     g.setAttribute("class", "acc"); g.setAttribute("style", "color:var(--p0)");
     g.innerHTML = f.acc;
@@ -145,15 +145,25 @@
       ".figGold.on,.figDiamond.on{outline:3px solid var(--p4,#a6a1e8);outline-offset:2px}" +
       ".pins .figGold.on,.pins .figDiamond.on{box-shadow:0 0 0 3px var(--p4),0 0 12px rgba(242,192,60,.5)}" +
       "@keyframes figShine{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}" +
-      "@media (prefers-reduced-motion:reduce){.figGold,.figDiamond{animation:none}}";
+      // figurina aleasă: contur strălucitor pe forma ei (PFIG.glow), aur sau diamant
+      ".figGlG>svg,#mas[data-gl=gold]{--g1:#ffd24a;--g2:#f0b429}.figGlD>svg,#mas[data-gl=diamond]{--g1:#7fd6ff;--g2:#a08cff}" +
+      ".figGlG>svg,.figGlD>svg,#mas[data-gl=gold],#mas[data-gl=diamond]{overflow:visible;filter:drop-shadow(0 0 1px var(--g2)) drop-shadow(0 0 1px var(--g1)) drop-shadow(0 0 4px var(--g1))}" +
+      ".figGlG>svg,.figGlD>svg{animation:figGl 2.4s ease-in-out infinite}" +
+      "@keyframes figGl{50%{filter:drop-shadow(0 0 1.5px var(--g2)) drop-shadow(0 0 1.5px var(--g1)) drop-shadow(0 0 9px var(--g1))}}" +
+      "@media (prefers-reduced-motion:reduce){.figGold,.figDiamond,.figGlG>svg,.figGlD>svg{animation:none}}";
     (document.head || document.documentElement).appendChild(st);
   })();
+  // pune / scoate conturul strălucitor pe elementul care conține figurina ; mascota din Blocuri are data-gl
+  function glow(el, id) {
+    if (!el) return; var f = byId(id), k = f && f.rare;
+    el.classList.toggle("figGlG", k === "gold"); el.classList.toggle("figGlD", k === "diamond");
+  }
   function rareClass(f) { f = typeof f === "string" ? byId(f) : f; return f && f.rare === "gold" ? "figGold" : f && f.rare === "diamond" ? "figDiamond" : ""; }
   // la apăsarea pe o figurină de duel blocată: „Doar în Duel live · 300 puncte de duel (120/300)”
   var ONLY = { ro: "Doar în Duel live", en: "Live duel only", ru: "Только в живой дуэли", es: "Solo en el duelo en vivo", pt: "Só no duelo ao vivo", fr: "Seulement en duel en direct", de: "Nur im Live-Duell", it: "Solo nel duello dal vivo" };
   function lockText(f) { var c = (window.PL && PL.code) || "ro"; return (ONLY[c] || ONLY.en) + " · " + needText(f); }
   window.PFIG = {
-    list: FIGS, byId: byId, owned: owned, needText: needText, lockText: lockText, live: live, rareClass: rareClass, selected: selected, svg: svg, applyGame: applyGame,
+    list: FIGS, byId: byId, owned: owned, needText: needText, lockText: lockText, live: live, rareClass: rareClass, glow: glow, selected: selected, svg: svg, applyGame: applyGame,
     choose: function (id) { if (owned(id)) set("fig", id); },
     buy: function (id) { var L = get("figs", []) || []; if (L.indexOf(id) < 0) L.push(id); set("figs", L); set("fig", id); },
     forTheme: function (themeId) { for (var i = 0; i < FIGS.length; i++) if (FIGS[i].theme === themeId) return FIGS[i]; return null; },
