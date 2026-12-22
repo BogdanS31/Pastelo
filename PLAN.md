@@ -132,6 +132,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v216: Licențe: notă de copyright © 2026 Pastelo, în 8 limbi
 - v215: meniurile țin minte ultima alegere (clasament zi/lungime, arhivă, aventură, Joacă din Cuvinte, feedback) – PSEL în shared/lang.js
 - v214: meniul de limbi Pastelo în Termeni, Confidențialitate, Licențe (Licențe are acum și alegere) și toate cele 8 limbi în setările din Cuvinte și Nuanțe; titlul din meniul Blocuri e numele jocului
 - v213: Memento zilnic: odată activat, comutatorul dispare și rămâne „Activat” + link mic „Oprește”
