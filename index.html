@@ -8,15 +8,15 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=189"></script>
-<script src="shared/icons.js?v=189"></script>
-<script src="shared/pwa.js?v=189" defer></script>
-<script src="shared/push.js?v=189" defer></script>
-<script src="shared/account.js?v=189" data-hub></script>
-<script src="shared/feedback.js?v=189" defer></script>
-<script src="shared/newsletter.js?v=189" defer></script>
-<script src="shared/nozoom.js?v=189"></script>
-<script src="shared/update.js?v=189" data-v="189"></script>
+<script src="shared/lang.js?v=190"></script>
+<script src="shared/icons.js?v=190"></script>
+<script src="shared/pwa.js?v=190" defer></script>
+<script src="shared/push.js?v=190" defer></script>
+<script src="shared/account.js?v=190" data-hub></script>
+<script src="shared/feedback.js?v=190" defer></script>
+<script src="shared/newsletter.js?v=190" defer></script>
+<script src="shared/nozoom.js?v=190"></script>
+<script src="shared/update.js?v=190" data-v="190"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -31,11 +31,13 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=189">
-<script src="shared/figurine.js?v=189"></script>
-<script src="shared/duelui.js?v=189"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=190">
+<script src="shared/figurine.js?v=190"></script>
+<script src="shared/plus.js?v=190"></script>
+<script src="shared/shop.js?v=190"></script>
+<script src="shared/duelui.js?v=190"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=189"></script>
+<script src="shared/friends.js?v=190"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -196,6 +198,11 @@
   .mod .nameBox:focus-within .pen { opacity: .4; }
   .swatches { display: flex; gap: 9px; justify-content: center; margin: 12px 0; flex-wrap: wrap; }
   .swatches button { width: 26px; height: 26px; border-radius: 8px; box-shadow: 0 2px 5px var(--sh); transition: transform var(--dur-1); }
+  /* tema de culori a jocurilor: un singur buton mic, care deschide fereastra de teme (shared/shop.js) */
+  .thPill { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 10px; padding: 7px 12px; border-radius: 99px; background: var(--cell); color: var(--ink); font-weight: 800; font-size: 13px; }
+  .thPill span { color: var(--mut); } .thPill .sw3 { display: inline-flex; gap: 2px; } .thPill .sw3 i { width: 9px; height: 16px; border-radius: 4px; }
+  .thPill svg { width: 13px; height: 13px; fill: none; stroke: var(--mut); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thPill:active { transform: scale(.97); }
   .swatches button:active { transform: scale(.9); }
   .swatches button.on { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 4.5px var(--ink); transform: scale(1.08); }
   .pstats { display: flex; gap: 8px; margin: 10px 0; }
@@ -341,6 +348,7 @@
   <span class="av" id="modAv"></span>
   <label class="nameBox"><input id="nameIn" maxlength="14" autocomplete="off" enterkeyhint="done"><span class="pen" aria-hidden="true"></span></label>
   <div class="swatches" id="sw"></div>
+  <button class="thPill" id="thPill" type="button"></button>
   <div class="pinT" data-t="figT"></div>
   <div class="pins figs" id="figPick"></div>
   <p class="pinNote" data-t="figNote"></p>
@@ -1007,7 +1015,22 @@
     if (arguments[0] === true) box.scrollLeft = keep;
     else if (sel) requestAnimationFrame(function () { box.scrollLeft = Math.max(0, sel.offsetLeft - box.clientWidth / 2 + sel.offsetWidth / 2); });
   }
+  // tema de culori: aceeași pentru toate jocurile, aleasă din profil
+  function paintThPill() {
+    var b = $("thPill"); if (!window.PSHOP || !PSHOP.theme) { b.hidden = true; return; }
+    var th = PSHOP.theme();
+    b.innerHTML = '<span></span><i class="sw3">' + [0, 1, 3, 4].map(function (i) { return '<i style="background:' + th.colors[i] + '"></i>'; }).join("") + '</i><b></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    b.querySelector("span").textContent = th.label; b.querySelector("b").textContent = th.name;
+  }
+  if (window.PSHOP) PSHOP.init({ hub: true, toast: function (m) { var e = $("toast"); if (!e) return; e.textContent = m; e.classList.add("on"); clearTimeout(paintThPill.h); paintThPill.h = setTimeout(function () { e.classList.remove("on"); }, 2400); },
+    onChange: function (bought) {
+      paintThPill();
+      if (bought) pickFig = curFig();   // tema cumpărată vine cu o figurină, deja aleasă
+      drawAvatars(COLORS[pick] || COLORS[0], pickFig, true); buildFigs(); render(false);
+    } });
+  $("thPill").addEventListener("click", function () { PSHOP.openThemes(); });
   $("meBtn").addEventListener("click", function () {
+    paintThPill();
     pick = get("avatar", 0); buildSwatches();
     pickFig = curFig(); drawAvatars(COLORS[pick] || COLORS[0], pickFig, true); buildFigs();
     pickPins = pinned(get("badges", [])); renderPins();

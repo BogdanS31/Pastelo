@@ -54,18 +54,38 @@
           buy: "Buy", on: "Active ✓", inc: "Included ✓" }
   };
 
+  // fereastra de teme în celelalte limbi (pagina principală, Nuanțe); restul vine din shared/i18n
+  var TR = {
+    ru: {"colors": "Тема цветов", "close": "Закрыть", "apply": "Применить", "applied": "Применена ✓", "thT": "Темы", "thP": "Выберите цвета для игры. Новые темы: 0,99 € за каждую или все сразу с Pastelo Plus.", "mine": "Ваши темы", "lockS": "Открываются в игре «Блоки» (убранные линии)", "more": "Ещё темы", "unlock": "Откроется после {u} убранных линий в «Блоках» ({l}/{u})", "plusAll": "Все темы с Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus активен ✓", "bonus": "Бонусная фигурка: ", "shT": "Без рекламы", "demo": "Пробная версия: здесь будет подключена настоящая оплата."},
+    es: {"colors": "Tema de color", "close": "Cerrar", "apply": "Aplicar", "applied": "Aplicado ✓", "thT": "Temas", "thP": "Elige los colores con los que juegas. Temas nuevos: 0,99 € cada uno, o todos con Pastelo Plus.", "mine": "Tus temas", "lockS": "Se desbloquean jugando a Bloques (líneas borradas)", "more": "Más temas", "unlock": "Se desbloquea con {u} líneas borradas en Bloques ({l}/{u})", "plusAll": "Todos los temas con Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus activo ✓", "bonus": "Figura de regalo: ", "shT": "Sin anuncios", "demo": "Versión de prueba: aquí se conectará el pago real."},
+    pt: {"colors": "Tema de cores", "close": "Fechar", "apply": "Aplicar", "applied": "Aplicado ✓", "thT": "Temas", "thP": "Escolha as cores com que você joga. Temas novos: 0,99 € cada, ou todos com o Pastelo Plus.", "mine": "Seus temas", "lockS": "Desbloqueie jogando Blocos (linhas limpas)", "more": "Mais temas", "unlock": "Desbloqueia com {u} linhas limpas em Blocos ({l}/{u})", "plusAll": "Todos os temas com Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus ativo ✓", "bonus": "Figura de bônus: ", "shT": "Sem anúncios", "demo": "Versão de teste: o pagamento real será conectado aqui."},
+    fr: {"colors": "Thème de couleurs", "close": "Fermer", "apply": "Appliquer", "applied": "Appliqué ✓", "thT": "Thèmes", "thP": "Choisis les couleurs avec lesquelles tu joues. Nouveaux thèmes : 0,99 € chacun, ou tous avec Pastelo Plus.", "mine": "Tes thèmes", "lockS": "À débloquer en jouant à Blocs (lignes effacées)", "more": "Plus de thèmes", "unlock": "Se débloque à {u} lignes effacées dans Blocs ({l}/{u})", "plusAll": "Tous les thèmes avec Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus actif ✓", "bonus": "Figurine offerte : ", "shT": "Sans publicité", "demo": "Version d'essai : le vrai paiement sera connecté ici."},
+    de: {"colors": "Farbthema", "close": "Schließen", "apply": "Anwenden", "applied": "Aktiv ✓", "thT": "Themen", "thP": "Wähle die Farben, mit denen du spielst. Neue Themen: je 0,99 € oder alle mit Pastelo Plus.", "mine": "Deine Themen", "lockS": "Freischalten durch Spielen von Blöcke (gelöschte Reihen)", "more": "Mehr Themen", "unlock": "Wird bei {u} gelöschten Reihen in Blöcke freigeschaltet ({l}/{u})", "plusAll": "Alle Themen mit Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus aktiv ✓", "bonus": "Bonusfigur: ", "shT": "Ohne Werbung", "demo": "Testversion: Hier wird die echte Zahlung angebunden."},
+    it: {"colors": "Tema colori", "close": "Chiudi", "apply": "Applica", "applied": "Applicato ✓", "thT": "Temi", "thP": "Scegli i colori con cui giochi. Temi nuovi: 0,99 € l'uno, o tutti con Pastelo Plus.", "mine": "I tuoi temi", "lockS": "Si sbloccano giocando a Blocchi (linee eliminate)", "more": "Altri temi", "unlock": "Si sblocca con {u} linee eliminate in Blocchi ({l}/{u})", "plusAll": "Tutti i temi con Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus attivo ✓", "bonus": "Figurina in regalo: ", "shT": "Senza pubblicità", "demo": "Versione di prova: qui verrà collegato il pagamento reale."}
+  };
+
   var opt = {};
   function L() { return opt.getLang ? opt.getLang() : window.PL ? PL.base : (get("lang", "ro") === "en" ? "en" : "ro"); }
-  function x() { return TX[L()]; }
+  function lc() { var c = window.PL && PL.code; return c && TR[c] && (opt.hub || window.PFRIENDS_GAME === "nuante") ? c : ""; }
+  var XC = null;
+  function x() {
+    var c = lc(); if (!c) return TX[L()];
+    if (!XC) { XC = {}; [TX.en, (window.PI18N && PI18N.shop) || {}, TR[c]].forEach(function (o) { for (var k in o) XC[k] = o[k]; }); }
+    return XC;
+  }
   function toast(m) { opt.toast && opt.toast(m, 2200); }
   function plus() { return get("plus", false) === true || get("free", false) === true; }
   function cur() { var n = get("theme", 0); return THEMES[n] ? n : 0; }
   function life() { return +get("life", 0) || 0; }
   function own(n) { var t = THEMES[n]; return !t.prem || plus() || (get("themes", []) || []).indexOf(t.id) >= 0; }
   function locked(n) { var t = THEMES[n]; return !t.prem && !plus() && life() < t.unlock && n !== cur(); }
-  function tname(t) { return t[L()] || t.ro; }
+  function tname(t) {
+    var P = lc() && window.PI18N, n = P && (t.id ? P.themes && P.themes[t.id] : P.blk && P.blk["theme." + t.en.toLowerCase()]);
+    return n || t[L()] || t.ro;
+  }
 
   function applyTheme() {
+    if (opt.hub) return;   // pagina principală își păstrează culorile; tema se aplică în jocuri
     var t = THEMES[cur()], r = document.documentElement.style;
     t.colors.forEach(function (c, i) { r.setProperty("--p" + i, c); });
     r.setProperty("--ok", t.ok); r.setProperty("--near", t.near);
@@ -96,7 +116,7 @@
     ".psCard.on{border-color:var(--ink)}.psCard.lk{opacity:.7}" +
     ".psCard b{font-size:14px}.psCard .pv{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%}" +
     ".psCard .pv i{height:16px;border-radius:5px}.psCard svg{width:54px;height:54px}" +
-    ".psCard small{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--mut)}.psCard small svg{width:22px;height:22px}" +
+    ".psCard small{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--mut)}.psCard small svg{width:22px;height:22px}.psCard .big svg{width:14px;height:14px}" +
     ".psCard .big{margin-top:auto!important;width:100%;padding:8px;font-size:13px}" +
     ".psCard .big.buy{background:var(--p4);color:#3d3550}" +
     ".psOpt{background:var(--bg);border-radius:16px;padding:14px;margin:10px 0;text-align:left;position:relative;border:2px solid transparent}" +
@@ -195,7 +215,7 @@
         var Ls = get("themes", []) || []; if (Ls.indexOf(t.id) < 0) Ls.push(t.id); set("themes", Ls);
         if (fg) { PFIG.choose(fg.id); toast(tx.bonus + PFIG.name(fg, L()) + "!"); }
       }
-      set("theme", n); applyTheme(); paintTh(); paintSet();
+      set("theme", n); applyTheme(); paintTh(); paintSet(); if (opt.onChange) opt.onChange(!o);
     };
     d.appendChild(b); return d;
   }
@@ -252,9 +272,10 @@
     paintShop(); paintTh(); paintFig(); paintSet();
     if (window.PPLUS) {
       ["psShop", "psTh", "psFig"].forEach(close);
-      PPLUS.bought({ lang: L(), onThemes: function () { open("psSet"); openThemes(); } });
+      PPLUS.bought({ lang: L(), onThemes: function () { if (!opt.hub) open("psSet"); openThemes(); } });
       paintSet(); dots();
     } else toast(x().plusOn);
+    if (opt.onChange) opt.onChange(false);
   }
   // temele primite cu Plus sunt marcate „Nou” până la prima deschidere a meniului de teme
   var thNew = false;
@@ -301,7 +322,7 @@
   }
 
   window.PSHOP = {
-    init: init, themes: THEMES, applyTheme: applyTheme, paintAvatar: paintAvatar,
+    init: init, openThemes: openThemes, theme: function () { var t = THEMES[cur()]; return { name: tname(t), colors: t.colors, label: x().colors }; }, themes: THEMES, applyTheme: applyTheme, paintAvatar: paintAvatar,
     openSettings: function () { paintSet(); open("psSet"); }
   };
 })();
