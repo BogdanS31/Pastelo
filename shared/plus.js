@@ -35,7 +35,7 @@
     "#ppW .ppP{margin:0 0 12px;color:var(--mut,#8a8398);font-weight:700}" +
     "#ppW .ppR{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--bg,#fbf7f2);margin-top:8px;opacity:0;animation:ppRow .4s ease forwards}" +
     "@keyframes ppRow{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}" +
-    "#ppW .ppI{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--card,#fff)}" +
+    "#ppW .ppI svg{width:26px;height:26px}#ppW .ppI{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--card,#fff)}" +
     "#ppW .ppR b{display:block;font-weight:900;font-size:15px}#ppW .ppR small{display:block;color:var(--mut,#8a8398);font-weight:700;font-size:12px;line-height:1.3}" +
     "#ppW .ppSw{display:flex;gap:3px;margin-top:5px}#ppW .ppSw span{display:flex;border-radius:5px;overflow:hidden}#ppW .ppSw i{width:7px;height:14px}" +
     "#ppW .ppFg{display:flex;margin-top:4px}#ppW .ppFg svg{width:24px;height:24px;margin-right:-4px;overflow:visible}" +
@@ -62,12 +62,13 @@
       ["noads", x.ads, x.adsP, ""], ["palette", x.th, x.thP, '<div class="ppSw">' + sw + "</div>"],
       ["jelly", x.fg, x.fgP, fg ? '<div class="ppFg">' + fg + "</div>" : ""], ["rotate", x.rot, x.rotP, ""], ["sparkle", x.bd, x.bdP, ""]
     ];
+    if (window.PLX) { var q = PLX.text(); rows.splice(3, 0, ["", q.rA, q.rAp, "", PLX.cal], ["", q.rS, q.rSp, "", PLX.chart], ["", q.rH, q.rHp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z" fill="#ffe28a"/><path d="M10 19.5h4"/></svg>']); }
     var conf = "";
     for (var i = 0; i < 22; i++) conf += '<i class="cf" style="left:' + Math.round(Math.random() * 100) + "%;background:" +
       ["#ff9ecf", "#ffd36e", "#8fe3d1", "#b69cff", "#7ee0f0"][i % 5] + ";animation-delay:" + (Math.random() * .6).toFixed(2) + 's"></i>';
     w.innerHTML = '<div class="ppC">' + conf + '<div class="ppStar">' + (window.PIC ? PIC("sparkle") : "") + '</div><h3></h3><p class="ppP"></p>' +
       rows.map(function (r, k) {
-        return '<div class="ppR" style="animation-delay:' + (0.25 + k * 0.12) + 's"><span class="ppI">' + (window.PIC ? PIC(r[0]) : "") + "</span><div><b>" + r[1] + "</b><small>" + r[2] + "</small>" + r[3] + "</div></div>";
+        return '<div class="ppR" style="animation-delay:' + (0.25 + k * 0.12) + 's"><span class="ppI">' + (r[4] || (window.PIC ? PIC(r[0]) : "")) + "</span><div><b>" + r[1] + "</b><small>" + r[2] + "</small>" + r[3] + "</div></div>";
       }).join("") +
       '<div class="ppB"><button class="ppSee"></button><button class="ppOk"></button></div></div>';
     w.querySelector("h3").textContent = x.t; w.querySelector(".ppP").textContent = x.p;

@@ -2,7 +2,7 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "202", CACHE = "pastelo-" + V;
+var V = "203", CACHE = "pastelo-" + V;
 var PRE = [
 "/",
 "/blocuri/",
@@ -54,6 +54,7 @@ var PRE = [
 "/shared/nozoom.js",
 "/shared/pastelo.css",
 "/shared/plus.js",
+"/shared/plusx.js",
 "/shared/push.js",
 "/shared/pwa.js",
 "/shared/share.js",

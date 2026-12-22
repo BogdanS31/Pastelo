@@ -38,8 +38,10 @@
 
   // pragurile zilei: [1 stea, 2 stele, 3 stele]
   function nice(x) { var st = x < 2000 ? 50 : x < 10000 ? 100 : 500; return Math.max(st, Math.round(x / st) * st); }
-  function goals() {
-    var dk = dayKey(), g = get("dGoal", null);
+  var arcC = {};
+  function goals(ad) {
+    if (ad && arcC[ad]) return arcC[ad];
+    var dk = ad || dayKey(), g = ad ? null : get("dGoal", null);
     if (g && g.d === dk && g.v === 1 && g.s) return g.s;
     if (!window.__pbot) return null;
     var r = window.__pbot(dk, { at: [25, 40, 60], max: 61 }), at = r.at || [];
@@ -49,7 +51,7 @@
     if (c == null) c = b * 2.1;
     var s = [nice(a), nice(b), nice(c)];
     if (s[1] <= s[0]) s[1] = nice(s[0] * 1.8); if (s[2] <= s[1]) s[2] = nice(s[1] * 1.8);
-    set("dGoal", { d: dk, v: 1, s: s });
+    if (ad) arcC[ad] = s; else set("dGoal", { d: dk, v: 1, s: s });
     return s;
   }
   function starsFor(score, s) { return score >= s[2] ? 3 : score >= s[1] ? 2 : score >= s[0] ? 1 : 0; }
@@ -59,13 +61,13 @@
   var lastN = -1, lastMode = "";
   function tick() {
     var G = window.__pG && window.__pG();
-    if (!G || G.mode !== "day" || G.duel) { lastMode = G ? G.mode : ""; return; }
+    if (!G || (G.mode !== "day" && G.mode !== "arc") || G.duel) { lastMode = G ? G.mode : ""; return; }
     var box = document.getElementById("gchips"); if (!box) return;
-    var s = goals(); if (!s) return;
+    var s = goals(G.arc); if (!s) return;
     var n = starsFor(G.score, s), row = box.querySelector(".dgRow");
-    if (!row || lastMode !== "day") {
+    if (!row || lastMode !== G.mode + (G.arc || "")) {
       box.innerHTML = '<div class="dgRow">' + s.map(function (v, i) { return '<span class="dgItem' + (n > i ? " on" : "") + '">' + star(n > i, 20) + "<span>" + nf(v) + "</span></span>"; }).join("") + "</div>";
-      lastN = n; lastMode = "day"; return;
+      lastN = n; lastMode = G.mode + (G.arc || ""); return;
     }
     if (n !== lastN) {
       [].forEach.call(row.children, function (it, i) {
@@ -80,21 +82,23 @@
 
   // la final: stelele mari și ce urmează
   window.__dayOver = function (c) {
-    if (!c || c.mode !== "day" || c.duel) return;
-    var s = goals(); if (!s) return;
+    if (!c || (c.mode !== "day" && c.mode !== "arc") || c.duel) return;
+    if (c.arc && window.PLX) PLX.arc("b", c.arc, c.score);
+    var s = goals(c.arc); if (!s) return;
     var n = starsFor(c.score, s), dk = dayKey();
-    if (n > todayStars()) set("dayStars", { d: dk, n: n });
+    if (!c.arc && n > todayStars()) set("dayStars", { d: dk, n: n });
     var oS = document.getElementById("oS"); if (!oS) return;
     var old = document.getElementById("dgOver"); if (old) old.remove();
     var w = document.createElement("div"); w.id = "dgOver";
     w.innerHTML = '<div class="dgOver">' + [0, 1, 2].map(function (i) { return star(n > i, 34).replace("<svg", '<svg style="animation-delay:' + (i * .15) + 's"'); }).join("") + '</div><p class="dgMsg"></p>';
     // 0 stele: prima țintă; 1 stea: pragul pentru a doua; 2 stele: pragul pentru a treia
     w.lastChild.textContent = T["s" + n].replace("{b}", nf(n === 0 ? s[0] : s[1])).replace("{c}", nf(s[2]));
+    if (c.arc && window.PLX) w.lastChild.textContent = PLX.text().arc + " · " + PLX.short(c.arc);
     oS.insertAdjacentElement("afterend", w);
-    if (window.PDAY && c.score > 0) { var pb = document.createElement("div"); w.appendChild(pb); PDAY.result(pb, { g: "blocuri", v: "", a: Math.max(c.score, (get("day", {}) || {}).best || 0), b: Math.max(c.moves || 0, Math.ceil(Math.max(c.score, (get("day", {}) || {}).best || 0) / 50000)) }); }
+    if (window.PDAY && !c.arc && c.score > 0) { var pb = document.createElement("div"); w.appendChild(pb); PDAY.result(pb, { g: "blocuri", v: "", a: Math.max(c.score, (get("day", {}) || {}).best || 0), b: Math.max(c.moves || 0, Math.ceil(Math.max(c.score, (get("day", {}) || {}).best || 0) / 50000)) }); }
   };
   // curăță rândul de stele când jocul nu e provocarea zilei
-  setInterval(function () { var G = window.__pG && window.__pG(), o = document.getElementById("dgOver"); if (o && G && G.mode !== "day") o.remove(); }, 1000);
+  setInterval(function () { var G = window.__pG && window.__pG(), o = document.getElementById("dgOver"); if (o && G && G.mode !== "day" && G.mode !== "arc") o.remove(); }, 1000);
 
   // în meniu, lângă „Azi: …”: stelele câștigate azi
   window.__dayMenu = function (el) {

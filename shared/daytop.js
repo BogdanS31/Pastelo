@@ -67,10 +67,13 @@
   function pc(r) { return Math.max(1, Math.min(99, Math.round(100 * (r.low + r.tie) / Math.max(1, r.n - 1)))); }
 
   function result(el, o) {
+    var X = window.PLX, lt = o.g.charAt(0) === "c" ? "w" : o.g.charAt(0), w1 = {}; if (o.g === "cuvinte") w1[o.v] = Math.round(o.a);
+    if (X) X.log(lt, o.d || day(), lt === "b" ? Math.round(o.a) : lt === "n" ? [Math.round(o.a), Math.round(o.b || 0), +o.v || 1] : w1);   // pentru statistici
     if (!el) return; var t = T(), stamp = el._pd = {};
     el.className = "pdBox"; el.innerHTML = "<small></small>"; el.firstChild.textContent = t.load;
     submit(o).then(function (r) {
       if (el._pd !== stamp) return;
+      if (X && r && r.n > 1 && r.rank != null) X.log("p" + lt, o.d || day(), Math.round(100 * r.low / (r.n - 1)));
       if (!r || !r.n || r.rank == null) { el.className = ""; el.innerHTML = ""; return; }
       el.innerHTML = "<p></p><small></small>"; var p = el.firstChild, s = el.lastChild;
       if (r.n < 2) { p.textContent = t.solo; s.remove(); }

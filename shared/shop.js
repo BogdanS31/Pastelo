@@ -272,7 +272,7 @@
 
   function paintShop() {
     var t = x(), p = plus(), na = get("noads", false) === true;
-    texts();
+    texts(); if (window.PLX) document.querySelectorAll('[data-ps="o2P"]').forEach(function (e) { e.textContent = t.o2P + " " + PLX.text().ex; });
     $("psBuy1").textContent = p ? t.inc : na ? t.on : t.buy; $("psBuy1").disabled = p || na;
     $("psBuy2").textContent = p ? t.on : t.buy; $("psBuy2").disabled = p;
   }
@@ -332,6 +332,7 @@
 
   window.PSHOP = {
     init: init, openThemes: openThemes, theme: function () { var t = THEMES[cur()]; return { name: tname(t), colors: t.colors, label: x().colors }; }, themes: THEMES, applyTheme: applyTheme, paintAvatar: paintAvatar,
+    openPlus: function () { paintShop(); open("psShop"); },
     openSettings: function () { paintSet(); open("psSet"); }
   };
 })();

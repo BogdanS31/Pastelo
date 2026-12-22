@@ -8,17 +8,18 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=202"></script>
-<script src="../shared/lang.js?v=202"></script>
-<script src="../shared/icons.js?v=202"></script>
-<script src="../shared/push.js?v=202" defer></script>
-<script src="../shared/account.js?v=202"></script>
-<script src="../shared/names.js?v=202" defer></script>
-<script src="../shared/daytop.js?v=202" defer></script>
-<script src="../shared/feedback.js?v=202" defer></script>
-<script src="../shared/newsletter.js?v=202" defer></script>
-<script src="../shared/nozoom.js?v=202"></script>
-<script src="../shared/update.js?v=202" data-v="202"></script>
+<script src="../shared/leave.js?v=203"></script>
+<script src="../shared/lang.js?v=203"></script>
+<script src="../shared/icons.js?v=203"></script>
+<script src="../shared/push.js?v=203" defer></script>
+<script src="../shared/account.js?v=203"></script>
+<script src="../shared/names.js?v=203" defer></script>
+<script src="../shared/plusx.js?v=203"></script>
+<script src="../shared/daytop.js?v=203" defer></script>
+<script src="../shared/feedback.js?v=203" defer></script>
+<script src="../shared/newsletter.js?v=203" defer></script>
+<script src="../shared/nozoom.js?v=203"></script>
+<script src="../shared/update.js?v=203" data-v="203"></script>
 <title>Cuvântul zilei – joc de cuvinte în română | Pastelo Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -33,11 +34,11 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/cuvinte.jpg">
 <meta name="description" content="Ghicește cuvântul zilei în română, cu 5, 6 și 7 litere, asemănător cu Wordle. Gratuit, fără instalare, cu indicii și niveluri fără sfârșit. Joacă acum pe Pastelo.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=202">
-<script src="../shared/figurine.js?v=202"></script>
-<script src="../shared/plus.js?v=202"></script>
-<script src="../shared/shop.js?v=202"></script>
-<script src="../shared/share.js?v=202"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=203">
+<script src="../shared/figurine.js?v=203"></script>
+<script src="../shared/plus.js?v=203"></script>
+<script src="../shared/shop.js?v=203"></script>
+<script src="../shared/share.js?v=203"></script>
 <style>
   :root { --ok: #9de5c8; --near: #ffe28a; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -193,7 +194,7 @@
 </style>
 <link rel="canonical" href="https://playpastelo.com/cuvinte/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Cuvinte", "url": "https://playpastelo.com/cuvinte/", "description": "Joc zilnic de cuvinte în limba română: ghicește cuvântul zilei de 5, 6 și 7 litere.", "genre": ["Word game", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/cuvinte.jpg"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=202">
+<link rel="stylesheet" href="../shared/land.css?v=203">
 </head>
 <body class="pgC">
 <div class="app">
@@ -289,7 +290,7 @@
   <button class="big" id="helpClose"></button>
 </div></div>
 
-<script src="limbi.js?v=202"></script>
+<script src="limbi.js?v=203"></script>
 <script>
 (function () {
   var ROWS = 6;
@@ -366,7 +367,7 @@
   }
   // numărul zilei: același pentru toți jucătorii, după data locală
   function dayIndex() {
-    var now = new Date(), start = new Date(2026, 11, 1);
+    var now = mode === "arc" ? new Date(arcD + "T12:00") : new Date(), start = new Date(2026, 11, 1);
     return Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 864e5);
   }
 
@@ -384,7 +385,15 @@
   var $ = function (id) { return document.getElementById(id); };
   function t() { return T[lang]; }
   function up(c) { return c === "ß" ? c : c.toUpperCase(); }
-  function stateKey() { return mode === "lv" ? "wlv_" + lang : "w_" + lang + n; }
+  function stateKey() { return mode === "lv" ? "wlv_" + lang : mode === "arc" ? "w_arc" : "w_" + lang + n; }
+  // „arc” = o zi trecută, din arhivă (shared/plusx.js): nu schimbă seria, statisticile sau clasamentul
+  var arcD = null;
+  function theDay() { return mode === "arc" ? arcD : dayKey(0); }
+  function arcDone(len) { var a = ((get("arc", {}) || {})[arcD] || {}).w || {}, b = ((get("dlog", {}) || {})[arcD] || {}).w || {}, k = lang + len; return k in a ? a[k] : b[k]; }
+  function playArc(d) {
+    mode = "arc"; arcD = d; review = false; $("menu").classList.remove("on");
+    n = [5, 6, 7].filter(function (len) { return arcDone(len) === undefined; })[0] || 5; start();
+  }
 
   // ---------- liste de cuvinte ----------
   function loadList(L, len) {
@@ -503,7 +512,7 @@
     var x = t(); $("lastT").textContent = x.lastT; $("lastP").textContent = x.lastP; $("lastGo").textContent = x.lastGo; $("lastX").textContent = x.close;
     $("lastMod").classList.add("on");
   }
-  function hintsLeft() { var H = S && S.hint || {}; return 3 + (H.b || 0) - (H.u || 0); }
+  function hintsLeft() { var H = S && S.hint || {}; return 3 + (window.PLX && PLX.plus() ? 1 : 0) + (H.b || 0) - (H.u || 0); }
   function hintUI() {
     var x = t(), b = $("hintBtn"); if (!b || !S) return;
     var H = S.hint || {}, left = hintsLeft();
@@ -577,7 +586,7 @@
     var x = t();
     document.documentElement.lang = lang;
     if (!window.PL || PL.code !== "ro") document.title = "Pastelo – " + x.title;
-    $("title").textContent = x.title;
+    $("title").textContent = mode === "arc" && window.PLX ? PLX.short(arcD) : x.title;
     $("back").setAttribute("aria-label", x.back);
     $("helpBtn").setAttribute("aria-label", x.help);
     $("setBtn").setAttribute("aria-label", x.set);
@@ -588,6 +597,7 @@
     }
     document.querySelectorAll("#levels button").forEach(function (b) {
       var len = +b.dataset.n, s = get("w_" + lang + len, null), today = s && s.d === dayKey(0) && s.done;
+      if (mode === "arc") { var ag = arcDone(len); today = ag !== undefined; s = { won: ag < 7 }; }
       b.classList.toggle("on", len === n);
       b.querySelector("small").innerHTML = x.lv[len] + (today ? (s.won ? ' <span class="dot">✓</span>' : " ·") : "");
     });
@@ -619,19 +629,19 @@
   // ---------- pornire nivel ----------
   function start() {
     busy = true; cur = "";
-    try { sessionStorage.setItem("pst_scr_w", JSON.stringify({ m: mode, n: n, rv: review, d: dayKey(0) })); } catch (e) {}   // pentru reîncărcare
+    try { sessionStorage.setItem("pst_scr_w", JSON.stringify({ m: mode, n: n, rv: review, d: dayKey(0), a: arcD })); } catch (e) {}   // pentru reîncărcare
     document.body.classList.toggle("lv", mode === "lv");
     if (mode === "lv") review = false;
     document.body.classList.toggle("rv", review);
     if (mode === "lv") return startLevel();
     ROWS = 6;
-    set("w_level", n);
+    if (mode !== "arc") set("w_level", n);
     renderTexts();
     return loadList(lang, n).then(function (L) {
       valid = L.v;
       answer = L.a[((dayIndex() % L.a.length) + L.a.length) % L.a.length];
       S = get(stateKey(), null);
-      if (!S || S.d !== dayKey(0)) S = { d: dayKey(0), guesses: [], done: false, won: false };
+      if (!S || S.d !== theDay() || (mode === "arc" && S.k !== lang + n)) S = { d: theDay(), k: lang + n, guesses: [], done: false, won: false };
       cur = !S.done && typeof S.cur === "string" ? S.cur.slice(0, n) : "";
       fixHint();
       buildKb(); renderAll(); renderTexts();
@@ -796,6 +806,7 @@
     if (won || S.guesses.length === ROWS) {
       S.done = true; S.won = won;
       if (mode === "lv") { if (won) S.best = Math.max(S.best || 0, S.lv); }
+      else if (mode === "arc") { if (window.PLX) { var ar = {}; ar[lang + n] = won ? S.guesses.length : 7; PLX.arc("w", arcD, ar); } }
       else if (!S.rec) { S.rec = true; recordResult(won); }
     }
     set(stateKey(), S);
@@ -839,16 +850,17 @@
     $("sPlayed").textContent = st.played;
     $("sWin").textContent = st.played ? Math.round(st.won / st.played * 100) + "%" : "0%";
     $("sStr").textContent = w.streak || 0;
-    var nextN = [5, 6, 7].filter(function (len) { var s = get("w_" + lang + len, null); return len !== n && !(s && s.d === dayKey(0) && s.done); })[0];
-    $("nextBtn").style.display = nextN ? "" : "none";
+    var nextN = [5, 6, 7].filter(function (len) { if (mode === "arc") return len !== n && arcDone(len) === undefined; var s = get("w_" + lang + len, null); return len !== n && !(s && s.d === dayKey(0) && s.done); })[0];
+    $("nextBtn").style.display = nextN ? "" : "none"; $("shareBtn").style.display = mode === "arc" ? "none" : "";
     if (nextN) { $("nextBtn").textContent = x.next.replace("{n}", nextN); $("nextBtn").dataset.n = nextN; }
     $("pdRes").className = ""; $("pdRes").innerHTML = "";
-    if (window.PDAY && S.d === dayKey(0)) PDAY.result($("pdRes"), { g: "cuvinte", v: lang + n, a: S.won ? S.guesses.length : 7, b: hu, vars: dayVars() });
+    if (window.PDAY && mode === "day" && S.d === dayKey(0)) PDAY.result($("pdRes"), { g: "cuvinte", v: lang + n, a: S.won ? S.guesses.length : 7, b: hu, vars: dayVars() });
     $("endMod").classList.add("on"); hintUI();
   }
   function dayVars() { return [5, 6, 7].map(function (k) { return [lang + k, String(k)]; }); }
 
   function showEndLv() {
+    $("shareBtn").style.display = "";
     $("pdRes").className = ""; $("pdRes").innerHTML = "";
     var x = t();
     $("endT").textContent = S.won ? x.win[Math.min(S.guesses.length, 6) - 1] : x.lostT;
@@ -1112,7 +1124,7 @@
   $("adX").addEventListener("click", function () { clearInterval(adH); $("adMod").classList.remove("on"); });
   $("mHelp").addEventListener("click", function () { paintHelpColors(); $("helpMod").classList.add("on"); });
   // clasamentul zilei (shared/daytop.js), pe fiecare lungime de cuvânt
-  document.addEventListener("DOMContentLoaded", function () { if (window.PDAY) PDAY.pill($("mDayGo"), function () { PDAY.open({ g: "cuvinte", v: lang + n, vars: dayVars() }); }); });
+  document.addEventListener("DOMContentLoaded", function () { if (window.PDAY) PDAY.pill($("mDayGo"), function () { PDAY.open({ g: "cuvinte", v: lang + n, vars: dayVars() }); }); if (window.PLX) PLX.pill(document.querySelector("#mDay .pdPill"), function () { PLX.archive({ g: "w", play: playArc }); }); });
   $("mDayGo").addEventListener("click", function () { play("day"); });
   $("mLvGo").addEventListener("click", function () { play("lv"); });
   document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod") return; m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("on"); }); });
@@ -1122,7 +1134,8 @@
   // la reîncărcarea paginii: înapoi la cuvântul / nivelul la care erai (în același tab)
   var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type, scr = null;
   try { scr = JSON.parse(sessionStorage.getItem("pst_scr_w") || "null"); } catch (e) {}
-  if (!qm && nav === "reload" && scr && (scr.m === "day" || scr.m === "lv") && (scr.m === "lv" || scr.d === dayKey(0))) {
+  if (!qm && nav === "reload" && scr && (scr.m === "day" || scr.m === "lv" || (scr.m === "arc" && scr.a)) && (scr.m !== "day" || scr.d === dayKey(0))) {
+    if (scr.m === "arc") { arcD = scr.a; n = scr.n || 5; }
     mode = scr.m; review = !!scr.rv; if (scr.m === "day") n = scr.n || 5; $("menu").classList.remove("on"); start();
   }
   else if (qm === "day" || qm === "lv") play(qm); else showMenu();

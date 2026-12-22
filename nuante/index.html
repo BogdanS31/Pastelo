@@ -8,22 +8,23 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="../logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="../logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=202"></script>
-<script src="../shared/lang.js?v=202"></script>
-<script src="../shared/icons.js?v=202"></script>
-<script src="../shared/duelui.js?v=202"></script>
-<script src="live.js?v=202"></script>
-<script src="../shared/live.js?v=202"></script>
+<script src="../shared/leave.js?v=203"></script>
+<script src="../shared/lang.js?v=203"></script>
+<script src="../shared/icons.js?v=203"></script>
+<script src="../shared/duelui.js?v=203"></script>
+<script src="live.js?v=203"></script>
+<script src="../shared/live.js?v=203"></script>
 <script>window.PFRIENDS_GAME = "nuante";</script>
-<script src="../shared/friends.js?v=202"></script>
-<script src="../shared/push.js?v=202" defer></script>
-<script src="../shared/account.js?v=202"></script>
-<script src="../shared/names.js?v=202" defer></script>
-<script src="../shared/daytop.js?v=202" defer></script>
-<script src="../shared/feedback.js?v=202" defer></script>
-<script src="../shared/newsletter.js?v=202" defer></script>
-<script src="../shared/nozoom.js?v=202"></script>
-<script src="../shared/update.js?v=202" data-v="202"></script>
+<script src="../shared/friends.js?v=203"></script>
+<script src="../shared/push.js?v=203" defer></script>
+<script src="../shared/account.js?v=203"></script>
+<script src="../shared/names.js?v=203" defer></script>
+<script src="../shared/plusx.js?v=203"></script>
+<script src="../shared/daytop.js?v=203" defer></script>
+<script src="../shared/feedback.js?v=203" defer></script>
+<script src="../shared/newsletter.js?v=203" defer></script>
+<script src="../shared/nozoom.js?v=203"></script>
+<script src="../shared/update.js?v=203" data-v="203"></script>
 <title>Nuanțe – joc de culori și degradeuri, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -38,12 +39,12 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/nuante.jpg">
 <meta name="description" content="Aranjează pătrățelele colorate într-un degradeu perfect. Joc de culori relaxant și gratuit în browser, cu o provocare nouă în fiecare zi care crește odată cu tine.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=202">
-<script src="../shared/figurine.js?v=202"></script>
-<script src="../shared/plus.js?v=202"></script>
-<script src="../shared/shop.js?v=202"></script>
-<script src="../shared/calm.js?v=202"></script>
-<script src="../shared/share.js?v=202"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=203">
+<script src="../shared/figurine.js?v=203"></script>
+<script src="../shared/plus.js?v=203"></script>
+<script src="../shared/shop.js?v=203"></script>
+<script src="../shared/calm.js?v=203"></script>
+<script src="../shared/share.js?v=203"></script>
 <style>
   /* Pastelo – Nuanțe. Regula platformei: fără emoji în interfață (pictogramele vin din shared/icons.js sau sunt desenate aici). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -178,7 +179,7 @@
 </style>
 <link rel="canonical" href="https://playpastelo.com/nuante/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Nuanțe", "url": "https://playpastelo.com/nuante/", "description": "Joc de culori: aranjează nuanțele într-un degradeu perfect. Provocare zilnică.", "genre": ["Puzzle", "Color puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/nuante.jpg"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=202">
+<link rel="stylesheet" href="../shared/land.css?v=203">
 </head>
 <body class="pgN">
 <div class="app">
@@ -557,7 +558,7 @@
     hb.querySelector(".bulb").style.display = hl <= 0 ? "none" : ""; hb.querySelector(".play").style.display = hl <= 0 ? "" : "none";
   }
   // ---------- indicii: care pătrățel să muți și încotro ----------
-  function hintsLeft() { return 3 + (G.hb || 0) - (G.hints || 0); }
+  function hintsLeft() { return 3 + (window.PLX && PLX.plus() && mode !== "duel" ? 1 : 0) + (G.hb || 0) - (G.hints || 0); }
   var hintH = null;
   function clearHint() {
     clearTimeout(hintH); var sv = $("hintSvg"); if (sv) sv.classList.remove("on");
@@ -699,6 +700,10 @@
       try { sessionStorage.removeItem("pst_scr_nu"); } catch (e) {}
       intro(); return;
     }
+    if (m === "arc") {   // o zi trecută, din arhivă (shared/plusx.js); nu schimbă nimic din ziua de azi
+      G = build(hash("nuante-" + fresh), skill().tt, true); G.arc = fresh; try { sessionStorage.removeItem("pst_scr_nu"); } catch (e) {}
+      intro(); return;
+    }
     if (m === "day") {
       var dk = dayKey(); var sk = skill(); G = build(hash("nuante-" + dk), sk.tt, true);
       var done = get("nu_day", null), cur = get("nu_cur", null);
@@ -765,7 +770,8 @@
       var dk = dayKey(); set("nu_day", { d: dk, m: G.moves, t: t, l: G.lv + 1 }); localStorage.removeItem("pst_nu_cur");
       var hh = get("hist", []); if (!Array.isArray(hh)) hh = []; if (hh.indexOf(dk) < 0) { hh.push(dk); set("hist", hh.sort().slice(-60)); }
       var best = get("nu_best", 0); if (!best || G.moves < best) set("nu_best", G.moves);
-    } else {
+    } else if (mode === "arc") { if (window.PLX) PLX.arc("n", G.arc, [G.moves, t, G.lv + 1]); }
+    else {
       // jocul liber contează și el, mai puțin, și cel mult o jumătate de treaptă pe zi
       var s2 = skill(), dk2 = dayKey(); if (s2.fd !== dk2) { s2.fd = dk2; s2.fx = 0; }
       var gf = Math.min([.08, .15, .25][G.lv] * (G.moves / Math.max(1, G.mov) <= 1.6 ? 1 : .6), .5 - s2.fx);
@@ -774,12 +780,12 @@
     setTimeout(showWin, RM ? 200 : 1100);
   }
   function showWin() {
-    $("winT").textContent = L.winT; $("winP").textContent = mode === "day" ? L.winDay + (G.nextTier != null ? " " + (G.nextTier > G.lv ? L.harder : L.same).replace("{l}", G.nextTier + 1) : "") : L.winFree;
+    $("winT").textContent = L.winT; $("winP").textContent = mode === "day" ? L.winDay + (G.nextTier != null ? " " + (G.nextTier > G.lv ? L.harder : L.same).replace("{l}", G.nextTier + 1) : "") : mode === "arc" && window.PLX ? PLX.text().arc + " · " + PLX.short(G.arc) : L.winFree; $("shareBtn").style.display = mode === "arc" ? "none" : "";
     $("sMoves").textContent = G.moves; $("sTime").textContent = fmtT(G.el);
     $("againBtn").textContent = mode === "day" ? L.again : L.againFree;
     $("pdRes").className = ""; $("pdRes").innerHTML = ""; if (mode === "day" && window.PDAY) PDAY.result($("pdRes"), { g: "nuante", v: String(G.lv + 1), a: G.moves, b: G.el });
     $("winMod").classList.add("on");
-    shareP = shareBlob = null; try { prepShare(); } catch (e) {}
+    shareP = shareBlob = null; if (mode !== "arc") try { prepShare(); } catch (e) {}
   }
 
   // ---------- butoane ----------
@@ -897,7 +903,7 @@
   }
   function hideMenu() { $("menu").classList.remove("on"); }
   // clasamentul zilei (shared/daytop.js), la nivelul meu de azi
-  document.addEventListener("DOMContentLoaded", function () { if (window.PDAY) PDAY.pill($("mDayGo"), function () { var dn = get("nu_day", null); PDAY.open({ g: "nuante", v: String(dn && dn.d === dayKey() && dn.l ? dn.l : skill().tt + 1) }); }); });
+  document.addEventListener("DOMContentLoaded", function () { if (window.PDAY) PDAY.pill($("mDayGo"), function () { var dn = get("nu_day", null); PDAY.open({ g: "nuante", v: String(dn && dn.d === dayKey() && dn.l ? dn.l : skill().tt + 1) }); }); if (window.PLX) PLX.pill(document.querySelector("#mDay .pdPill"), function () { PLX.archive({ g: "n", play: function (d) { hideMenu(); start("arc", d); } }); }); });
   $("mDayGo").onclick = function () { hideMenu(); start("day"); };
   $("mFreeGo").onclick = function () { hideMenu(); start("free", true); };
   $("mLv").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (!b) return; level = +b.dataset.l; set("nu_lv", level); showMenu(true); });

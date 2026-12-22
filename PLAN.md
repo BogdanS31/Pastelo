@@ -66,9 +66,9 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 
 **Pastelo Plus — să conteze în toate jocurile**
 - Acum: Fără reclame 2,99 €; Plus 4,99 € (plată unică: toate temele și figurinele, fără reclame, +2 rotiri la Blocuri în afara provocării zilei, insigna Plus); teme/figurine 0,99 € bucata. Prețul rămâne.
-- [ ] Arhiva provocărilor trecute (orice zi, în toate jocurile) — inclusă în Plus. Prima de făcut.
-- [ ] Un indiciu în plus pe zi în Cuvinte și Nuanțe pentru Plus. Tot de făcut acum.
-- [ ] Statistici detaliate (progres în timp, cea mai bună zi, comparația cu ceilalți).
+- [x] (v203; ieri e liber pentru toți) Arhiva provocărilor trecute (orice zi, în toate jocurile) — inclusă în Plus. Prima de făcut.
+- [x] (v203, la fiecare joc) Un indiciu în plus pe zi în Cuvinte și Nuanțe pentru Plus. Tot de făcut acum.
+- [x] (v203) Statistici detaliate (progres în timp, cea mai bună zi, comparația cu ceilalți).
 - [ ] Tablouri și teme noi lunar, incluse în Plus; jocurile noi cu câteva zile mai devreme.
 - [ ] Text clar: „fără reclame impuse; vizionezi doar când vrei o recompensă”.
 - [ ] Mai târziu, cu plăți reale: Plus anual (~9–15 €/an) pentru arhivă, statistici, conținut lunar; prețuri adaptate pe țări (MD/RO mai mici).
@@ -131,6 +131,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v203: Pastelo Plus: arhiva provocărilor din orice zi trecută, în toate jocurile (ieri e liber pentru toți), statistici detaliate în profil, +1 indiciu la Cuvinte și Nuanțe (shared/plusx.js; pst_dlog = rezultatele zilnice, pst_arc = arhiva).
 - v202: Termeni, confidențialitate și licențe în toate cele 8 limbi (sursele în tools/legal); la confidențialitate: clasamentul zilei.
 - v201: Cuvinte în toate cele 8 limbi (18 liste noi, tastaturi pentru rusă, germană, franceză, spaniolă), setările și magazinul din Cuvinte și Nuanțe traduse complet, „Despre Pastelo” în 8 limbi; statisticile de cuvinte adună toate limbile; e-mailurile folosesc limba exactă a contului.
 - v200: Comparația la provocarea zilei în toate cele trei jocuri: „mai bine decât X% dintre jucătorii de azi”, locul, clasamentul zilei (azi / ieri). Server: tabel day_scores, funcții day_submit / day_board; numele vin din player_names; shared/daytop.js.

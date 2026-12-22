@@ -1,0 +1,146 @@
+/* Pastelo – ce e nou în Plus: arhiva provocărilor zilei, statistici detaliate, un indiciu în plus.
+   PLX.plus() – are Plus?;  PLX.log(tip, zi, valoare) – rezultatele de la provocarea zilei (pst_dlog), pentru statistici;
+   PLX.arc(tip, zi, valoare) – rezultatele din arhivă (pst_arc);  PLX.archive({ g, play }) – calendarul arhivei;  PLX.stats() – statisticile.
+   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit).
+   Arhiva începe la 1 decembrie 2026. Ziua de ieri e liberă pentru toți; restul zilelor sunt în Pastelo Plus. */
+(function () {
+  var TX = {
+    ro: { arc: "Arhivă", arcT: "Arhiva provocărilor", arcP: "Joacă provocarea din orice zi trecută. Nu schimbă seria și clasamentul de azi.", free: "Ieri e liber pentru toți. Celelalte zile sunt în Pastelo Plus.", get: "Vezi Pastelo Plus", close: "Închide", prev: "Luna dinainte", next: "Luna următoare", locked: "Ziua asta e în Pastelo Plus", wd: ["L", "Ma", "Mi", "J", "V", "S", "D"], st: "Statistici", stT: "Statisticile tale", bRec: "Record Blocuri", games: "Jocuri", words: "Cuvinte ghicite", streak: "Cea mai lungă serie", duels: "Victorii în duel", lines: "Linii șterse", act: "Zilele jucate", actP: "Mai închis = mai multe provocări terminate în ziua respectivă.", dist: "Cuvinte: din câte încercări", avg: "În medie {a} încercări", prog: "Blocuri: provocarea zilei", progP: "Cea mai bună zi: {d}, cu {s} puncte", nu: "Nuanțe: mutări pe zi", nuP: "Cel mai bun rezultat: {s} mutări", cmp: "Față de ceilalți", cmpP: "În medie, mai bine decât {p}% dintre jucătorii zilei", wait: "Graficul apare după ce termini câteva provocări ale zilei.", lock: "Graficele detaliate sunt în Pastelo Plus", ex: "Plus arhiva tuturor provocărilor trecute, statistici detaliate și un indiciu în plus la Cuvinte și Nuanțe.", rA: "Arhiva provocărilor", rAp: "joci orice zi trecută, în toate jocurile", rS: "Statistici detaliate", rSp: "progresul tău, cea mai bună zi, comparația cu ceilalți", rH: "+1 indiciu", rHp: "la fiecare joc de Cuvinte și Nuanțe" },
+    en: { arc: "Archive", arcT: "Challenge archive", arcP: "Play the challenge from any past day. It doesn't change your streak or today's leaderboard.", free: "Yesterday is free for everyone. The other days are in Pastelo Plus.", get: "See Pastelo Plus", close: "Close", prev: "Previous month", next: "Next month", locked: "This day is in Pastelo Plus", wd: ["M", "T", "W", "T", "F", "S", "S"], st: "Statistics", stT: "Your statistics", bRec: "Blocks record", games: "Games", words: "Words guessed", streak: "Longest streak", duels: "Duel wins", lines: "Lines cleared", act: "Days played", actP: "Darker = more challenges finished that day.", dist: "Words: number of tries", avg: "{a} tries on average", prog: "Blocks: daily challenge", progP: "Best day: {d}, with {s} points", nu: "Shades: moves per day", nuP: "Best result: {s} moves", cmp: "Compared with others", cmpP: "On average, better than {p}% of the day's players", wait: "The chart appears after you finish a few daily challenges.", lock: "Detailed charts are in Pastelo Plus", ex: "Plus the archive of all past challenges, detailed statistics and one extra hint in Words and Shades.", rA: "Challenge archive", rAp: "play any past day, in every game", rS: "Detailed statistics", rSp: "your progress, best day, comparison with others", rH: "+1 hint", rHp: "in every Words and Shades game" },
+    ru: { arc: "Архив", arcT: "Архив заданий", arcP: "Играйте в задание любого прошедшего дня. На серию и сегодняшний рейтинг это не влияет.", free: "Вчерашний день открыт для всех. Остальные дни — в Pastelo Plus.", get: "О Pastelo Plus", close: "Закрыть", prev: "Предыдущий месяц", next: "Следующий месяц", locked: "Этот день доступен в Pastelo Plus", wd: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], st: "Статистика", stT: "Ваша статистика", bRec: "Рекорд в Блоках", games: "Игры", words: "Угадано слов", streak: "Самая длинная серия", duels: "Победы в дуэлях", lines: "Убрано линий", act: "Дни игры", actP: "Чем темнее, тем больше заданий выполнено в этот день.", dist: "Слова: число попыток", avg: "В среднем попыток: {a}", prog: "Блоки: задание дня", progP: "Лучший день: {d}, очки: {s}", nu: "Оттенки: ходы по дням", nuP: "Лучший результат, ходы: {s}", cmp: "По сравнению с другими", cmpP: "В среднем лучше, чем у {p}% игроков дня", wait: "График появится после нескольких заданий дня.", lock: "Подробные графики — в Pastelo Plus", ex: "А также архив всех прошлых заданий, подробная статистика и дополнительная подсказка в Словах и Оттенках.", rA: "Архив заданий", rAp: "любой прошедший день во всех играх", rS: "Подробная статистика", rSp: "ваш прогресс, лучший день, сравнение с другими", rH: "+1 подсказка", rHp: "в каждой игре «Слова» и «Оттенки»" },
+    es: { arc: "Archivo", arcT: "Archivo de retos", arcP: "Juega el reto de cualquier día pasado. No cambia tu racha ni la clasificación de hoy.", free: "El de ayer es gratis para todos. Los demás días están en Pastelo Plus.", get: "Ver Pastelo Plus", close: "Cerrar", prev: "Mes anterior", next: "Mes siguiente", locked: "Este día está en Pastelo Plus", wd: ["L", "M", "X", "J", "V", "S", "D"], st: "Estadísticas", stT: "Tus estadísticas", bRec: "Récord en Bloques", games: "Partidas", words: "Palabras acertadas", streak: "Racha más larga", duels: "Duelos ganados", lines: "Líneas borradas", act: "Días jugados", actP: "Más oscuro = más retos terminados ese día.", dist: "Palabras: número de intentos", avg: "{a} intentos de media", prog: "Bloques: reto del día", progP: "Mejor día: {d}, con {s} puntos", nu: "Tonos: movimientos por día", nuP: "Mejor resultado: {s} movimientos", cmp: "Comparado con los demás", cmpP: "De media, mejor que el {p}% de los jugadores del día", wait: "El gráfico aparece cuando terminas algunos retos del día.", lock: "Los gráficos detallados están en Pastelo Plus", ex: "Además, el archivo de todos los retos pasados, estadísticas detalladas y una pista más en Palabras y Tonos.", rA: "Archivo de retos", rAp: "juega cualquier día pasado, en todos los juegos", rS: "Estadísticas detalladas", rSp: "tu progreso, tu mejor día y la comparación con los demás", rH: "+1 pista", rHp: "en cada partida de Palabras y Tonos" },
+    pt: { arc: "Arquivo", arcT: "Arquivo de desafios", arcP: "Jogue o desafio de qualquer dia passado. Não muda sua sequência nem o ranking de hoje.", free: "O de ontem é grátis para todos. Os outros dias estão no Pastelo Plus.", get: "Ver o Pastelo Plus", close: "Fechar", prev: "Mês anterior", next: "Próximo mês", locked: "Este dia está no Pastelo Plus", wd: ["S", "T", "Q", "Q", "S", "S", "D"], st: "Estatísticas", stT: "Suas estatísticas", bRec: "Recorde em Blocos", games: "Partidas", words: "Palavras acertadas", streak: "Maior sequência", duels: "Duelos vencidos", lines: "Linhas limpas", act: "Dias jogados", actP: "Mais escuro = mais desafios concluídos no dia.", dist: "Palavras: número de tentativas", avg: "{a} tentativas em média", prog: "Blocos: desafio do dia", progP: "Melhor dia: {d}, com {s} pontos", nu: "Tons: movimentos por dia", nuP: "Melhor resultado: {s} movimentos", cmp: "Em comparação com os outros", cmpP: "Em média, melhor que {p}% dos jogadores do dia", wait: "O gráfico aparece depois que você termina alguns desafios do dia.", lock: "Os gráficos detalhados estão no Pastelo Plus", ex: "E mais: o arquivo de todos os desafios passados, estatísticas detalhadas e uma dica extra em Palavras e Tons.", rA: "Arquivo de desafios", rAp: "jogue qualquer dia passado, em todos os jogos", rS: "Estatísticas detalhadas", rSp: "seu progresso, melhor dia e comparação com os outros", rH: "+1 dica", rHp: "em cada partida de Palavras e Tons" },
+    fr: { arc: "Archives", arcT: "Archives des défis", arcP: "Joue le défi de n'importe quel jour passé. Cela ne change ni ta série ni le classement du jour.", free: "Hier est gratuit pour tous. Les autres jours sont dans Pastelo Plus.", get: "Voir Pastelo Plus", close: "Fermer", prev: "Mois précédent", next: "Mois suivant", locked: "Ce jour est dans Pastelo Plus", wd: ["L", "M", "M", "J", "V", "S", "D"], st: "Statistiques", stT: "Tes statistiques", bRec: "Record à Blocs", games: "Parties", words: "Mots trouvés", streak: "Plus longue série", duels: "Duels gagnés", lines: "Lignes effacées", act: "Jours joués", actP: "Plus foncé = plus de défis terminés ce jour-là.", dist: "Mots : nombre d'essais", avg: "{a} essais en moyenne", prog: "Blocs : défi du jour", progP: "Meilleur jour : {d}, avec {s} points", nu: "Nuances : coups par jour", nuP: "Meilleur résultat : {s} coups", cmp: "Par rapport aux autres", cmpP: "En moyenne, mieux que {p} % des joueurs du jour", wait: "Le graphique apparaît après quelques défis du jour terminés.", lock: "Les graphiques détaillés sont dans Pastelo Plus", ex: "Et aussi les archives de tous les défis passés, des statistiques détaillées et un indice de plus dans Mots et Nuances.", rA: "Archives des défis", rAp: "joue n'importe quel jour passé, dans tous les jeux", rS: "Statistiques détaillées", rSp: "ta progression, ton meilleur jour, la comparaison avec les autres", rH: "+1 indice", rHp: "à chaque partie de Mots et de Nuances" },
+    de: { arc: "Archiv", arcT: "Aufgabenarchiv", arcP: "Spiele die Aufgabe eines beliebigen vergangenen Tages. Deine Serie und die heutige Rangliste ändern sich nicht.", free: "Gestern ist für alle frei. Die anderen Tage gibt es mit Pastelo Plus.", get: "Pastelo Plus ansehen", close: "Schließen", prev: "Voriger Monat", next: "Nächster Monat", locked: "Diesen Tag gibt es mit Pastelo Plus", wd: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], st: "Statistik", stT: "Deine Statistik", bRec: "Rekord in Blöcke", games: "Spiele", words: "Erratene Wörter", streak: "Längste Serie", duels: "Gewonnene Duelle", lines: "Gelöschte Reihen", act: "Gespielte Tage", actP: "Dunkler = mehr Aufgaben an dem Tag geschafft.", dist: "Wörter: Anzahl der Versuche", avg: "Im Schnitt {a} Versuche", prog: "Blöcke: Tagesaufgabe", progP: "Bester Tag: {d} mit {s} Punkten", nu: "Farbtöne: Züge pro Tag", nuP: "Bestes Ergebnis: {s} Züge", cmp: "Im Vergleich zu anderen", cmpP: "Im Schnitt besser als {p} % der Spieler des Tages", wait: "Das Diagramm erscheint, sobald du ein paar Tagesaufgaben geschafft hast.", lock: "Ausführliche Diagramme gibt es mit Pastelo Plus", ex: "Dazu das Archiv aller vergangenen Aufgaben, eine ausführliche Statistik und ein zusätzlicher Tipp in Wörter und Farbtöne.", rA: "Aufgabenarchiv", rAp: "jeden vergangenen Tag spielen, in allen Spielen", rS: "Ausführliche Statistik", rSp: "dein Fortschritt, dein bester Tag, der Vergleich mit anderen", rH: "+1 Tipp", rHp: "in jedem Spiel von Wörter und Farbtöne" },
+    it: { arc: "Archivio", arcT: "Archivio delle sfide", arcP: "Gioca la sfida di qualsiasi giorno passato. Non cambia la tua serie né la classifica di oggi.", free: "Ieri è gratis per tutti. Gli altri giorni sono in Pastelo Plus.", get: "Scopri Pastelo Plus", close: "Chiudi", prev: "Mese precedente", next: "Mese successivo", locked: "Questo giorno è in Pastelo Plus", wd: ["L", "M", "M", "G", "V", "S", "D"], st: "Statistiche", stT: "Le tue statistiche", bRec: "Record a Blocchi", games: "Partite", words: "Parole indovinate", streak: "Serie più lunga", duels: "Duelli vinti", lines: "Linee eliminate", act: "Giorni giocati", actP: "Più scuro = più sfide finite quel giorno.", dist: "Parole: numero di tentativi", avg: "In media {a} tentativi", prog: "Blocchi: sfida del giorno", progP: "Giorno migliore: {d}, con {s} punti", nu: "Sfumature: mosse al giorno", nuP: "Miglior risultato: {s} mosse", cmp: "Rispetto agli altri", cmpP: "In media, meglio del {p}% dei giocatori del giorno", wait: "Il grafico appare dopo qualche sfida del giorno completata.", lock: "I grafici dettagliati sono in Pastelo Plus", ex: "In più l'archivio di tutte le sfide passate, statistiche dettagliate e un indizio in più in Parole e Sfumature.", rA: "Archivio delle sfide", rAp: "gioca qualsiasi giorno passato, in tutti i giochi", rS: "Statistiche dettagliate", rSp: "i tuoi progressi, il giorno migliore, il confronto con gli altri", rH: "+1 indizio", rHp: "in ogni partita di Parole e Sfumature" }
+  };
+  var START = "2026-12-01", LANGS = ["ro", "en", "ru", "es", "pt", "fr", "de", "it"];
+  function T() { return TX[(window.PL && PL.code) || "ro"] || TX.en; }
+  function loc() { return (window.PL && PL.loc) || "ro-RO"; }
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
+  function plus() { return get("plus", false) === true || get("free", false) === true; }
+  function key(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function today(off) { var d = new Date(); d.setDate(d.getDate() - (off || 0)); return key(d); }
+  function f(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
+  function nf(x) { return Number(x).toLocaleString(loc()); }
+  function short(k) { return new Date(k + "T12:00").toLocaleDateString(loc(), { day: "numeric", month: "short" }); }
+  function put(store, t, day, v) {
+    var o = get(store, {}); if (!o || typeof o !== "object" || Array.isArray(o)) o = {}; var e = o[day] || (o[day] = {});
+    if (t === "w") { e.w = e.w || {}; Object.keys(v).forEach(function (k) { if (!(k in e.w)) e.w[k] = v[k]; }); }
+    else if (t === "b") e.b = Math.max(e.b || 0, v);
+    else if (t === "n") { if (!e.n || v[0] < e.n[0]) e.n = v; }
+    else e[t] = v;   // pb / pn / pw: procentul față de ceilalți
+    var ks = Object.keys(o).sort(); while (ks.length > 400) delete o[ks.shift()];
+    set(store, o);
+  }
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".plM{position:fixed;inset:0;z-index:68;background:rgba(40,30,55,.42);display:flex;align-items:center;justify-content:center;padding:14px;animation:plIn .2s}@keyframes plIn{from{opacity:0}}" +
+    ".plC{width:min(95vw,410px);max-height:min(92dvh,720px);overflow:auto;background:var(--card,#fff);color:var(--ink);border-radius:26px;padding:20px 16px 16px;box-shadow:0 20px 60px rgba(40,30,60,.3);text-align:center}" +
+    ".plC h3{margin:0 0 4px;font-size:21px;font-weight:900}.plC p{margin:0 0 10px;color:var(--mut);font-weight:700;font-size:13.5px;line-height:1.35}" +
+    ".plMh{display:flex;align-items:center;gap:8px;margin:6px 0 8px}.plMh b{flex:1;font-size:16px;font-weight:900;text-transform:capitalize}.plMh button{width:38px;height:38px;border:0;border-radius:13px;background:var(--cell);color:var(--ink);display:grid;place-items:center}.plMh button:disabled{opacity:.3}" +
+    ".plG{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}.plG small{font-size:11px;font-weight:800;color:var(--mut);padding:2px 0}" +
+    ".plG button{position:relative;aspect-ratio:1;border:0;border-radius:12px;background:var(--p2,#c3d9ff);color:#3d3550;font:inherit;font-weight:900;font-size:14.5px;padding:0}.plG button:active{transform:scale(.94)}.plG button.ok{background:var(--p1,#9de5c8)}.plG button.lk{background:var(--cell);color:var(--mut)}.plG button.no{background:none;color:var(--mut);opacity:.45;box-shadow:inset 0 0 0 1.5px var(--cell)}" +
+    ".plG button svg{position:absolute;right:-3px;top:-3px;width:16px;height:16px}.plG button.lk svg{width:15px;height:15px;color:var(--mut)}" +
+    ".plB{display:block;width:100%;margin-top:9px;padding:13px;border:0;border-radius:18px;background:var(--cell);color:var(--ink);font:inherit;font-weight:900;font-size:15.5px}.plB.go{background:linear-gradient(90deg,#ffcf6b,#ff9db8);color:#3d3550}" +
+    ".plS{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 12px}.plS div{background:var(--bg);border-radius:15px;padding:9px 4px}.plS small{display:block;font-size:11px;font-weight:800;color:var(--mut);line-height:1.2;min-height:26px;display:grid;place-items:center}.plS b{font-size:18px;font-weight:900}" +
+    ".plK{background:var(--bg);border-radius:18px;padding:12px 12px 10px;margin-top:9px;text-align:left}.plK h4{margin:0 0 8px;font-size:14.5px;font-weight:900}.plK p{margin:7px 0 0;font-size:12.5px}" +
+    ".plH{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;justify-content:center}.plH i{width:min(20px,4.6vw);height:min(20px,4.6vw);border-radius:5px;background:var(--cell)}" +
+    ".plD div{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:900;margin-top:4px}.plD span{width:12px;color:var(--mut)}.plD i{height:17px;min-width:6px;border-radius:6px;background:var(--p4,#a6a1e8)}" +
+    ".plV{display:flex;align-items:flex-end;gap:3px;height:92px}.plV i{flex:1;min-width:3px;border-radius:5px 5px 2px 2px;background:var(--p0,#7ec8e3)}.plV i.mx{background:#ffc94d}" +
+    ".plP{height:12px;border-radius:9px;background:var(--cell);overflow:hidden}.plP i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--p0,#7ec8e3),var(--p1,#9de5c8))}" +
+    ".plL{position:relative}.plL>.plKs{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none;max-height:330px;overflow:hidden}.plL>.plO{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:16px;text-align:center;font-weight:900}" +
+    ".plPill{display:flex;align-items:center;justify-content:center;gap:7px;margin:8px auto 0;padding:8px 16px;border:0;border-radius:99px;background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:14px}.plPill svg{width:18px;height:18px}.plRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}.plRow>*{margin:0!important;padding:8px 13px!important}";
+  document.head.appendChild(css);
+  var CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="4" fill="#c3d9ff" fill-opacity=".6"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/><path d="M9 15l2.200 2.100L15.400 13"/></svg>'.replace("2.200 2.100L15.400", "2.2 2.1L15.4");
+  var OK = '<svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#fff"/><circle cx="11" cy="11" r="8.4" fill="#56c596"/><path d="M7 11.3l2.8 2.7 5.4-5.6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="var(--card,#fff)"/><path d="M8.500 11V9a3.500 3.500 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.500" y="11" width="11" height="8" rx="2.500" fill="currentColor"/></svg>'.replace(/\.500/g, ".5");
+  var CH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1.5" fill="#9de5c8"/><rect x="10" y="7" width="4" height="13" rx="1.5" fill="#c3d9ff"/><rect x="16" y="4" width="4" height="16" rx="1.5" fill="#ffc9d8"/></svg>';
+  function arrow(d) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (d < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7") + '"/></svg>'; }
+
+  function modal(label) {
+    var m = document.createElement("div"); m.className = "plM"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", label);
+    m.innerHTML = '<div class="plC"></div>'; var dn = false;
+    m.close = function () { m.remove(); removeEventListener("keydown", esc); }; function esc(e) { if (e.key === "Escape") m.close(); }
+    m.addEventListener("pointerdown", function (e) { dn = e.target === m; }); m.addEventListener("click", function (e) { if (e.target === m && dn) m.close(); });
+    addEventListener("keydown", esc); document.body.appendChild(m); return m;
+  }
+  function goPlus(m) {
+    if (m) m.close(); var b = document.getElementById("bAds");
+    if (window.PFRIENDS_GAME === "blocuri" && b) b.click(); else if (window.PSHOP && PSHOP.openPlus) PSHOP.openPlus();
+  }
+
+  // ---------- arhiva ----------
+  // o.g: "b" | "n" | "w"; o.play(zi)
+  function archive(o) {
+    var t = T(), m = modal(t.arcT), c = m.firstChild, last = today(1), P = plus(), cur = new Date(last + "T12:00"); cur.setDate(1);
+    function done(k) {
+      var a = (get("arc", {}) || {})[k], b = (get("dlog", {}) || {})[k];
+      if (o.g !== "w") return !!((a && a[o.g]) || (b && b[o.g]));
+      var L = (window.PL && PL.code) || "ro", q = Object.assign({}, a && a.w, b && b.w); return [5, 6, 7].every(function (n) { return (L + n) in q; });
+    }
+    function draw() {
+      var y = cur.getFullYear(), mo = cur.getMonth(), n = new Date(y, mo + 1, 0).getDate(), off = (new Date(y, mo, 1).getDay() + 6) % 7;
+      c.innerHTML = '<h3></h3><p></p><div class="plMh"><button></button><b></b><button></button></div><div class="plG"></div><p class="fr"></p>';
+      c.querySelector("h3").textContent = t.arcT; c.querySelector("p").textContent = t.arcP;
+      var b = c.querySelectorAll(".plMh button"); b[0].innerHTML = arrow(-1); b[1].innerHTML = arrow(1); b[0].setAttribute("aria-label", t.prev); b[1].setAttribute("aria-label", t.next);
+      b[0].disabled = key(new Date(y, mo, 1)) <= START; b[1].disabled = key(new Date(y, mo + 1, 1)) > last;
+      b[0].onclick = function () { cur = new Date(y, mo - 1, 1); draw(); }; b[1].onclick = function () { cur = new Date(y, mo + 1, 1); draw(); };
+      c.querySelector(".plMh b").textContent = cur.toLocaleDateString(loc(), { month: "long", year: "numeric" });
+      var g = c.querySelector(".plG"); t.wd.forEach(function (w) { var s = document.createElement("small"); s.textContent = w; g.appendChild(s); });
+      for (var i = 0; i < off; i++) g.appendChild(document.createElement("span"));
+      for (i = 1; i <= n; i++) (function (d) {
+        var k = key(new Date(y, mo, d)), e = document.createElement("button"); e.type = "button"; e.textContent = d;
+        if (k < START || k > last) { e.className = "no"; e.disabled = true; }
+        else if (!P && k !== last) { e.className = "lk"; e.insertAdjacentHTML("beforeend", LK); e.setAttribute("aria-label", d + ", " + t.locked); e.onclick = function () { goPlus(m); }; }
+        else { if (done(k)) { e.className = "ok"; e.insertAdjacentHTML("beforeend", OK); } e.onclick = function () { m.close(); o.play(k); }; }
+        g.appendChild(e);
+      })(i);
+      var fr = c.querySelector(".fr"); if (P) fr.remove(); else { fr.textContent = t.free; var q = document.createElement("button"); q.type = "button"; q.className = "plB go"; q.textContent = t.get; q.onclick = function () { goPlus(m); }; c.appendChild(q); }
+      var x = document.createElement("button"); x.type = "button"; x.className = "plB"; x.textContent = t.close; x.onclick = m.close; c.appendChild(x);
+    }
+    draw();
+  }
+
+  // ---------- statisticile ----------
+  function sum() {
+    var o = { won: 0, played: 0, dist: [0, 0, 0, 0, 0, 0] };
+    LANGS.forEach(function (l) { [5, 6, 7].forEach(function (n) { var s = get("w_stats_" + l + n, null); if (!s) return; o.won += s.won || 0; o.played += s.played || 0; (s.dist || []).forEach(function (v, i) { o.dist[i] += v || 0; }); }); });
+    return o;
+  }
+  function bars(vals, best) { var mx = Math.max.apply(null, vals.concat(1)); return '<div class="plV">' + vals.map(function (v) { return '<i class="' + (v === best ? "mx" : "") + '" style="height:' + Math.max(5, Math.round(100 * v / mx)) + '%"></i>'; }).join("") + "</div>"; }
+  function charts(real) {
+    var t = T(), D = real ? get("dlog", {}) || {} : null, h = "", ks, W = real ? sum() : { won: 48, dist: [1, 5, 14, 17, 8, 3] };
+    function card(ti, body, p) { return '<div class="plK"><h4>' + ti + "</h4>" + body + (p ? "<p>" + p + "</p>" : "") + "</div>"; }
+    // calendarul ultimelor 12 săptămâni
+    var dn = real ? get("dayN", {}) || {} : {}, hist = real ? get("hist", []) || [] : [], end = new Date(), wd = (end.getDay() + 6) % 7, cells = "";
+    for (var i = 11 * 7 + wd; i >= 0; i--) { var k = today(i), v = real ? Math.max(dn[k] || 0, hist.indexOf(k) >= 0 ? 1 : 0) : (i * 7 % 6); cells += '<i style="' + (v ? "background:var(--p4,#a6a1e8);opacity:" + (0.28 + 0.144 * Math.min(5, v)).toFixed(2) : "") + '"></i>'; }
+    h += card(t.act, '<div class="plH">' + cells + "</div>", t.actP);
+    var tot = W.dist.reduce(function (a, b) { return a + b; }, 0), mx = Math.max.apply(null, W.dist.concat(1)), av = tot ? W.dist.reduce(function (a, b, j) { return a + b * (j + 1); }, 0) / tot : 0;
+    h += card(t.dist, tot ? '<div class="plD">' + W.dist.map(function (v, j) { return "<div><span>" + (j + 1) + '</span><i style="width:' + Math.round(78 * v / mx) + '%"></i>' + (v || "") + "</div>"; }).join("") + "</div>" : "", tot ? f(t.avg, { a: av.toLocaleString(loc(), { maximumFractionDigits: 1 }) }) : t.wait);
+    if (real) ks = Object.keys(D).filter(function (k) { return D[k].b; }).sort().slice(-30); else ks = [];
+    var B = real ? ks.map(function (k) { return D[k].b; }) : [30, 44, 38, 60, 52, 75, 66, 90, 70, 84], bm = Math.max.apply(null, B.concat(0));
+    h += card(t.prog, B.length > 1 ? bars(B, bm) : "", B.length ? (real ? f(t.progP, { d: short(ks[B.indexOf(bm)]), s: nf(bm) }) : "") : t.wait);
+    var kn = real ? Object.keys(D).filter(function (k) { return D[k].n; }).sort().slice(-30) : [], Nn = real ? kn.map(function (k) { return D[k].n[0]; }) : [30, 28, 25, 27, 22, 24, 20], nm = Math.min.apply(null, Nn.concat(1e9));
+    h += card(t.nu, Nn.length > 1 ? bars(Nn, nm) : "", Nn.length ? f(t.nuP, { s: nf(nm) }) : t.wait);
+    var pc = []; if (real) Object.keys(D).forEach(function (k) { ["pb", "pn", "pw"].forEach(function (q) { if (typeof D[k][q] === "number") pc.push(D[k][q]); }); }); else pc = [72];
+    var pa = pc.length ? Math.round(pc.reduce(function (a, b) { return a + b; }, 0) / pc.length) : 0;
+    h += card(t.cmp, pc.length ? '<div class="plP"><i style="width:' + pa + '%"></i></div>' : "", pc.length ? f(t.cmpP, { p: pa }) : t.wait);
+    return h;
+  }
+  function stats() {
+    var t = T(), m = modal(t.stT), c = m.firstChild, P = plus(), W = sum(), lv = get("live", {}) || {};
+    var tiles = [[t.bRec, nf(get("best", 0) || 0)], [t.games, nf((get("games", 0) || 0) + W.played + (get("nu_games", 0) || 0))], [t.words, nf(W.won)], [t.streak, nf(get("maxStreak", 0) || 0)], [t.duels, nf(lv.w || 0)], [t.lines, nf(get("life", 0) || 0)]];
+    c.innerHTML = "<h3></h3><div class=plS>" + tiles.map(function (x) { return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>"; }).join("") + "</div>" + (P ? charts(true) : '<div class="plL"><div class="plKs" aria-hidden="true">' + charts(false) + '</div><div class="plO"><span></span><button type="button" class="plB go"></button></div></div>') + '<button type="button" class="plB cl"></button>';
+    c.querySelector("h3").textContent = t.stT; c.querySelector(".cl").textContent = t.close; c.querySelector(".cl").onclick = m.close;
+    if (!P) { c.querySelector(".plO span").textContent = t.lock; var g = c.querySelector(".plO .go"); g.textContent = t.get; g.onclick = function () { goPlus(m); }; }
+  }
+  // butonul „Arhivă”, lângă „Clasamentul zilei”
+  function pill(near, fn) {
+    if (!near) return; var b = document.createElement("button"); b.type = "button"; b.className = "plPill"; b.innerHTML = CAL + "<span></span>"; b.lastChild.textContent = T().arc; b.onclick = fn;
+    var r = document.createElement("div"); r.className = "plRow"; near.parentNode.insertBefore(r, near); r.appendChild(near); r.appendChild(b); return b;
+  }
+  window.PLX = { plus: plus, archive: archive, stats: stats, pill: pill, text: T, short: short, cal: CAL, chart: CH, log: function (t, d, v) { put("dlog", t, d, v); }, arc: function (t, d, v) { put("arc", t, d, v); } };
+})();
