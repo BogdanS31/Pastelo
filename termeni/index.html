@@ -11,10 +11,11 @@
 <meta name="theme-color" content="#fbf7f2">
 <title>Pastelo · Termeni</title>
 <link rel="stylesheet" href="../shared/fonts.css">
+<script src="../shared/lang.js?v=214"></script>
 <style>
   :root { --bg:#fbf7f2; --card:#fff; --ink:#3d3550; --mut:#6f6880; --soft:#f6f1ea; --sh:rgba(61,53,80,.08); }
-  :root[data-theme="dark"] { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#b3acc2; --soft:#332e42; --sh:rgba(0,0,0,.3); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#b3acc2; --soft:#332e42; --sh:rgba(0,0,0,.3); } }
+  :root[data-theme="dark"] { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#b3acc2; --soft:#332e42; --cell:#332e42; --sh:rgba(0,0,0,.3); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#b3acc2; --soft:#332e42; --cell:#332e42; --sh:rgba(0,0,0,.3); } }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,sans-serif; font-size:15px; line-height:1.55; }
   .wrap { max-width:720px; margin:0 auto; padding:max(18px,env(safe-area-inset-top)) 16px 60px; }
@@ -23,7 +24,8 @@
   @media (max-width:480px) { header h1 { font-size:19px; line-height:1.2; } }
   .btn { border:0; background:var(--card); color:var(--ink); padding:10px 12px; border-radius:12px; box-shadow:0 1px 6px var(--sh); display:inline-flex; }
   .btn svg { width:18px; height:18px; }
-  .lang { margin-left:auto; appearance:none; -webkit-appearance:none; border:0; border-radius:12px; background:var(--card); color:var(--ink); font:800 14px "Nunito",sans-serif; padding:9px 14px; cursor:pointer; max-width:44%; text-align:center; }
+  .lpBtn { margin-left:auto; flex:none; background:var(--card) !important; box-shadow:0 1px 6px var(--sh); }
+  @media (max-width:400px) { .lpBtn { font-size:13px !important; } }
   .upd { color:var(--mut); font-size:13px; margin:0 0 14px; font-weight:700; }
   .card { background:var(--card); border-radius:18px; padding:14px 18px; box-shadow:0 1px 6px var(--sh); margin-bottom:12px; }
   h2 { font-size:16px; margin:2px 0 6px; font-weight:900; }
@@ -43,7 +45,7 @@
   <header>
     <a class="btn" href="../" aria-label="Pastelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
     <h1>Termeni și condiții</h1>
-    <select class="lang" id="lng" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="ru">Русский</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
+    <select class="lsel" id="lng" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="ru">Русский</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
   </header>
 
 <div data-l="ro">

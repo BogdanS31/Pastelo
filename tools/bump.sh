@@ -8,3 +8,4 @@ sed -i -E "s/(update\.js(\?v=[0-9]+)?\" data-v=\")[0-9]+/\1$V/" index.html blocu
 sed -i -E "s#((src|href)=\"(\.\./)?(shared/)?[a-z]+\.(js|css))(\?v=[0-9]+)?\"#\1?v=$V\"#g" index.html blocuri/index.html cuvinte/index.html nuante/index.html
 grep -o 'update.js?v=[0-9]*" data-v="[0-9]*"' index.html blocuri/index.html cuvinte/index.html nuante/index.html
 python3 tools/mksw.py "$V"
+sed -i -E "s#(src=\"\.\./shared/lang\.js)(\?v=[0-9]+)?\"#\1?v=$V\"#" termeni/index.html confidentialitate/index.html licente/index.html

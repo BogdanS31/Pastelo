@@ -150,7 +150,7 @@
 
   var HTML =
     '<div class="mod psMod psSet" id="psSet"><div class="card"><h3 id="psSetT"></h3>' +
-    '<div class="row"><span data-ps="lang"></span><div class="psSeg" id="psLang"><button data-v="ro">RO</button><button data-v="en">EN</button></div></div>' +
+    '<div class="row"><span data-ps="lang"></span><select id="psLang" class="lsel" aria-label="Language"></select></div>' +
     '<div class="row"><span data-ps="colors"></span><button class="psPick" id="psThPick"></button></div>' +
     '<div class="row"><span data-ps="fig"></span><button class="psPick" id="psFigPick"></button></div>' +
     '<div class="row"><span data-ps="look"></span><div class="psSeg" id="psLook"><button data-v="auto" data-ps="auto"></button><button data-v="light" data-ps="light"></button><button data-v="dark" data-ps="dark"></button></div></div>' +
@@ -181,7 +181,6 @@
   function paintSet() {
     var t = x(), th = THEMES[cur()];
     texts(); $("psSetT").textContent = t.set;
-    document.querySelectorAll("#psLang button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === L()); });
     var look = get("uitheme", "auto");
     document.querySelectorAll("#psLook button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === look); });
     $("psVib").classList.toggle("on", get("vib", true) !== false);
@@ -301,7 +300,8 @@
     $("psAct").style.display = opt.onRestart ? "" : "none";
     $("psHome").onclick = function () { if (opt.onMenu) { document.querySelectorAll(".psMod.on").forEach(function (m) { m.classList.remove("on"); }); opt.onMenu(); } else (window.PLEAVE || function (u) { location.href = u; })(opt.home || "../index.html"); };
     $("psRestart").onclick = function () { close("psSet"); opt.onRestart && opt.onRestart(); };
-    document.querySelectorAll("#psLang button").forEach(function (b) { b.onclick = function () { if (opt.setLang) opt.setLang(b.dataset.v); paintSet(); paintAvatar(); }; });
+    // aceeași listă cu toate limbile ca pe pagina principală (shared/lang.js); alegerea reîncarcă pagina
+    if (window.PL && PL.pick) { PL.pick($("psLang")); $("psLang").value = PL.code; $("psLang").dispatchEvent(new Event("change")); $("psLang").addEventListener("change", function () { PL.set(this.value); }); }
     document.querySelectorAll("#psLook button").forEach(function (b) {
       b.onclick = function () {
         set("uitheme", b.dataset.v);
