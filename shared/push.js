@@ -6,7 +6,7 @@
    - Pe iPhone merge doar în aplicația instalată (cerință Apple). Regula Pastelo: fără emoji. */
 (function () {
   var SB_URL = "https://mauemhmteazflyitiwzg.supabase.co", SB_KEY = "sb_publishable_KUwR9UJUxF6gGnphZAk5vA_hm0ABMyX";
-  var KEY = "pastelo_push";
+  var KEY = "pastelo_push", OFF = "pastelo_push_off";   // OFF: oprit chiar de jucător
   var me = document.currentScript;
   var ROOT = new URL("../", me ? me.src : location.href).href;
   var ua = navigator.userAgent || "";
@@ -15,14 +15,14 @@
   var SUPPORTED = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 
   var T = {
-    ro: { lbl: "Memento zilnic", t: "Memento zilnic", p: "Îți amintim o dată pe zi, seara, de provocările zilei. Nimic altceva. Dacă le-ai terminat deja, nu primești nimic.", on: "Pornește", no: "Nu acum", denied: "Notificările sunt blocate pentru Pastelo. Le poți permite din setările browserului sau ale telefonului.", ios: "Pe iPhone, memento-ul merge doar în aplicația instalată.", iosB: "Instalează aplicația", at: "În fiecare seară la {h}, ora ta.", ok: "Memento pornit.", off: "Memento oprit.", err: "Nu s-a putut porni acum. Încearcă din nou mai târziu." },
-    en: { lbl: "Daily reminder", t: "Daily reminder", p: "We remind you once a day, in the evening, about today's challenges. Nothing else. If you've already finished them, you get nothing.", on: "Turn on", no: "Not now", denied: "Notifications are blocked for Pastelo. You can allow them in your browser or phone settings.", ios: "On iPhone, the reminder only works in the installed app.", iosB: "Install the app", at: "Every evening at {h}, your time.", ok: "Reminder on.", off: "Reminder off.", err: "Couldn't turn it on right now. Try again later." },
-    ru: { lbl: "Ежедневное напоминание", t: "Ежедневное напоминание", p: "Раз в день, вечером, напомним о заданиях дня. И ничего больше. Если вы их уже выполнили, напоминания не будет.", on: "Включить", no: "Не сейчас", denied: "Уведомления для Pastelo заблокированы. Их можно разрешить в настройках браузера или телефона.", ios: "На iPhone напоминание работает только в установленном приложении.", iosB: "Установить приложение", at: "Каждый вечер в {h} по вашему времени.", ok: "Напоминание включено.", off: "Напоминание выключено.", err: "Сейчас не получилось. Попробуйте позже." },
-    es: { lbl: "Recordatorio diario", t: "Recordatorio diario", p: "Te lo recordamos una vez al día, por la tarde, para los retos de hoy. Nada más. Si ya los terminaste, no recibes nada.", on: "Activar", no: "Ahora no", denied: "Las notificaciones están bloqueadas para Pastelo. Puedes permitirlas en los ajustes del navegador o del teléfono.", ios: "En iPhone, el recordatorio solo funciona en la app instalada.", iosB: "Instalar la app", at: "Cada tarde a las {h}, tu hora.", ok: "Recordatorio activado.", off: "Recordatorio desactivado.", err: "No se pudo activar ahora. Inténtalo más tarde." },
-    pt: { lbl: "Lembrete diário", t: "Lembrete diário", p: "Lembramos você uma vez por dia, à noite, dos desafios de hoje. Nada mais. Se você já terminou, não recebe nada.", on: "Ativar", no: "Agora não", denied: "As notificações estão bloqueadas para o Pastelo. Você pode permiti-las nas configurações do navegador ou do celular.", ios: "No iPhone, o lembrete só funciona no app instalado.", iosB: "Instalar o app", at: "Toda noite às {h}, no seu horário.", ok: "Lembrete ativado.", off: "Lembrete desativado.", err: "Não foi possível ativar agora. Tente mais tarde." },
-    fr: { lbl: "Rappel quotidien", t: "Rappel quotidien", p: "On te rappelle une fois par jour, le soir, les défis du jour. Rien d'autre. Si tu les as déjà finis, tu ne reçois rien.", on: "Activer", no: "Pas maintenant", denied: "Les notifications sont bloquées pour Pastelo. Tu peux les autoriser dans les réglages du navigateur ou du téléphone.", ios: "Sur iPhone, le rappel ne marche que dans l'appli installée.", iosB: "Installer l'appli", at: "Chaque soir à {h}, ton heure.", ok: "Rappel activé.", off: "Rappel désactivé.", err: "Impossible pour l'instant. Réessaie plus tard." },
-    de: { lbl: "Tägliche Erinnerung", t: "Tägliche Erinnerung", p: "Wir erinnern dich einmal am Tag, am Abend, an die Aufgaben von heute. Sonst nichts. Wenn du schon fertig bist, kommt nichts.", on: "Einschalten", no: "Nicht jetzt", denied: "Benachrichtigungen sind für Pastelo blockiert. Du kannst sie in den Browser- oder Handy-Einstellungen erlauben.", ios: "Auf dem iPhone funktioniert die Erinnerung nur in der installierten App.", iosB: "App installieren", at: "Jeden Abend um {h}, deine Zeit.", ok: "Erinnerung an.", off: "Erinnerung aus.", err: "Gerade nicht möglich. Versuch es später noch einmal." },
-    it: { lbl: "Promemoria giornaliero", t: "Promemoria giornaliero", p: "Te lo ricordiamo una volta al giorno, la sera, per le sfide di oggi. Nient'altro. Se le hai già finite, non ricevi nulla.", on: "Attiva", no: "Non ora", denied: "Le notifiche sono bloccate per Pastelo. Puoi consentirle nelle impostazioni del browser o del telefono.", ios: "Su iPhone il promemoria funziona solo nell'app installata.", iosB: "Installa l'app", at: "Ogni sera alle {h}, ora tua.", ok: "Promemoria attivo.", off: "Promemoria disattivato.", err: "Non è stato possibile ora. Riprova più tardi." }
+    ro: { oth: "E pornit pe alt dispozitiv al tău. Aici îl pornești separat.", lbl: "Memento zilnic", t: "Memento zilnic", p: "Îți amintim o dată pe zi, seara, de provocările zilei. Nimic altceva. Dacă le-ai terminat deja, nu primești nimic.", on: "Pornește", no: "Nu acum", denied: "Notificările sunt blocate pentru Pastelo. Le poți permite din setările browserului sau ale telefonului.", ios: "Pe iPhone, memento-ul merge doar în aplicația instalată.", iosB: "Instalează aplicația", at: "În fiecare seară la {h}, ora ta.", ok: "Memento pornit.", off: "Memento oprit.", err: "Nu s-a putut porni acum. Încearcă din nou mai târziu." },
+    en: { oth: "It's on for another device of yours. Turn it on separately here.", lbl: "Daily reminder", t: "Daily reminder", p: "We remind you once a day, in the evening, about today's challenges. Nothing else. If you've already finished them, you get nothing.", on: "Turn on", no: "Not now", denied: "Notifications are blocked for Pastelo. You can allow them in your browser or phone settings.", ios: "On iPhone, the reminder only works in the installed app.", iosB: "Install the app", at: "Every evening at {h}, your time.", ok: "Reminder on.", off: "Reminder off.", err: "Couldn't turn it on right now. Try again later." },
+    ru: { oth: "Включено на другом вашем устройстве. Здесь включается отдельно.", lbl: "Ежедневное напоминание", t: "Ежедневное напоминание", p: "Раз в день, вечером, напомним о заданиях дня. И ничего больше. Если вы их уже выполнили, напоминания не будет.", on: "Включить", no: "Не сейчас", denied: "Уведомления для Pastelo заблокированы. Их можно разрешить в настройках браузера или телефона.", ios: "На iPhone напоминание работает только в установленном приложении.", iosB: "Установить приложение", at: "Каждый вечер в {h} по вашему времени.", ok: "Напоминание включено.", off: "Напоминание выключено.", err: "Сейчас не получилось. Попробуйте позже." },
+    es: { oth: "Está activado en otro dispositivo tuyo. Aquí se activa por separado.", lbl: "Recordatorio diario", t: "Recordatorio diario", p: "Te lo recordamos una vez al día, por la tarde, para los retos de hoy. Nada más. Si ya los terminaste, no recibes nada.", on: "Activar", no: "Ahora no", denied: "Las notificaciones están bloqueadas para Pastelo. Puedes permitirlas en los ajustes del navegador o del teléfono.", ios: "En iPhone, el recordatorio solo funciona en la app instalada.", iosB: "Instalar la app", at: "Cada tarde a las {h}, tu hora.", ok: "Recordatorio activado.", off: "Recordatorio desactivado.", err: "No se pudo activar ahora. Inténtalo más tarde." },
+    pt: { oth: "Está ativado em outro dispositivo seu. Aqui você ativa separadamente.", lbl: "Lembrete diário", t: "Lembrete diário", p: "Lembramos você uma vez por dia, à noite, dos desafios de hoje. Nada mais. Se você já terminou, não recebe nada.", on: "Ativar", no: "Agora não", denied: "As notificações estão bloqueadas para o Pastelo. Você pode permiti-las nas configurações do navegador ou do celular.", ios: "No iPhone, o lembrete só funciona no app instalado.", iosB: "Instalar o app", at: "Toda noite às {h}, no seu horário.", ok: "Lembrete ativado.", off: "Lembrete desativado.", err: "Não foi possível ativar agora. Tente mais tarde." },
+    fr: { oth: "Activé sur un autre de tes appareils. Ici, il s'active séparément.", lbl: "Rappel quotidien", t: "Rappel quotidien", p: "On te rappelle une fois par jour, le soir, les défis du jour. Rien d'autre. Si tu les as déjà finis, tu ne reçois rien.", on: "Activer", no: "Pas maintenant", denied: "Les notifications sont bloquées pour Pastelo. Tu peux les autoriser dans les réglages du navigateur ou du téléphone.", ios: "Sur iPhone, le rappel ne marche que dans l'appli installée.", iosB: "Installer l'appli", at: "Chaque soir à {h}, ton heure.", ok: "Rappel activé.", off: "Rappel désactivé.", err: "Impossible pour l'instant. Réessaie plus tard." },
+    de: { oth: "Auf einem anderen Gerät von dir aktiv. Hier schaltest du sie separat ein.", lbl: "Tägliche Erinnerung", t: "Tägliche Erinnerung", p: "Wir erinnern dich einmal am Tag, am Abend, an die Aufgaben von heute. Sonst nichts. Wenn du schon fertig bist, kommt nichts.", on: "Einschalten", no: "Nicht jetzt", denied: "Benachrichtigungen sind für Pastelo blockiert. Du kannst sie in den Browser- oder Handy-Einstellungen erlauben.", ios: "Auf dem iPhone funktioniert die Erinnerung nur in der installierten App.", iosB: "App installieren", at: "Jeden Abend um {h}, deine Zeit.", ok: "Erinnerung an.", off: "Erinnerung aus.", err: "Gerade nicht möglich. Versuch es später noch einmal." },
+    it: { oth: "È attivo su un altro tuo dispositivo. Qui si attiva separatamente.", lbl: "Promemoria giornaliero", t: "Promemoria giornaliero", p: "Te lo ricordiamo una volta al giorno, la sera, per le sfide di oggi. Nient'altro. Se le hai già finite, non ricevi nulla.", on: "Attiva", no: "Non ora", denied: "Le notifiche sono bloccate per Pastelo. Puoi consentirle nelle impostazioni del browser o del telefono.", ios: "Su iPhone il promemoria funziona solo nell'app installata.", iosB: "Installa l'app", at: "Ogni sera alle {h}, ora tua.", ok: "Promemoria attivo.", off: "Promemoria disattivato.", err: "Non è stato possibile ora. Riprova più tardi." }
   };
   function L() { var c = (window.PL && PL.code) || "en"; return T[c] || T.en; }
   function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -66,13 +66,15 @@
   }
   // trimite starea doar dacă s-a schimbat (sau o dată pe zi)
   function sync(keepalive) {
-    var s = lsGet(KEY); if (!s || !s.ep || !SUPPORTED) return;
+    if (!SUPPORTED || lsGet(OFF) || Notification.permission !== "granted") return;
+    var s = lsGet(KEY) || {}, had = !!s.ep;
     navigator.serviceWorker.getRegistration(ROOT).then(function (reg) {
       if (!reg) return; return reg.pushManager.getSubscription().then(function (sub) {
-        if (!sub) { lsSet(KEY, null); return; }
+        // browserul a pierdut abonarea (se întâmplă la actualizări): o refacem singuri, ca memento-ul să rămână pornit
+        if (!sub) { if (!had || keepalive) return; return enable().then(render); }
         var b = body(sub), sig = JSON.stringify([b.ep, b.k, b.tzn, b.lg, b.dday, b.stk, b.sd, dayKey(0)]);
         if (sig === s.sig && sub.endpoint === s.ep) return;
-        return rpc("push_save", b, keepalive).then(function (ok) { if (ok) lsSet(KEY, { ep: sub.endpoint, sig: sig }); });
+        return rpc("push_save", b, keepalive).then(function (ok) { if (ok) { lsSet(KEY, { ep: sub.endpoint, sig: sig }); if (!had) render(); } });
       });
     }).catch(function () {});
   }
@@ -89,11 +91,11 @@
         });
       });
     }).then(function (sub) {
-      return rpc("push_save", body(sub)).then(function (ok) { if (!ok) throw new Error("save"); lsSet(KEY, { ep: sub.endpoint, sig: "" }); return true; });
+      return rpc("push_save", body(sub)).then(function (ok) { if (!ok) throw new Error("save"); lsSet(OFF, null); lsSet(KEY, { ep: sub.endpoint, sig: "" }); return true; });
     });
   }
   function disable() {
-    var s = lsGet(KEY); lsSet(KEY, null);
+    var s = lsGet(KEY); lsSet(KEY, null); lsSet(OFF, 1);
     return navigator.serviceWorker.getRegistration(ROOT).then(function (reg) { return reg && reg.pushManager.getSubscription(); })
       .then(function (sub) { var ep = (sub && sub.endpoint) || (s && s.ep); if (sub) sub.unsubscribe(); if (ep) return rpc("push_del", { ep: ep }); })
       .catch(function () {});
@@ -125,7 +127,13 @@
     if (iosTab) { note.innerHTML = x.ios + " <u>" + x.iosB + "</u>"; note.classList.add("lnk"); note.onclick = function () { if (window.PPWA) PPWA.show(); }; }
     else if (Notification.permission === "denied") note.textContent = x.denied;
     else if (on) note.textContent = x.at.replace("{h}", hh(hourFor(tz())));
-    else note.hidden = true;
+    else { note.hidden = true; if (other) { note.hidden = false; note.textContent = x.oth; } }
+  }
+  // memento-ul e pe dispozitiv: dacă e pornit pe altul din același cont, o spunem aici
+  var other = false;
+  function askOther() {
+    var a = lsGet("pastelo_sb_auth"); if (!SUPPORTED || isOn() || !a || !a.access_token) { other = false; return; }
+    rpc("push_other", {}).then(function (v) { other = v === true; render(); }, function () {});
   }
   function onToggle() {
     var x = L();
@@ -143,7 +151,7 @@
     css.textContent = ".tgp{width:50px;height:30px;border-radius:30px;background:var(--cell);position:relative;flex:none;border:0;cursor:pointer;transition:background .2s}.tgp::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card,#fff);box-shadow:0 1px 4px var(--sh,rgba(0,0,0,.15));transition:transform .2s}.tgp.on{background:var(--p1)}.tgp.on::after{transform:translateX(20px)}.pushNote{font-size:12px!important;margin:-2px 0 8px!important;text-align:left;color:var(--mut)}.pushNote.lnk{cursor:pointer}#pushRow[hidden],#pushNote[hidden]{display:none!important}";
     document.head.appendChild(css);
     var tg = document.getElementById("pushTg"); if (tg) tg.addEventListener("click", onToggle);
-    var sb = document.getElementById("setBtn"); if (sb) sb.addEventListener("click", function () { setTimeout(render, 0); });
+    var sb = document.getElementById("setBtn"); if (sb) sb.addEventListener("click", function () { setTimeout(render, 0); askOther(); });
     render(); setTimeout(sync, 2500);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

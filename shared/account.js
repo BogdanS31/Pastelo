@@ -57,7 +57,7 @@
     return false;
   }
   // după deconectare: ștergem progresul de pe dispozitiv, păstrăm doar setările dispozitivului
-  var KEEP = { pst_lang: 1, pst_langFix: 1, pst_sfx: 1, pst_mus: 1, pst_sfxVol: 1, pst_musVol: 1, pst_vib: 1, pst_uitheme: 1, pst_lite: 1 };
+  var KEEP = { pst_lang: 1, pst_langFix: 1, pst_sfx: 1, pst_mus: 1, pst_sfxVol: 1, pst_musVol: 1, pst_vib: 1, pst_uitheme: 1, pst_lite: 1, pst_cb: 1, pst_ts: 1, pst_tex: 1 };
   function clearDevice() {
     var rm = [];
     for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("pst_") === 0 && !KEEP[k]) rm.push(k); }
@@ -66,7 +66,7 @@
   function gamesIn(o) { try { var g = JSON.parse(o.pst_games); return typeof g === "number" ? g : 0; } catch (e) { return 0; } }
   function applyData(d) {
     var rm = [];
-    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("pst_") === 0 && !SKIP[k]) rm.push(k); }
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("pst_") === 0 && !SKIP[k] && !(KEEP[k] && !(k in d))) rm.push(k); }   // o setare pe care contul n-o are rămâne cum era aici
     rm.forEach(function (k) { localStorage.removeItem(k); });
     for (var k2 in d) if (k2.indexOf("pst_") === 0 && typeof d[k2] === "string") localStorage.setItem(k2, d[k2]);
   }

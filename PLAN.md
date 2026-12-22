@@ -132,6 +132,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v212: setările rămân salvate: e-mailul cu noutăți (stare ținută minte pe cont, reîncercare, nu arată fals), memento-ul (se reface singur, spune dacă e pornit pe alt dispozitiv), setările dispozitivului nu se pierd la conectare
 - v211: admin: „Invitați” mai strâns (o linie de rezumat, un rând pe invitat, detalii la apăsare)
 - v210: rândul „Vibrații” ascuns unde nu funcționează (iPhone, calculator); rămâne pe Android
 - v209: butoanele mari sunt mai mici, subțiri și plate în toate meniurile și ferestrele (shared/btn.css); acțiunile secundare sunt doar text
