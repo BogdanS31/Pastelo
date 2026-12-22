@@ -1,0 +1,105 @@
+Conditions d'utilisation|Dernière mise à jour : 22 décembre 2026 · En vigueur depuis le 22 décembre 2026|Sommaire
+## Qui nous sommes et ce que couvrent ces conditions
+Le site **Pastelo**, à l'adresse playpastelo.com (et les adresses qui y redirigent), avec les jeux, comptes et services qu'il propose (le « **Service** »), est exploité par **Bogdan Slobozianu**, personne physique établie en République de Moldavie (« **nous** »). Contact : @M.
+Ces Conditions d'utilisation (les « **Conditions** ») sont l'accord entre toi (l'« **utilisateur** ») et nous pour l'utilisation du Service. En accédant au Service ou en l'utilisant, tu confirmes avoir lu et accepté les Conditions. Si tu n'es pas d'accord, n'utilise pas le Service.
+Les Conditions sont complétées par la [P:Politique de confidentialité] et par les informations sur les tiers dans [L:Licences].
+## Définitions
+- **Jeu** : tout jeu disponible dans le Service (par exemple Blocs, Mots, Nuances) et tout jeu ajouté plus tard.
+- **Compte** : le profil créé en te connectant avec un e-mail ou un fournisseur (par exemple Google), qui conserve ta progression.
+- **Progression** : scores, séries, niveaux, badges, statistiques et réglages d'un Jeu.
+- **Objets numériques** : thèmes, figurines, tableaux, rotations, indices, coups d'œil et autres objets ou avantages du jeu, gratuits ou payants.
+- **Contenu numérique payant** : Pastelo Plus, « Sans publicité » et tout autre objet proposé à un prix.
+- **Ton contenu** : le nom que tu choisis dans un Jeu et tout texte ou image que tu crées ou envoies par le Service.
+## Qui peut utiliser le Service
+Tout le monde peut jouer sans compte. Pour créer un Compte, il faut avoir au moins **16 ans** ou l'accord d'un parent ou tuteur légal, qui accepte ces Conditions en ton nom et répond de l'utilisation du Compte.
+Les achats payants sont réservés aux personnes ayant la pleine capacité juridique ou l'accord d'un parent ou tuteur.
+Tu ne peux pas utiliser le Service si tu as été banni auparavant ou si la loi applicable l'interdit.
+## Ton compte
+1. Le Compte est facultatif. Tu te connectes avec un code reçu par e-mail ou par un fournisseur (par exemple Google). Nous n'utilisons pas de mots de passe.
+1. Tu es responsable de l'accès à ton e-mail ou au compte du fournisseur et de toute l'activité de ton Compte. Préviens-nous tout de suite à @M si tu soupçonnes une utilisation non autorisée.
+1. Le Compte est personnel ; il ne peut être ni vendu, ni loué, ni transféré.
+1. Tu peux supprimer ton Compte à tout moment depuis sa fenêtre (« Supprimer le compte »). La suppression est définitive : l'e-mail et la Progression enregistrée sont effacés, et les Objets numériques et le Contenu numérique payant liés au Compte sont perdus sans remboursement, sauf si la loi en dispose autrement.
+1. Sans Compte, la Progression n'est conservée que dans le navigateur de ton appareil et peut être perdue si tu effaces les données du navigateur, changes d'appareil ou si l'adresse du site change.
+## Licence d'utilisation
+Nous t'accordons une licence personnelle, limitée, non exclusive, non transférable et révocable pour accéder au Service et l'utiliser à des fins personnelles et non commerciales, selon ces Conditions.
+Tu ne peux pas copier, modifier, distribuer, vendre ou louer le Service ou des parties de celui-ci ; le décompiler ou tenter d'obtenir son code source, sauf si la loi ou les licences des composants ouverts l'autorisent expressément ; utiliser le Service pour créer un produit concurrent ; ni retirer les mentions de droits d'auteur.
+## Règles d'utilisation et fair-play
+Tu t'engages à ne pas :
+- choisir de noms ni envoyer de contenus offensants, vulgaires, discriminatoires, menaçants ou illégaux, usurpant l'identité d'une autre personne ou marque, ou contenant des données personnelles d'autrui ;
+- modifier la Progression, les scores ou les données du Jeu autrement qu'en jouant normalement (y compris par la mémoire du navigateur, les requêtes au serveur ou le code) ;
+- utiliser des bots, scripts ou autres outils qui jouent à ta place ou donnent un avantage injuste ;
+- exploiter des erreurs au lieu de nous les signaler ;
+- contourner les limites du Jeu (par exemple rotations, indices ou publicités), les mesures de sécurité ou les restrictions d'accès ;
+- accéder ou tenter d'accéder aux comptes d'autrui, aux panneaux d'administration ou à nos systèmes ;
+- surcharger, perturber ou attaquer le Service ou l'infrastructure de nos prestataires ;
+- utiliser le Service à des fins commerciales, publicitaires ou de spam sans notre accord écrit.
+Si tu enfreins ces règles, nous pouvons, selon la gravité : changer ou retirer un nom, annuler les scores et la Progression obtenus injustement, retirer des résultats des classements, limiter des fonctions, suspendre temporairement ou fermer définitivement le Compte et bloquer l'accès au Service.
+## Classements, défi du jour et duels
+Les classements, les comparaisons avec d'autres joueurs, les défis du jour et les duels sont là pour s'amuser. Ils ne donnent aucun prix en argent ou en nature, et les résultats peuvent être vérifiés, corrigés ou retirés s'ils sont erronés ou obtenus injustement.
+Ton nom dans le jeu et tes scores peuvent être montrés à d'autres joueurs (par exemple dans les classements ou les images de partage). N'utilise pas tes données personnelles complètes comme nom.
+## Ton contenu
+Tu restes propriétaire de Ton contenu. Tu nous accordes une licence gratuite, non exclusive et mondiale, tant que ton Compte existe et pour les affichages déjà réalisés, de conserver, afficher et reproduire Ton contenu dans la mesure nécessaire au Service (par exemple afficher ton nom dans les classements).
+Tu peux nous envoyer des suggestions et des idées. Nous pouvons les utiliser librement, sans aucune obligation envers toi.
+Partage : quand tu partages un score, une image et un message sont créés ; tu les diffuses toi-même, par les canaux de ton choix. Tu es responsable de ce que tu envoies et à qui.
+## Objets numériques
+Les Objets numériques (thèmes, figurines, tableaux, rotations, indices, badges, etc.) sont des licences d'utilisation dans le Service. Ce n'est pas de l'argent, ils n'ont pas de valeur réelle et ne peuvent être ni échangés contre de l'argent, ni vendus, ni transférés entre comptes, ni utilisés hors du Service.
+Nous pouvons modifier, rééquilibrer, remplacer ou retirer des Objets numériques gratuits (par exemple le nombre de rotations ou d'indices) pour le bon fonctionnement des Jeux. Le Contenu numérique payant est traité dans la section suivante.
+## Achats et paiements
+**Version actuelle :** les achats dans le Service sont pour l'instant **uniquement une démonstration** : aucun argent réel n'est prélevé, et les objets « achetés » sont débloqués à titre d'aperçu et peuvent être réinitialisés.
+**Quand de vrais paiements seront proposés**, voici ce qui s'appliquera :
+1. Avant de payer, tu verras clairement ce que tu obtiens, le prix final taxes comprises, s'il s'agit d'un paiement unique ou d'un abonnement, et les conditions d'annulation.
+1. Les paiements sont traités par des prestataires spécialisés (par exemple Stripe, Lemon Squeezy ou les boutiques d'applications). Nous ne voyons ni ne conservons les données de ta carte. Les conditions du prestataire de paiement s'appliquent aussi.
+1. Le Contenu numérique payant est activé juste après le paiement et lié à ton Compte. Nous conseillons d'acheter seulement une fois connecté, pour le conserver sur tous tes appareils.
+1. Les prix peuvent changer à l'avenir ; les changements ne concernent pas les achats déjà faits.
+1. Les **abonnements** (s'il y en a) se renouvellent automatiquement à la fin de chaque période jusqu'à leur annulation. Tu peux annuler à tout moment, avec effet à la fin de la période déjà payée. Nous te préviendrons avant toute hausse de prix.
+## Droit de rétractation et remboursements
+Si tu es consommateur, tu as en général le droit de te rétracter d'un contrat à distance dans un délai de **14 jours**, sans donner de motif.
+Pour un contenu numérique non fourni sur un support matériel, ce droit est perdu lorsque la fourniture commence immédiatement avec ton accord préalable exprès et ta reconnaissance de cette perte (par exemple l'article 16, point m), de la directive 2011/83/UE, pour les consommateurs de l'Union européenne). Nous te demanderons cet accord expressément avant le paiement.
+Indépendamment de ce qui précède, tu as droit aux recours prévus par la loi si le Contenu numérique payant n'est pas fourni ou n'est pas conforme (par exemple s'il ne fonctionne pas comme décrit) : nous le corrigerons, le remplacerons ou te rembourserons, selon la loi.
+Pour tout problème de paiement, écris à @M en indiquant la date du paiement et l'e-mail de ton Compte. Pour les paiements faits dans les boutiques d'applications, les règles de remboursement de la boutique s'appliquent.
+## Publicité
+Le Service peut afficher des publicités. Pour l'instant, elles sont facultatives : tu ne les regardes que si tu le choisis, en échange d'une récompense (par exemple des rotations ou des indices en plus). Leur nombre peut être limité. De vraies publicités peuvent être fournies par des partenaires (par exemple Google), qui ne peuvent utiliser des cookies ou technologies similaires qu'avec ton consentement lorsque la loi l'exige. Détails dans la [P:Politique de confidentialité].
+Nous ne sommes pas responsables du contenu des publicités ni des sites tiers vers lesquels elles mènent.
+## Services de tiers
+Le Service fait appel à des prestataires externes, par exemple pour l'hébergement (GitHub, Cloudflare), les comptes et données (Supabase), les e-mails (Resend) et la connexion (Google). Leurs propres conditions peuvent aussi s'appliquer. Nous ne répondons pas de l'indisponibilité ou des changements de ces services, mais nous essaierons d'en limiter les effets pour toi.
+## Propriété intellectuelle
+Le Service, les Jeux, le code, les graphismes (icônes, figurines, thèmes, tableaux, animations), les sons, la musique, les textes ainsi que le nom et le logo « Pastelo » nous appartiennent ou sont utilisés sous licence, et sont protégés par le droit d'auteur et le droit des marques. Les composants tiers sont utilisés selon leurs licences, indiquées dans [L:Licences].
+Tu peux partager librement des liens vers le Service et les images de tes propres scores créées avec la fonction de partage. Toute autre utilisation exige notre accord écrit.
+Si tu penses qu'un élément du Service porte atteinte à tes droits, écris à @M et nous l'examinerons rapidement.
+## Disponibilité et changements du Service
+Le Service est proposé gratuitement et évolue en permanence. Nous pouvons ajouter, modifier, suspendre ou retirer des Jeux et des fonctions, temporairement ou définitivement, y compris pour maintenance, sécurité ou raisons techniques ou légales.
+Nous ne garantissons pas que le Service soit toujours disponible, sans interruption ni erreur, ni que la Progression ne soit jamais perdue. Nous conseillons d'utiliser un Compte pour sauvegarder ta Progression.
+Si nous retirons un Contenu numérique payant pendant une période que tu as payée, nous proposerons un remplacement équivalent ou un remboursement proportionnel, selon la loi.
+## Suspension et fin
+Tu peux arrêter d'utiliser le Service et supprimer ton Compte à tout moment.
+Nous pouvons suspendre ou fermer un Compte ou limiter l'accès si tu enfreins ces Conditions ou la loi, si ton utilisation met en danger le Service ou d'autres utilisateurs, ou si la loi l'exige. Quand c'est possible et compatible avec le but de la mesure, nous te préviendrons et expliquerons la raison ; tu peux contester la décision à @M.
+Si un Compte est fermé pour une violation grave des Conditions, le Contenu numérique payant n'est pas remboursé, sauf si la loi en dispose autrement. Les dispositions qui par nature continuent de s'appliquer (par exemple propriété intellectuelle, limitation de responsabilité, droit applicable) survivent à la fin de l'accord.
+## Exclusion de garanties
+Le Service est fourni « **en l'état** » et « **selon disponibilité** ». Dans toute la mesure permise par la loi, nous ne donnons aucune garantie supplémentaire, expresse ou implicite, quant à l'adéquation à un usage particulier, l'absence d'erreurs ou la disponibilité ininterrompue.
+Rien dans ces Conditions ne limite les droits que tu as comme consommateur et qui ne peuvent être exclus par contrat, y compris la garantie légale de conformité du Contenu numérique payant.
+## Limitation de responsabilité
+Dans toute la mesure permise par la loi, nous ne répondons pas : de la perte de Progression, de données ou d'Objets numériques gratuits ; des dommages indirects, accessoires ou consécutifs ; de la perte de profits ou d'opportunités ; des interruptions causées par des tiers, des prestataires ou des événements hors de notre contrôle.
+Notre responsabilité totale envers toi pour toute réclamation liée au Service est limitée au montant que tu nous as payé dans les 12 mois précédant l'événement en cause ou, si tu n'as rien payé, à 50 EUR.
+Ces limites ne s'appliquent pas à la responsabilité en cas de décès ou de dommage corporel, de faute intentionnelle ou de négligence grave, ni dans les autres cas où la loi interdit de la limiter.
+## Indemnisation
+Si tu utilises le Service en dehors de fins personnelles ou enfreins intentionnellement ces Conditions ou les droits d'autrui, tu acceptes de nous indemniser pour les réclamations de tiers et les pertes qui en résultent, dans la mesure permise par la loi. Cette clause ne s'applique pas là où le droit de la consommation l'interdit.
+## Force majeure
+Nous ne répondons pas de l'inexécution ou du retard de nos obligations dû à des événements hors de notre contrôle raisonnable, comme les catastrophes naturelles, la guerre, les actes des autorités, les pannes d'internet, d'électricité ou de prestataires, ou les cyberattaques.
+## Données personnelles et cookies
+Nous traitons les données personnelles selon le droit applicable (y compris celui de la République de Moldavie et, pour les utilisateurs de l'Union européenne, le règlement (UE) 2016/679, RGPD), comme décrit dans la [P:Politique de confidentialité], qui fait partie de ces Conditions.
+## Communications
+Nous pouvons t'envoyer des messages liés au Service (par exemple codes de connexion, informations sur le Compte, achats ou changements importants) à l'e-mail de ton Compte ou par des avis dans le Service. Nous n'envoyons pas de messages commerciaux sans ton consentement.
+## Modification de ces Conditions
+Nous pouvons mettre à jour ces Conditions, par exemple lors de l'ajout de fonctions ou de vrais paiements, ou pour des raisons légales. La date de la dernière mise à jour figure en haut. Les changements importants seront annoncés dans le Service ou par e-mail au moins 15 jours avant leur entrée en vigueur, sauf ceux exigés par la loi ou la sécurité. Si tu n'acceptes pas les nouvelles Conditions, tu peux arrêter d'utiliser le Service et supprimer ton Compte ; continuer après leur entrée en vigueur vaut acceptation.
+## Droit applicable et litiges
+Ces Conditions sont régies par le droit de la République de Moldavie.
+Avant toute démarche, contacte-nous à @M ; nous essaierons de résoudre le problème à l'amiable sous 30 jours.
+Les litiges non résolus à l'amiable relèvent des tribunaux compétents de la République de Moldavie. Si tu es consommateur et vis dans un autre pays (par exemple dans l'Union européenne), tu conserves la protection des règles impératives de ton pays et le droit d'y agir en justice ou de saisir les autorités de protection des consommateurs.
+## Dispositions finales
+- **Divisibilité :** si une disposition est jugée invalide ou inapplicable, les autres restent en vigueur et elle est remplacée par une disposition légale d'effet aussi proche que possible.
+- **Absence de renonciation :** ne pas exercer un droit ne signifie pas y renoncer.
+- **Cession :** nous pouvons transférer nos droits et obligations à une autre personne ou entité reprenant le Service (par exemple une société créée pour Pastelo), en te prévenant et sans réduire tes droits. Tu ne peux pas transférer les tiens sans notre accord.
+- **Accord complet :** ces Conditions, avec la Politique de confidentialité et les conditions affichées lors d'un achat, constituent l'accord complet entre nous sur le Service.
+- **Langue :** les Conditions existent en plusieurs langues ; les traductions sont fournies pour ta commodité. En cas de différence, la version roumaine prévaut, sauf si la loi te donne droit à la version dans ta langue.
+## Contact
+Bogdan Slobozianu, République de Moldavie · @M.

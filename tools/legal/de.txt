@@ -1,0 +1,105 @@
+Nutzungsbedingungen|Letzte Aktualisierung: 22. Dezember 2026 · Gültig ab 22. Dezember 2026|Inhalt
+## Wer wir sind und was diese Bedingungen regeln
+Die Website **Pastelo** unter playpastelo.com (und Adressen, die dorthin weiterleiten) mit den darüber angebotenen Spielen, Konten und Diensten (der „**Dienst**“) wird von **Bogdan Slobozianu** betrieben, einer Privatperson aus der Republik Moldau („**wir**“). Kontakt: @M.
+Diese Nutzungsbedingungen (die „**Bedingungen**“) sind die Vereinbarung zwischen dir (dem „**Nutzer**“) und uns über die Nutzung des Dienstes. Indem du den Dienst aufrufst oder nutzt, bestätigst du, dass du die Bedingungen gelesen hast und akzeptierst. Wenn du nicht einverstanden bist, nutze den Dienst bitte nicht.
+Ergänzt werden die Bedingungen durch die [P:Datenschutzerklärung] und die Angaben zu Dritten unter [L:Lizenzen].
+## Begriffe
+- **Spiel**: jedes im Dienst verfügbare Spiel (zum Beispiel Blöcke, Wörter, Farbtöne) und jedes später hinzugefügte.
+- **Konto**: das Profil, das bei der Anmeldung per E-Mail oder über einen Anbieter (zum Beispiel Google) entsteht und deinen Fortschritt speichert.
+- **Fortschritt**: Punkte, Serien, Level, Abzeichen, Statistiken und Einstellungen in einem Spiel.
+- **Digitale Gegenstände**: Themen, Figuren, Bilder, Drehungen, Tipps, Blicke und andere Gegenstände oder Vorteile im Spiel, kostenlos oder bezahlt.
+- **Bezahlte digitale Inhalte**: Pastelo Plus, „Werbefrei“ und alles andere, was gegen einen Preis angeboten wird.
+- **Deine Inhalte**: der Name, den du in einem Spiel wählst, und jeder Text oder jedes Bild, das du über den Dienst erstellst oder sendest.
+## Wer den Dienst nutzen darf
+Ohne Konto darf jeder spielen. Für ein Konto musst du mindestens **16 Jahre** alt sein oder die Zustimmung eines Elternteils oder gesetzlichen Vertreters haben, der diese Bedingungen in deinem Namen akzeptiert und für die Nutzung des Kontos verantwortlich ist.
+Bezahlte Käufe dürfen nur voll geschäftsfähige Personen tätigen oder solche mit Zustimmung eines Elternteils oder Vormunds.
+Du darfst den Dienst nicht nutzen, wenn du bereits gesperrt wurdest oder das geltende Recht es verbietet.
+## Dein Konto
+1. Ein Konto ist freiwillig. Du meldest dich mit einem Code per E-Mail oder über einen Anbieter (zum Beispiel Google) an. Passwörter verwenden wir nicht.
+1. Du bist dafür verantwortlich, den Zugang zu deiner E-Mail oder zum Konto des Anbieters zu behalten, und für alle Aktivitäten in deinem Konto. Melde dich sofort unter @M, wenn du eine unbefugte Nutzung vermutest.
+1. Das Konto ist persönlich und darf nicht verkauft, vermietet oder übertragen werden.
+1. Du kannst dein Konto jederzeit im Kontofenster löschen („Konto löschen“). Das ist endgültig: E-Mail und gespeicherter Fortschritt werden gelöscht, und mit dem Konto verbundene Digitale Gegenstände und Bezahlte digitale Inhalte gehen ohne Erstattung verloren, soweit das Gesetz nichts anderes vorsieht.
+1. Ohne Konto wird der Fortschritt nur im Browser deines Geräts gespeichert und kann verloren gehen, wenn du Browserdaten löschst, das Gerät wechselst oder sich die Adresse der Seite ändert.
+## Nutzungslizenz
+Wir gewähren dir eine persönliche, begrenzte, nicht ausschließliche, nicht übertragbare und widerrufliche Lizenz, den Dienst nach diesen Bedingungen für persönliche, nicht kommerzielle Zwecke zu nutzen.
+Du darfst den Dienst oder Teile davon nicht kopieren, verändern, verbreiten, verkaufen oder vermieten; ihn nicht dekompilieren oder versuchen, an den Quellcode zu gelangen, außer wenn das Gesetz oder die Lizenzen offener Komponenten es ausdrücklich erlauben; den Dienst nicht nutzen, um ein konkurrierendes Produkt zu bauen; und keine Urheberrechtshinweise entfernen.
+## Nutzungsregeln und Fairplay
+Du verpflichtest dich, Folgendes zu unterlassen:
+- Namen zu wählen oder Inhalte zu senden, die beleidigend, vulgär, diskriminierend, bedrohlich oder rechtswidrig sind, eine andere Person oder Marke vortäuschen oder personenbezogene Daten anderer enthalten;
+- Fortschritt, Punkte oder Spieldaten anders als durch normales Spielen zu verändern (auch über Browserspeicher, Anfragen an den Server oder Code);
+- Bots, Skripte oder andere Werkzeuge zu nutzen, die für dich spielen oder einen unfairen Vorteil verschaffen;
+- Fehler auszunutzen, statt sie uns zu melden;
+- Grenzen des Spiels (zum Beispiel Drehungen, Tipps oder Werbung), Sicherheitsmaßnahmen oder Zugangsbeschränkungen zu umgehen;
+- auf Konten anderer, Verwaltungsbereiche oder unsere Systeme zuzugreifen oder es zu versuchen;
+- den Dienst oder die Infrastruktur unserer Anbieter zu überlasten, zu stören oder anzugreifen;
+- den Dienst ohne unsere schriftliche Zustimmung für kommerzielle Zwecke, Werbung oder Spam zu nutzen.
+Bei Verstößen können wir je nach Schwere: einen Namen ändern oder entfernen, unfair erlangte Punkte und Fortschritte streichen, Ergebnisse aus Ranglisten entfernen, Funktionen einschränken, das Konto vorübergehend sperren oder dauerhaft schließen und den Zugang zum Dienst blockieren.
+## Ranglisten, Tagesaufgabe und Duelle
+Ranglisten, Vergleiche mit anderen, Tagesaufgaben und Duelle dienen der Unterhaltung. Es gibt dafür keine Geld- oder Sachpreise, und Ergebnisse können geprüft, korrigiert oder entfernt werden, wenn sie falsch sind oder unfair erzielt wurden.
+Dein Spielname und deine Ergebnisse können anderen angezeigt werden (zum Beispiel in Ranglisten oder auf Bildern zum Teilen). Verwende als Namen nicht deine vollständigen persönlichen Daten.
+## Deine Inhalte
+Deine Inhalte gehören weiterhin dir. Du gewährst uns eine kostenlose, nicht ausschließliche, weltweite Lizenz, solange dein Konto besteht und für bereits erfolgte Anzeigen, Deine Inhalte zu speichern, anzuzeigen und wiederzugeben, soweit es für den Betrieb des Dienstes nötig ist (zum Beispiel dein Name in Ranglisten).
+Du kannst uns Vorschläge und Ideen schicken. Wir dürfen sie frei verwenden, ohne Verpflichtung dir gegenüber.
+Teilen: Wenn du ein Ergebnis teilst, entstehen ein Bild und eine Nachricht, die du selbst über Kanäle deiner Wahl verbreitest. Du bist dafür verantwortlich, was du wem schickst.
+## Digitale Gegenstände
+Digitale Gegenstände (Themen, Figuren, Bilder, Drehungen, Tipps, Abzeichen usw.) sind Nutzungslizenzen innerhalb des Dienstes. Sie sind kein Geld, haben keinen realen Wert und können nicht gegen Geld getauscht, verkauft, zwischen Konten übertragen oder außerhalb des Dienstes genutzt werden.
+Kostenlose Digitale Gegenstände (zum Beispiel die Zahl der Drehungen oder Tipps) dürfen wir ändern, neu abstimmen, ersetzen oder entfernen, damit die Spiele gut funktionieren. Bezahlte digitale Inhalte behandelt der nächste Abschnitt.
+## Käufe und Zahlungen
+**Aktuelle Version:** Käufe im Dienst sind derzeit **nur eine Demonstration**: Es wird kein echtes Geld abgebucht, und „gekaufte“ Gegenstände werden nur zur Ansicht freigeschaltet und können zurückgesetzt werden.
+**Sobald echte Zahlungen eingeführt werden**, gilt Folgendes:
+1. Vor dem Bezahlen siehst du klar, was du bekommst, den Endpreis inklusive Steuern, ob es eine einmalige Zahlung oder ein Abo ist und die Kündigungsbedingungen.
+1. Zahlungen werden von spezialisierten Anbietern abgewickelt (zum Beispiel Stripe, Lemon Squeezy oder App-Stores). Wir sehen und speichern deine Kartendaten nicht. Zusätzlich gelten die Bedingungen des Zahlungsanbieters.
+1. Bezahlte digitale Inhalte werden direkt nach der Zahlung aktiviert und mit deinem Konto verknüpft. Wir empfehlen, nur angemeldet zu kaufen, damit du sie auf jedem Gerät behältst.
+1. Preise können sich künftig ändern; bereits getätigte Käufe sind davon nicht betroffen.
+1. **Abos** (falls angeboten) verlängern sich am Ende jedes Zeitraums automatisch bis zur Kündigung. Du kannst jederzeit kündigen, wirksam zum Ende des bereits bezahlten Zeitraums. Über Preiserhöhungen informieren wir dich vorher.
+## Widerrufsrecht und Erstattungen
+Als Verbraucher hast du in der Regel das Recht, einen Fernabsatzvertrag innerhalb von **14 Tagen** ohne Angabe von Gründen zu widerrufen.
+Bei digitalen Inhalten, die nicht auf einem körperlichen Datenträger geliefert werden, erlischt dieses Recht, sobald die Bereitstellung mit deiner vorherigen ausdrücklichen Zustimmung sofort beginnt und du bestätigt hast, dass du dadurch dein Widerrufsrecht verlierst (zum Beispiel Art. 16 Buchst. m der Richtlinie 2011/83/EU für Verbraucher in der Europäischen Union). Diese Zustimmung holen wir vor der Zahlung ausdrücklich ein.
+Unabhängig davon stehen dir die gesetzlichen Rechte zu, wenn Bezahlte digitale Inhalte nicht bereitgestellt werden oder nicht vertragsgemäß sind (zum Beispiel nicht wie beschrieben funktionieren): Wir beheben den Mangel, ersetzen sie oder erstatten dir das Geld, wie es das Gesetz verlangt.
+Bei Zahlungsproblemen schreib an @M mit Zahlungsdatum und der E-Mail deines Kontos. Für Zahlungen über App-Stores gelten deren Erstattungsregeln.
+## Werbung
+Der Dienst kann Werbung zeigen. Derzeit ist sie freiwillig: Du siehst sie nur, wenn du es möchtest, im Tausch gegen eine Belohnung (zum Beispiel zusätzliche Drehungen oder Tipps). Die Anzahl kann begrenzt sein. Echte Werbung kann von Partnern kommen (zum Beispiel Google), die Cookies oder ähnliche Techniken nur mit deiner Einwilligung nutzen dürfen, wo das Gesetz sie verlangt. Näheres in der [P:Datenschutzerklärung].
+Für den Inhalt der Werbung und der verlinkten Seiten Dritter sind wir nicht verantwortlich.
+## Dienste Dritter
+Der Dienst nutzt externe Anbieter, zum Beispiel für Hosting (GitHub, Cloudflare), Konten und Daten (Supabase), E-Mails (Resend) und Anmeldung (Google). Auch deren Bedingungen können gelten. Für Ausfälle oder Änderungen dieser Dienste haften wir nicht, versuchen aber, die Folgen für dich gering zu halten.
+## Geistiges Eigentum
+Der Dienst, die Spiele, Code, Grafiken (Symbole, Figuren, Themen, Bilder, Animationen), Töne, Musik, Texte sowie Name und Logo „Pastelo“ gehören uns oder werden unter Lizenz genutzt und sind durch Urheber- und Markenrecht geschützt. Komponenten Dritter werden nach ihren Lizenzen genutzt, aufgeführt unter [L:Lizenzen].
+Links zum Dienst und Bilder deiner eigenen Ergebnisse, die mit der Teilen-Funktion erstellt wurden, darfst du frei teilen. Jede andere Nutzung braucht unsere schriftliche Zustimmung.
+Wenn du meinst, dass etwas im Dienst deine Rechte verletzt, schreib an @M; wir prüfen es zügig.
+## Verfügbarkeit und Änderungen des Dienstes
+Der Dienst ist kostenlos und wird ständig weiterentwickelt. Wir können Spiele und Funktionen hinzufügen, ändern, aussetzen oder entfernen, vorübergehend oder dauerhaft, auch wegen Wartung, Sicherheit oder aus technischen oder rechtlichen Gründen.
+Wir garantieren nicht, dass der Dienst immer verfügbar, ohne Unterbrechung oder fehlerfrei ist oder dass Fortschritt nie verloren geht. Wir empfehlen ein Konto, um deinen Fortschritt zu sichern.
+Entfernen wir Bezahlte digitale Inhalte in einem Zeitraum, den du bereits bezahlt hast, bieten wir einen gleichwertigen Ersatz oder eine anteilige Erstattung an, wie es das Gesetz verlangt.
+## Sperrung und Beendigung
+Du kannst den Dienst jederzeit verlassen und dein Konto löschen.
+Wir können ein Konto sperren oder schließen oder den Zugang einschränken, wenn du gegen diese Bedingungen oder das Gesetz verstößt, wenn deine Nutzung den Dienst oder andere gefährdet oder wenn das Gesetz es verlangt. Wenn möglich und mit dem Zweck der Maßnahme vereinbar, informieren wir dich und nennen den Grund; du kannst der Entscheidung unter @M widersprechen.
+Wird ein Konto wegen eines schweren Verstoßes geschlossen, werden Bezahlte digitale Inhalte nicht erstattet, soweit das Gesetz nichts anderes vorsieht. Bestimmungen, die ihrer Natur nach fortgelten (zum Beispiel geistiges Eigentum, Haftungsbeschränkung, anwendbares Recht), bleiben auch danach bestehen.
+## Ausschluss von Garantien
+Der Dienst wird „**wie besehen**“ und „**wie verfügbar**“ bereitgestellt. Soweit gesetzlich zulässig, geben wir keine zusätzlichen ausdrücklichen oder stillschweigenden Garantien für die Eignung zu einem bestimmten Zweck, Fehlerfreiheit oder ununterbrochene Verfügbarkeit.
+Nichts in diesen Bedingungen schränkt deine Verbraucherrechte ein, die vertraglich nicht ausgeschlossen werden können, einschließlich der gesetzlichen Gewährleistung für Bezahlte digitale Inhalte.
+## Haftungsbeschränkung
+Soweit gesetzlich zulässig, haften wir nicht für: Verlust von Fortschritt, Daten oder kostenlosen Digitalen Gegenständen; indirekte, zufällige oder Folgeschäden; entgangenen Gewinn oder entgangene Gelegenheiten; Unterbrechungen durch Dritte, Anbieter oder Ereignisse außerhalb unserer Kontrolle.
+Unsere Gesamthaftung dir gegenüber für alle Ansprüche im Zusammenhang mit dem Dienst ist auf den Betrag begrenzt, den du uns in den 12 Monaten vor dem auslösenden Ereignis gezahlt hast, oder, wenn du nichts gezahlt hast, auf 50 EUR.
+Diese Beschränkungen gelten nicht für die Haftung bei Tod oder Körperverletzung, bei Vorsatz oder grober Fahrlässigkeit oder in anderen Fällen, in denen das Gesetz keine Beschränkung erlaubt.
+## Freistellung
+Wenn du den Dienst außerhalb persönlicher Zwecke nutzt oder vorsätzlich gegen diese Bedingungen oder Rechte anderer verstößt, stellst du uns im gesetzlich zulässigen Umfang von Ansprüchen Dritter und daraus entstehenden Verlusten frei. Das gilt nicht, wo das Verbraucherschutzrecht es verbietet.
+## Höhere Gewalt
+Wir haften nicht, wenn wir Pflichten wegen Ereignissen außerhalb unserer zumutbaren Kontrolle nicht oder verspätet erfüllen, etwa Naturkatastrophen, Krieg, behördliche Maßnahmen, Ausfälle von Internet, Strom oder Anbietern oder Cyberangriffe.
+## Personenbezogene Daten und Cookies
+Wir verarbeiten personenbezogene Daten nach dem geltenden Datenschutzrecht (einschließlich dem der Republik Moldau und, für Nutzer in der Europäischen Union, der Verordnung (EU) 2016/679, DSGVO), wie in der [P:Datenschutzerklärung] beschrieben, die Teil dieser Bedingungen ist.
+## Mitteilungen
+Wir können dir dienstbezogene Nachrichten (zum Beispiel Anmeldecodes, Informationen zum Konto, zu Käufen oder wichtigen Änderungen) an die E-Mail deines Kontos oder als Hinweis im Dienst senden. Werbenachrichten senden wir nicht ohne deine Einwilligung.
+## Änderungen dieser Bedingungen
+Wir können diese Bedingungen aktualisieren, etwa bei neuen Funktionen, echten Zahlungen oder aus rechtlichen Gründen. Das Datum der letzten Aktualisierung steht oben. Wichtige Änderungen kündigen wir im Dienst oder per E-Mail mindestens 15 Tage vor Inkrafttreten an, außer bei Änderungen, die Gesetz oder Sicherheit verlangen. Bist du mit den neuen Bedingungen nicht einverstanden, kannst du den Dienst verlassen und dein Konto löschen; wenn du ihn nach dem Inkrafttreten weiter nutzt, akzeptierst du sie.
+## Anwendbares Recht und Streitigkeiten
+Für diese Bedingungen gilt das Recht der Republik Moldau.
+Bitte melde dich vor weiteren Schritten unter @M; wir versuchen, jedes Problem innerhalb von 30 Tagen gütlich zu lösen.
+Für Streitigkeiten, die sich nicht gütlich lösen lassen, sind die Gerichte der Republik Moldau zuständig. Bist du Verbraucher in einem anderen Land (zum Beispiel in der Europäischen Union), behältst du den Schutz der zwingenden Vorschriften deines Landes und das Recht, dort zu klagen oder dich an Verbraucherschutzbehörden zu wenden.
+## Schlussbestimmungen
+- **Teilunwirksamkeit:** Ist eine Bestimmung unwirksam oder nicht durchsetzbar, bleiben die übrigen in Kraft, und sie wird durch eine rechtmäßige mit möglichst ähnlicher Wirkung ersetzt.
+- **Kein Verzicht:** Ein Recht nicht auszuüben bedeutet nicht, darauf zu verzichten.
+- **Übertragung:** Wir können unsere Rechte und Pflichten an eine andere Person oder Einrichtung übertragen, die den Dienst übernimmt (zum Beispiel eine für Pastelo gegründete Firma), mit Mitteilung an dich und ohne deine Rechte zu schmälern. Du darfst deine Rechte nicht ohne unsere Zustimmung übertragen.
+- **Gesamte Vereinbarung:** Diese Bedingungen bilden zusammen mit der Datenschutzerklärung und den beim Kauf angezeigten Bedingungen die gesamte Vereinbarung zwischen uns über den Dienst.
+- **Sprache:** Die Bedingungen gibt es in mehreren Sprachen; die Übersetzungen dienen der Bequemlichkeit. Bei Abweichungen gilt die rumänische Fassung, sofern das Gesetz dir keinen Anspruch auf die Fassung in deiner Sprache gibt.
+## Kontakt
+Bogdan Slobozianu, Republik Moldau · @M.

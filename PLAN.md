@@ -131,6 +131,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v202: Termeni, confidențialitate și licențe în toate cele 8 limbi (sursele în tools/legal); la confidențialitate: clasamentul zilei.
 - v201: Cuvinte în toate cele 8 limbi (18 liste noi, tastaturi pentru rusă, germană, franceză, spaniolă), setările și magazinul din Cuvinte și Nuanțe traduse complet, „Despre Pastelo” în 8 limbi; statisticile de cuvinte adună toate limbile; e-mailurile folosesc limba exactă a contului.
 - v200: Comparația la provocarea zilei în toate cele trei jocuri: „mai bine decât X% dintre jucătorii de azi”, locul, clasamentul zilei (azi / ieri). Server: tabel day_scores, funcții day_submit / day_board; numele vin din player_names; shared/daytop.js.
 - v199: Blocuri: Aventura 2 „Zăpada” (15 niveluri, obiective noi: serie, linii duble, amestecuri; pietre în desene) + aventură nouă pe întâi ale fiecărei luni, construită automat (blocuri/aventuri.js), cu numărătoare inversă în meniu și la final.

@@ -47,25 +47,23 @@
 
   <div class="card"><h2 id="wT">Listele de cuvinte (Cuvinte)</h2>
     <p id="wP">Cuvintele au fost alese și ordonate după frecvența lor, folosind:</p>
-    <p>• FrequencyWords, Hermit Dave (<a href="https://github.com/hermitdave/FrequencyWords">github.com/hermitdave/FrequencyWords</a>), date din OpenSubtitles 2018, CC BY-SA 4.0.</p>
-    <p>• Dicționarul ortografic ro_RO pentru Hunspell (proiectul rospell), GPL 2.0 / LGPL 2.1 / MPL 1.1.</p>
-    <p>• an-array-of-english-words, Zeke Sikelianos, licență MIT.</p>
+    <p>• FrequencyWords, Hermit Dave (<a href="https://github.com/hermitdave/FrequencyWords">github.com/hermitdave/FrequencyWords</a>), OpenSubtitles 2018, CC BY-SA 4.0.</p>
+    <p>• Hunspell ro_RO (rospell), GPL 2.0 / LGPL 2.1 / MPL 1.1.</p>
+    <p>• an-array-of-english-words, Zeke Sikelianos, MIT.</p>
+    <p>• wordfreq, Robyn Speer (<a href="https://github.com/rspeer/wordfreq">github.com/rspeer/wordfreq</a>), CC BY-SA 4.0 (ru, es, pt, fr, de, it).</p>
+    <p>• Hunspell: dictionary-ru (BSD-3-Clause), dictionary-es (GPL 3.0 / LGPL 3.0 / MPL 1.1), dictionary-pt (LGPL 3.0 / MPL 2.0), dictionary-fr (MPL 2.0), dictionary-de (GPL 2.0 / 3.0), dictionary-it (GPL 3.0), <a href="https://github.com/wooorm/dictionaries">github.com/wooorm/dictionaries</a>.</p>
   </div>
 
-  <div class="card"><h2>supabase-js</h2><p>Copyright Supabase. Licență MIT (<a href="../shared/vendor/supabase-LICENSE">textul licenței</a>).</p></div>
+  <div class="card"><h2>supabase-js</h2><p>Copyright Supabase. MIT (<a href="../shared/vendor/supabase-LICENSE">LICENSE</a>).</p></div>
 </div>
 <script>
 (function () {
   try { var th = JSON.parse(localStorage.getItem("pst_uitheme") || '"auto"'); if (th !== "auto") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
   var k = "ro"; try { k = String(JSON.parse(localStorage.getItem("pst_lang") || '"ro"')).slice(0, 2); } catch (e) {}
+  var LT = {"en": ["Licenses", "The games, code, graphics (icons, figurines, themes, paintings, animations), sounds and music are made for Pastelo.", "License text", "Word lists (Words)", "The words were selected and ordered by frequency using:"], "ru": ["Лицензии", "Игры, код, графика (иконки, фигурки, темы, картины, анимации), звуки и музыка созданы для Pastelo.", "Текст лицензии", "Списки слов (Слова)", "Слова отобраны и упорядочены по частоте с помощью:"], "es": ["Licencias", "Los juegos, el código, los gráficos (iconos, figuras, temas, cuadros, animaciones), los sonidos y la música están creados para Pastelo.", "Texto de la licencia", "Listas de palabras (Palabras)", "Las palabras se eligieron y ordenaron por frecuencia con:"], "pt": ["Licenças", "Os jogos, o código, os gráficos (ícones, figuras, temas, quadros, animações), os sons e a música foram criados para o Pastelo.", "Texto da licença", "Listas de palavras (Palavras)", "As palavras foram escolhidas e ordenadas por frequência com:"], "fr": ["Licences", "Les jeux, le code, les graphismes (icônes, figurines, thèmes, tableaux, animations), les sons et la musique sont créés pour Pastelo.", "Texte de la licence", "Listes de mots (Mots)", "Les mots ont été choisis et classés par fréquence avec :"], "de": ["Lizenzen", "Spiele, Code, Grafiken (Symbole, Figuren, Themen, Bilder, Animationen), Töne und Musik wurden für Pastelo erstellt.", "Lizenztext", "Wortlisten (Wörter)", "Die Wörter wurden nach Häufigkeit ausgewählt und geordnet mit:"], "it": ["Licenze", "I giochi, il codice, la grafica (icone, figurine, temi, quadri, animazioni), i suoni e la musica sono creati per Pastelo.", "Testo della licenza", "Liste di parole (Parole)", "Le parole sono state scelte e ordinate per frequenza con:"]};
   if (k !== "ro") {
-    document.documentElement.lang = "en";
-    document.title = "Pastelo · Licenses";
-    document.getElementById("t").textContent = "Licenses";
-    document.getElementById("own").textContent = "The games, code, graphics (icons, figurines, themes, paintings, animations), sounds and music are made for Pastelo.";
-    document.getElementById("sh").textContent = "License text";
-    document.getElementById("wT").textContent = "Word lists (Words)";
-    document.getElementById("wP").textContent = "The words were selected and ordered by frequency using:";
+    if (!LT[k]) k = "en"; document.documentElement.lang = k; document.title = "Pastelo · " + LT[k][0];
+    ["t", "own", "sh", "wT", "wP"].forEach(function (id, i) { document.getElementById(id).textContent = LT[k][i]; });
   }
   fetch("../shared/fonts/OFL.txt").then(function (r) { return r.text(); }).then(function (t) { document.getElementById("ofl").textContent = t; }).catch(function () {});
 })();

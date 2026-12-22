@@ -1,0 +1,105 @@
+Termos de uso|Última atualização: 22 de dezembro de 2026 · Em vigor desde 22 de dezembro de 2026|Conteúdo
+## Quem somos e o que estes termos cobrem
+O site **Pastelo**, em playpastelo.com (e os endereços que levam a ele), com os jogos, contas e serviços oferecidos por ele (o “**Serviço**”), é operado por **Bogdan Slobozianu**, pessoa física da República da Moldávia (“**nós**”). Contato: @M.
+Estes Termos de uso (os “**Termos**”) são o acordo entre você (o “**usuário**”) e nós para o uso do Serviço. Ao acessar ou usar o Serviço, você confirma que leu e aceita os Termos. Se não concordar, não use o Serviço.
+Os Termos são complementados pela [P:Política de privacidade] e pelas informações sobre terceiros em [L:Licenças].
+## Definições
+- **Jogo**: qualquer jogo disponível no Serviço (por exemplo, Blocos, Palavras, Tons) e qualquer outro adicionado depois.
+- **Conta**: o perfil criado ao entrar com e-mail ou com um provedor (por exemplo, Google), que guarda seu progresso.
+- **Progresso**: pontuações, sequências, níveis, medalhas, estatísticas e configurações de um Jogo.
+- **Itens digitais**: temas, figuras, quadros, giros, dicas, espiadas e outros itens ou vantagens do jogo, gratuitos ou pagos.
+- **Conteúdo digital pago**: Pastelo Plus, “Sem anúncios” e qualquer outro item oferecido por um preço.
+- **Seu conteúdo**: o nome que você escolhe em um Jogo e qualquer texto ou imagem que você crie ou envie pelo Serviço.
+## Quem pode usar o Serviço
+Qualquer pessoa pode jogar sem conta. Para criar uma Conta, você precisa ter pelo menos **16 anos** ou o consentimento de um dos pais ou responsável legal, que aceita estes Termos em seu nome e responde pelo uso da Conta.
+Compras pagas só podem ser feitas por pessoas com plena capacidade legal ou com o consentimento de um responsável.
+Você não pode usar o Serviço se já foi banido ou se a lei aplicável o proibir.
+## Sua conta
+1. A Conta é opcional. Você entra com um código enviado por e-mail ou por um provedor de acesso (por exemplo, Google). Não usamos senhas.
+1. Você é responsável por manter o acesso ao seu e-mail ou à conta do provedor e por toda a atividade da sua Conta. Avise-nos imediatamente em @M se suspeitar de uso não autorizado.
+1. A Conta é pessoal e não pode ser vendida, alugada nem transferida.
+1. Você pode excluir sua Conta a qualquer momento na janela da conta (“Excluir conta”). A exclusão é definitiva: o e-mail e o Progresso salvo são apagados, e os Itens digitais e o Conteúdo digital pago ligados à Conta são perdidos sem reembolso, salvo quando a lei dispuser de outra forma.
+1. Sem Conta, o Progresso fica só no navegador do seu dispositivo e pode se perder se você limpar os dados do navegador, trocar de dispositivo ou se o endereço do site mudar.
+## Licença de uso
+Concedemos a você uma licença pessoal, limitada, não exclusiva, intransferível e revogável para acessar e usar o Serviço para fins pessoais e não comerciais, conforme estes Termos.
+Você não pode copiar, modificar, distribuir, vender ou alugar o Serviço ou partes dele; descompilá-lo ou tentar obter o código-fonte, exceto quando expressamente permitido por lei ou pelas licenças dos componentes abertos; usar o Serviço para criar um produto concorrente; nem remover avisos de direitos autorais.
+## Regras de uso e jogo limpo
+Você se compromete a não:
+- escolher nomes nem enviar conteúdo ofensivo, vulgar, discriminatório, ameaçador ou ilegal, que se passe por outra pessoa ou marca ou que contenha dados pessoais de terceiros;
+- alterar o Progresso, as pontuações ou os dados do Jogo de outra forma que não seja jogando normalmente (inclusive pela memória do navegador, por pedidos ao servidor ou pelo código);
+- usar bots, scripts ou outras ferramentas que joguem por você ou deem vantagem injusta;
+- explorar erros em vez de nos avisar sobre eles;
+- contornar limites do Jogo (por exemplo, giros, dicas ou anúncios), medidas de segurança ou restrições de acesso;
+- acessar ou tentar acessar contas de outras pessoas, painéis de administração ou nossos sistemas;
+- sobrecarregar, perturbar ou atacar o Serviço ou a infraestrutura dos nossos fornecedores;
+- usar o Serviço para fins comerciais, publicitários ou de spam sem nosso consentimento por escrito.
+Se você descumprir estas regras, conforme a gravidade, podemos: mudar ou remover um nome, anular pontuações e Progresso obtidos injustamente, retirar resultados dos rankings, limitar funções, suspender temporariamente ou encerrar definitivamente a Conta e bloquear o acesso ao Serviço.
+## Rankings, desafio do dia e duelos
+Rankings, comparações com outros jogadores, desafios do dia e duelos servem para diversão. Não dão prêmios em dinheiro nem materiais, e os resultados podem ser verificados, corrigidos ou removidos se estiverem errados ou tiverem sido obtidos injustamente.
+Seu nome no jogo e suas pontuações podem ser mostrados a outros jogadores (por exemplo, em rankings ou imagens de compartilhamento). Não use seus dados pessoais completos como nome.
+## Seu conteúdo
+Você continua dono do Seu conteúdo. Você nos concede uma licença gratuita, não exclusiva e mundial, enquanto sua Conta existir e para exibições já feitas, para guardar, mostrar e reproduzir Seu conteúdo no que for necessário para o Serviço funcionar (por exemplo, mostrar seu nome nos rankings).
+Você pode nos enviar sugestões e ideias. Podemos usá-las livremente, sem nenhuma obrigação com você.
+Compartilhamento: quando você compartilha uma pontuação, são criadas uma imagem e uma mensagem que você mesmo distribui, nos canais que escolher. Você é responsável pelo que envia e para quem.
+## Itens digitais
+Os Itens digitais (temas, figuras, quadros, giros, dicas, medalhas etc.) são licenças de uso dentro do Serviço. Não são dinheiro, não têm valor real e não podem ser trocados por dinheiro, vendidos, transferidos entre contas nem usados fora do Serviço.
+Podemos modificar, reequilibrar, substituir ou retirar Itens digitais gratuitos (por exemplo, o número de giros ou dicas) para o bom funcionamento dos Jogos. O Conteúdo digital pago é tratado na próxima seção.
+## Compras e pagamentos
+**Versão atual:** as compras no Serviço são, por enquanto, **apenas demonstrativas**: nenhum dinheiro real é cobrado, e os itens “comprados” são liberados só como amostra e podem ser redefinidos.
+**Quando houver pagamentos reais**, valerá o seguinte:
+1. Antes de pagar, você verá com clareza o que recebe, o preço final com impostos, se é pagamento único ou assinatura e as condições de cancelamento.
+1. Os pagamentos são processados por fornecedores especializados (por exemplo, Stripe, Lemon Squeezy ou lojas de aplicativos). Não vemos nem guardamos os dados do seu cartão. As condições do fornecedor de pagamento também se aplicam.
+1. O Conteúdo digital pago é ativado logo após o pagamento e fica ligado à sua Conta. Recomendamos comprar só depois de entrar, para mantê-lo em qualquer dispositivo.
+1. Os preços podem mudar no futuro; as mudanças não afetam compras já feitas.
+1. As **assinaturas** (se forem oferecidas) renovam-se automaticamente ao fim de cada período até serem canceladas. Você pode cancelar quando quiser, com efeito no fim do período já pago. Avisaremos antes de qualquer aumento de preço.
+## Direito de arrependimento e reembolsos
+Se você é consumidor, em geral tem o direito de desistir de um contrato a distância em até **14 dias**, sem dar motivos.
+Para conteúdo digital que não é entregue em suporte físico, esse direito se perde quando o fornecimento começa imediatamente com seu consentimento prévio e expresso e com seu reconhecimento de que assim o perde (por exemplo, art. 16, alínea m, da Diretiva 2011/83/UE, para consumidores da União Europeia). Pediremos esse consentimento de forma expressa antes do pagamento.
+Independentemente disso, você tem direito às soluções previstas em lei se o Conteúdo digital pago não for entregue ou não estiver conforme (por exemplo, não funcionar como descrito): vamos corrigi-lo, substituí-lo ou devolver o dinheiro, conforme a lei exigir.
+Para qualquer problema de pagamento, escreva para @M com a data do pagamento e o e-mail da Conta. Para pagamentos em lojas de aplicativos, valem as regras de reembolso da loja.
+## Anúncios
+O Serviço pode mostrar anúncios. Por enquanto eles são opcionais: você só os vê se quiser, em troca de uma recompensa (por exemplo, giros ou dicas extras). A quantidade pode ser limitada. Anúncios reais podem vir de parceiros (por exemplo, Google), que só podem usar cookies ou tecnologias parecidas com seu consentimento, quando a lei o exigir. Detalhes na [P:Política de privacidade].
+Não somos responsáveis pelo conteúdo dos anúncios nem dos sites de terceiros para os quais eles levam.
+## Serviços de terceiros
+O Serviço usa fornecedores externos, por exemplo para hospedagem (GitHub, Cloudflare), contas e dados (Supabase), e-mail (Resend) e acesso (Google). As condições deles também podem se aplicar. Não respondemos pela indisponibilidade nem por mudanças nesses serviços, mas tentaremos reduzir o impacto para você.
+## Propriedade intelectual
+O Serviço, os Jogos, o código, os gráficos (ícones, figuras, temas, quadros, animações), os sons, a música, os textos e o nome e logotipo “Pastelo” pertencem a nós ou são usados sob licença e são protegidos pelas leis de direitos autorais e marcas. Componentes de terceiros são usados conforme suas licenças, listadas em [L:Licenças].
+Você pode compartilhar livremente links para o Serviço e imagens das suas próprias pontuações criadas com a função de compartilhar. Qualquer outro uso exige nosso consentimento por escrito.
+Se você acha que algo no Serviço viola seus direitos, escreva para @M e vamos analisar rapidamente.
+## Disponibilidade e mudanças do Serviço
+O Serviço é gratuito e está em desenvolvimento contínuo. Podemos adicionar, mudar, suspender ou retirar Jogos e funções, temporária ou definitivamente, inclusive por manutenção, segurança ou motivos técnicos ou legais.
+Não garantimos que o Serviço esteja sempre disponível, sem interrupções ou erros, nem que o Progresso nunca se perca. Recomendamos usar uma Conta para salvar seu Progresso.
+Se retirarmos Conteúdo digital pago durante um período que você já pagou, ofereceremos um substituto equivalente ou um reembolso proporcional, conforme a lei exigir.
+## Suspensão e encerramento
+Você pode parar de usar o Serviço e excluir sua Conta a qualquer momento.
+Podemos suspender ou encerrar uma Conta ou limitar o acesso se você descumprir estes Termos ou a lei, se seu uso puser em risco o Serviço ou outros usuários, ou se a lei exigir. Quando possível e sem contrariar o objetivo da medida, vamos avisar você e explicar o motivo; você pode contestar em @M.
+Se uma Conta for encerrada por descumprimento grave dos Termos, o Conteúdo digital pago não é reembolsado, salvo quando a lei dispuser de outra forma. As disposições que por natureza continuam valendo (por exemplo, propriedade intelectual, limite de responsabilidade, lei aplicável) permanecem após o encerramento.
+## Isenção de garantias
+O Serviço é oferecido “**como está**” e “**conforme a disponibilidade**”. Na máxima medida permitida por lei, não damos garantias adicionais, expressas ou implícitas, sobre adequação a um fim específico, ausência de erros ou disponibilidade ininterrupta.
+Nada nestes Termos limita os direitos que você tem como consumidor e que não podem ser excluídos por contrato, inclusive a garantia legal de conformidade do Conteúdo digital pago.
+## Limite de responsabilidade
+Na máxima medida permitida por lei, não respondemos por: perda de Progresso, dados ou Itens digitais gratuitos; danos indiretos, incidentais ou consequentes; perda de lucros ou oportunidades; interrupções causadas por terceiros, fornecedores ou eventos fora do nosso controle.
+Nossa responsabilidade total com você por qualquer reclamação ligada ao Serviço se limita ao valor que você nos pagou nos 12 meses anteriores ao fato que a originou ou, se nada pagou, a 50 EUR.
+Esses limites não se aplicam à responsabilidade por morte ou lesão, por dolo ou culpa grave, nem em outros casos em que a lei não permita limitá-la.
+## Indenização
+Se você usar o Serviço fora de fins pessoais ou violar intencionalmente estes Termos ou os direitos de outros, concorda em nos indenizar por reclamações de terceiros e pelas perdas resultantes, na medida permitida por lei. Esta cláusula não se aplica onde a lei de defesa do consumidor a proibir.
+## Força maior
+Não respondemos pelo descumprimento ou atraso das nossas obrigações causado por eventos fora do nosso controle razoável, como desastres naturais, guerra, atos de autoridades, falhas de internet, energia ou fornecedores, ou ciberataques.
+## Dados pessoais e cookies
+Tratamos dados pessoais conforme a lei de proteção de dados aplicável (incluindo a da República da Moldávia e, para usuários na União Europeia, o Regulamento (UE) 2016/679, RGPD), como descrito na [P:Política de privacidade], que faz parte destes Termos.
+## Comunicações
+Podemos enviar mensagens ligadas ao Serviço (por exemplo, códigos de acesso, informações da Conta, compras ou mudanças importantes) para o e-mail da Conta ou por avisos no Serviço. Não enviamos mensagens de marketing sem seu consentimento.
+## Mudanças nestes Termos
+Podemos atualizar estes Termos, por exemplo ao adicionar funções ou pagamentos reais, ou por motivos legais. A data da última atualização aparece no topo. Mudanças importantes serão anunciadas no Serviço ou por e-mail pelo menos 15 dias antes de entrarem em vigor, exceto as exigidas por lei ou por segurança. Se não concordar com os novos Termos, você pode parar de usar o Serviço e excluir sua Conta; continuar usando depois que entrarem em vigor significa aceitá-los.
+## Lei aplicável e disputas
+Estes Termos são regidos pela lei da República da Moldávia.
+Antes de tomar qualquer medida, fale conosco em @M; tentaremos resolver o problema de forma amigável em 30 dias.
+Disputas que não puderem ser resolvidas amigavelmente cabem aos tribunais competentes da República da Moldávia. Se você é consumidor e mora em outro país (por exemplo, na União Europeia), mantém a proteção das normas obrigatórias do seu país e o direito de abrir processo lá ou procurar os órgãos de defesa do consumidor.
+## Disposições finais
+- **Independência das cláusulas:** se uma disposição for inválida ou inaplicável, as demais continuam em vigor e ela é substituída por outra, legal, de efeito o mais próximo possível.
+- **Sem renúncia:** não exercer um direito não significa renunciar a ele.
+- **Cessão:** podemos transferir nossos direitos e obrigações a outra pessoa ou entidade que assuma o Serviço (por exemplo, uma empresa criada para o Pastelo), avisando você e sem reduzir seus direitos. Você não pode transferir os seus sem nosso consentimento.
+- **Acordo integral:** estes Termos, com a Política de privacidade e as condições mostradas na compra, formam o acordo completo entre nós sobre o Serviço.
+- **Idioma:** os Termos estão disponíveis em vários idiomas; as traduções são oferecidas por conveniência. Em caso de diferença, prevalece a versão em romeno, salvo se a lei der a você direito à versão no seu idioma.
+## Contato
+Bogdan Slobozianu, República da Moldávia · @M.
