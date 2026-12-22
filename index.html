@@ -8,14 +8,14 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="logo/pastelo-icon.svg" type="image/svg+xml"><link rel="icon" href="logo/pastelo-icon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="logo/pastelo-apple-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="shared/lang.js?v=183"></script>
-<script src="shared/icons.js?v=183"></script>
-<script src="shared/pwa.js?v=183" defer></script>
-<script src="shared/push.js?v=183" defer></script>
-<script src="shared/account.js?v=183" data-hub></script>
-<script src="shared/feedback.js?v=183" defer></script>
-<script src="shared/nozoom.js?v=183"></script>
-<script src="shared/update.js?v=183" data-v="183"></script>
+<script src="shared/lang.js?v=184"></script>
+<script src="shared/icons.js?v=184"></script>
+<script src="shared/pwa.js?v=184" defer></script>
+<script src="shared/push.js?v=184" defer></script>
+<script src="shared/account.js?v=184" data-hub></script>
+<script src="shared/feedback.js?v=184" defer></script>
+<script src="shared/nozoom.js?v=184"></script>
+<script src="shared/update.js?v=184" data-v="184"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -30,11 +30,11 @@
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=183">
-<script src="shared/figurine.js?v=183"></script>
-<script src="shared/duelui.js?v=183"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=184">
+<script src="shared/figurine.js?v=184"></script>
+<script src="shared/duelui.js?v=184"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=183"></script>
+<script src="shared/friends.js?v=184"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -915,6 +915,7 @@
   }
   function lite() { return !!get("lite", RM); }
   function renderSettings() {
+    accLabels();
     var ls = $("segLang"); if (!ls.options.length && window.PL) PL.list.forEach(function (l) { var o = document.createElement("option"); o.value = l.c; o.textContent = l.n; ls.appendChild(o); });
     ls.value = window.PL ? PL.code : lang;
     var th = get("uitheme", "auto");
@@ -938,7 +939,12 @@
     new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
   })();
   // cont (shared/account.js)
-  function accLabels() { if (!window.PACC) return; document.querySelectorAll(".accBtn").forEach(function (b) { b.textContent = PACC.label(); }); }
+  // textul butonului de cont; dacă din orice motiv nu se poate afla, rămâne „Contul tău” (butonul nu mai poate apărea gol)
+  function accLabels() {
+    var txt = ""; try { txt = window.PACC && PACC.label ? PACC.label() : ""; } catch (e) { txt = ""; }
+    if (!txt) txt = ({ ro: "Contul tău", en: "Your account", ru: "Ваш аккаунт", es: "Tu cuenta", pt: "Sua conta", fr: "Ton compte", de: "Dein Konto", it: "Il tuo account" })[(window.PL && PL.code) || lang] || "Your account";
+    document.querySelectorAll(".accBtn").forEach(function (b) { if (b.textContent !== txt) b.textContent = txt; });
+  }
   if (window.PACC) {
     accLabels(); PACC.onChange(accLabels);
     document.querySelectorAll(".accBtn").forEach(function (b) { b.addEventListener("click", function () { var m = b.closest(".mod"); if (m) m.classList.remove("on"); PACC.open(); }); });
