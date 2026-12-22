@@ -58,21 +58,26 @@
     document.head.appendChild(st);
   }
   function addButton() {
-    if (document.getElementById("frBtn")) return;
-    var b = document.createElement("button"); b.className = "ico"; b.id = "frBtn"; b.type = "button";
-    b.innerHTML = ICON + '<span class="frN"></span>'; b.setAttribute("aria-label", x().btn); b.title = x().btn;
-    b.onclick = function () { open(); };
-    if (GAME === "hub") {
-      var sb2 = document.getElementById("setBtn"); if (!sb2) return;
-      sb2.parentNode.insertBefore(b, sb2);
-    } else if (GAME === "blocuri") {
-      var lb = document.getElementById("mlb"); if (!lb) return;
-      b.style.cssText = "position:absolute;top:14px;right:126px"; lb.parentNode.insertBefore(b, lb);
-    } else {
-      var st = document.getElementById("mSet"); if (!st) return;
-      var w = document.createElement("div"); w.style.cssText = "display:flex;gap:8px;align-items:center";
-      st.parentNode.insertBefore(w, st); w.appendChild(b); w.appendChild(st);
+    var b = document.getElementById("frBtn");
+    if (!b) {
+      b = document.createElement("button"); b.className = "ico"; b.id = "frBtn"; b.type = "button";
+      if (GAME === "hub") {
+        var sb2 = document.getElementById("setBtn"); if (!sb2) return;
+        sb2.parentNode.insertBefore(b, sb2);
+      } else if (GAME === "blocuri") {
+        var lb = document.getElementById("mlb"); if (!lb) return;
+        b.style.cssText = "position:absolute;top:14px;right:126px"; lb.parentNode.insertBefore(b, lb);
+      } else {
+        var st = document.getElementById("mSet"); if (!st) return;
+        var w = document.createElement("div"); w.style.cssText = "display:flex;gap:8px;align-items:center";
+        st.parentNode.insertBefore(w, st); w.appendChild(b); w.appendChild(st);
+      }
     }
+    // butonul poate fi deja în pagină (pagina principală îl are direct în HTML): îi punem doar pictograma și acțiunea
+    if (!b.querySelector("svg")) b.innerHTML = ICON;
+    if (!b.querySelector(".frN")) b.insertAdjacentHTML("beforeend", '<span class="frN"></span>');
+    b.hidden = false; b.setAttribute("aria-label", x().btn); b.title = x().btn;
+    b.onclick = function () { open(); };
   }
   function badge(n) { var e = document.querySelector("#frBtn .frN"); if (!e) return; e.textContent = n > 9 ? "9+" : n; e.classList.toggle("on", n > 0); }
 
@@ -237,7 +242,15 @@
   }
 
   // ---------- pornire ----------
+  var guarded = false;
+  function guard() {
+    if (guarded) return; guarded = true;
+    // siguranță: dacă butonul lipsește (pagina redesenată, revenire din memoria browserului), îl punem la loc
+    [600, 2000, 5000].forEach(function (ms) { setTimeout(function () { css(); addButton(); }, ms); });
+    addEventListener("pageshow", function () { css(); addButton(); });
+  }
   function init() {
+    css(); addButton(); guard();
     if (!(window.__duelUI || window.PDUELUI) || (GAME !== "hub" && !window.__live)) return setTimeout(init, 250);
     css(); addButton();
     addEventListener("pastelo-online", function () { var m = document.getElementById("duelMod"); if (m && m.classList.contains("on") && document.getElementById("frBody") && DATA) render(); });

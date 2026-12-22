@@ -2,7 +2,7 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "173", CACHE = "pastelo-" + V;
+var V = "174", CACHE = "pastelo-" + V;
 var PRE = [
 "/",
 "/blocuri/",
@@ -73,7 +73,7 @@ self.addEventListener("activate", function (e) {
 });
 
 function put(req, res) {
-  if (res && res.ok && res.type === "basic") { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
+  if (res && res.ok && res.type === "basic" && !res.redirected) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
   return res;
 }
 function fallback(req) {
@@ -97,7 +97,8 @@ self.addEventListener("fetch", function (e) {
   if (req.mode === "navigate") {
     e.respondWith(new Promise(function (ok) {
       var done = false, t = setTimeout(function () { fallback(req).then(function (r) { if (!done && r && r.ok) { done = true; ok(r); } }); }, 4000);
-      fetch(req).then(function (r) { clearTimeout(t); if (!done) { done = true; ok(put(req, r)); } else put(req, r); })
+      // „no-cache”: pagina se verifică mereu la site (răspuns scurt dacă nu s-a schimbat), ca să nu rămână o versiune veche
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" }).then(function (r) { clearTimeout(t); if (!done) { done = true; ok(put(req, r)); } else put(req, r); })
         .catch(function () { clearTimeout(t); if (!done) { done = true; ok(fallback(req)); } });
     }));
     return;
