@@ -156,6 +156,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## De făcut – Aventura nouă (notat 22 dec)
 - [ ] După ce jucătorul termină Aventura (toate nivelurile), trebuie să urmeze o Aventură nouă (alt set de niveluri, alte obiective).
 - [ ] Până apare următoarea: pe ecranul „Aventură terminată!” și în meniul Aventurii, un cronometru cu numărătoare inversă până la noua Aventură (zile / ore / minute), ca jucătorul să știe când să revină.
+- v177: reintrare în duel de oriunde: pe pagina principală (și în celălalt joc) apare „Ai un duel în desfășurare la Nuanțe/Blocuri” cu numărătoare (45 s), „Revino în duel” (te duce direct înapoi, ?resume=1) sau „Renunță” (adversarul câștigă pe loc). Ieșirea se notează și când pagina se ascunde pe telefon (visibilitychange).
 - v176: fereastra „X te provoacă!” are pictograma jocului (Blocuri / Nuanțe, animată) și butonul „Intră în duel” în culorile jocului.
 - v175: buton „Refuză” la provocările din lista Prieteni (dispare pe loc, cel care provoacă e anunțat).
 - v174: iconița Prieteni direct în HTML-ul paginii principale (apare imediat) + verificare care o pune la loc dacă lipsește; service worker-ul verifică paginile mereu la site (no-cache), ca telefonul să nu rămână cu o versiune veche.

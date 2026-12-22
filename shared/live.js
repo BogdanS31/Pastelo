@@ -541,8 +541,13 @@
     setTimeout(watch, 2500);
     // ieșirea din joc în timpul duelului (înapoi / acasă) închide camera
     addEventListener("pagehide", function () { if (S && (S.phase === "play" || S.phase === "count")) saveRs(true); stopAll(); });
+    // pe telefon pagina poate fi închisă fără „pagehide” (aplicația pusă deoparte, tab închis din listă): notăm ieșirea când pagina se ascunde
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && S && (S.phase === "play" || S.phase === "count")) saveRs(true); });
     // revenire după reîncărcare / redeschidere: duelul încă se poate continua
-    setTimeout(function () { if (!S && !m) askResume(); }, 900);
+    // ?resume=1: venit de pe altă pagină Pastelo cu „Revino în duel” → reintră direct, fără încă o întrebare
+    var rq = /[?&]resume=1/.test(location.search);
+    if (rq) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+    setTimeout(function () { if (S || m) return; if (rq) { var r0 = getRs(); if (r0) { resume(r0); return; } } askResume(); }, 900);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.__live = { open: openMenu, stop: stopAll,
