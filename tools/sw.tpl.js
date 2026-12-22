@@ -17,7 +17,10 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+// paginile aduse chiar acum (shared/leave.js le cere când ajungi pe buton) se deschid direct din memorie
+var fresh = {};
 function put(req, res) {
+  if (res && res.ok && !res.redirected) fresh[new URL(req.url).pathname] = Date.now();
   if (res && res.ok && res.type === "basic" && !res.redirected) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }
   return res;
 }
@@ -38,10 +41,11 @@ self.addEventListener("fetch", function (e) {
   if (u.origin !== location.origin) return;
   if (/\/(version\.json|sw\.js)$/.test(u.pathname) || u.pathname.indexOf("/admin/") === 0) return;
 
-  // pagini: internet întâi (cu limită de 4 s), apoi memorie
+  // pagini: internet întâi (cu limită de 0,3 s dacă o avem deja; 4 s la actualizare), apoi memorie
   if (req.mode === "navigate") {
+    if (Date.now() - (fresh[u.pathname] || 0) < 15000 && !/[?&]v=/.test(u.search)) { e.respondWith(fallback(req).then(function (r) { return r && r.ok ? r : fetch(req); })); return; }
     e.respondWith(new Promise(function (ok) {
-      var done = false, t = setTimeout(function () { fallback(req).then(function (r) { if (!done && r && r.ok) { done = true; ok(r); } }); }, 4000);
+      var done = false, t = setTimeout(function () { fallback(req).then(function (r) { if (!done && r && r.ok) { done = true; ok(r); } }); }, /[?&]v=/.test(u.search) ? 4000 : 300);
       // „no-cache”: pagina se verifică mereu la site (răspuns scurt dacă nu s-a schimbat), ca să nu rămână o versiune veche
       fetch(req.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" }).then(function (r) { clearTimeout(t); if (!done) { done = true; ok(put(req, r)); } else put(req, r); })
         .catch(function () { clearTimeout(t); if (!done) { done = true; ok(fallback(req)); } });

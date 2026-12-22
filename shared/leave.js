@@ -4,7 +4,7 @@
    - la suspend() (aplicația pusă deoparte): volumul coboară întâi, apoi se oprește; la resume() revine lin.
    Pentru salturile din cod: PLEAVE(url) în loc de location.href = url. */
 (function () {
-  var OUT = 1.1, all = [];   // secunde de stingere
+  var OUT = 0.5, all = [];   // secunde de stingere
   var N = window.AudioContext || window.webkitAudioContext;
   function ramp(c, v, sec) {
     var g = c.__pm && c.__pm.gain, t = c.currentTime; if (!g) return;
@@ -38,19 +38,28 @@
     if (!running()) dispatchEvent(new Event("pastelo-audio"));
   }
   ["pointerdown", "touchend", "click", "keydown"].forEach(function (n) { addEventListener(n, kick, { capture: true, passive: true }); });
-  function auto() { setTimeout(function () { if (!document.hidden) dispatchEvent(new Event("pastelo-audio")); }, 60); }
+  function auto() { setTimeout(function () { if (!document.hidden) dispatchEvent(new Event("pastelo-audio")); }, 350); }   // după ce pagina s-a desenat
   if (document.readyState === "complete") auto(); else addEventListener("load", auto);
 
+  // pagina următoare se cere din timp (când ajungi cu mouse-ul pe buton sau îl apeși), iar sw.js o dă apoi imediat din memorie
+  var warmed = {};
+  function warm(url) {
+    var u; try { u = new URL(url, location.href); } catch (e) { return; }
+    if (u.origin !== location.origin || !/(\/|\.html)$/.test(u.pathname) || u.pathname === location.pathname || Date.now() - (warmed[u.pathname] || 0) < 12000) return;
+    warmed[u.pathname] = Date.now(); try { fetch(u.origin + u.pathname, { cache: "no-cache", priority: "high" }).catch(function () {}); } catch (e) {}
+  }
+  ["pointerover", "pointerdown", "focusin"].forEach(function (n) { addEventListener(n, function (e) { var a = e.target.closest && e.target.closest("a[href]"); if (a && !a.target) warm(a.href); }, { passive: true }); });
+
   function leave(url) {
-    if (leaving) return; leaving = true;
+    if (leaving) return; leaving = true; warm(url);
     var loud = running(), still = false;
     try { if (localStorage.getItem("pst_mus") === "false" || localStorage.getItem("pst_musVol") === "0") loud = false; } catch (e) {}
     try { still = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
     all.forEach(function (c) { ramp(c, 0, OUT); });
-    var ms = loud ? OUT * 1000 + 30 : 180;
+    var ms = loud ? OUT * 1000 : 90;
     if (!still) {
       veil = document.createElement("div");
-      veil.style.cssText = "position:fixed;inset:0;z-index:999;background:var(--bg,#fbf7f2);opacity:0;transition:opacity " + ms * 0.8 + "ms ease-in " + ms * 0.2 + "ms";
+      veil.style.cssText = "position:fixed;inset:0;z-index:999;background:var(--bg,#fbf7f2);opacity:0;transition:opacity " + ms * 0.8 + "ms ease-out";   // răspunde imediat la apăsare
       document.body.appendChild(veil); void veil.offsetWidth; veil.style.opacity = "1";
     }
     setTimeout(function () { location.href = url; }, ms);

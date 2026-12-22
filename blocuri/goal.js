@@ -106,5 +106,9 @@
     var sp = document.createElement("span"); sp.className = "dgMenu"; sp.innerHTML = [0, 1, 2].map(function (i) { return star(n > i, 13); }).join("");
     el.appendChild(document.createTextNode(" ")); el.appendChild(sp);
   };
-  window.addEventListener("load", function () { setTimeout(function () { goals(); window.__dayMenu(document.getElementById("dayst")); }, 300); });
+  window.addEventListener("load", function () {
+    setTimeout(function () { window.__dayMenu(document.getElementById("dayst")); }, 300);
+    // calculul țintei (o dată pe zi) așteaptă un moment liber, ca meniul să nu se blocheze la intrare
+    setTimeout(function () { (window.requestIdleCallback || setTimeout)(function () { goals(); }, { timeout: 3000 }); }, 1500);
+  });
 })();

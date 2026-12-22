@@ -131,6 +131,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v207: Intrarea și ieșirea din jocuri mai rapide: muzica se stinge în 0,5 s (era 1,1), răspuns imediat la apăsare, pagina următoare se pregătește când ajungi pe buton, iar pe internet lent se deschide din memorie după 0,3 s; ținta zilei se calculează după pornire.
 - v206: Clasamentul zilei se deschide peste rezultat, nu sub el: o singură fereastră pe ecran, iar rezultatul revine la închidere (la fel la statistici și arhivă).
 - v205: E-mail când apare ceva nou: aventura lunii se anunță singură pe 1, în 8 limbi, doar celor care au bifat; acord separat pentru jocuri și aventuri, dezabonare cu un clic, probă din admin. Așteaptă cheia RESEND_API_KEY în Supabase.
 - v204: Pregătit locul pentru aventurile lunare lucrate de mână și aprobate (HAND în blocuri/aventuri.js), verificarea greutății (tools/advsim.py) și tools/bump.sh.
