@@ -80,6 +80,9 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
   - Rămase: **Bogslo Studio** (de verificat amănunțit), Slobo Games, Mochibloc Studio, Pastelix Games, Dailyo Games (apropiat de „Daylo”).
 - [ ] **Numele „Pastelo”**: există un joc de gătit „Pastelo” pe Steam (LOBO House Interactive / Team Loom, lansare neanunțată). Pentru site nu e o problemă; de decis înainte de Steam / App Store / Google Play. De verificat mărcile la EUIPO și AGEPI.
 - [x] **Domeniu propriu** pentru site (playpastelo.com, 21 dec) (în loc de bogdans31.github.io) — se leagă de punctul cu e-mailul.
+- [ ] **Mutarea găzduirii de pe GitHub Pages pe Cloudflare Pages** (notat 22 dec, de făcut înainte de plăți reale / reclame cu bani). Motive: regulile GitHub Pages nu permit găzduirea gratuită pentru afaceri online / tranzacții comerciale; limită orientativă de 100 GB trafic pe lună; pe Pages gratuit repo-ul trebuie să fie public. Cloudflare Pages: trafic nelimitat, uz comercial permis, poate publica dintr-un repo privat, 500 de publicări pe lună gratuit; domeniul e deja pe Cloudflare.
+  - Pași (~15 min): Cloudflare → Workers & Pages → Create → Pages → conectezi repo-ul BogdanS31/Pastelo (fără comandă de build, folder rădăcină) → Custom domains: playpastelo.com (și www) → verificăm că totul merge (conturi, Google, notificări, duel, PWA) → abia apoi oprim GitHub Pages și, dacă vrem, facem repo-ul privat.
+  - De verificat la mutare: CSP, sw.js / manifest, redirect-urile din Supabase și Google OAuth (adresa rămâne aceeași, deci nu ar trebui să se schimbe nimic).
 - [ ] **Plăți reale** (Fără reclame, Plus, teme, figurine): acum sunt doar demonstrative. Plata reală cere Stripe sau Lemon Squeezy și verificare pe server; cumpărăturile trebuie ținute în Supabase, nu în progresul pe care îl poate modifica jucătorul.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
 
