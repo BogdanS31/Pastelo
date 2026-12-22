@@ -156,7 +156,7 @@
     <section class="pane" data-p="fb">
       <div class="card">
         <h3>Mesaje de la jucători</h3>
-        <div class="tabs" id="fbF"><button data-f="new" class="on">Noi</button><button data-f="all">Toate</button><button data-f="bug">Probleme</button><button data-f="idea">Idei</button><button data-f="other">Altceva</button></div>
+        <div class="tabs" id="fbF"><button data-f="new" class="on">Noi <em></em></button><button data-f="done">Rezolvate <em></em></button><button data-f="all">Toate <em></em></button><button data-f="bug">Probleme <em></em></button><button data-f="idea">Idei <em></em></button><button data-f="other">Altceva <em></em></button></div>
         <div id="fbL"></div>
         <p class="mut" style="margin:8px 0 0">Vin din butonul „Scrie-ne” din setările fiecărui joc. Cu fiecare mesaj vin și pagina, limba, versiunea și dispozitivul. Cel mult 5 mesaje pe oră de la același jucător.</p>
       </div>
@@ -430,7 +430,9 @@
     var L = (FB && FB.list) || [];
     $("fbN").textContent = FB && FB.open ? fmt(FB.open) : "";
     var K = { bug: "Problemă", idea: "Idee", other: "Altceva" };
-    var rows = L.filter(function (f) { return FBF === "all" ? true : FBF === "new" ? f.status === "new" : f.kind === FBF; });
+    function ok(f, k) { return k === "all" ? true : k === "new" || k === "done" ? f.status === k : f.kind === k; }
+    var rows = L.filter(function (f) { return ok(f, FBF); });
+    document.querySelectorAll("#fbF button").forEach(function (b) { var n = L.filter(function (f) { return ok(f, b.dataset.f); }).length; b.querySelector("em").textContent = n ? fmt(n) : ""; });
     $("fbL").innerHTML = rows.length ? rows.map(function (f) {
       var who = f.uname ? esc(f.uname) + (f.uemail ? " · " + esc(f.uemail) : "") : "invitat";
       return '<div class="fbI' + (f.status === "done" ? " done" : "") + '"><div class="fbH"><span class="tag ' + esc(f.kind) + '">' + K[f.kind] + '</span><b>' + who + '</b><span>' + new Date(f.created_at).toLocaleString("ro-RO") + '</span>' + (f.lang ? '<span class="tag">' + esc(f.lang) + '</span>' : "") + (f.ver ? '<span class="tag">v' + esc(f.ver) + '</span>' : "") + '</div>' +
@@ -439,7 +441,7 @@
         '<div class="fbA">' + (f.email ? '<a class="mini" href="mailto:' + esc(f.email) + '?subject=' + encodeURIComponent("Pastelo – răspuns la mesajul tău") + '">Răspunde: ' + esc(f.email) + '</a>' : "") +
         (f.user_id ? '<button class="mini" data-u="' + esc(f.user_id) + '">Profil</button>' : "") +
         '<button class="mini" data-fb="' + f.id + '" data-st="' + (f.status === "done" ? "new" : "done") + '">' + (f.status === "done" ? "Redeschide" : "Rezolvat") + '</button></div></div>';
-    }).join("") : '<p class="mut">Niciun mesaj aici.</p>';
+    }).join("") : '<p class="mut">' + (FBF === "done" ? "Niciun mesaj rezolvat încă." : FBF === "new" ? "Niciun mesaj nou. Totul e rezolvat." : "Niciun mesaj aici.") + '</p>';
     $("fbL").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
     $("fbL").querySelectorAll("[data-fb]").forEach(function (b) { b.onclick = function () {
       b.disabled = true;
