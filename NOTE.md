@@ -363,3 +363,11 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Numărul aventurii: ianuarie 2027 = 3, februarie 2027 = 4, … (a = 3 + luni trecute din ianuarie 2027). Numele lunii sunt în `TX` din `blocuri/aventuri.js`.
 - Unde se scrie: `HAND[a]` în `blocuri/aventuri.js` (exact 15 niveluri, format explicat acolo; desene noi în `PAT`). Fără `HAND[a]` apare aventura automată din `gen(a)`.
 - Verificare: `tools/advsim.py`. Publicare: `bash tools/bump.sh <versiunea din version.json + 1>`, un rând nou în PLAN.md (`- vN: …`, deasupra ultimei versiuni), commit și push pe main.
+
+## E-mailuri cu noutăți (v205)
+
+- Acord: `newsletter.scope` = `games` (textul vechi, doar jocuri noi) sau `all` (jocuri și aventuri). Nu se trimit aventuri celor cu `games`.
+- Trimitere: pg_cron „pastelo-news” (minutul 17 al fiecărei ore) → `news_run()` → funcția Edge `news-send` (sursa: tools/server/news-send.ts) → Resend, de la hello@playpastelo.com. Cheia: secretul Supabase `RESEND_API_KEY` (o pune doar Bogdan).
+- Aventura lunii se anunță singură pe 1, după 11:00 (rând `adv-N` în `news_items`). Maximum 60 de e-mailuri pe zi; nimeni nu primește de două ori (`news_sent`).
+- Joc nou (doar cu acordul lui Bogdan): insert în `news_items` cu key `game-<nume>`, kind `game`, data `{url:"/suma10/", t:{ro:{s,h,p,b}, en:{…}, …}}`, send_at, until.
+- Probă pe adresa adminului: panoul de admin, Notificări, „Trimite-mi o probă”.

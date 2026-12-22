@@ -155,9 +155,9 @@
 
     <section class="pane" data-p="push">
       <div class="kpis" id="puK"></div>
-      <div class="card"><h3>Newsletter · e-mail când apar jocuri noi</h3><div class="kpis" id="nlK"></div><div class="chips" id="nlL" style="margin-top:10px"></div>
-        <div class="fbA" style="margin-top:10px"><button class="mini" id="nlCopy">Copiază adresele</button><button class="mini" id="nlCsv">Descarcă CSV (cu linkuri de dezabonare)</button></div>
-        <p class="mut" style="margin:8px 0 0">Doar jucătorii cu cont care au bifat singuri. În fiecare e-mail pune linkul de dezabonare al persoanei (coloana din CSV): https://playpastelo.com/dezabonare/?t=…</p></div>
+      <div class="card"><h3>Newsletter · e-mail când apare ceva nou</h3><div class="kpis" id="nlK"></div><div class="chips" id="nlL" style="margin-top:10px"></div>
+        <div class="fbA" style="margin-top:10px"><button class="mini" id="nlTest">Trimite-mi o probă</button><button class="mini" id="nlCopy">Copiază adresele</button><button class="mini" id="nlCsv">Descarcă CSV (cu linkuri de dezabonare)</button></div>
+        <p class="mut" style="margin:8px 0 0">Doar jucătorii cu cont care au bifat singuri. Aventurile noi se anunță singure, pe 1 ale lunii la 11:17, cu link de dezabonare. Cel mult 60 de e-mailuri pe zi (planul gratuit Resend are 100 pe zi, împreună cu codurile de conectare).</p><div class="scroll"><table id="nlIt"></table></div></div>
       <div class="two">
         <div class="card"><h3>Ora memento-ului (ora locală a jucătorului)</h3><div class="chips" id="puH"></div><h3 style="margin-top:12px">Limbă</h3><div class="chips" id="puL"></div></div>
         <div class="card"><h3>Fus orar</h3><div class="chips" id="puZ"></div><h3 style="margin-top:12px">Dispozitiv (serviciul de notificări)</h3><div class="chips" id="puS"></div></div>
@@ -486,6 +486,9 @@
   function drawNews() {
     var N = NL || { on: 0, off: 0, list: [] }, K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
     $("nlK").innerHTML = K(fmt(N.on), "Abonați", "#a8e0c4") + K(fmt(N.off), "Dezabonați", "#ffd2a8");
+    sb.rpc("admin_news").then(function (r) { var d = r.data; if (!d) return; $("nlK").insertAdjacentHTML("beforeend", K(fmt(d.all), "Vor tot ce e nou", "#c3d9ff") + K(fmt(d.games), "Doar jocuri noi", "#e0d4f7"));
+      $("nlIt").innerHTML = d.items.length ? "<tr><th>Noutate</th><th>Din</th><th>Trimise</th><th>Eșuate</th><th>Stare</th></tr>" + d.items.map(function (i) { return "<tr><td>" + esc(i.key) + "</td><td>" + new Date(i.send_at).toLocaleString("ro-RO") + "</td><td>" + i.ok + "</td><td>" + i.bad + "</td><td>" + (i.done_at ? "Terminat" : "În lucru") + "</td></tr>"; }).join("") : ""; });
+    $("nlTest").onclick = function () { var b = $("nlTest"); b.disabled = true; b.textContent = "Se trimite…"; sb.rpc("news_test", { lg: "ro" }).then(function (r) { b.disabled = false; b.textContent = r.data ? "Pornit: verifică e-mailul" : "Nu s-a putut"; setTimeout(function () { b.textContent = "Trimite-mi o probă"; }, 4000); }); };
     var by = {}; (N.list || []).forEach(function (r) { var k = r.lang || "?"; by[k] = (by[k] || 0) + 1; }); chips("nlL", by);
     $("nlCopy").onclick = function () { var t = (N.list || []).map(function (r) { return r.email; }).join(", "); try { navigator.clipboard.writeText(t); $("nlCopy").textContent = "Copiat (" + (N.list || []).length + ")"; } catch (e) { prompt("Adrese:", t); } };
     $("nlCsv").onclick = function () {

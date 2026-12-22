@@ -131,6 +131,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v205: E-mail când apare ceva nou: aventura lunii se anunță singură pe 1, în 8 limbi, doar celor care au bifat; acord separat pentru jocuri și aventuri, dezabonare cu un clic, probă din admin. Așteaptă cheia RESEND_API_KEY în Supabase.
 - v204: Pregătit locul pentru aventurile lunare lucrate de mână și aprobate (HAND în blocuri/aventuri.js), verificarea greutății (tools/advsim.py) și tools/bump.sh.
 - v203: Pastelo Plus: arhiva provocărilor din orice zi trecută, în toate jocurile (ieri e liber pentru toți), statistici detaliate în profil, +1 indiciu la Cuvinte și Nuanțe (shared/plusx.js; pst_dlog = rezultatele zilnice, pst_arc = arhiva).
 - v202: Termeni, confidențialitate și licențe în toate cele 8 limbi (sursele în tools/legal); la confidențialitate: clasamentul zilei.

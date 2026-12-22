@@ -1,18 +1,18 @@
-/* Pastelo – e-mail când apar jocuri noi (newsletter), doar cu acordul jucătorului.
+/* Pastelo – e-mail când apare ceva nou: jocuri și aventuri (newsletter), doar cu acordul jucătorului.
    - În fereastra contului: la conectare o bifă (nebifată implicit); în cont, un comutator.
    - Pe pagina principală: un rând în Setări (pentru invitați deschide conectarea).
-   - Serverul: newsletter_get / newsletter_set (tabelul newsletter); dezabonare cu un clic: /dezabonare/?t=TOKEN.
+   - Serverul: newsletter_info / newsletter_set (scope: games = acordul vechi, all = tot) (tabelul newsletter); dezabonare cu un clic: /dezabonare/?t=TOKEN.
    Fără emoji. */
 (function () {
   var TX = {
-    ro: { row: "E-mail când apar jocuri noi", chk: "Anunță-mă pe e-mail când apar jocuri noi", note: "Cel mult câteva e-mailuri pe an. Te poți dezabona oricând.", on: "Gata! Îți scriem când apare un joc nou.", off: "Nu mai primești e-mailuri despre jocuri noi.", err: "Nu s-a putut salva. Verifică internetul.", guest: "Conectează-te ca să primești vești pe e-mail." },
-    en: { row: "Email me about new games", chk: "Email me when new games come out", note: "Only a few emails a year. Unsubscribe any time.", on: "Done! We'll write when a new game comes out.", off: "You won't get emails about new games.", err: "Couldn't save. Check your internet.", guest: "Sign in to get news by email." },
-    ru: { row: "Письма о новых играх", chk: "Сообщать по почте о новых играх", note: "Лишь несколько писем в год. Отписаться можно в любой момент.", on: "Готово! Напишем, когда выйдет новая игра.", off: "Письма о новых играх больше не придут.", err: "Не удалось сохранить. Проверьте интернет.", guest: "Войдите, чтобы получать новости по почте." },
-    es: { row: "Correo cuando haya juegos nuevos", chk: "Avísame por correo cuando haya juegos nuevos", note: "Solo unos pocos correos al año. Puedes darte de baja cuando quieras.", on: "¡Listo! Te escribiremos cuando salga un juego nuevo.", off: "Ya no recibirás correos sobre juegos nuevos.", err: "No se pudo guardar. Revisa internet.", guest: "Inicia sesión para recibir novedades por correo." },
-    pt: { row: "E-mail quando houver jogos novos", chk: "Avise-me por e-mail quando houver jogos novos", note: "Só alguns e-mails por ano. Cancele quando quiser.", on: "Pronto! Escreveremos quando sair um jogo novo.", off: "Você não receberá mais e-mails sobre jogos novos.", err: "Não foi possível salvar. Verifique a internet.", guest: "Entre para receber novidades por e-mail." },
-    fr: { row: "E-mail pour les nouveaux jeux", chk: "Préviens-moi par e-mail quand un nouveau jeu sort", note: "Quelques e-mails par an seulement. Désinscription à tout moment.", on: "C'est noté ! On t'écrit quand un nouveau jeu sort.", off: "Tu ne recevras plus d'e-mails sur les nouveaux jeux.", err: "Enregistrement impossible. Vérifie internet.", guest: "Connecte-toi pour recevoir les nouvelles par e-mail." },
-    de: { row: "E-Mail bei neuen Spielen", chk: "Per E-Mail über neue Spiele informieren", note: "Nur wenige E-Mails im Jahr. Jederzeit abbestellbar.", on: "Fertig! Wir schreiben dir, wenn ein neues Spiel erscheint.", off: "Du bekommst keine E-Mails über neue Spiele mehr.", err: "Speichern fehlgeschlagen. Prüfe dein Internet.", guest: "Melde dich an, um Neuigkeiten per E-Mail zu bekommen." },
-    it: { row: "Email quando escono giochi nuovi", chk: "Avvisami via email quando escono giochi nuovi", note: "Solo poche email all'anno. Puoi disiscriverti quando vuoi.", on: "Fatto! Ti scriviamo quando esce un gioco nuovo.", off: "Non riceverai più email sui giochi nuovi.", err: "Impossibile salvare. Controlla internet.", guest: "Accedi per ricevere le novità via email." }
+    ro: { row: "E-mail când apare ceva nou", chk: "Anunță-mă pe e-mail când apare ceva nou (jocuri și aventuri)", note: "Cel mult un e-mail sau două pe lună. Te poți dezabona oricând.", on: "Gata! Îți scriem când apare ceva nou.", off: "Nu mai primești e-mailuri cu noutăți.", err: "Nu s-a putut salva. Verifică internetul.", guest: "Conectează-te ca să primești vești pe e-mail.", old: "Acum te anunțăm doar când apar jocuri noi.", more: "Vreau și aventurile noi" },
+    en: { row: "Email me about new things", chk: "Email me when something new comes out (games and adventures)", note: "At most one or two emails a month. Unsubscribe any time.", on: "Done! We'll write when something new comes out.", off: "You won't get news emails anymore.", err: "Couldn't save. Check your internet.", guest: "Sign in to get news by email.", old: "Right now we only write about new games.", more: "Tell me about new adventures too" },
+    ru: { row: "Письма о новинках", chk: "Сообщать по почте о новинках (игры и приключения)", note: "Не больше одного-двух писем в месяц. Отписаться можно в любой момент.", on: "Готово! Напишем, когда появится что-то новое.", off: "Письма о новинках больше не придут.", err: "Не удалось сохранить. Проверьте интернет.", guest: "Войдите, чтобы получать новости по почте.", old: "Сейчас мы пишем только о новых играх.", more: "Сообщать и о новых приключениях" },
+    es: { row: "Correo cuando haya novedades", chk: "Avísame por correo cuando haya novedades (juegos y aventuras)", note: "Como mucho uno o dos correos al mes. Puedes darte de baja cuando quieras.", on: "¡Listo! Te escribiremos cuando haya algo nuevo.", off: "Ya no recibirás correos con novedades.", err: "No se pudo guardar. Revisa internet.", guest: "Inicia sesión para recibir novedades por correo.", old: "Ahora solo te avisamos de juegos nuevos.", more: "Avisarme también de las aventuras" },
+    pt: { row: "E-mail quando houver novidades", chk: "Avise-me por e-mail quando houver novidades (jogos e aventuras)", note: "No máximo um ou dois e-mails por mês. Cancele quando quiser.", on: "Pronto! Escreveremos quando houver algo novo.", off: "Você não receberá mais e-mails com novidades.", err: "Não foi possível salvar. Verifique a internet.", guest: "Entre para receber novidades por e-mail.", old: "Por enquanto só avisamos sobre jogos novos.", more: "Avisar também sobre as aventuras" },
+    fr: { row: "E-mail pour les nouveautés", chk: "Préviens-moi par e-mail des nouveautés (jeux et aventures)", note: "Un ou deux e-mails par mois au maximum. Désinscription à tout moment.", on: "C'est noté ! On t'écrit dès qu'il y a du nouveau.", off: "Tu ne recevras plus d'e-mails de nouveautés.", err: "Enregistrement impossible. Vérifie internet.", guest: "Connecte-toi pour recevoir les nouvelles par e-mail.", old: "Pour l'instant, on t'écrit seulement pour les nouveaux jeux.", more: "Me prévenir aussi pour les aventures" },
+    de: { row: "E-Mail bei Neuigkeiten", chk: "Per E-Mail über Neues informieren (Spiele und Abenteuer)", note: "Höchstens ein bis zwei E-Mails im Monat. Jederzeit abbestellbar.", on: "Fertig! Wir schreiben dir, wenn es etwas Neues gibt.", off: "Du bekommst keine E-Mails mit Neuigkeiten mehr.", err: "Speichern fehlgeschlagen. Prüfe dein Internet.", guest: "Melde dich an, um Neuigkeiten per E-Mail zu bekommen.", old: "Zurzeit schreiben wir dir nur bei neuen Spielen.", more: "Auch über neue Abenteuer informieren" },
+    it: { row: "Email quando c'è una novità", chk: "Avvisami via email quando c'è una novità (giochi e avventure)", note: "Al massimo una o due email al mese. Puoi disiscriverti quando vuoi.", on: "Fatto! Ti scriviamo quando c'è qualcosa di nuovo.", off: "Non riceverai più email con le novità.", err: "Impossibile salvare. Controlla internet.", guest: "Accedi per ricevere le novità via email.", old: "Per ora ti scriviamo solo per i giochi nuovi.", more: "Avvisami anche per le avventure" }
   };
   var PEND = "pastelo_news_pending";
   function code() { return String((window.PL && PL.code) || "ro").slice(0, 2); }
@@ -21,12 +21,13 @@
   function signed() { try { return !!(window.PACC && PACC.user && PACC.user()); } catch (e) { return false; } }
   function toast(s) { var el = document.getElementById("toast"); if (el) { el.textContent = s; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.remove("on"); }, 2600); } }
 
+  var all = true;   // false = acordul vechi, doar pentru jocuri noi
   var state = null;   // null = încă necunoscut
   function rpc(fn, args) { return PACC.client().then(function (sb) { return sb.rpc(fn, args || {}); }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
-  function load() { if (!signed()) { state = null; return Promise.resolve(false); } return rpc("newsletter_get").then(function (v) { state = !!v; paint(); return state; }, function () { return false; }); }
+  function load() { if (!signed()) { state = null; return Promise.resolve(false); } return rpc("newsletter_info").then(function (v) { state = !!(v && v.on); all = !state || !!v.all; paint(); return state; }, function () { return false; }); }
   function setOn(v) {
     var t = x();
-    return rpc("newsletter_set", { v: !!v, lg: code() }).then(function (r) { state = !!r; paint(); toast(state ? t.on : t.off); }, function () { paint(); toast(t.err); });
+    return rpc("newsletter_set", { v: !!v, lg: code(), sc: "all" }).then(function (r) { state = !!r; all = true; paint(); toast(state ? t.on : t.off); }, function () { paint(); toast(t.err); });
   }
 
   function css() {
@@ -38,6 +39,7 @@
       ".nwsChk{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:10px 2px 4px;cursor:pointer;font-weight:700;font-size:14px;color:var(--ink,#3d3550)}.nwsChk input{position:absolute;opacity:0;pointer-events:none}" +
       ".nwsChk i{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--p4,#a6a1e8);background:var(--card,#fff);display:grid;place-items:center;margin-top:-1px}.nwsChk input:checked+i{background:var(--p4,#a6a1e8)}" +
       ".nwsChk i svg{width:14px;height:14px;opacity:0}.nwsChk input:checked+i svg{opacity:1}.nwsChk input:focus-visible+i{outline:2px solid var(--p0,#7ec8e3);outline-offset:2px}" +
+      ".nwsMore{text-align:left;font-size:13px;font-weight:700;color:var(--mut);margin:6px 0 8px}.nwsMore button{display:inline-block;margin:6px 0 0;padding:8px 14px;border:0;border-radius:99px;background:var(--p1,#9de5c8);color:#234c3c;font:inherit;font-weight:900}.nwsMore span{display:block}" +
       ".nwsNote{font-size:12px;color:var(--mut,#8a8398);font-weight:600;text-align:left;margin:0 0 8px}";
     document.head.appendChild(st);
   }
@@ -45,6 +47,12 @@
 
   function paint() {
     [].forEach.call(document.querySelectorAll(".nwsTg"), function (b) { b.classList.toggle("on", !!state); b.setAttribute("aria-pressed", state ? "true" : "false"); });
+    // abonat cu acordul vechi (doar jocuri): poate adăuga și aventurile, doar dacă vrea
+    [].forEach.call(document.querySelectorAll(".nwsRow"), function (r) {
+      var o = r.nextElementSibling; if (o && o.classList.contains("nwsMore")) o.remove(); if (!state || all) return;
+      var d = document.createElement("div"); d.className = "nwsMore"; d.innerHTML = "<span></span><button type=button></button>"; d.firstChild.textContent = x().old; d.lastChild.textContent = x().more;
+      d.lastChild.onclick = function () { setOn(true); }; r.insertAdjacentElement("afterend", d);
+    });
   }
   function toggleBtn(label) {
     var row = document.createElement("div"); row.className = "nwsRow";
