@@ -109,7 +109,7 @@
     h += "<h4>" + esc(t.myCode) + '</h4><div class="frCode"><b>' + esc(DATA.code || "") + '</b><button class="frMini go" data-a="share">' + esc(t.share) + "</button></div>";
     h += '<div class="frAdd"><input id="frIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + esc(t.addPh) + '"><button class="frMini" data-a="add">' + esc(t.add) + '</button></div><p class="frMsg" id="frMsg"></p>';
     var inv = DATA.invites || [];
-    if (inv.length) { h += "<h4>" + esc(t.invites) + "</h4>"; inv.forEach(function (i) { h += '<div class="frRow">' + figSvg(i.p) + '<div class="nm"><b>' + esc(i.p.n) + "</b><small>" + esc(f(t.invP, { g: t["g_" + i.game] || i.game })) + '</small></div><button class="frMini go" data-a="inv" data-i="' + i.id + '">' + esc(t.accept) + "</button></div>"; }); }
+    if (inv.length) { h += "<h4>" + esc(t.invites) + "</h4>"; inv.forEach(function (i) { h += '<div class="frRow">' + figSvg(i.p) + '<div class="nm"><b>' + esc(i.p.n) + "</b><small>" + esc(f(t.invP, { g: t["g_" + i.game] || i.game })) + '</small></div><button class="frMini go" data-a="inv" data-i="' + i.id + '">' + esc(t.accept) + '</button><button class="frX" data-a="invno" data-i="' + i.id + '">' + esc(t.decline) + "</button></div>"; }); }
     var inc = DATA.incoming || [];
     if (inc.length) { h += "<h4>" + esc(t.req) + "</h4>"; inc.forEach(function (p) { h += '<div class="frRow">' + figSvg(p) + '<div class="nm"><b>' + esc(p.n) + "</b>" + status(p) + '</div><button class="frMini go" data-a="acc" data-u="' + p.id + '">' + esc(t.accept) + '</button><button class="frX" data-a="dec" data-u="' + p.id + '">' + esc(t.decline) + "</button></div>"; }); }
     var fr = (DATA.friends || []).slice().sort(function (a, b2) { var oa = window.__pOnline && window.__pOnline[a.id] ? 1 : 0, ob = window.__pOnline && window.__pOnline[b2.id] ? 1 : 0; return ob - oa || (b2.pts || 0) - (a.pts || 0); });
@@ -132,7 +132,15 @@
     else if (a === "acc" || a === "dec") rpc("friend_respond", { other: u, ok: a === "acc" }).then(function () { if (a === "acc") UI().toast(f(t.ok, { n: (byId(u) || {}).n || "" })); return load(); }).then(render, function () { msg(t.err); });
     else if (a === "rm") { if (el.getAttribute("data-c") !== "1") { el.setAttribute("data-c", "1"); el.textContent = t.remove + "?"; el.style.color = "#e8687e"; return; } rpc("friend_remove", { other: u }).then(load).then(render, function () { msg(t.err); }); }
     else if (a === "ch") challenge(byId(u));
-    else if (a === "inv") { var iv = (DATA.invites || []).filter(function (q) { return String(q.id) === el.getAttribute("data-i"); })[0]; if (iv) answerInvite(iv, true); }
+    else if (a === "inv" || a === "invno") {
+      var iv = (DATA.invites || []).filter(function (q) { return String(q.id) === el.getAttribute("data-i"); })[0];
+      if (!iv) return;
+      if (a === "inv") { answerInvite(iv, true); return; }
+      // refuz: dispare din listă pe loc, iar cel care a provocat vede „… a refuzat provocarea”
+      DATA.invites = DATA.invites.filter(function (q) { return q !== iv; }); render();
+      badge((DATA.incoming || []).length + DATA.invites.length);
+      answerInvite(iv, false);
+    }
   }
   function doAdd() {
     var t = x(), inp = document.getElementById("frIn"), c = (inp && inp.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -221,7 +229,7 @@
   function answerInvite(iv, ok) {
     rpc("invite_answer", { iid: +iv.id, ok: ok }).then(function (r) {
       var from = iv.p ? iv.p.id : iv.from;
-      if (!ok) { ping(from, { k: "dec", inv: +iv.id }); load().catch(function () {}); return; }
+      if (!ok) { ping(from, { k: "dec", inv: +iv.id }); load().then(function () { if (document.getElementById("frBody")) render(); }, function () {}); return; }
       if (!r || !r.fresh) { load().catch(function () {}); return; }
       UI().hide();
       if (r.game === GAME && window.__live) window.__live.join(r.code);
