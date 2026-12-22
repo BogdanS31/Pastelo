@@ -86,6 +86,9 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
   - Pași (~15 min): Cloudflare → Workers & Pages → Create → Pages → conectezi repo-ul BogdanS31/Pastelo (fără comandă de build, folder rădăcină) → Custom domains: playpastelo.com (și www) → verificăm că totul merge (conturi, Google, notificări, duel, PWA) → abia apoi oprim GitHub Pages și, dacă vrem, facem repo-ul privat.
   - De verificat la mutare: CSP, sw.js / manifest, redirect-urile din Supabase și Google OAuth (adresa rămâne aceeași, deci nu ar trebui să se schimbe nimic).
 - [ ] **Plăți reale** (Fără reclame, Plus, teme, figurine): acum sunt doar demonstrative. Plata reală cere Stripe sau Lemon Squeezy și verificare pe server; cumpărăturile trebuie ținute în Supabase, nu în progresul pe care îl poate modifica jucătorul.
+  - **Verificat 23 dec 2026:** Lemon Squeezy se închide (31 mar 2027), Stripe nu acceptă Moldova. Candidat: **Paddle** (vânzător oficial: încasează și plătește TVA-ul); rezervă: Polar.
+  - Ordinea: 1) formă legală (întrebat contabil / FISC: antreprenor independent sau SRL; regimul de freelancer nu permite vânzarea de produse digitale ca atare); 2) mutare pe Cloudflare Pages; 3) cont Paddle + aprobarea domeniului; 4) cumpărături în Supabase, date de webhook; 5) termeni; 6) teste; 7) resetarea cumpărăturilor de probă.
+  - Termeni de schimbat: secț. 1 și 26 (datele firmei), 10 (Paddle în loc de „Stripe sau Lemon Squeezy”, fără „demonstrative”), 11 (rambursări + buton de retragere UE, obligatoriu din 19 iun 2026), pagină separată de rambursare, confidențialitate (Paddle), bifă de acord înainte de plată, minori.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
 
 ## 5. Idei pentru mai târziu
