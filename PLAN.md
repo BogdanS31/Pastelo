@@ -131,6 +131,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v209: butoanele mari sunt mai mici, subțiri și plate în toate meniurile și ferestrele (shared/btn.css); acțiunile secundare sunt doar text
 - v208: Ecranele de final minimaliste în toate jocurile (shared/end.css): un singur buton plin, „Trimite” ca rând simplu cu pictogramă, reia și acasă ca cercuri mici.
 - v207: Intrarea și ieșirea din jocuri mai rapide: muzica se stinge în 0,5 s (era 1,1), răspuns imediat la apăsare, pagina următoare se pregătește când ajungi pe buton, iar pe internet lent se deschide din memorie după 0,3 s; ținta zilei se calculează după pornire.
 - v206: Clasamentul zilei se deschide peste rezultat, nu sub el: o singură fereastră pe ecran, iar rezultatul revine la închidere (la fel la statistici și arhivă).

@@ -1,0 +1,35 @@
+/* Pastelo – butoanele mari din toate paginile, subțiri și plate (la fel ca pe ecranele de final din end.css).
+   Se încarcă ultimul în <head>; „html” în față câștigă în fața stilurilor puse din cod.
+   Plin = acțiunea principală; .ghost din ferestre = doar text; butoanele mici din carduri își păstrează mărimea. */
+html .big, html .big.sm, html .big.thin { padding: 10px 20px; border-radius: 999px; box-shadow: none; font-size: 16.5px; line-height: 1.25; transition: transform .12s, filter .15s, background .15s; }
+html .big:not(.ti *):not(.fi *):not(.psCard *):not(.psAct *):not(.pasteRow *):not(.eaR *):not(.frSm) { min-height: 46px; }
+html .big:active { transform: scale(.975); box-shadow: none; }
+@media (hover: hover) { html .big:hover { filter: brightness(1.035); } }
+html .big small { margin-top: 0; font-size: 11.5px; line-height: 1.2; }
+html a.big { display: flex; align-items: center; justify-content: center; }
+/* butoanele cu un rând mic dedesubt (meniul Blocuri) */
+html #menu .big:has(small:not(:empty)) { padding-top: 6px; padding-bottom: 7px; min-height: 50px; }
+html .mini .big { font-size: 14.5px; padding: 6px 10px; }
+html .dayRow .arcB { padding: 0; width: 52px; }
+/* cardurile mici din magazine */
+html .ti .big, html .fi .big, html .psCard .big { padding: 7px 6px; font-size: 12.5px; }
+html .tg2 .ti .big, html .fi .big { font-size: 12px; padding: 6px 4px; }
+html .psAct .big { width: 54px; height: 42px; padding: 0; }
+html .accM .pasteRow .big { padding: 0 16px; font-size: 14px; }
+html .rvBar .big { min-height: 42px; padding: 9px 18px; }
+/* în ferestre: acțiunile secundare sunt doar text */
+html .mod .card > .big.ghost:not(.eaC), html .accM .big.ghost, html .psMod .big.ghost, html #duelMod .big.ghost, html #pushAsk .big.ghost {
+  background: transparent !important; color: var(--ink); min-height: 40px !important; padding: 8px 18px; font-size: 15.5px; opacity: .82; margin-top: 4px;
+}
+@media (hover: hover) { html .mod .card > .big.ghost:not(.eaC):hover, html .accM .big.ghost:hover, html .psMod .big.ghost:hover, html #duelMod .big.ghost:hover { background: var(--cell) !important; opacity: 1; filter: none; } }
+/* duel: un singur buton colorat; al doilea e neutru */
+html #duelMod .card:has(.dGo) .big:not(.dGo):not(.ghost):not(.frSm):not([class*="frYes"]) { background: var(--cell) !important; color: var(--ink); }
+html #duelMod .big { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 300px; margin-left: auto; margin-right: auto; }
+/* clasament, arhivă, statistici, feedback */
+html .pdCard .pdX, html .plC .plB { min-height: 44px; padding: 9px 18px; border-radius: 999px; font-size: 15.5px; font-weight: 800; }
+html .pdCard .pdX, html .plC .plB:not(.go) { background: transparent; opacity: .82; }
+@media (hover: hover) { html .pdCard .pdX:hover, html .plC .plB:not(.go):hover { background: var(--cell); opacity: 1; } }
+html #fbMod .fbGo, html #fbMod .fbNo { min-height: 46px; padding: 10px 18px; border-radius: 999px; font-size: 16px; font-weight: 800; }
+html #fbMod .fbNo { background: transparent; min-height: 40px; margin-top: 4px; }
+html #ppW .ppB button { padding: 11px; font-size: 15px; font-weight: 800; }
+@media (orientation: landscape) and (max-height: 560px) { html .big:not(.ti *):not(.fi *):not(.psCard *):not(.psAct *):not(.eaR *) { min-height: 40px; } html .big, html .big.sm { padding-top: 7px; padding-bottom: 7px; } }
