@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## De făcut – Aventura nouă (notat 22 dec)
 - [ ] După ce jucătorul termină Aventura (toate nivelurile), trebuie să urmeze o Aventură nouă (alt set de niveluri, alte obiective).
 - [ ] Până apare următoarea: pe ecranul „Aventură terminată!” și în meniul Aventurii, un cronometru cu numărătoare inversă până la noua Aventură (zile / ore / minute), ca jucătorul să știe când să revină.
+- v194: „Căutăm un adversar…” arată un inel cu secundele rămase (25 → 0) și „Mai aștepți cel mult N s”; apoi apare varianta cu botul.
 - v193: nu mai poți juca duel împotriva ta (același cont pe două dispozitive sau două file): nu se potrivesc la căutare, iar în aceeași cameră al doilea primește „Ești deja aici de pe alt dispozitiv”. + Figurina reacționează la atingere (PFIG.poke: săritură, clătinat, turtit, forme în jur, sunet; efect propriu la aur / diamant; 5 atingeri = explozie mare).
 - v192: figurina specială aleasă strălucește pe conturul ei (aur / diamant, PFIG.glow): în profil, în bara de sus, în meniul și antetul Cuvinte și mascota din Blocuri (acolo fără animație, pentru viteză).
 - v191: nume de joc unice (shared/names.js + tabelul player_names, RPC name_claim): contul sau dispozitivul invitatului rezervă numele; fără deosebire de majuscule, diacritice, spații; propune o variantă liberă; nume rezervate (admin, pastelo, moderator…); numele unui invitat inactiv 90 de zile se eliberează; trigger pe progress ca plasă de siguranță.

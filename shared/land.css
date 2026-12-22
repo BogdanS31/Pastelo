@@ -4,6 +4,8 @@
   /* ferestrele încap pe înălțime și se derulează în interior */
   .mod .card, .psMod .card, .accM > *, #duelMod .card, #fbMod .fbCard { max-height: calc(100dvh - 20px) !important; overflow-y: auto; }
 
+  #duelMod .card { padding: 14px 18px !important; gap: 6px !important; } #duelMod .skR { margin: 0 auto 2px !important; }
+
   /* ---------- Blocuri: scor în stânga, tabla la mijloc, piesele în dreapta ---------- */
   body.pgB { padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
   .pgB #app { max-width: 900px; }
