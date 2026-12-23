@@ -96,7 +96,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
   - Termeni de schimbat: secț. 1 și 26 (datele firmei), 10 (Paddle în loc de „Stripe sau Lemon Squeezy”, fără „demonstrative”), 11 (rambursări + buton de retragere UE, obligatoriu din 19 iun 2026), pagină separată de rambursare, confidențialitate (Paddle), bifă de acord înainte de plată, minori.
   - **Textele aprobate de Bogdan (23 dec 2026)**, în documentul „Pastelo: termeni, rambursări și confidențialitate”; se publică odată cu plățile reale:
     - Rambursare 14 zile, fără motiv. Anunț cu 60 de zile înainte dacă se închide serviciul. Plus demonstrativ se oprește, rămâne doar la admin. Indiciul în plus din Plus rămâne și la provocarea zilei (termenii o spun).
-    - Pagina /rambursari: link doar din termeni și din fereastra de plată, NU în josul paginii principale. Paddle cere pagina accesibilă din navigarea site-ului: dacă respinge domeniul, se pune și în subsol.
+    - Pagina /rambursari: link în josul paginii principale (lângă Termeni), în termeni și în fereastra de plată. Paddle cere pagina accesibilă din navigarea site-ului.
     - Sub butonul de cumpărare: „Prin plată accepți Termenii și Rambursările. Dacă ai sub 18 ani, cere acordul unui părinte.” Fără link de rambursare în cont. La „Șterge contul”: „Pierzi și ce ai cumpărat.”
     - Rămas: numele legal, adresa și termenul de păstrare a evidenței (după Fisc); verificare de avocat; traducere în 7 limbi; anunț cu 15 zile înainte de prima plată reală.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
