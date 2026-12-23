@@ -98,7 +98,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
     - Rambursare 14 zile, fără motiv. Anunț cu 60 de zile înainte dacă se închide serviciul. Plus demonstrativ se oprește, rămâne doar la admin. Indiciul în plus din Plus rămâne și la provocarea zilei (termenii o spun).
     - Pagina /rambursari: link în josul paginii principale (lângă Termeni), în termeni și în fereastra de plată. Paddle cere pagina accesibilă din navigarea site-ului.
     - Sub butonul de cumpărare: „Prin plată accepți Termenii și Rambursările. Dacă ai sub 18 ani, cere acordul unui părinte.” Fără link de rambursare în cont. La „Șterge contul”: „Pierzi și ce ai cumpărat.”
-    - Rămas: numele legal, adresa și termenul de păstrare a evidenței (după Fisc); verificare de avocat; [x] traduse în 7 limbi și pregătite ca ciornă locală (`ciorne/termeni-noi`, nu e în git; `aplica.py --final` le pune în site); link „Rambursări” în subsol, textul de la plată și cel de la „Șterge contul” (în aceeași ciornă); anunț cu 15 zile înainte de prima plată reală.
+    - Fără adresă poștală în pagini (doar nume, țară, e-mail). Rămas: numele legal și termenul de păstrare a evidenței (după Fisc); verificare de avocat; [x] traduse în 7 limbi și pregătite ca ciornă locală (`ciorne/termeni-noi`, nu e în git; `aplica.py --final` le pune în site); link „Rambursări” în subsol, textul de la plată și cel de la „Șterge contul” (în aceeași ciornă); anunț cu 15 zile înainte de prima plată reală.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
 
 ## 5. Idei pentru mai târziu
