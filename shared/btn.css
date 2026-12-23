@@ -61,3 +61,7 @@ html .tg2 .big, html .fi .big, html .psCard .big, html .ti b, html .psCard b { m
 @media (max-width: 360px) { html .mod .row:not(:has(input[type=range])) { flex-wrap: wrap; } html .tg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 html #ppW { grid-template-columns: minmax(0, 1fr); justify-items: center; } html #ppW .ppC { max-width: 100%; box-sizing: border-box; }
 html .mod .row input[type=range] { min-width: 0; }
+/* butonul „Plus” de pe teme și figurine */
+html .big.buy svg { width: 15px; height: 15px; margin: 0; vertical-align: -2px; opacity: 1; display: inline-block; }
+html .fg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 360px) { html .fg3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

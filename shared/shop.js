@@ -30,11 +30,11 @@
   var TX = {
     ro: { set: "Setări", lang: "Limbă", look: "Aspect", auto: "Automat", light: "Luminos", dark: "Întunecat", colors: "Temă culori", fig: "Figurină",
           vib: "Vibrații", sfx: "Sunete", mus: "Muzică", vol: "Volum", home: "Meniul jocului", restart: "Reîncepe", noads: "Fără reclame", close: "Închide", apply: "Aplică", applied: "Aplicată ✓",
-          thT: "Teme", thP: "Alege culorile cu care joci. Temele noi: 0,99 € fiecare, sau toate cu Pastelo Plus.",
-          mine: "Temele tale", lockS: "Se deblochează jucând Blocuri (linii șterse)", more: "Mai multe teme",
+          thT: "Teme", thP: "Alege culorile cu care joci. Unele se deblochează jucând, restul vin cu Pastelo Plus.",
+          mine: "Temele tale", lockS: "Se deblochează jucând Blocuri (linii șterse)", more: "Cu Pastelo Plus",
           unlock: "Se deblochează la {u} linii șterse în Blocuri ({l}/{u})", plusAll: "Toate temele cu Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus activ ✓",
           bonus: "Bonus: figurina ", bought: "Cumpărat ✓",
-          fT: "Figurine", fP: "Accesorii pentru jeleul tău, pe tot site-ul. 0,99 € bucata, unele vin cadou cu temele.",
+          fT: "Figurine", fP: "Accesorii pentru jeleul tău, pe tot site-ul. Vin cu Pastelo Plus, iar câteva se câștigă doar în Duel live.",
           fMine: "Figurinele tale", fBuy: "De cumpărat", fTheme: "Vin cu temele", fDuel: "Doar din Duel live", withT: "Cu tema ", choose: "Alege", chosen: "Aleasă ✓",
           shT: "Fără reclame", demo: "Variantă de probă: aici se va conecta plata reală din magazin.",
           o1T: "Fără reclame", o1P: "Nicio reclamă între partide și nicio întrerupere, pe tot site-ul. Reclamele pentru rotiri rămân opționale, doar dacă le alegi tu.",
@@ -42,11 +42,11 @@
           buy: "Cumpără", on: "Activat ✓", inc: "Inclus ✓" },
     en: { set: "Settings", lang: "Language", look: "Appearance", auto: "Auto", light: "Light", dark: "Dark", colors: "Color theme", fig: "Figurine",
           vib: "Vibration", sfx: "Sounds", mus: "Music", vol: "Volume", home: "Game menu", restart: "Restart", noads: "No ads", close: "Close", apply: "Apply", applied: "Applied ✓",
-          thT: "Themes", thP: "Pick the colors you play with. New themes: 0,99 € each, or all of them with Pastelo Plus.",
-          mine: "Your themes", lockS: "Unlock by playing Blocks (lines cleared)", more: "More themes",
+          thT: "Themes", thP: "Pick the colors you play with. Some unlock as you play, the rest come with Pastelo Plus.",
+          mine: "Your themes", lockS: "Unlock by playing Blocks (lines cleared)", more: "With Pastelo Plus",
           unlock: "Unlocks at {u} lines cleared in Blocks ({l}/{u})", plusAll: "All themes with Pastelo Plus · 4,99 €", plusOn: "Pastelo Plus active ✓",
           bonus: "Bonus figurine: ", bought: "Bought ✓",
-          fT: "Figurines", fP: "Accessories for your jelly, across the site. 0,99 € each, some come free with themes.",
+          fT: "Figurines", fP: "Accessories for your jelly, across the site. They come with Pastelo Plus, and a few can only be won in Live duel.",
           fMine: "Your figurines", fBuy: "For sale", fTheme: "Come with themes", fDuel: "Live duel only", withT: "With the theme ", choose: "Pick", chosen: "Picked ✓",
           shT: "No ads", demo: "Demo: real store payment will be connected here.",
           o1T: "No ads", o1P: "No ads between games and no interruptions, across the whole site. Ads for rotations stay optional, only if you choose them.",
@@ -56,21 +56,21 @@
 
   // fereastra de teme în celelalte limbi (pagina principală, Nuanțe); restul vine din shared/i18n
   var TR = {
-    ru: {"colors": "Тема цветов", "close": "Закрыть", "apply": "Применить", "applied": "Применена ✓", "thT": "Темы", "thP": "Выберите цвета для игры. Новые темы: 0,99 € за каждую или все сразу с Pastelo Plus.", "mine": "Ваши темы", "lockS": "Открываются в игре «Блоки» (убранные линии)", "more": "Ещё темы", "unlock": "Откроется после {u} убранных линий в «Блоках» ({l}/{u})", "plusAll": "Все темы с Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus активен ✓", "bonus": "Бонусная фигурка: ", "shT": "Без рекламы", "demo": "Пробная версия: здесь будет подключена настоящая оплата."},
-    es: {"colors": "Tema de color", "close": "Cerrar", "apply": "Aplicar", "applied": "Aplicado ✓", "thT": "Temas", "thP": "Elige los colores con los que juegas. Temas nuevos: 0,99 € cada uno, o todos con Pastelo Plus.", "mine": "Tus temas", "lockS": "Se desbloquean jugando a Bloques (líneas borradas)", "more": "Más temas", "unlock": "Se desbloquea con {u} líneas borradas en Bloques ({l}/{u})", "plusAll": "Todos los temas con Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus activo ✓", "bonus": "Figura de regalo: ", "shT": "Sin anuncios", "demo": "Versión de prueba: aquí se conectará el pago real."},
-    pt: {"colors": "Tema de cores", "close": "Fechar", "apply": "Aplicar", "applied": "Aplicado ✓", "thT": "Temas", "thP": "Escolha as cores com que você joga. Temas novos: 0,99 € cada, ou todos com o Pastelo Plus.", "mine": "Seus temas", "lockS": "Desbloqueie jogando Blocos (linhas limpas)", "more": "Mais temas", "unlock": "Desbloqueia com {u} linhas limpas em Blocos ({l}/{u})", "plusAll": "Todos os temas com Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus ativo ✓", "bonus": "Figura de bônus: ", "shT": "Sem anúncios", "demo": "Versão de teste: o pagamento real será conectado aqui."},
-    fr: {"colors": "Thème de couleurs", "close": "Fermer", "apply": "Appliquer", "applied": "Appliqué ✓", "thT": "Thèmes", "thP": "Choisis les couleurs avec lesquelles tu joues. Nouveaux thèmes : 0,99 € chacun, ou tous avec Pastelo Plus.", "mine": "Tes thèmes", "lockS": "À débloquer en jouant à Blocs (lignes effacées)", "more": "Plus de thèmes", "unlock": "Se débloque à {u} lignes effacées dans Blocs ({l}/{u})", "plusAll": "Tous les thèmes avec Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus actif ✓", "bonus": "Figurine offerte : ", "shT": "Sans publicité", "demo": "Version d'essai : le vrai paiement sera connecté ici."},
-    de: {"colors": "Farbthema", "close": "Schließen", "apply": "Anwenden", "applied": "Aktiv ✓", "thT": "Themen", "thP": "Wähle die Farben, mit denen du spielst. Neue Themen: je 0,99 € oder alle mit Pastelo Plus.", "mine": "Deine Themen", "lockS": "Freischalten durch Spielen von Blöcke (gelöschte Reihen)", "more": "Mehr Themen", "unlock": "Wird bei {u} gelöschten Reihen in Blöcke freigeschaltet ({l}/{u})", "plusAll": "Alle Themen mit Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus aktiv ✓", "bonus": "Bonusfigur: ", "shT": "Ohne Werbung", "demo": "Testversion: Hier wird die echte Zahlung angebunden."},
-    it: {"colors": "Tema colori", "close": "Chiudi", "apply": "Applica", "applied": "Applicato ✓", "thT": "Temi", "thP": "Scegli i colori con cui giochi. Temi nuovi: 0,99 € l'uno, o tutti con Pastelo Plus.", "mine": "I tuoi temi", "lockS": "Si sbloccano giocando a Blocchi (linee eliminate)", "more": "Altri temi", "unlock": "Si sblocca con {u} linee eliminate in Blocchi ({l}/{u})", "plusAll": "Tutti i temi con Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus attivo ✓", "bonus": "Figurina in regalo: ", "shT": "Senza pubblicità", "demo": "Versione di prova: qui verrà collegato il pagamento reale."}
+    ru: {"colors": "Тема цветов", "close": "Закрыть", "apply": "Применить", "applied": "Применена ✓", "thT": "Темы", "thP": "Выберите цвета для игры. Некоторые открываются в игре, остальные — с Pastelo Plus.", "mine": "Ваши темы", "lockS": "Открываются в игре «Блоки» (убранные линии)", "more": "С Pastelo Plus", "unlock": "Откроется после {u} убранных линий в «Блоках» ({l}/{u})", "plusAll": "Все темы с Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus активен ✓", "bonus": "Бонусная фигурка: ", "shT": "Без рекламы", "demo": "Пробная версия: здесь будет подключена настоящая оплата."},
+    es: {"colors": "Tema de color", "close": "Cerrar", "apply": "Aplicar", "applied": "Aplicado ✓", "thT": "Temas", "thP": "Elige los colores con los que juegas. Algunos se desbloquean jugando; el resto viene con Pastelo Plus.", "mine": "Tus temas", "lockS": "Se desbloquean jugando a Bloques (líneas borradas)", "more": "Con Pastelo Plus", "unlock": "Se desbloquea con {u} líneas borradas en Bloques ({l}/{u})", "plusAll": "Todos los temas con Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus activo ✓", "bonus": "Figura de regalo: ", "shT": "Sin anuncios", "demo": "Versión de prueba: aquí se conectará el pago real."},
+    pt: {"colors": "Tema de cores", "close": "Fechar", "apply": "Aplicar", "applied": "Aplicado ✓", "thT": "Temas", "thP": "Escolha as cores com que você joga. Alguns são desbloqueados jogando; os outros vêm com o Pastelo Plus.", "mine": "Seus temas", "lockS": "Desbloqueie jogando Blocos (linhas limpas)", "more": "Com o Pastelo Plus", "unlock": "Desbloqueia com {u} linhas limpas em Blocos ({l}/{u})", "plusAll": "Todos os temas com Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus ativo ✓", "bonus": "Figura de bônus: ", "shT": "Sem anúncios", "demo": "Versão de teste: o pagamento real será conectado aqui."},
+    fr: {"colors": "Thème de couleurs", "close": "Fermer", "apply": "Appliquer", "applied": "Appliqué ✓", "thT": "Thèmes", "thP": "Choisis les couleurs avec lesquelles tu joues. Certains se débloquent en jouant, les autres viennent avec Pastelo Plus.", "mine": "Tes thèmes", "lockS": "À débloquer en jouant à Blocs (lignes effacées)", "more": "Avec Pastelo Plus", "unlock": "Se débloque à {u} lignes effacées dans Blocs ({l}/{u})", "plusAll": "Tous les thèmes avec Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus actif ✓", "bonus": "Figurine offerte : ", "shT": "Sans publicité", "demo": "Version d'essai : le vrai paiement sera connecté ici."},
+    de: {"colors": "Farbthema", "close": "Schließen", "apply": "Anwenden", "applied": "Aktiv ✓", "thT": "Themen", "thP": "Wähle die Farben, mit denen du spielst. Einige schaltest du beim Spielen frei, die anderen gibt es mit Pastelo Plus.", "mine": "Deine Themen", "lockS": "Freischalten durch Spielen von Blöcke (gelöschte Reihen)", "more": "Mit Pastelo Plus", "unlock": "Wird bei {u} gelöschten Reihen in Blöcke freigeschaltet ({l}/{u})", "plusAll": "Alle Themen mit Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus aktiv ✓", "bonus": "Bonusfigur: ", "shT": "Ohne Werbung", "demo": "Testversion: Hier wird die echte Zahlung angebunden."},
+    it: {"colors": "Tema colori", "close": "Chiudi", "apply": "Applica", "applied": "Applicato ✓", "thT": "Temi", "thP": "Scegli i colori con cui giochi. Alcuni si sbloccano giocando, gli altri arrivano con Pastelo Plus.", "mine": "I tuoi temi", "lockS": "Si sbloccano giocando a Blocchi (linee eliminate)", "more": "Con Pastelo Plus", "unlock": "Si sblocca con {u} linee eliminate in Blocchi ({l}/{u})", "plusAll": "Tutti i temi con Pastelo Plus · 4,99 €", "plusOn": "Pastelo Plus attivo ✓", "bonus": "Figurina in regalo: ", "shT": "Senza pubblicità", "demo": "Versione di prova: qui verrà collegato il pagamento reale."}
   };
 
   // restul ferestrei de setări și al magazinului (Cuvinte, Nuanțe)
-  var KEYS = ["set", "lang", "look", "auto", "light", "dark", "fig", "vib", "sfx", "mus", "vol", "home", "restart", "noads", "fT", "fP", "fMine", "fBuy", "fTheme", "withT", "choose", "chosen"], MORE = {"ru": ["Настройки", "Язык", "Оформление", "Авто", "Светлое", "Тёмное", "Фигурка", "Вибрация", "Звуки", "Музыка", "Громкость", "Меню игры", "Заново", "Без рекламы", "Фигурки", "Аксессуары для вашего желе на всём сайте. 0,99 € за штуку, некоторые идут в подарок с темами.", "Ваши фигурки", "Можно купить", "Вместе с темами", "С темой ", "Выбрать", "Выбрана ✓"],
-    "es": ["Ajustes", "Idioma", "Apariencia", "Auto", "Claro", "Oscuro", "Figura", "Vibración", "Sonidos", "Música", "Volumen", "Menú del juego", "Reiniciar", "Sin anuncios", "Figuras", "Accesorios para tu gelatina en todo el sitio. 0,99 € cada uno; algunos vienen de regalo con los temas.", "Tus figuras", "A la venta", "Vienen con los temas", "Con el tema ", "Elegir", "Elegida ✓"],
-    "pt": ["Configurações", "Idioma", "Aparência", "Auto", "Claro", "Escuro", "Figura", "Vibração", "Sons", "Música", "Volume", "Menu do jogo", "Recomeçar", "Sem anúncios", "Figuras", "Acessórios para sua gelatina em todo o site. 0,99 € cada; alguns vêm de presente com os temas.", "Suas figuras", "À venda", "Vêm com os temas", "Com o tema ", "Escolher", "Escolhida ✓"],
-    "fr": ["Réglages", "Langue", "Apparence", "Auto", "Clair", "Sombre", "Figurine", "Vibrations", "Sons", "Musique", "Volume", "Menu du jeu", "Recommencer", "Sans publicité", "Figurines", "Des accessoires pour ta gelée sur tout le site. 0,99 € pièce ; certains sont offerts avec les thèmes.", "Tes figurines", "À acheter", "Fournies avec les thèmes", "Avec le thème ", "Choisir", "Choisie ✓"],
-    "de": ["Einstellungen", "Sprache", "Darstellung", "Auto", "Hell", "Dunkel", "Figur", "Vibration", "Töne", "Musik", "Lautstärke", "Spielmenü", "Neu starten", "Ohne Werbung", "Figuren", "Zubehör für dein Gelee auf der ganzen Seite. Je 0,99 €; manches gibt es zu Themen geschenkt.", "Deine Figuren", "Zu kaufen", "Kommen mit Themen", "Mit dem Thema ", "Wählen", "Gewählt ✓"],
-    "it": ["Impostazioni", "Lingua", "Aspetto", "Auto", "Chiaro", "Scuro", "Figurina", "Vibrazione", "Suoni", "Musica", "Volume", "Menu del gioco", "Ricomincia", "Senza pubblicità", "Figurine", "Accessori per la tua gelatina in tutto il sito. 0,99 € l'uno; alcuni sono in regalo con i temi.", "Le tue figurine", "In vendita", "Insieme ai temi", "Con il tema ", "Scegli", "Scelta ✓"]};
+  var KEYS = ["set", "lang", "look", "auto", "light", "dark", "fig", "vib", "sfx", "mus", "vol", "home", "restart", "noads", "fT", "fP", "fMine", "fBuy", "fTheme", "withT", "choose", "chosen"], MORE = {"ru": ["Настройки", "Язык", "Оформление", "Авто", "Светлое", "Тёмное", "Фигурка", "Вибрация", "Звуки", "Музыка", "Громкость", "Меню игры", "Заново", "Без рекламы", "Фигурки", "Аксессуары для вашего желе на всём сайте. Они входят в Pastelo Plus, а несколько можно выиграть только в живой дуэли.", "Ваши фигурки", "Можно купить", "Вместе с темами", "С темой ", "Выбрать", "Выбрана ✓"],
+    "es": ["Ajustes", "Idioma", "Apariencia", "Auto", "Claro", "Oscuro", "Figura", "Vibración", "Sonidos", "Música", "Volumen", "Menú del juego", "Reiniciar", "Sin anuncios", "Figuras", "Accesorios para tu gelatina en todo el sitio. Vienen con Pastelo Plus, y algunos solo se ganan en el duelo en vivo.", "Tus figuras", "A la venta", "Vienen con los temas", "Con el tema ", "Elegir", "Elegida ✓"],
+    "pt": ["Configurações", "Idioma", "Aparência", "Auto", "Claro", "Escuro", "Figura", "Vibração", "Sons", "Música", "Volume", "Menu do jogo", "Recomeçar", "Sem anúncios", "Figuras", "Acessórios para sua gelatina em todo o site. Vêm com o Pastelo Plus, e alguns só podem ser ganhos no duelo ao vivo.", "Suas figuras", "À venda", "Vêm com os temas", "Com o tema ", "Escolher", "Escolhida ✓"],
+    "fr": ["Réglages", "Langue", "Apparence", "Auto", "Clair", "Sombre", "Figurine", "Vibrations", "Sons", "Musique", "Volume", "Menu du jeu", "Recommencer", "Sans publicité", "Figurines", "Des accessoires pour ta gelée sur tout le site. Ils viennent avec Pastelo Plus, et quelques-uns se gagnent seulement en duel en direct.", "Tes figurines", "À acheter", "Fournies avec les thèmes", "Avec le thème ", "Choisir", "Choisie ✓"],
+    "de": ["Einstellungen", "Sprache", "Darstellung", "Auto", "Hell", "Dunkel", "Figur", "Vibration", "Töne", "Musik", "Lautstärke", "Spielmenü", "Neu starten", "Ohne Werbung", "Figuren", "Zubehör für dein Gelee auf der ganzen Seite. Es kommt mit Pastelo Plus, und einige Stücke gewinnst du nur im Live-Duell.", "Deine Figuren", "Zu kaufen", "Kommen mit Themen", "Mit dem Thema ", "Wählen", "Gewählt ✓"],
+    "it": ["Impostazioni", "Lingua", "Aspetto", "Auto", "Chiaro", "Scuro", "Figurina", "Vibrazione", "Suoni", "Musica", "Volume", "Menu del gioco", "Ricomincia", "Senza pubblicità", "Figurine", "Accessori per la tua gelatina in tutto il sito. Arrivano con Pastelo Plus, e alcuni si vincono solo nel duello dal vivo.", "Le tue figurine", "In vendita", "Insieme ai temi", "Con il tema ", "Scegli", "Scelta ✓"]};
   Object.keys(MORE).forEach(function (l) { KEYS.forEach(function (k, i) { TR[l][k] = MORE[l][i]; }); });
 
   var opt = {};
@@ -206,25 +206,21 @@
     document.querySelector("#psSet .psAdsRow, .psAdsRow").style.display = noAds ? "none" : "";
   }
 
+  // temele și figurinele premium nu se vând separat, vin doar cu Pastelo Plus: butonul duce la fereastra Plus
+  function toPlus(b) { b.className += " buy"; b.textContent = "Plus"; b.setAttribute("aria-label", "Pastelo Plus"); if (window.PIC) b.insertAdjacentHTML("afterbegin", PIC("sparkle") + " "); }
   function card(n) {
     var t = THEMES[n], tx = x(), d = document.createElement("div"), o = own(n), lk = locked(n), on = n === cur();
     d.className = "psCard" + (on ? " on" : "") + (lk ? " lk" : "") + (thNew && t.prem ? " isNew" : "");
     d.innerHTML = '<div class="pv">' + t.colors.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</div><b></b>";
     d.querySelector("b").textContent = tname(t);
-    var fg = window.PFIG && t.prem && PFIG.forTheme(t.id);
-    if (fg) { var s = document.createElement("small"); s.innerHTML = PFIG.svg(fg.id, t.colors[0]) + "<span></span>"; s.querySelector("span").textContent = "+ " + PFIG.name(fg, L()); d.appendChild(s); }
     var b = document.createElement("button"); b.className = "big";
-    b.textContent = lk ? Math.min(life(), t.unlock) + "/" + t.unlock : on ? tx.applied : o ? tx.apply : "0,99 €";
-    if (!o) b.className += " buy"; if (lk) b.className += " ghost";
+    b.textContent = lk ? Math.min(life(), t.unlock) + "/" + t.unlock : on ? tx.applied : o ? tx.apply : "Plus";
+    if (!o) toPlus(b); if (lk) b.className += " ghost";
     if (lk && window.PIC) b.insertAdjacentHTML("afterbegin", PIC("lock") + " ");
     b.onclick = function () {
       if (lk) { toast(tx.unlock.replace(/\{u\}/g, t.unlock).replace("{l}", life())); return; }
-      if (!o && window.PPAY && PPAY.real()) { PPAY.buy("theme:" + t.id, function () { set("theme", n); applyTheme(); paintTh(); paintSet(); if (opt.onChange) opt.onChange(true); toast(tx.bought); }); return; }
-      if (!o) {
-        var Ls = get("themes", []) || []; if (Ls.indexOf(t.id) < 0) Ls.push(t.id); set("themes", Ls);
-        if (fg) { PFIG.choose(fg.id); toast(tx.bonus + PFIG.name(fg, L()) + "!"); }
-      }
-      set("theme", n); applyTheme(); paintTh(); paintSet(); if (opt.onChange) opt.onChange(!o);
+      if (!o) { paintShop(); open("psShop"); return; }
+      set("theme", n); applyTheme(); paintTh(); paintSet(); if (opt.onChange) opt.onChange(false);
     };
     d.appendChild(b); return d;
   }
@@ -250,24 +246,21 @@
     if (on) b.textContent = t.chosen;
     else if (o) b.textContent = t.choose;
     else if (f.type === "duel") { b.textContent = PFIG.needText(f); b.className += " ghost"; b.style.fontSize = "12px"; }
-    else if (f.type === "theme") { var tt = THEMES.filter(function (q) { return q.id === f.theme; })[0]; b.textContent = t.withT + (tt ? tname(tt) : ""); b.className += " ghost"; }
-    else { b.textContent = "0,99 €"; b.className += " buy"; }
+    else toPlus(b);
     b.onclick = function () {
       if (on) return;
       if (o) PFIG.choose(f.id);
       else if (f.type === "duel") { toast(PFIG.lockText(f)); return; }
-      else if (f.type === "theme") { close("psFig"); paintTh(); open("psTh"); return; }
-      else if (window.PPAY && PPAY.real()) { PPAY.buy("fig:" + f.id, function () { PFIG.choose(f.id); toast(t.bought); paintAvatar(); paintFig(); paintSet(); }); return; }
-      else { PFIG.buy(f.id); toast(t.bought); }
+      else { paintShop(); open("psShop"); return; }
       paintAvatar(); paintFig(); paintSet();
     };
     d.appendChild(b); return d;
   }
   function paintFig() {
     if (!window.PFIG) return;
-    var g = $("psFigG"), t = x(), mine = [], buy = [], th = [], du = []; g.innerHTML = "";
-    PFIG.list.forEach(function (f) { (PFIG.owned(f.id) ? mine : f.type === "theme" ? th : f.type === "duel" ? du : buy).push(f); });
-    section(g, t.fMine, mine, figCard); section(g, t.fBuy, buy, figCard); section(g, t.fTheme, th, figCard); section(g, t.fDuel || "Live duel", du, figCard);
+    var g = $("psFigG"), t = x(), mine = [], pl = [], du = []; g.innerHTML = "";
+    PFIG.list.forEach(function (f) { (PFIG.owned(f.id) ? mine : f.type === "duel" ? du : pl).push(f); });
+    section(g, t.fMine, mine, figCard); section(g, t.more, pl, figCard); section(g, t.fDuel || "Live duel", du, figCard);
     plusBtn($("psFigPlus"));
   }
 

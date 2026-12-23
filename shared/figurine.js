@@ -2,7 +2,7 @@
    Fiecare figurină e un accesoriu desenat peste jeleu, în coordonatele lui (0–40).
    Culoarea jeleului rămâne a temei (în joc) sau a profilului (pe pagina principală);
    urechile de pisică folosesc aceeași culoare prin currentColor.
-   Tipuri: free = gratuită, buy = 0,99 €, theme = vine cu o temă din Blocuri,
+   Tipuri: free = gratuită, buy și theme = doar cu Pastelo Plus (theme = asortată cu o temă),
    duel = doar din Duel live: la un prag de puncte de duel sau la o insignă de duel (need.k / need.n).
    Pastelo Plus le include pe toate, în afară de cele de duel. */
 (function () {
@@ -10,7 +10,7 @@
   var FIGS = [
     { id: "none", type: "free", ro: "Jeleu", en: "Jelly", acc: "" },
 
-    // de cumpărat, 0,99 €
+    // cu Pastelo Plus
     { id: "cat", type: "buy", ro: "Pisicuță", en: "Kitty",
       acc: '<path d="M7.5 11.5 8 1.5l7.2 5.2z" fill="currentColor"/><path d="M9.2 9.6l.3-5 3.8 2.8z" fill="#f5b7c3"/>' +
            '<path d="M32.5 11.5 32 1.5l-7.2 5.2z" fill="currentColor"/><path d="M30.8 9.6l-.3-5-3.8 2.8z" fill="#f5b7c3"/>' +
@@ -35,7 +35,7 @@
            '<circle cx="20" cy="20" r="19" fill="rgba(210,235,255,.2)" stroke="#c9dff0" stroke-width="1.6"/>' +
            '<path d="M7.5 13.5A14.5 14.5 0 0 1 15 5.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".85"/>' },
 
-    // vin cu temele din Blocuri
+    // cu Pastelo Plus, asortate cu temele
     { id: "retro", type: "theme", theme: "retro", ro: "Domnul Retro", en: "Mr. Retro",
       acc: '<rect x="13" y="-5.5" width="14" height="10.5" rx="1.5" fill="' + INK + '"/><rect x="13" y="1.4" width="14" height="2.6" fill="#e8b86d"/>' +
            '<ellipse cx="20" cy="5.4" rx="11.2" ry="2.3" fill="' + INK + '"/>' +
