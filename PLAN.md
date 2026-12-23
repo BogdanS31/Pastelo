@@ -99,7 +99,8 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
     - Pagina /rambursari: link în josul paginii principale (lângă Termeni), în termeni și în fereastra de plată. Paddle cere pagina accesibilă din navigarea site-ului.
     - Sub butonul de cumpărare: „Prin plată accepți Termenii și Rambursările. Dacă ai sub 18 ani, cere acordul unui părinte.” Fără link de rambursare în cont. La „Șterge contul”: „Pierzi și ce ai cumpărat.”
     - **Publicate în v236 (23 dec), în vigoare din 8 ian 2027**; versiunea veche: termeni/2026-12-22/. Anunțul de pe pagina principală dispare singur. Plățile reale NU pornesc înainte de 8 ian.
-    - La pornirea plăților reale: scos rândul „Vânzările pornesc în curând” din /preturi/ (tools/legal/preturi.py).
+    - **PLĂȚILE REALE PORNITE pe 23 dec 2026 (v240), la decizia lui Bogdan**, înainte de răspunsul Fiscului. Oprire rapidă: `mode: "test"` în shared/pay.js. Termenii noi se aplică imediat la cumpărături; cine folosea deja site-ul și nu cumpără are versiunea veche până pe 8 ian 2027.
+    - Se vinde DOAR Pastelo Plus: „Fără reclame” separat nu face nimic cât timp nu există reclame între partide. Când apar: `ONLY = false` în shared/pay.js și cardul înapoi în tools/legal/preturi.py.
     - Contul Paddle real (23 dec): identitatea verificată, produse, prețuri și token puse în shared/pay.js, OPRITE; pornire: `mode: "live"`. Webhook-ul real merge (test 200, 23 dec). Site aprobat, Apple Pay aprobat. Proba pe contul real, pe 0 lei: `?paylive=COD` (doar admin, v239), trecută pe 23 dec pentru ambele produse. Rămas în Paddle: contul bancar, arhivarea reducerii de probă.
     - Rămas: confirmarea Fiscului (dacă e „nu”: alt vânzător în secț. 1, 26 și confidențialitate), verificare de avocat, contul Paddle real.
     - Am promis că evidența plăților fără cont se șterge la cel mult 5 ani: de pus ștergerea automată în Supabase.
@@ -149,6 +150,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v240: plățile reale pornite (Paddle), doar Pastelo Plus; termenii noi se aplică la cumpărături; pagina de prețuri actualizată
 - v239: probă a plății pe contul Paddle real, pe 0 lei, doar pentru administrator (?paylive=COD)
 - v238: pagina de prețuri (/preturi/) în 8 limbi, cu link în josul paginii principale
 - v237: IDNO în termeni (secțiunile 1 și 26)

@@ -6,7 +6,7 @@
      "live" – plată reală; tot ce e deblocat vine din my_purchases(), nu din memoria browserului.
    Aici nu stă niciun secret: token-ul Paddle „client-side” e făcut să fie public. */
 (function () {
-  var CFG = { mode: "test", sandbox: true, token: "test_0c41aaad08183705a30173b1803",
+  var CFG = { mode: "live", sandbox: true, token: "test_0c41aaad08183705a30173b1803",
     prices: { plus: "pri_01mag52nf13xn80qbw5zazdgj1", noads: "pri_01mag54absxgxctbpv3ctee918" } };   // prices: { plus: "pri_…", noads: "pri_…", "theme:retro": "pri_…" }
   // contul Paddle real: pornit DOAR prin CFG.mode = "live" (după confirmarea Fiscului, aprobarea Paddle și 8 ianuarie 2027)
   // Proba pe contul real, pe 0 lei: ?paylive=COD (codul unei reduceri de 100% din Paddle; ieșire: ?paylive=0). Merge doar cu contul de administrator
@@ -179,7 +179,23 @@
     p.innerHTML = t.replace(/\[T:(.+?)\]/, '<a href="' + ROOT + 'termeni/" target="_blank" rel="noopener" style="color:inherit">$1</a>').replace(/\[R:(.+?)\]/, '<a href="' + ROOT + 'rambursari/" target="_blank" rel="noopener" style="color:inherit">$1</a>');
     return p;
   }
+  // La plățile reale se vinde doar Pastelo Plus: „Fără reclame” separat nu ar face nimic cât timp site-ul nu are reclame între partide.
+  // Când apar reclame reale: ONLY = false (prețul „noads” există deja în Paddle).
+  var ONLY = CFG.mode === "live";
+  function plusText(s) { if (!ONLY) return s; s = String(s).replace(/^[^:]*:\s*/, ""); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function onlyPlus() {
+    if (!ONLY) return;
+    var q = function (s, f) { document.querySelectorAll(s).forEach(f); };
+    q('#psShop h3, #shop h3, [data-ps="noads"], [data-i18n="set.noads"]', function (e) {
+      e.removeAttribute("data-ps"); e.removeAttribute("data-i18n"); e.textContent = "Pastelo Plus";
+      var b = e.closest("button"), i = b && b.querySelector("i, svg"); if (i && window.PIC) { var w = document.createElement("i"); w.innerHTML = PIC("sparkle"); var g = w.querySelector("svg"); if (i.tagName === "I") { i.removeAttribute("data-ic"); i.innerHTML = w.innerHTML; } else if (g) i.replaceWith(g); }
+    });
+    q('#opt1, [data-ps="demo"], [data-i18n="shop.demo"], #o2Tag, [data-ps="o2Tag"]', function (e) { e.style.display = "none"; });
+    var o = document.getElementById("psBuy1"); o = o && o.closest(".psOpt"); if (o) o.style.display = "none";
+    q('#o2P, [data-ps="o2P"]', function (e) { if (e.textContent.indexOf(":") > 0 && !e.dataset.p1) e.textContent = plusText(e.textContent); });
+  }
   function legalInShop() {
+    onlyPlus();
     if (!real()) return;
     ["psBuy2", "buy2"].forEach(function (id) { var b = document.getElementById(id), o = b && b.closest(".psOpt, .opt"); if (o && !(o.nextElementSibling && o.nextElementSibling.classList.contains("pyT"))) o.parentNode.insertBefore(legal(), o.nextSibling); });
   }
@@ -254,5 +270,5 @@
 
   // are ceva cumpărat (nu primit cadou)? – pentru avertismentul de la „Șterge contul”
   function paid() { var o = raw(OWN) || {}, u = localUid(); return !!u && o.uid === u && (o.skus || []).some(function (s) { return !has(o.gifts || [], s); }); }
-  window.PPAY = { real: real, paid: paid, buy: buy, sync: sync, mount: function () { paintRow(); sync(); } };
+  window.PPAY = { plusText: plusText, real: real, paid: paid, buy: buy, sync: sync, mount: function () { paintRow(); sync(); } };
 })();

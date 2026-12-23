@@ -271,7 +271,7 @@
 
   function paintShop() {
     var t = x(), p = plus(), na = get("noads", false) === true;
-    texts(); if (window.PLX) document.querySelectorAll('[data-ps="o2P"]').forEach(function (e) { e.textContent = t.o2P + " " + PLX.text().ex; });
+    texts(); if (window.PLX) document.querySelectorAll('[data-ps="o2P"]').forEach(function (e) { e.dataset.p1 = 1; e.textContent = (window.PPAY && PPAY.plusText ? PPAY.plusText(t.o2P) : t.o2P) + " " + PLX.text().ex; });
     $("psBuy1").textContent = p ? t.inc : na ? t.on : t.buy; $("psBuy1").disabled = p || na;
     $("psBuy2").textContent = p ? t.on : t.buy; $("psBuy2").disabled = p;
   }
