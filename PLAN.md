@@ -100,6 +100,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
     - Sub butonul de cumpărare: „Prin plată accepți Termenii și Rambursările. Dacă ai sub 18 ani, cere acordul unui părinte.” Fără link de rambursare în cont. La „Șterge contul”: „Pierzi și ce ai cumpărat.”
     - **Publicate în v236 (23 dec), în vigoare din 8 ian 2027**; versiunea veche: termeni/2026-12-22/. Anunțul de pe pagina principală dispare singur. Plățile reale NU pornesc înainte de 8 ian.
     - La pornirea plăților reale: scos rândul „Vânzările pornesc în curând” din /preturi/ (tools/legal/preturi.py).
+    - Contul Paddle real (23 dec): identitatea verificată, produse, prețuri și token puse în shared/pay.js, OPRITE; pornire: `mode: "live"`. Rămas în Paddle: webhook + PADDLE_WEBHOOK_SECRET, aprobarea site-ului, Apple Pay, contul bancar.
     - Rămas: confirmarea Fiscului (dacă e „nu”: alt vânzător în secț. 1, 26 și confidențialitate), verificare de avocat, contul Paddle real.
     - Am promis că evidența plăților fără cont se șterge la cel mult 5 ani: de pus ștergerea automată în Supabase.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
