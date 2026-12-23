@@ -13,3 +13,5 @@
   Cache-Control: no-store
 https://:w.:s.workers.dev/*
   X-Robots-Tag: noindex
+/.well-known/apple-developer-merchantid-domain-association
+  Content-Type: text/plain; charset=utf-8

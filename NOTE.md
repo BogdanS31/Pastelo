@@ -387,3 +387,4 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Serie protejată: `shield()` din shared/plusx.js rulează înaintea jocurilor; mută `last` din pst_day / pst_wday pe ziua ratată (doar ieri), o dată la 7 zile. `pst_shield` = { d, l, n, s }. Pagina principală sare peste zilele protejate când completează istoricul.
 - Mutare înapoi: `__undSave / __undBtn / __undGo` în blocuri/index.html, doar Plus, Clasic + Aventură, o dată pe partidă (`und_<mod>`); după ea partida nu se mai poate trimite ca provocare.
 - Culorile tale: shared/mytheme.js, tema cu id `mine`, mereu ultima (index 13). O temă nouă se adaugă ÎNAINTE de ea numai cu migrarea lui pst_theme = 13; altfel jucătorii ar sări pe altă temă.
+- `.well-known/apple-developer-merchantid-domain-association`: fișierul Apple Pay de la Paddle (același pentru probă și real). Nu se șterge și nu se modifică.
