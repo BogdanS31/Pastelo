@@ -92,13 +92,13 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
   - [ ] Apoi: Custom Domain în loc de rută, redirecționare www → playpastelo.com, oprit GitHub Pages, repo privat dacă vrem. Nu se ating MX, TXT, send, rsend.
 - [ ] **Plăți reale** (Fără reclame, Plus, teme, figurine): acum sunt doar demonstrative. Plata reală cere Stripe sau Lemon Squeezy și verificare pe server; cumpărăturile trebuie ținute în Supabase, nu în progresul pe care îl poate modifica jucătorul.
   - **Verificat 23 dec 2026:** Lemon Squeezy se închide (31 mar 2027), Stripe nu acceptă Moldova. Candidat: **Paddle** (vânzător oficial: încasează și plătește TVA-ul); rezervă: Polar.
-  - Ordinea: 1) formă legală (întrebat contabil / FISC: antreprenor independent sau SRL; regimul de freelancer nu permite vânzarea de produse digitale ca atare); 2) mutare pe Cloudflare Pages; 3) cont Paddle + aprobarea domeniului; 4) cumpărături în Supabase, date de webhook; 5) termeni; 6) teste; 7) resetarea cumpărăturilor de probă.
+  - Ordinea: 1) formă legală (întrebat contabil / FISC: antreprenor independent sau SRL; codurile CAEM 58.21, 58.29 și 63.12 sunt pe lista antreprenorilor independenți, dar regimul e doar pentru servicii: de confirmat în scris că vânzarea prin Paddle intră); 2) mutare pe Cloudflare Pages; 3) cont Paddle + aprobarea domeniului; 4) cumpărături în Supabase, date de webhook; 5) termeni; 6) teste; 7) resetarea cumpărăturilor de probă.
   - Termeni de schimbat: secț. 1 și 26 (datele firmei), 10 (Paddle în loc de „Stripe sau Lemon Squeezy”, fără „demonstrative”), 11 (rambursări + buton de retragere UE, obligatoriu din 19 iun 2026), pagină separată de rambursare, confidențialitate (Paddle), bifă de acord înainte de plată, minori.
   - **Textele aprobate de Bogdan (23 dec 2026)**, în documentul „Pastelo: termeni, rambursări și confidențialitate”; se publică odată cu plățile reale:
     - Rambursare 14 zile, fără motiv. Anunț cu 60 de zile înainte dacă se închide serviciul. Plus demonstrativ se oprește, rămâne doar la admin. Indiciul în plus din Plus rămâne și la provocarea zilei (termenii o spun).
     - Pagina /rambursari: link în josul paginii principale (lângă Termeni), în termeni și în fereastra de plată. Paddle cere pagina accesibilă din navigarea site-ului.
     - Sub butonul de cumpărare: „Prin plată accepți Termenii și Rambursările. Dacă ai sub 18 ani, cere acordul unui părinte.” Fără link de rambursare în cont. La „Șterge contul”: „Pierzi și ce ai cumpărat.”
-    - Rămas: numele legal, adresa și termenul de păstrare a evidenței (după Fisc); verificare de avocat; traducere în 7 limbi; anunț cu 15 zile înainte de prima plată reală.
+    - Rămas: numele legal, adresa și termenul de păstrare a evidenței (după Fisc); verificare de avocat; [x] traduse în 7 limbi și pregătite ca ciornă locală (`ciorne/termeni-noi`, nu e în git; `aplica.py --final` le pune în site); link „Rambursări” în subsol, textul de la plată și cel de la „Șterge contul” (în aceeași ciornă); anunț cu 15 zile înainte de prima plată reală.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
 
 ## 5. Idei pentru mai târziu
