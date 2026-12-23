@@ -71,7 +71,7 @@
         return '<div class="ppR" style="animation-delay:' + (0.25 + k * 0.12) + 's"><span class="ppI">' + (r[4] || (window.PIC ? PIC(r[0]) : "")) + "</span><div><b>" + r[1] + "</b><small>" + r[2] + "</small>" + r[3] + "</div></div>";
       }).join("") +
       '<div class="ppB"><button class="ppSee"></button><button class="ppOk"></button></div></div>';
-    w.querySelector("h3").textContent = x.t; w.querySelector(".ppP").textContent = x.p;
+    w.querySelector("h3").textContent = o.title || x.t; w.querySelector(".ppP").textContent = o.sub || x.p;
     var see = w.querySelector(".ppSee"), ok = w.querySelector(".ppOk");
     see.textContent = x.see; ok.textContent = x.ok;
     see.style.display = o.onThemes ? "" : "none";

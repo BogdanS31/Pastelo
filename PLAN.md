@@ -137,6 +137,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v225: Plus oferit cadou din admin apare în fereastra contului și e anunțat o dată jucătorului
 - v224: cumpărăturile se pot ține pe server, legate de cont (tabele, webhook Paddle, shared/pay.js în modul demo); Plus oferit cadou din admin
 - v223: Aventura din Blocuri: la final medalie, numele aventurii și ploaie de confetti; „Trimite scorul” din nou simplu când există un pas următor
 - v222: bara de experiență se oprește înainte de colțul rotunjit; insignele nu mai acoperă textul pe telefon

@@ -131,3 +131,18 @@ end $$;
 revoke all on function public.pay_recalc(text), public.pay_apply(jsonb, text), public.my_purchases(), public.admin_buys(uuid), public.admin_gift(uuid, text, boolean) from public, anon, authenticated;
 grant execute on function public.pay_apply(jsonb, text) to service_role;
 grant execute on function public.my_purchases(), public.admin_buys(uuid), public.admin_gift(uuid, text, boolean) to authenticated;
+
+-- v225: ce are contul, cu semnul „cadou”; „new” = cadou încă neanunțat jucătorului
+alter table public.purchases add column if not exists seen_at timestamptz;
+create or replace function public.my_items() returns jsonb
+language sql stable security definer set search_path to 'public' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('sku', sku, 'gift', gift, 'new', fresh)), '[]'::jsonb) from (
+    select sku, bool_and(src = 'gift') gift, bool_or(src = 'gift' and seen_at is null) fresh from public.purchases
+    where user_id = auth.uid() and status = 'paid' and (env = 'live' or public.is_admin()) group by sku) q;
+$$;
+create or replace function public.gift_seen() returns void
+language sql security definer set search_path to 'public' as $$
+  update public.purchases set seen_at = now() where user_id = auth.uid() and src = 'gift' and seen_at is null;
+$$;
+revoke all on function public.my_items(), public.gift_seen() from public, anon, authenticated;
+grant execute on function public.my_items(), public.gift_seen() to authenticated;

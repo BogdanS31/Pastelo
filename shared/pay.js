@@ -21,6 +21,18 @@
     de: ["Damit deine Käufe nicht verloren gehen, brauchst du ein Pastelo-Konto. Das dauert eine Minute.", "Anmelden", "Später", "Zahlung wird geöffnet…", "Zahlung erhalten, wird aktiviert…", "Zahlung erhalten. Die Aktivierung dauert etwas länger; in ein paar Minuten ist alles in deinem Konto.", "Die Zahlung konnte nicht geöffnet werden. Bitte versuch es noch einmal."],
     it: ["Per non perdere i tuoi acquisti ti serve un account Pastelo. Ci vuole un minuto.", "Accedi", "Più tardi", "Apertura del pagamento…", "Pagamento ricevuto, attivazione…", "Pagamento ricevuto. L'attivazione richiede un po' più di tempo; la troverai nel tuo account tra qualche minuto.", "Impossibile aprire il pagamento. Riprova."]
   };
+  // [titlul ferestrei de cadou, textul, „Activ”, „Cadou de la Pastelo”, „Fără reclame”]
+  var GX = {
+    ro: ["Ai primit Pastelo Plus cadou!", "Un cadou de la echipa Pastelo. Iată tot ce ai primit:", "Activ", "Cadou de la Pastelo", "Fără reclame"],
+    en: ["You got Pastelo Plus as a gift!", "A gift from the Pastelo team. Here's everything you got:", "Active", "A gift from Pastelo", "No ads"],
+    ru: ["Вам подарили Pastelo Plus!", "Подарок от команды Pastelo. Вот всё, что вы получили:", "Активен", "Подарок от Pastelo", "Без рекламы"],
+    es: ["¡Te regalamos Pastelo Plus!", "Un regalo del equipo de Pastelo. Esto es todo lo que tienes:", "Activo", "Regalo de Pastelo", "Sin anuncios"],
+    pt: ["Você ganhou o Pastelo Plus!", "Um presente da equipe Pastelo. Veja tudo o que você ganhou:", "Ativo", "Presente do Pastelo", "Sem anúncios"],
+    fr: ["Pastelo Plus t'est offert !", "Un cadeau de l'équipe Pastelo. Voici tout ce que tu as reçu :", "Actif", "Cadeau de Pastelo", "Sans publicité"],
+    de: ["Du hast Pastelo Plus geschenkt bekommen!", "Ein Geschenk vom Pastelo-Team. Das ist alles für dich dabei:", "Aktiv", "Geschenk von Pastelo", "Ohne Werbung"],
+    it: ["Hai ricevuto Pastelo Plus in regalo!", "Un regalo dal team di Pastelo. Ecco tutto quello che hai ricevuto:", "Attivo", "Regalo di Pastelo", "Senza pubblicità"]
+  };
+  function G(i) { return (GX[(window.PL && PL.code) || "en"] || GX.en)[i]; }
   function T(i) { return (TX[(window.PL && PL.code) || "en"] || TX.en)[i]; }
   function raw(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -49,7 +61,7 @@
     } else {
       var gone = (old || []).filter(function (s) { return !has(list, s); });
       if (has(list, "plus")) { put("pst_plus", true); put("pst_noads", true); }
-      else if (has(gone, "plus")) { put("pst_plus", false); if (!has(list, "noads")) put("pst_noads", false); }
+      else if (has(gone, "plus")) { put("pst_plus", false); put("pst_plusNew", false); if (!has(list, "noads")) put("pst_noads", false); }
       if (has(list, "noads")) put("pst_noads", true); else if (has(gone, "noads") && !has(list, "plus")) put("pst_noads", false);
       [["themes", "theme:"], ["figs", "fig:"]].forEach(function (x) {
         var add = pick(list, x[1]), rm = pick(gone, x[1]); if (!add.length && !rm.length) return;
@@ -73,14 +85,38 @@
 
   function sync() {
     var A = window.PACC, u = A && A.user(); if (!u) return Promise.resolve(null);
-    return A.client().then(function (sb) { return sb.rpc("my_purchases"); }).then(function (r) {
+    return A.client().then(function (sb) { return sb.rpc("my_items"); }).then(function (r) {
       if (!r || r.error || !Array.isArray(r.data)) return null;
       if (!A.user() || A.user().id !== u.id) return null;   // s-a schimbat contul între timp
       var o = raw(OWN), old = o && o.uid === u.id ? o.skus || [] : [];
-      put(OWN, { uid: u.id, skus: r.data }); apply(r.data, old);
-      return r.data;
+      var L = r.data.map(function (i) { return i.sku; }), gf = r.data.filter(function (i) { return i.gift; }).map(function (i) { return i.sku; });
+      put(OWN, { uid: u.id, skus: L, gifts: gf }); apply(L, old); paintRow();
+      if (r.data.some(function (i) { return i.sku === "plus" && i["new"]; })) announce();
+      return L;
     }, function () { return null; });
   }
+  // cadoul se anunță o singură dată pe cont: fereastra mare pe pagina principală, doar un mesaj scurt în jocuri (nu întrerupem partida)
+  var told = false;
+  function announce() {
+    if (told) return;
+    if (document.readyState !== "complete") { addEventListener("load", function () { setTimeout(announce, 600); }, { once: true }); return; }   // fereastra are nevoie de restul paginii
+    told = true;
+    if (!document.getElementById("meBtn") || !window.PPLUS) { toast(G(0)); return; }
+    PPLUS.bought({ title: G(0), sub: G(1), onThemes: window.PSHOP ? function () { PSHOP.openThemes(); } : null });
+    // dacă pagina se reîncarcă imediat (progresul vine din cont), cadoul se anunță din nou
+    setTimeout(function () { PACC.client().then(function (sb) { sb.rpc("gift_seen").then(function () {}, function () {}); }); }, 2500);
+  }
+  // rândul „Pastelo Plus · Cadou de la Pastelo” din fereastra contului
+  function rowHtml() {
+    var o = raw(OWN) || {}, u = localUid(), g = o.uid && (!u || o.uid === u) ? o.gifts || [] : [];
+    var p = get("plus", false) === true, n = get("noads", false) === true; if (!p && !n) return "";
+    var sp = window.PIC ? PIC(p ? "sparkle" : "noads") : "";
+    return '<span class="ownI">' + sp + "</span><span><b>" + (p ? "Pastelo Plus" : G(4)) + "</b><small>" + (has(g, p ? "plus" : "noads") ? G(3) : G(2)) + "</small></span>";
+  }
+  function paintRow() { var e = document.getElementById("accOwn"); if (e) { e.innerHTML = rowHtml(); e.hidden = !e.innerHTML; } }
+  // înapoi în pagină: poate a primit ceva între timp
+  var seenAt = Date.now();
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && Date.now() - seenAt > 20000) { seenAt = Date.now(); sync(); } });
   var last;
   if (window.PACC) PACC.onChange(function (u) {
     var id = u ? u.id : null; if (id === last) return; last = id;
@@ -148,5 +184,5 @@
     }).catch(function () { busy = false; cb = null; toast(T(6)); });
   }
 
-  window.PPAY = { real: real, buy: buy, sync: sync };
+  window.PPAY = { real: real, buy: buy, sync: sync, mount: function () { paintRow(); sync(); } };
 })();
