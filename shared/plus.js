@@ -28,7 +28,7 @@
   var CSS =
     "#ppW{position:fixed;inset:0;z-index:60;background:rgba(40,30,55,.45);display:none;place-items:center;padding:18px}" +
     "#ppW.on{display:grid}" +
-    "#ppW .ppC{width:min(94vw,380px);max-height:90vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#4a4458);border-radius:26px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:ppIn .45s cubic-bezier(.3,1.5,.5,1) both;position:relative}" +
+    "#ppW .ppC{width:min(94vw,380px);max-height:90vh;overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--card,#fff);color:var(--ink,#4a4458);border-radius:26px;padding:22px 20px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:ppIn .45s cubic-bezier(.3,1.5,.5,1) both;position:relative}" +
     "@keyframes ppIn{from{transform:scale(.7) translateY(20px);opacity:0}}" +
     "#ppW .ppStar{font-size:44px;line-height:1;height:52px;animation:ppSpin 1.4s ease both}@keyframes ppSpin{from{transform:rotate(-200deg) scale(0)}}" +
     "#ppW h3{margin:6px 0 4px;font-size:23px;font-weight:900;background:linear-gradient(90deg,#ff9ecf,#b69cff,#7ee0f0);-webkit-background-clip:text;background-clip:text;color:transparent}" +
@@ -41,7 +41,7 @@
     "#ppW .ppFg{display:flex;margin-top:4px}#ppW .ppFg svg{width:24px;height:24px;margin-right:-4px;overflow:visible}" +
     "#ppW .ppB{display:flex;gap:10px;margin-top:16px}#ppW .ppB button{flex:1;border:0;border-radius:99px;padding:13px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;color:#3d3550}" +
     "#ppW .ppSee{background:var(--cell,#efe9e2);color:var(--ink,#4a4458)!important}#ppW .ppOk{background:linear-gradient(90deg,#ffcf6b,#ff9db8)}" +
-    "#ppW .cf{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:ppCf 1.8s ease-in forwards;pointer-events:none}" +
+    "#ppW .ppCf{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:26px}#ppW .cf{position:absolute;top:-10px;width:8px;height:12px;border-radius:2px;animation:ppCf 1.8s ease-in forwards;pointer-events:none}" +
     "@keyframes ppCf{to{transform:translateY(520px) rotate(540deg);opacity:0}}";
 
   function lang() { return window.PL ? PL.base : get("lang", "ro") === "en" ? "en" : "ro"; }
@@ -66,7 +66,7 @@
     var conf = "";
     for (var i = 0; i < 22; i++) conf += '<i class="cf" style="left:' + Math.round(Math.random() * 100) + "%;background:" +
       ["#ff9ecf", "#ffd36e", "#8fe3d1", "#b69cff", "#7ee0f0"][i % 5] + ";animation-delay:" + (Math.random() * .6).toFixed(2) + 's"></i>';
-    w.innerHTML = '<div class="ppC">' + conf + '<div class="ppStar">' + (window.PIC ? PIC("sparkle") : "") + '</div><h3></h3><p class="ppP"></p>' +
+    w.innerHTML = '<div class="ppC"><div class="ppCf">' + conf + '</div><div class="ppStar">' + (window.PIC ? PIC("sparkle") : "") + '</div><h3></h3><p class="ppP"></p>' +
       rows.map(function (r, k) {
         return '<div class="ppR" style="animation-delay:' + (0.25 + k * 0.12) + 's"><span class="ppI">' + (r[4] || (window.PIC ? PIC(r[0]) : "")) + "</span><div><b>" + r[1] + "</b><small>" + r[2] + "</small>" + r[3] + "</div></div>";
       }).join("") +

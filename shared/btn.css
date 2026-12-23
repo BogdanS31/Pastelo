@@ -43,3 +43,21 @@ html body.ts2 #toast, html body.ts2 #thn { --tz: 1.25; }
 html #thn { text-align: left; }
 html #thn > :not(#thnT) { flex: none; }
 html .toast#toast { font-size: 15px; }
+/* Ferestrele se mișcă doar în sus și în jos, niciodată în lateral; pagina din spate stă pe loc */
+html .mod, html .accM, html .mod .card, html .accM .card, html #ppW .ppC, html .pdMod > *, html .plM > *, html #fbMod > * { overflow-x: hidden; overscroll-behavior: contain; }
+/* butoanele nu se turtesc în ferestrele înalte: textul lung trece pe rândul doi, în buton */
+html .mod .card > .big, html .psMod .card > .big, html .accM .card > .big { flex-shrink: 0; height: auto; }
+html .big { text-wrap: balance; }
+html body.pgC .mod { grid-template-columns: minmax(0, 1fr); }
+html body.pgC .mod .card { max-width: 100%; }
+html #tsPlus, html #fsPlus, html #psThPlus, html #psFigPlus { font-size: 15px; padding: 11px 14px; }
+/* prețul se citește bine pe orice temă */
+html .ti .big.buy, html .fi .big.buy, html .psCard .big.buy { color: #3d3550; }
+/* cardurile din magazine nu lățesc fereastra când textul e lung */
+html .tg2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html .psGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html .tg2 .big, html .fi .big, html .psCard .big, html .ti b, html .psCard b { max-width: 100%; overflow-wrap: anywhere; }
+/* telefoane foarte înguste: alegerile din setări trec sub etichetă */
+@media (max-width: 360px) { html .mod .row:not(:has(input[type=range])) { flex-wrap: wrap; } html .tg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html #ppW { grid-template-columns: minmax(0, 1fr); justify-items: center; } html #ppW .ppC { max-width: 100%; box-sizing: border-box; }
+html .mod .row input[type=range] { min-width: 0; }
