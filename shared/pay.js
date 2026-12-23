@@ -156,6 +156,35 @@
       });
     })();
   }
+  // Pe telefon: fereastra noastră cu butonul Apple Pay / Google Pay sus (Paddle „express”); la apăsare se deschide direct meniul Apple sau Google.
+  // „Alt mod de plată” (card etc.) rămâne dedesubt, în același cadru. Pe calculator rămâne fereastra Paddle obișnuită.
+  // Express cere displayMode "inline" și site-ul confirmat la Apple (.well-known). frameTarget = numele clasei, nu id.
+  var PX = { ro: ["O singură plată, fără abonament", "Închide"], en: ["One-time payment, no subscription", "Close"], ru: ["Разовая оплата, без подписки", "Закрыть"], es: ["Un solo pago, sin suscripción", "Cerrar"], pt: ["Pagamento único, sem assinatura", "Fechar"], fr: ["Paiement unique, sans abonnement", "Fermer"], de: ["Einmalige Zahlung, kein Abo", "Schließen"], it: ["Pagamento unico, senza abbonamento", "Chiudi"] };
+  function phone() { try { return matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600; } catch (e) { return false; } }
+  function sheet(sku, dark, onClose) {
+    if (!document.getElementById("pyCss")) {
+      var st = document.createElement("style"); st.id = "pyCss";
+      st.textContent = ".pyM{position:fixed;inset:0;z-index:950;background:rgba(40,30,55,.45);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}" +
+        ".pyC{width:100%;max-width:460px;max-height:92vh;max-height:92dvh;box-sizing:border-box;overflow:hidden auto;overscroll-behavior:contain;background:var(--card,#fff);color:var(--ink);border-radius:26px 26px 0 0;padding:18px 16px calc(12px + env(safe-area-inset-bottom,0px));animation:pyUp .28s cubic-bezier(.2,.9,.3,1)}@keyframes pyUp{from{transform:translateY(60px);opacity:0}}" +
+        ".pyH{display:flex;align-items:center;gap:12px;margin:0 4px 14px}.pyH svg{width:34px;height:34px;flex:none}.pyH div{flex:1;min-width:0;text-align:left}.pyH b{display:block;font-size:18px;font-weight:900}.pyH small{display:block;font-size:13px;font-weight:700;color:var(--mut)}.pyH em{font-style:normal;font-weight:900;font-size:19px;white-space:nowrap}" +
+        ".pyF{min-height:182px;border-radius:16px;overflow:hidden}.pyX{display:block;margin:6px auto 0;border:0;background:none;color:var(--mut);font:inherit;font-weight:800;font-size:15px;padding:12px 24px;cursor:pointer}@media (prefers-reduced-motion:reduce){.pyC{animation:none}}";
+      document.head.appendChild(st);
+    }
+    var t = PX[(window.PL && PL.code) || "en"] || PX.en, m = document.createElement("div"), n = sku === "plus" ? "Pastelo Plus" : G(4);
+    m.className = "pyM"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", n);
+    m.innerHTML = '<div class="pyC"><div class="pyH">' + (window.PIC ? PIC(sku === "plus" ? "sparkle" : "noads") : "") + '<div><b></b><small></small></div><em></em></div><div class="pyF pastelo-pay"></div><button type="button" class="pyX"></button></div>';
+    m.querySelector("b").textContent = n; m.querySelector("small").textContent = t[0]; m.querySelector(".pyX").textContent = t[1];
+    m.querySelector(".pyX").onclick = onClose; m.addEventListener("click", function (e) { if (e.target === m) onClose(); });
+    document.body.appendChild(m); document.documentElement.classList.add("lockScroll");
+    return {
+      // suma exactă, cu taxe, așa cum o calculează Paddle pentru țara cumpărătorului
+      price: function (d) {
+        var tt = d && d.totals && d.totals.total; if (tt == null || !d.currency_code) return;
+        try { m.querySelector("em").textContent = Number(tt).toLocaleString((window.PL && PL.loc) || "en", { style: "currency", currency: d.currency_code, currencyDisplay: "narrowSymbol" }); } catch (e) {}
+      },
+      close: function () { m.remove(); document.documentElement.classList.remove("lockScroll"); }
+    };
+  }
   function buy(sku, done) {
     done = done || function () {};
     if (!real()) { done(); return; }
@@ -171,18 +200,26 @@
     sync().then(function (l) {
       if (l && (has(l, sku) || has(l, "plus"))) { busy = false; done(); return; }
       return paddle().then(function (P) {
-        var paid = false;
+        var paid = false, sh = null, guard = 0;
+        function end() { clearTimeout(guard); cb = null; try { P.Checkout.close(); } catch (x) {} if (sh) { sh.close(); sh = null; } }
         cb = function (e) {
-          if (e.name === "checkout.completed") { paid = true; cb = null; try { P.Checkout.close(); } catch (x) {} wait(sku, done); }
-          else if (e.name === "checkout.closed" && !paid) { cb = null; busy = false; }
+          if (sh && e.data) sh.price(e.data);
+          if (e.name === "checkout.loaded") clearTimeout(guard);
+          if (e.name === "checkout.completed") { paid = true; end(); wait(sku, done); }
+          else if (e.name === "checkout.closed" && !paid) { if (sh) end(); cb = null; busy = false; }
         };
         var dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
         // româna nu apare în lista confirmată de limbi Paddle: o lăsăm pe seama browserului
-        var c = (window.PL && PL.code) || "en", loc = c === "ro" ? undefined : c;
-        P.Checkout.open({
-          items: [{ priceId: CFG.prices[sku], quantity: 1 }], customData: { user_id: u.id }, customer: u.email ? { email: u.email } : undefined,
-          settings: { displayMode: "overlay", theme: dark ? "dark" : "light", locale: loc }
-        });
+        var c = (window.PL && PL.code) || "en", loc = c === "ro" ? undefined : c === "pt" ? "pt-BR" : c;
+        function open(set) {
+          set.theme = dark ? "dark" : "light"; set.locale = loc;
+          P.Checkout.open({ items: [{ priceId: CFG.prices[sku], quantity: 1 }], customData: { user_id: u.id }, customer: u.email ? { email: u.email } : undefined, settings: set });
+        }
+        if (!phone()) { open({ displayMode: "overlay" }); return; }
+        sh = sheet(sku, dark, function () { if (paid) return; end(); busy = false; });
+        // cadrul nu s-a încărcat: trecem la fereastra Paddle obișnuită
+        guard = setTimeout(function () { if (!sh || paid) return; var keep = cb; end(); cb = keep; open({ displayMode: "overlay" }); }, 15000);
+        open({ displayMode: "inline", variant: "express", frameTarget: "pastelo-pay", frameInitialHeight: "182", frameStyle: "width:100%;min-width:286px;background-color:transparent;border:none;" });
       });
     }).catch(function () { busy = false; cb = null; toast(T(6)); });
   }

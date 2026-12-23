@@ -137,6 +137,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v235: plata pe telefon: buton Apple Pay / Google Pay direct, în foaia Pastelo (Paddle express)
 - v234: reparat: ferestrele lungi (profil, setări) se derulează din nou cu mouse-ul sau degetul pe card
 - v233: fișierul Apple Pay pentru confirmarea site-ului (.well-known)
 - v232: „Culorile tale”: card lat, primul la Teme, cu buton propriu
