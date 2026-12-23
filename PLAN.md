@@ -99,7 +99,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
     - Pagina /rambursari: link în josul paginii principale (lângă Termeni), în termeni și în fereastra de plată. Paddle cere pagina accesibilă din navigarea site-ului.
     - Sub butonul de cumpărare: „Prin plată accepți Termenii și Rambursările. Dacă ai sub 18 ani, cere acordul unui părinte.” Fără link de rambursare în cont. La „Șterge contul”: „Pierzi și ce ai cumpărat.”
     - **Publicate în v236 (23 dec), în vigoare din 8 ian 2027**; versiunea veche: termeni/2026-12-22/. Anunțul de pe pagina principală dispare singur. Plățile reale NU pornesc înainte de 8 ian.
-    - Rămas: IDNO în termeni (secț. 1 și 26), confirmarea Fiscului (dacă e „nu”: alt vânzător în secț. 1, 26 și confidențialitate), verificare de avocat, contul Paddle real.
+    - Rămas: confirmarea Fiscului (dacă e „nu”: alt vânzător în secț. 1, 26 și confidențialitate), verificare de avocat, contul Paddle real.
     - Am promis că evidența plăților fără cont se șterge la cel mult 5 ani: de pus ștergerea automată în Supabase.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
 
@@ -147,6 +147,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v237: IDNO în termeni (secțiunile 1 și 26)
 - v236: termeni, confidențialitate și pagina de rambursări pentru plăți prin Paddle (8 limbi), anunț pe pagina principală, acordul de dinainte de plată, avertisment la ștergerea contului
 - v235: plata pe telefon: buton Apple Pay / Google Pay direct, în foaia Pastelo (Paddle express)
 - v234: reparat: ferestrele lungi (profil, setări) se derulează din nou cu mouse-ul sau degetul pe card
