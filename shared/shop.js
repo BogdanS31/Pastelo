@@ -217,7 +217,7 @@
     d.querySelector("b").textContent = tname(t);
     var b = document.createElement("button"); b.className = "big";
     b.textContent = lk ? Math.min(life(), t.unlock) + "/" + t.unlock : on ? tx.applied : o ? tx.apply : "Plus";
-    var mine = t.id === "mine" && o; if (mine) b.textContent = PMINE.btn();
+    var mine = t.id === "mine" && o; if (t.id === "mine") d.className += " mineC"; if (mine) { b.textContent = PMINE.btn(); b.className += " mineB"; if (window.PIC) b.insertAdjacentHTML("afterbegin", PIC("pencil") + " "); }
     if (!o) toPlus(b); if (lk) b.className += " ghost";
     if (lk && window.PIC) b.insertAdjacentHTML("afterbegin", PIC("lock") + " ");
     b.onclick = function () {
@@ -237,6 +237,7 @@
   function paintTh() {
     var g = $("psThG"), t = x(), mine = [], lock = [], more = []; g.innerHTML = "";
     THEMES.forEach(function (_, n) { (!own(n) ? more : locked(n) ? lock : mine).push(n); });
+    [mine, more].forEach(function (a) { if (a.length && THEMES[a[a.length - 1]].id === "mine") a.unshift(a.pop()); });   // „Culorile tale”: card lat, primul
     section(g, t.mine, mine, card); section(g, t.lockS, lock, card); section(g, t.more, more, card);
     plusBtn($("psThPlus"));
   }

@@ -65,3 +65,13 @@ html .mod .row input[type=range] { min-width: 0; }
 html .big.buy svg { width: 15px; height: 15px; margin: 0; vertical-align: -2px; opacity: 1; display: inline-block; }
 html .fg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 360px) { html .fg3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* „Culorile tale”: card lat, primul din listă, cu buton propriu (creion, fond curcubeu pal) */
+html .ti.mineC, html .psCard.mineC { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 12px; padding: 14px; text-align: left; background: linear-gradient(120deg, rgba(255,178,200,.22), rgba(255,226,138,.22), rgba(157,229,200,.22), rgba(166,161,232,.26)); }
+html .mineC > b { grid-row: 1; grid-column: 1; margin: 0 !important; padding: 0; text-align: left !important; width: auto; min-width: 0; justify-self: start; font-size: 16px !important; }
+html .mineC > div { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 6px !important; margin: 0 !important; width: 100% !important; max-width: none; height: auto; }
+html .mineC > div i { width: auto !important; height: 28px !important; border-radius: 9px !important; }
+html .mineC > .big { grid-row: 1; grid-column: 2; width: auto !important; margin: 0 !important; padding: 9px 16px !important; white-space: nowrap; }
+html .big.mineB { background: linear-gradient(90deg, #ffc2d4, #ffe28a, #a9e8cf, #bcb7f3); color: #3d3550; }
+html .big.mineB svg { width: 16px; height: 16px; margin: 0 3px 0 0; vertical-align: -3px; display: inline-block; }
+@media (max-width: 360px) { html .mineC > .big { grid-row: 3; grid-column: 1 / -1; width: 100% !important; } }
+html .mod:has(.psCard), html .ti b { hyphens: auto; }
