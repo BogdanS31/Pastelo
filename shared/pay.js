@@ -6,7 +6,8 @@
      "live" – plată reală; tot ce e deblocat vine din my_purchases(), nu din memoria browserului.
    Aici nu stă niciun secret: token-ul Paddle „client-side” e făcut să fie public. */
 (function () {
-  var CFG = { mode: "demo", sandbox: true, token: "", prices: {} };   // prices: { plus: "pri_…", noads: "pri_…", "theme:retro": "pri_…" }
+  var CFG = { mode: "test", sandbox: true, token: "test_0c41aaad08183705a30173b1803",
+    prices: { plus: "pri_01mag52nf13xn80qbw5zazdgj1", noads: "pri_01mag54absxgxctbpv3ctee918" } };   // prices: { plus: "pri_…", noads: "pri_…", "theme:retro": "pri_…" }
   var OWN = "pastelo_own", FLAG = "pastelo_paytest", AUTH = "pastelo_sb_auth", PADDLE = "https://cdn.paddle.com/paddle/v2/paddle.js";
 
   var PREM = ["retro", "classic", "sakura", "autumn", "winter", "candy", "arcade", "garden"];
@@ -176,9 +177,11 @@
           else if (e.name === "checkout.closed" && !paid) { cb = null; busy = false; }
         };
         var dark = document.documentElement.getAttribute("data-theme") === "dark" || (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+        // româna nu apare în lista confirmată de limbi Paddle: o lăsăm pe seama browserului
+        var c = (window.PL && PL.code) || "en", loc = c === "ro" ? undefined : c;
         P.Checkout.open({
           items: [{ priceId: CFG.prices[sku], quantity: 1 }], customData: { user_id: u.id }, customer: u.email ? { email: u.email } : undefined,
-          settings: { displayMode: "overlay", theme: dark ? "dark" : "light", locale: (window.PL && PL.code) || "en" }
+          settings: { displayMode: "overlay", theme: dark ? "dark" : "light", locale: loc }
         });
       });
     }).catch(function () { busy = false; cb = null; toast(T(6)); });
