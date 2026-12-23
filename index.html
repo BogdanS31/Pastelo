@@ -10,18 +10,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=229"></script>
-<script src="shared/icons.js?v=229"></script>
-<script src="shared/pwa.js?v=229" defer></script>
-<script src="shared/push.js?v=229" defer></script>
-<script src="shared/account.js?v=229" data-hub></script>
-<script src="shared/pay.js?v=229"></script>
-<script src="shared/names.js?v=229" defer></script>
-<script src="shared/plusx.js?v=229"></script>
-<script src="shared/feedback.js?v=229" defer></script>
-<script src="shared/newsletter.js?v=229" defer></script>
-<script src="shared/nozoom.js?v=229"></script>
-<script src="shared/update.js?v=229" data-v="229"></script>
+<script src="shared/lang.js?v=230"></script>
+<script src="shared/icons.js?v=230"></script>
+<script src="shared/pwa.js?v=230" defer></script>
+<script src="shared/push.js?v=230" defer></script>
+<script src="shared/account.js?v=230" data-hub></script>
+<script src="shared/pay.js?v=230"></script>
+<script src="shared/names.js?v=230" defer></script>
+<script src="shared/plusx.js?v=230"></script>
+<script src="shared/feedback.js?v=230" defer></script>
+<script src="shared/newsletter.js?v=230" defer></script>
+<script src="shared/nozoom.js?v=230"></script>
+<script src="shared/update.js?v=230" data-v="230"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -36,13 +36,13 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=3">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri și aranjează culorile la Nuanțe.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=229">
-<script src="shared/figurine.js?v=229"></script>
-<script src="shared/plus.js?v=229"></script>
-<script src="shared/shop.js?v=229"></script>
-<script src="shared/duelui.js?v=229"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=230">
+<script src="shared/figurine.js?v=230"></script>
+<script src="shared/plus.js?v=230"></script>
+<script src="shared/shop.js?v=230"></script>
+<script src="shared/duelui.js?v=230"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=229"></script>
+<script src="shared/friends.js?v=230"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -250,6 +250,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; transition: .3s; z-index: 200; pointer-events: none; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   /* subsol: suport și instalare, linkurile legale, copyright */
+  .hpRow { display:flex; align-items:center; gap:12px; width:100%; margin:0 0 18px; padding:12px 16px; border:0; border-radius:20px; background:var(--card); color:var(--ink); font:inherit; text-align:left; cursor:pointer; box-shadow:0 1px 6px var(--sh, rgba(61,53,80,.08)); }
+  .hpRow[hidden] { display:none; } .hpRow:active { transform:scale(.985); }
+  .hpRow .hpI { flex:none; width:40px; height:40px; border-radius:14px; display:grid; place-items:center; background:var(--cell); } .hpRow .hpI svg { width:24px; height:24px; margin:0; display:block; vertical-align:0; }
+  .hpRow .hpX { flex:1; min-width:0; } .hpRow b { display:block; font-weight:900; font-size:16px; } .hpRow small { display:block; font-weight:700; font-size:13px; line-height:1.3; color:var(--mut); }
+  .hpRow .hpA { flex:none; width:18px; height:18px; fill:none; stroke:var(--mut); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
   .ft { margin:16px auto 0; padding:18px 0 8px; max-width:420px; border-top:1px solid var(--cell); text-align:center; }
   .ftB { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
   .ft .ftP { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px; margin:0; padding:8px 18px; border:0; border-radius:999px; background:var(--cell); color:var(--ink); font:inherit; font-size:14px; font-weight:800; text-decoration:none; opacity:1; cursor:pointer; transition:transform .12s, filter .15s; }
@@ -267,7 +272,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=229">
+<link rel="stylesheet" href="shared/btn.css?v=230">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
 </head>
 <body>
@@ -337,6 +342,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       <a class="big shadesPlay" href="nuante/index.html" data-t="play"></a>
     </article>
   </div>
+  <!-- Pastelo Plus: apare doar când plata e pornită (PPAY.real) și jucătorul nu are deja Plus -->
+  <button type="button" class="hpRow" id="hpRow" hidden><span class="hpI"></span><span class="hpX"><b>Pastelo Plus</b><small id="hpS"></small></span><svg class="hpA" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 
   <h3 class="sec"><span data-t="badgesT"></span><span id="bdCount"></span></h3>
   <div class="badgesWrap card"><div class="badges" id="badges"></div><div class="bdDots" id="bdDots"></div></div>
@@ -1050,12 +1057,21 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   }
   if (window.PSHOP) PSHOP.init({ hub: true, toast: function (m) { var e = $("toast"); if (!e) return; e.textContent = m; e.classList.add("on"); clearTimeout(paintThPill.h); paintThPill.h = setTimeout(function () { e.classList.remove("on"); }, 2400); },
     onChange: function (bought) {
-      paintThPill();
+      paintThPill(); paintPlus();
       if (bought) pickFig = curFig();   // tema cumpărată vine cu o figurină, deja aleasă
       drawAvatars(COLORS[pick] || COLORS[0], pickFig, true); buildFigs(); render(false);
     } });
   // Plus primit / retras cât pagina e deschisă (shared/pay.js): insigna de pe profil se actualizează pe loc
   addEventListener("pastelo-own", function () { buildFigs(); render(false); });
+  // rândul Pastelo Plus de sub jocuri
+  function paintPlus() {
+    var T = { ro: "Toate temele și figurinele, fără reclame", en: "All themes and figurines, no ads", ru: "Все темы и фигурки, без рекламы", es: "Todos los temas y figuras, sin anuncios", pt: "Todos os temas e figuras, sem anúncios", fr: "Tous les thèmes et figurines, sans publicité", de: "Alle Themen und Figuren, ohne Werbung", it: "Tutti i temi e le figurine, senza pubblicità" };
+    $("hpS").textContent = T[(window.PL && PL.code) || "ro"] || T.en;
+    $("hpRow").querySelector(".hpI").innerHTML = window.PIC ? PIC("sparkle") : "";
+    $("hpRow").hidden = !(window.PPAY && PPAY.real()) || get("plus", false) === true;
+  }
+  paintPlus(); addEventListener("pastelo-own", paintPlus);
+  $("hpRow").addEventListener("click", function () { PSHOP.openPlus(); var h = document.querySelector("#psShop h3, #psShop h2"); if (h) h.textContent = "Pastelo Plus"; });
   $("thPill").addEventListener("click", function () { PSHOP.openThemes(); });
   // statisticile detaliate (shared/plusx.js)
   if (window.PLX) { $("stPill").innerHTML = PLX.chart + "<b></b>"; $("stPill").lastChild.textContent = PLX.text().st; $("stPill").addEventListener("click", function () { PLX.stats(); }); } else $("stPill").hidden = true;

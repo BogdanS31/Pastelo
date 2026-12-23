@@ -137,6 +137,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v230: rând Pastelo Plus pe pagina principală, vizibil doar când plata e pornită (acum: modul de probă)
 - v229: temele și figurinele premium vin doar cu Pastelo Plus (fără 0,99 €); reparat: fereastra Figurine din Blocuri nu se deschidea
 - v228: plata de probă Paddle conectată (doar cu ?paytest=1); CSP deschis pentru Paddle în pagina principală și jocuri
 - v227: ferestrele nu mai alunecă în lateral, textul lung încape în butoane (toate limbile), pagina din spate stă pe loc
