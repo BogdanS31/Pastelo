@@ -66,12 +66,15 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - Așteptări: ~3,6 $ la 1.000 de vizionări (global) — la început banii vin mai mult din Plus.
 
 **Pastelo Plus — să conteze în toate jocurile**
-- Acum: Fără reclame 2,99 €; Plus 4,99 € (plată unică: toate temele și figurinele, fără reclame, +2 rotiri la Blocuri în afara provocării zilei, insigna Plus); teme/figurine 0,99 € bucata. Prețul rămâne.
+- Acum: Fără reclame 2,99 €; Plus 4,99 € (plată unică: toate temele și figurinele, fără reclame, arhivă, statistici, serie protejată, mutare înapoi, culorile tale, +2 rotiri, +1 indiciu, insigna Plus). Temele și figurinele se vând doar prin Plus (v229).
 - [x] (v203; ieri e liber pentru toți) Arhiva provocărilor trecute (orice zi, în toate jocurile) — inclusă în Plus. Prima de făcut.
 - [x] (v203, la fiecare joc) Un indiciu în plus pe zi în Cuvinte și Nuanțe pentru Plus. Tot de făcut acum.
 - [x] (v203) Statistici detaliate (progres în timp, cea mai bună zi, comparația cu ceilalți).
 - [ ] Tablouri și teme noi lunar, incluse în Plus; jocurile noi cu câteva zile mai devreme.
 - [ ] Text clar: „fără reclame impuse; vizionezi doar când vrei o recompensă”.
+- [ ] **Pachetul „Susținător”** (aprobat de Bogdan ca idee, 23 dec 2026): ~9,99 €, plată unică prin Paddle: tot ce are Plus + insignă „Susținător” + o figurină specială. De făcut la câteva săptămâni după pornirea plăților reale, când vedem câți cumpără Plus.
+  - Înlocuiește butonul de donații: Paddle e pentru vânzări, Ko-fi cere PayPal sau Stripe (Stripe nu merge în Moldova), iar donațiile ar trebui lămurite cu Fiscul.
+  - Tehnic: SKU nou (`supporter`) în `purchases.sku` (constrângerea și pay_apply), preț în Paddle cu custom_data, include Plus în shared/pay.js; cine are deja Plus să poată trece plătind doar diferența (de hotărât).
 - [ ] Mai târziu, cu plăți reale: Plus anual (~9–15 €/an) pentru arhivă, statistici, conținut lunar; prețuri adaptate pe țări (MD/RO mai mici).
 - Cumpărăturile trebuie ținute pe server (acum sunt doar pe dispozitiv) — vezi „Plăți reale”.
 
