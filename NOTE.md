@@ -389,3 +389,8 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Culorile tale: shared/mytheme.js, tema cu id `mine`, mereu ultima (index 13). O temă nouă se adaugă ÎNAINTE de ea numai cu migrarea lui pst_theme = 13; altfel jucătorii ar sări pe altă temă.
 - `.well-known/apple-developer-merchantid-domain-association`: fișierul Apple Pay de la Paddle (același pentru probă și real). Nu se șterge și nu se modifică.
 - v235: pe telefon plata folosește varianta Paddle „express” (inline, în foaia `.pyM` din shared/pay.js): butonul Apple Pay / Google Pay deschide direct meniul lor. Pe calculator rămâne „overlay”. Dacă cadrul nu se încarcă în 15 s, trece singură la overlay. Testat doar cu Paddle simulat + telefonul utilizatorului.
+
+## Reclame (shared/ads.js) – oprite până la aprobarea Google
+Toate jocurile cer reclama prin `PADS.reward(...)`. Cât `CFG.on = false` rulează reclama de probă și nu se încarcă nimic de la Google.
+Pornire, în ordinea asta: 1) site aprobat în AdSense; 2) cererea H5 Games Ads aprobată; 3) mesajul de acord publicat în AdSense (Privacy & messaging, varianta cu 3 butoane); 4) paragraful nou la confidențialitate, după acordul lui Bogdan; 5) CSP din blocuri/, cuvinte/, nuante/ și tools/cloudflare_headers.txt lărgit cu domeniile Google; 6) `CFG.on = true`.
+Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou o dată pe zi.

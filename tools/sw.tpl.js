@@ -72,7 +72,7 @@ self.addEventListener("push", function (e) {
   var d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { t: e.data && e.data.text() }; }
   e.waitUntil(self.registration.showNotification(d.t || "Pastelo", {
     body: d.b || "", icon: "/logo/pastelo-icon-192.png?v=3", badge: "/logo/pastelo-badge-96.png?v=3",
-    tag: "pastelo-daily", renotify: false, data: { url: d.u || "/" }
+    tag: "pastelo-daily", renotify: true, data: { url: d.u || "/" }
   }));
 });
 // la apăsarea pe notificare: deschide Pastelo

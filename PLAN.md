@@ -151,6 +151,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v242: reclamele trec printr-o singură funcție (shared/ads.js), oprită până la aprobarea Google; mementoul zilnic alertează chiar dacă cel vechi e încă necitit; marketing trecut în plan
 - v241: ads.txt și eticheta AdSense pentru verificarea site-ului (fără scripturi de reclame)
 - v240: plățile reale pornite (Paddle), doar Pastelo Plus; termenii noi se aplică la cumpărături; pagina de prețuri actualizată
 - v239: probă a plății pe contul Paddle real, pe 0 lei, doar pentru administrator (?paylive=COD)
@@ -254,3 +255,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - v170: butonul Prieteni și pe pagina principală (lângă setări; „Provoacă” întreabă jocul, apoi intri în joc ca gazdă). Butonul „Panou admin” mutat în Setări (primul rând), doar pe contul de admin.
 - v169: Prieteni (doar cu cont) în Blocuri și Nuanțe: iconiță „Prieteni” în meniu (cu bulină pentru cereri/provocări). Cod de prieten de 6 caractere + link ?friend=COD, adăugare cu cod, cereri (acceptă/refuză), listă cu figurina, online acum / joacă acum / puncte de duel, ștergere (dublă atingere). „Provoacă” → cameră de duel în jocul curent („Așteptăm pe Ana…”) + provocarea ajunge pe loc (canal „pastelo-u-<id>”) sau la deschiderea jocului (10 min) + notificare push dacă are memento-ul pornit. Refuzul anunță pe cel care provoacă.
   Server: friend_codes, friends, duel_invites; my_friend_code, friend_add, friend_respond, friend_remove, friends_list, invite_send, invite_answer, pst_pub; trigger → funcția push-daily (mod „invite”).
+
+## Marketing – următorul pas mare (notat 23 dec, cerut de Bogdan)
+- Întrebarea: cum află lumea de Pastelo. De lucrat împreună: public, mesaj, canale, calendar pe săptămâni, cum măsurăm.
+- De pornit de la ce există deja: provocarea zilei în 8 limbi, rezultatul de trimis prietenilor, duelul live, SEO (v142).
