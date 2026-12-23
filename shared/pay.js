@@ -9,7 +9,15 @@
   var CFG = { mode: "test", sandbox: true, token: "test_0c41aaad08183705a30173b1803",
     prices: { plus: "pri_01mag52nf13xn80qbw5zazdgj1", noads: "pri_01mag54absxgxctbpv3ctee918" } };   // prices: { plus: "pri_…", noads: "pri_…", "theme:retro": "pri_…" }
   // contul Paddle real: pornit DOAR prin CFG.mode = "live" (după confirmarea Fiscului, aprobarea Paddle și 8 ianuarie 2027)
-  if (CFG.mode === "live") { CFG.sandbox = false; CFG.token = "live_cf00e59bc5fabc341e01e989a38"; CFG.prices = { plus: "pri_01mahrgy225waeby3z831dbaj9", noads: "pri_01mahrmxeyez76vjpq80jzy2qz" }; }
+  // Proba pe contul real, pe 0 lei: ?paylive=COD (codul unei reduceri de 100% din Paddle; ieșire: ?paylive=0). Merge doar cu contul de administrator
+  // și se închide singură dacă totalul nu e zero.
+  var LT = null;
+  try {
+    var ql = new URLSearchParams(location.search).get("paylive");
+    if (ql === "0") localStorage.removeItem("pastelo_paylive"); else if (ql && /^[A-Za-z0-9]{4,32}$/.test(ql)) localStorage.setItem("pastelo_paylive", ql);
+    LT = CFG.mode === "test" ? localStorage.getItem("pastelo_paylive") : null;
+  } catch (e) {}
+  if (CFG.mode === "live" || LT) { CFG.sandbox = false; CFG.token = "live_cf00e59bc5fabc341e01e989a38"; CFG.prices = { plus: "pri_01mahrgy225waeby3z831dbaj9", noads: "pri_01mahrmxeyez76vjpq80jzy2qz" }; }
   var OWN = "pastelo_own", FLAG = "pastelo_paytest", AUTH = "pastelo_sb_auth", PADDLE = "https://cdn.paddle.com/paddle/v2/paddle.js";
 
   var PREM = ["retro", "classic", "sakura", "autumn", "winter", "candy", "arcade", "garden", "mine"];
@@ -49,7 +57,7 @@
     var qp = new URLSearchParams(location.search).get("paytest");
     if (qp === "1") localStorage.setItem(FLAG, "1"); else if (qp === "0") localStorage.removeItem(FLAG);
   } catch (e) {}
-  function real() { return CFG.mode === "live" || (CFG.mode === "test" && raw(FLAG) === 1); }
+  function real() { return CFG.mode === "live" || (CFG.mode === "test" && (!!LT || raw(FLAG) === 1)); }
   function localUid() { var a = raw(AUTH); return (a && a.user && a.user.id) || null; }
 
   function has(list, s) { return list.indexOf(s) >= 0; }
@@ -216,12 +224,14 @@
     // are deja produsul (cumpărat pe alt dispozitiv)? atunci nu mai plătește
     sync().then(function (l) {
       if (l && (has(l, sku) || has(l, "plus"))) { busy = false; done(); return; }
-      return paddle().then(function (P) {
+      var ok = LT ? A.client().then(function (sb) { return sb.rpc("is_admin"); }).then(function (q) { if (!q || q.data !== true) throw new Error("admin"); }) : Promise.resolve();
+      return ok.then(paddle).then(function (P) {
         var paid = false, sh = null, guard = 0;
         function end() { clearTimeout(guard); cb = null; try { P.Checkout.close(); } catch (x) {} if (sh) { sh.close(); sh = null; } }
         cb = function (e) {
           if (sh && e.data) sh.price(e.data);
           if (e.name === "checkout.loaded") clearTimeout(guard);
+          if (LT && !paid && e.name === "checkout.loaded" && !(e.data && e.data.totals && Number(e.data.totals.total) === 0)) { paid = true; end(); busy = false; toast("Probă oprită: reducerea de 100% nu s-a aplicat"); return; }
           if (e.name === "checkout.completed") { paid = true; end(); wait(sku, done); }
           else if (e.name === "checkout.closed" && !paid) { if (sh) end(); cb = null; busy = false; }
         };
@@ -229,10 +239,11 @@
         // româna nu apare în lista confirmată de limbi Paddle: o lăsăm pe seama browserului
         var c = (window.PL && PL.code) || "en", loc = c === "ro" ? undefined : c === "pt" ? "pt-BR" : c;
         function open(set) {
+          if (LT) set.allowDiscountRemoval = false;
           set.theme = dark ? "dark" : "light"; set.locale = loc;
-          P.Checkout.open({ items: [{ priceId: CFG.prices[sku], quantity: 1 }], customData: { user_id: u.id }, customer: u.email ? { email: u.email } : undefined, settings: set });
+          P.Checkout.open({ items: [{ priceId: CFG.prices[sku], quantity: 1 }], customData: { user_id: u.id }, customer: u.email ? { email: u.email } : undefined, discountCode: LT || undefined, settings: set });
         }
-        if (!phone()) { open({ displayMode: "overlay" }); return; }
+        if (!phone() || LT) { open({ displayMode: "overlay" }); return; }
         sh = sheet(sku, dark, function () { if (paid) return; end(); busy = false; });
         // cadrul nu s-a încărcat: trecem la fereastra Paddle obișnuită
         guard = setTimeout(function () { if (!sh || paid) return; var keep = cb; end(); cb = keep; open({ displayMode: "overlay" }); }, 15000);
