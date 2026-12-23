@@ -26,6 +26,8 @@
     { id: "arcade", prem: 1, ro: "Arcade", en: "Arcade", colors: ["#7ee0f0","#f59fe0","#fff08a","#9af0a6","#b39cf5","#ff9f9f"], ok: "#9af0a6", near: "#fff08a" },
     { id: "garden", prem: 1, ro: "Grădină", en: "Garden", colors: ["#a8d8a0","#f5c6d6","#f8e29a","#9cc7a4","#d6b8e8","#c4e3b0"], ok: "#a8d8a0", near: "#f8e29a" }
   ];
+  // „Culorile tale” (shared/mytheme.js): mereu ultima
+  if (window.PMINE) THEMES.push({ id: "mine", prem: 1, ro: PMINE.name(), en: PMINE.name(), colors: PMINE.colors(), ok: "#9fdcc0", near: "#f5e28f" });
 
   var TX = {
     ro: { set: "Setări", lang: "Limbă", look: "Aspect", auto: "Automat", light: "Luminos", dark: "Întunecat", colors: "Temă culori", fig: "Figurină",
@@ -215,11 +217,13 @@
     d.querySelector("b").textContent = tname(t);
     var b = document.createElement("button"); b.className = "big";
     b.textContent = lk ? Math.min(life(), t.unlock) + "/" + t.unlock : on ? tx.applied : o ? tx.apply : "Plus";
+    var mine = t.id === "mine" && o; if (mine) b.textContent = PMINE.btn();
     if (!o) toPlus(b); if (lk) b.className += " ghost";
     if (lk && window.PIC) b.insertAdjacentHTML("afterbegin", PIC("lock") + " ");
     b.onclick = function () {
       if (lk) { toast(tx.unlock.replace(/\{u\}/g, t.unlock).replace("{l}", life())); return; }
       if (!o) { paintShop(); open("psShop"); return; }
+      if (mine) { PMINE.edit(function () { set("theme", n); applyTheme(); paintTh(); paintSet(); if (opt.onChange) opt.onChange(false); }); return; }
       set("theme", n); applyTheme(); paintTh(); paintSet(); if (opt.onChange) opt.onChange(false);
     };
     d.appendChild(b); return d;

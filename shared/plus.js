@@ -12,14 +12,14 @@
     ro: { t: "Bun venit în Pastelo Plus!", p: "Mulțumim! Iată tot ce ai primit:",
           ads: "Fără reclame", adsP: "pe tot site-ul, fără întreruperi",
           th: "Toate cele 13 teme", thP: "inclusiv cele 8 noi: Retro, Clasic, Sakura, Toamnă, Iarnă, Bomboane, Arcade, Grădină",
-          fg: "Toate cele 14 figurine", fgP: "accesorii pentru jeleul tău, în ambele jocuri",
+          fg: "Toate cele 14 figurine", fgP: "accesorii pentru jeleul tău, pe tot site-ul",
           rot: "+2 rotiri", rotP: "la începutul fiecărei partide de Blocuri (nu în Provocarea zilei)",
           bd: "Insigna Plus", bdP: "pe profilul tău de pe pagina principală",
           see: "Vezi temele", ok: "Minunat!" },
     en: { t: "Welcome to Pastelo Plus!", p: "Thank you! Here's everything you got:",
           ads: "No ads", adsP: "across the whole site, no interruptions",
           th: "All 13 themes", thP: "including the 8 new ones: Retro, Classic, Sakura, Autumn, Winter, Candy, Arcade, Garden",
-          fg: "All 14 figurines", fgP: "accessories for your jelly, in both games",
+          fg: "All 14 figurines", fgP: "accessories for your jelly, across the site",
           rot: "+2 rotations", rotP: "at the start of every Blocks game (not in the Daily challenge)",
           bd: "The Plus badge", bdP: "on your profile on the home page",
           see: "See themes", ok: "Great!" }
@@ -62,7 +62,7 @@
       ["noads", x.ads, x.adsP, ""], ["palette", x.th, x.thP, '<div class="ppSw">' + sw + "</div>"],
       ["jelly", x.fg, x.fgP, fg ? '<div class="ppFg">' + fg + "</div>" : ""], ["rotate", x.rot, x.rotP, ""], ["sparkle", x.bd, x.bdP, ""]
     ];
-    if (window.PLX) { var q = PLX.text(); rows.splice(3, 0, ["", q.rA, q.rAp, "", PLX.cal], ["", q.rS, q.rSp, "", PLX.chart], ["", q.rH, q.rHp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z" fill="#ffe28a"/><path d="M10 19.5h4"/></svg>']); }
+    if (window.PLX) { var q = PLX.text(); rows.splice(3, 0, ["shield", q.rP, q.rPp, ""], ["undo", q.rU, q.rUp, ""], ["palette", window.PMINE ? PMINE.name() : "", q.rCp, ""], ["", q.rA, q.rAp, "", PLX.cal], ["", q.rS, q.rSp, "", PLX.chart], ["", q.rH, q.rHp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z" fill="#ffe28a"/><path d="M10 19.5h4"/></svg>']); }
     var conf = "";
     for (var i = 0; i < 22; i++) conf += '<i class="cf" style="left:' + Math.round(Math.random() * 100) + "%;background:" +
       ["#ff9ecf", "#ffd36e", "#8fe3d1", "#b69cff", "#7ee0f0"][i % 5] + ";animation-delay:" + (Math.random() * .6).toFixed(2) + 's"></i>';

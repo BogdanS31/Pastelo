@@ -61,6 +61,11 @@
     sprout: '<path d="M12 21v-8.5" stroke="#6fbf73" stroke-width="2.2" stroke-linecap="round"/>' +
             '<path d="M12 13.5C12 9.5 9 7 4.8 7.2 4.6 11.4 7.6 13.8 12 13.5z" fill="#9de5c8" stroke="#6fbf73" stroke-width="1.2" stroke-linejoin="round"/>' +
             '<path d="M12 11.5c0-3.6 2.8-6.1 6.9-6 .1 3.8-2.6 6.2-6.9 6z" fill="#b8e6a6" stroke="#6fbf73" stroke-width="1.2" stroke-linejoin="round"/>',
+    // serie protejată (scut cu flacără)
+    shield: '<path d="M12 2.6 20 5.4v6.2c0 5-3.4 8.300-8 9.800-4.600-1.500-8-4.800-8-9.800V5.400z" fill="#c3d9ff" stroke="#7fa3dd" stroke-width="1.500" stroke-linejoin="round"/>' +
+            '<path d="M12 7c2.200 2 3.400 3.800 3.400 5.700a3.400 3.400 0 0 1-6.800 0c0-1.200.5-2.200 1.300-3.100.3.8.7 1.200 1.200 1.400.1-1.500.3-2.800.9-4z" fill="#ffb27a"/>',
+    // mutarea înapoi (săgeată întoarsă)
+    undo: '<path d="M8.500 4.500 4 9l4.500 4.500M4.500 9H14a5.500 5.500 0 0 1 0 11h-3.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>',
     // editează (creion)
     pencil: '<path d="M15.6 4.2l4.2 4.2L9 19.2l-5.2 1 1-5.2z" fill="#ffe28a" stroke="#3d3550" stroke-width="1.6" stroke-linejoin="round"/>' +
             '<path d="M13.6 6.2l4.2 4.2" stroke="#3d3550" stroke-width="1.6"/><path d="M15.6 4.2l1.6-1.6a1.4 1.4 0 0 1 2 0l2.2 2.2a1.4 1.4 0 0 1 0 2l-1.6 1.6z" fill="#ffb2c8" stroke="#3d3550" stroke-width="1.6" stroke-linejoin="round"/>' +

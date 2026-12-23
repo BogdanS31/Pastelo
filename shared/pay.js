@@ -10,7 +10,7 @@
     prices: { plus: "pri_01mag52nf13xn80qbw5zazdgj1", noads: "pri_01mag54absxgxctbpv3ctee918" } };   // prices: { plus: "pri_…", noads: "pri_…", "theme:retro": "pri_…" }
   var OWN = "pastelo_own", FLAG = "pastelo_paytest", AUTH = "pastelo_sb_auth", PADDLE = "https://cdn.paddle.com/paddle/v2/paddle.js";
 
-  var PREM = ["retro", "classic", "sakura", "autumn", "winter", "candy", "arcade", "garden"];
+  var PREM = ["retro", "classic", "sakura", "autumn", "winter", "candy", "arcade", "garden", "mine"];
   // [cont necesar, buton da, buton nu, se pregătește, se confirmă, întârzie, eroare]
   var TX = {
     ro: ["Ca să nu pierzi ce cumperi, ai nevoie de un cont Pastelo. Durează un minut.", "Conectează-mă", "Mai târziu", "Se deschide plata…", "Plata a trecut, se activează…", "Plata a trecut. Activarea durează puțin mai mult; o găsești în cont în câteva minute.", "Plata nu s-a putut deschide. Încearcă din nou."],
