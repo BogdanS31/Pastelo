@@ -44,7 +44,10 @@ html #thn { text-align: left; }
 html #thn > :not(#thnT) { flex: none; }
 html .toast#toast { font-size: 15px; }
 /* Ferestrele se mișcă doar în sus și în jos, niciodată în lateral; pagina din spate stă pe loc */
-html .mod, html .accM, html .mod .card, html .accM .card, html #ppW .ppC, html .pdMod > *, html .plM > *, html #fbMod > * { overflow-x: hidden; overscroll-behavior: contain; }
+html .mod, html .accM, html #ppW .ppC, html .pdMod > *, html .plM > *, html #fbMod > * { overflow-x: hidden; overscroll-behavior: contain; }
+/* cardul doar taie ce iese în lateral. NU „hidden” și NU „contain” aici: cardul ar deveni zonă de derulare proprie
+   și ar opri rotița / degetul să miște fereastra (v227–v233). */
+html .mod .card, html .accM .card { overflow-x: clip; overscroll-behavior: auto; }
 /* butoanele nu se turtesc în ferestrele înalte: textul lung trece pe rândul doi, în buton */
 html .mod .card > .big, html .psMod .card > .big, html .accM .card > .big { flex-shrink: 0; height: auto; }
 html .big { text-wrap: balance; }
