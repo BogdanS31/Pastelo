@@ -62,6 +62,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [ ] La provocarea zilei: semn mic de „ajutor” pe rezultat sau o singură reclamă pe zi.
 - [ ] Dacă rețeaua nu are reclamă: recompensa se dă oricum, o dată pe zi.
 - [ ] Fereastră de acord pentru cookie-uri (GDPR), odată cu pagina de confidențialitate.
+- [ ] AdSense (23 dec 2026): cont făcut, ads.txt și meta puse în v241 (fără scripturi Google). Urmează: aprobarea site-ului → cererea H5 Games Ads → fereastra de acord Google → funcția comună de reclamă, doar cu recompensă. Fără anunțuri automate. AppLixir cere 5.000 jucători pe zi.
 - [ ] Reclame reale: cerere la Google AdSense H5 Games Ads (beta; ajută domeniul propriu), rezervă AppLixir; o singură funcție de reclamă pentru toate jocurile.
 - Așteptări: ~3,6 $ la 1.000 de vizionări (global) — la început banii vin mai mult din Plus.
 
@@ -150,6 +151,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v241: ads.txt și eticheta AdSense pentru verificarea site-ului (fără scripturi de reclame)
 - v240: plățile reale pornite (Paddle), doar Pastelo Plus; termenii noi se aplică la cumpărături; pagina de prețuri actualizată
 - v239: probă a plății pe contul Paddle real, pe 0 lei, doar pentru administrator (?paylive=COD)
 - v238: pagina de prețuri (/preturi/) în 8 limbi, cu link în josul paginii principale
