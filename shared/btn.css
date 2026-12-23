@@ -35,3 +35,11 @@ html #ppW .ppB button { padding: 11px; font-size: 15px; font-weight: 800; }
 @media (orientation: landscape) and (max-height: 560px) { html .big:not(.ti *):not(.fi *):not(.psCard *):not(.psAct *):not(.eaR *) { min-height: 40px; } html .big, html .big.sm { padding-top: 7px; padding-bottom: 7px; } }
 /* „Vibrații” apare doar unde chiar merge (telefoane Android); clasa e pusă din <head> */
 html.noVib .row:has(#tVib), html.noVib .row:has(#psVib), html.noVib .row:has([data-k="vib"]) { display: none !important; }
+/* Mesajele scurte (toast) din toate paginile: se rup pe rânduri și încap mereu în ecran.
+   Un mesaj nou trebuie să folosească #toast, .nmToast sau #pshToast; fără white-space: nowrap. --tz = mărirea textului din Blocuri. */
+html #toast, html #pshToast, html .nmToast, html #thn { --tz: 1; box-sizing: border-box; width: max-content; max-width: min(calc((100vw - 32px) / var(--tz)), 420px); white-space: normal; overflow-wrap: anywhere; line-height: 1.35; text-align: center; text-wrap: balance; border-radius: 20px; }
+html body.ts1 #toast, html body.ts1 #thn { --tz: 1.12; }
+html body.ts2 #toast, html body.ts2 #thn { --tz: 1.25; }
+html #thn { text-align: left; }
+html #thn > :not(#thnT) { flex: none; }
+html .toast#toast { font-size: 15px; }
