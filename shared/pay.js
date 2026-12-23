@@ -160,6 +160,20 @@
   // „Alt mod de plată” (card etc.) rămâne dedesubt, în același cadru. Pe calculator rămâne fereastra Paddle obișnuită.
   // Express cere displayMode "inline" și site-ul confirmat la Apple (.well-known). frameTarget = numele clasei, nu id.
   var PX = { ro: ["O singură plată, fără abonament", "Închide"], en: ["One-time payment, no subscription", "Close"], ru: ["Разовая оплата, без подписки", "Закрыть"], es: ["Un solo pago, sin suscripción", "Cerrar"], pt: ["Pagamento único, sem assinatura", "Fechar"], fr: ["Paiement unique, sans abonnement", "Fermer"], de: ["Einmalige Zahlung, kein Abo", "Schließen"], it: ["Pagamento unico, senza abbonamento", "Chiudi"] };
+  // acordul de dinainte de plată: în fereastra de cumpărare și în foaia de pe telefon
+  var LG = {"ro": "Prin plată accepți [T:Termenii] și [R:Rambursările]. Dacă ai sub 18 ani, cere acordul unui părinte.", "en": "By paying you accept the [T:Terms] and [R:Refunds]. If you are under 18, ask a parent for permission.", "ru": "Оплачивая, вы принимаете [T:Условия] и правила [R:возврата денег]. Если вам нет 18 лет, спросите разрешения у родителей.", "es": "Al pagar aceptas los [T:Términos] y los [R:Reembolsos]. Si tienes menos de 18 años, pide permiso a tus padres.", "pt": "Ao pagar, você aceita os [T:Termos] e os [R:Reembolsos]. Se tiver menos de 18 anos, peça permissão aos seus pais.", "fr": "En payant, tu acceptes les [T:Conditions] et les [R:Remboursements]. Si tu as moins de 18 ans, demande l'accord d'un parent.", "de": "Mit der Zahlung akzeptierst du die [T:Bedingungen] und die [R:Erstattungen]. Wenn du unter 18 bist, frag deine Eltern um Erlaubnis.", "it": "Pagando accetti i [T:Termini] e i [R:Rimborsi]. Se hai meno di 18 anni, chiedi il permesso a un genitore."};
+  var ROOT = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/shared\/pay\.js.*$/, "") : "/"; })();
+  function legal() {
+    var p = document.createElement("p"), t = LG[(window.PL && PL.code) || "en"] || LG.en;
+    p.className = "pyT"; p.style.cssText = "font-size:12.5px;line-height:1.4;font-weight:700;color:var(--mut);margin:0 4px 12px;text-align:center";
+    p.innerHTML = t.replace(/\[T:(.+?)\]/, '<a href="' + ROOT + 'termeni/" target="_blank" rel="noopener" style="color:inherit">$1</a>').replace(/\[R:(.+?)\]/, '<a href="' + ROOT + 'rambursari/" target="_blank" rel="noopener" style="color:inherit">$1</a>');
+    return p;
+  }
+  function legalInShop() {
+    if (!real()) return;
+    ["psBuy2", "buy2"].forEach(function (id) { var b = document.getElementById(id), o = b && b.closest(".psOpt, .opt"); if (o && !(o.nextElementSibling && o.nextElementSibling.classList.contains("pyT"))) o.parentNode.insertBefore(legal(), o.nextSibling); });
+  }
+  if (document.readyState === "complete") legalInShop(); else addEventListener("load", legalInShop);
   function phone() { try { return matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600; } catch (e) { return false; } }
   function sheet(sku, dark, onClose) {
     if (!document.getElementById("pyCss")) {
@@ -175,6 +189,7 @@
     m.innerHTML = '<div class="pyC"><div class="pyH">' + (window.PIC ? PIC(sku === "plus" ? "sparkle" : "noads") : "") + '<div><b></b><small></small></div><em></em></div><div class="pyF pastelo-pay"></div><button type="button" class="pyX"></button></div>';
     m.querySelector("b").textContent = n; m.querySelector("small").textContent = t[0]; m.querySelector(".pyX").textContent = t[1];
     m.querySelector(".pyX").onclick = onClose; m.addEventListener("click", function (e) { if (e.target === m) onClose(); });
+    m.querySelector(".pyC").insertBefore(legal(), m.querySelector(".pyF"));
     document.body.appendChild(m); document.documentElement.classList.add("lockScroll");
     return {
       // suma exactă, cu taxe, așa cum o calculează Paddle pentru țara cumpărătorului
@@ -224,5 +239,7 @@
     }).catch(function () { busy = false; cb = null; toast(T(6)); });
   }
 
-  window.PPAY = { real: real, buy: buy, sync: sync, mount: function () { paintRow(); sync(); } };
+  // are ceva cumpărat (nu primit cadou)? – pentru avertismentul de la „Șterge contul”
+  function paid() { var o = raw(OWN) || {}, u = localUid(); return !!u && o.uid === u && (o.skus || []).some(function (s) { return !has(o.gifts || [], s); }); }
+  window.PPAY = { real: real, paid: paid, buy: buy, sync: sync, mount: function () { paintRow(); sync(); } };
 })();

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://mauemhmteazflyitiwzg.supabase.co wss://mauemhmteazflyitiwzg.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display="none"}}</script>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f2">
+<title>Pastelo · Rambursări</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<script src="../shared/lang.js?v=236"></script>
+<style>
+  :root { --bg:#fbf7f2; --card:#fff; --ink:#3d3550; --mut:#6f6880; --soft:#f6f1ea; --sh:rgba(61,53,80,.08); }
+  :root[data-theme="dark"] { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#b3acc2; --soft:#332e42; --cell:#332e42; --sh:rgba(0,0,0,.3); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1f1c28; --card:#2a2635; --ink:#f1edf7; --mut:#b3acc2; --soft:#332e42; --cell:#332e42; --sh:rgba(0,0,0,.3); } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,sans-serif; font-size:15px; line-height:1.55; }
+  .wrap { max-width:720px; margin:0 auto; padding:max(18px,env(safe-area-inset-top)) 16px 60px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  header h1 { margin:0; font-size:24px; font-weight:900; flex:1; min-width:0; overflow-wrap:break-word; hyphens:auto; }
+  @media (max-width:480px) { header h1 { font-size:19px; line-height:1.2; } }
+  .btn { border:0; background:var(--card); color:var(--ink); padding:10px 12px; border-radius:12px; box-shadow:0 1px 6px var(--sh); display:inline-flex; }
+  .btn svg { width:18px; height:18px; }
+  .lpBtn { margin-left:auto; flex:none; background:var(--card) !important; box-shadow:0 1px 6px var(--sh); }
+  @media (max-width:400px) { .lpBtn { font-size:13px !important; } }
+  .upd { color:var(--mut); font-size:13px; margin:0 0 14px; font-weight:700; }
+  .card { background:var(--card); border-radius:18px; padding:14px 18px; box-shadow:0 1px 6px var(--sh); margin-bottom:12px; }
+  h2 { font-size:16px; margin:2px 0 6px; font-weight:900; }
+  p, li { color:var(--mut); font-weight:600; margin:6px 0; }
+  ul { padding-left:20px; margin:4px 0; }
+  a { color:inherit; }
+  .toc { columns:2; column-gap:18px; padding-left:18px; margin:4px 0; } .toc li { margin:3px 0; break-inside:avoid; } .toc a { text-decoration:none; }
+  @media (max-width:560px) { .toc { columns:1; } }
+  h2 .n { color:var(--mut); margin-right:6px; }
+  .card ol, .card ul { padding-left:20px; }
+  [hidden] { display:none !important; }
+</style>
+<link rel="canonical" href="https://playpastelo.com/rambursari/">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="btn" href="../" aria-label="Pastelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a>
+    <h1>Rambursări</h1>
+    <select class="lsel" id="lng" aria-label="Language"><option value="ro">Română</option><option value="en">English</option><option value="ru">Русский</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
+  </header>
+
+<div data-l="ro">
+  <p class="upd">Actualizat: 23 decembrie 2026</p>
+  <div class="card"><h2>Te-ai răzgândit?</h2><p>Ai <b>14 zile de la plată</b> să ceri toți banii înapoi. Nu trebuie să ne spui de ce.</p></div>
+  <div class="card"><h2>Cum ceri banii înapoi</h2><ol><li>Deschide <a href="https://paddle.net">paddle.net</a> sau linkul din e-mailul cu chitanța. Paddle este vânzătorul oficial și îți returnează banii.</li><li>Caută plata cu adresa de e-mail folosită la cumpărare.</li><li>Alege „Request refund”.</li></ol><p>Dacă locuiești în Uniunea Europeană, vezi acolo și butonul „Request withdrawal”, cu care te retragi din contract.</p></div>
+  <div class="card"><h2>Ai nevoie de ajutor?</h2><p>Scrie-ne la <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a> cu adresa de e-mail de la cumpărare și data plății. Dacă ești în cele 14 zile, aprobăm noi rambursarea. Nu ne trimite datele cardului.</p></div>
+  <div class="card"><h2>Când primești banii</h2><p>Paddle returnează banii pe aceeași metodă de plată, de regulă, în cel mult 14 zile. Banca ta poate avea nevoie de câteva zile în plus.</p></div>
+  <div class="card"><h2>Ce se întâmplă în joc</h2><p>Ce ai cumpărat se dezactivează. Progresul, scorurile și insignele rămân. Poți cumpăra din nou oricând.</p></div>
+  <div class="card"><h2>După 14 zile</h2><p>Dacă ce ai cumpărat nu funcționează așa cum a fost descris, scrie-ne. Îl reparăm sau îți primești banii înapoi. Drepturile pe care ți le dă legea țării tale rămân valabile.</p></div>
+</div>
+<div data-l="en" hidden>
+  <p class="upd">Updated: 23 December 2026</p>
+  <div class="card"><h2>Changed your mind?</h2><p>You have <b>14 days from payment</b> to ask for all your money back. You do not have to tell us why.</p></div>
+  <div class="card"><h2>How to ask for a refund</h2><ol><li>Open <a href="https://paddle.net">paddle.net</a> or the link in your receipt email. Paddle is the official seller and returns the money.</li><li>Find the payment with the email address you used to buy.</li><li>Choose “Request refund”.</li></ol><p>If you live in the European Union, you will also see the “Request withdrawal” button there, which withdraws you from the contract.</p></div>
+  <div class="card"><h2>Need help?</h2><p>Write to us at <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a> with the email address used for the purchase and the date of payment. If you are within the 14 days, we will approve the refund ourselves. Do not send us your card details.</p></div>
+  <div class="card"><h2>When you get the money</h2><p>Paddle normally returns the money to the same payment method, within 14 days at most. Your bank may need a few more days.</p></div>
+  <div class="card"><h2>What happens in the games</h2><p>What you bought is deactivated. Your progress, scores and badges stay. You can buy again at any time.</p></div>
+  <div class="card"><h2>After 14 days</h2><p>If what you bought does not work as described, write to us. We will fix it or you will get your money back. The rights given to you by the law of your country still apply.</p></div>
+</div>
+<div data-l="ru" hidden>
+  <p class="upd">Обновлено: 23 декабря 2026 г.</p>
+  <div class="card"><h2>Передумали?</h2><p>У вас есть <b>14 дней со дня оплаты</b>, чтобы запросить возврат всей суммы. Объяснять причину не нужно.</p></div>
+  <div class="card"><h2>Как запросить возврат</h2><ol><li>Откройте <a href="https://paddle.net">paddle.net</a> или ссылку из письма с чеком. Paddle — официальный продавец, он и возвращает деньги.</li><li>Найдите платёж по e-mail, который вы указали при покупке.</li><li>Выберите «Request refund».</li></ol><p>Если вы живёте в Европейском союзе, там же есть кнопка «Request withdrawal» для отказа от договора.</p></div>
+  <div class="card"><h2>Нужна помощь?</h2><p>Напишите нам на <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a>, указав e-mail, использованный при покупке, и дату оплаты. Если 14 дней ещё не прошли, мы сами одобрим возврат. Не присылайте нам данные карты.</p></div>
+  <div class="card"><h2>Когда придут деньги</h2><p>Обычно Paddle возвращает деньги тем же способом, которым вы платили, не позднее чем за 14 дней. Банку может понадобиться ещё несколько дней.</p></div>
+  <div class="card"><h2>Что будет в играх</h2><p>Купленное отключается. Прогресс, очки и значки остаются. Купить снова можно в любой момент.</p></div>
+  <div class="card"><h2>После 14 дней</h2><p>Если покупка не работает так, как описано, напишите нам. Мы это исправим или вы получите деньги обратно. Права, которые даёт вам закон вашей страны, сохраняются.</p></div>
+</div>
+<div data-l="es" hidden>
+  <p class="upd">Actualizado: 23 de diciembre de 2026</p>
+  <div class="card"><h2>¿Has cambiado de opinión?</h2><p>Tienes <b>14 días desde el pago</b> para pedir que te devolvamos todo el dinero. No hace falta que nos digas por qué.</p></div>
+  <div class="card"><h2>Cómo pedir el reembolso</h2><ol><li>Abre <a href="https://paddle.net">paddle.net</a> o el enlace del correo con el recibo. Paddle es el vendedor oficial y te devuelve el dinero.</li><li>Busca el pago con el correo que usaste al comprar.</li><li>Elige «Request refund».</li></ol><p>Si vives en la Unión Europea, allí también verás el botón «Request withdrawal», con el que desistes del contrato.</p></div>
+  <div class="card"><h2>¿Necesitas ayuda?</h2><p>Escríbenos a <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a> con el correo que usaste al comprar y la fecha del pago. Si estás dentro de los 14 días, aprobaremos nosotros el reembolso. No nos envíes los datos de tu tarjeta.</p></div>
+  <div class="card"><h2>Cuándo recibes el dinero</h2><p>Por lo general, Paddle devuelve el dinero al mismo método de pago en un máximo de 14 días. Tu banco puede tardar unos días más.</p></div>
+  <div class="card"><h2>Qué pasa en los juegos</h2><p>Lo que compraste se desactiva. El progreso, las puntuaciones y las insignias se conservan. Puedes volver a comprar cuando quieras.</p></div>
+  <div class="card"><h2>Después de 14 días</h2><p>Si lo que compraste no funciona como se describió, escríbenos. Lo arreglamos o recuperas tu dinero. Los derechos que te da la ley de tu país siguen vigentes.</p></div>
+</div>
+<div data-l="pt" hidden>
+  <p class="upd">Atualizado: 23 de dezembro de 2026</p>
+  <div class="card"><h2>Mudou de ideia?</h2><p>Você tem <b>14 dias a partir do pagamento</b> para pedir todo o dinheiro de volta. Não precisa dizer por quê.</p></div>
+  <div class="card"><h2>Como pedir o reembolso</h2><ol><li>Abra <a href="https://paddle.net">paddle.net</a> ou o link do e-mail com o recibo. A Paddle é a vendedora oficial e devolve o dinheiro.</li><li>Encontre o pagamento com o e-mail usado na compra.</li><li>Escolha “Request refund”.</li></ol><p>Se você mora na União Europeia, lá também verá o botão “Request withdrawal”, com o qual desiste do contrato.</p></div>
+  <div class="card"><h2>Precisa de ajuda?</h2><p>Escreva para <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a> com o e-mail usado na compra e a data do pagamento. Se você estiver dentro dos 14 dias, nós aprovamos o reembolso. Não nos envie os dados do cartão.</p></div>
+  <div class="card"><h2>Quando você recebe o dinheiro</h2><p>Em geral, a Paddle devolve o dinheiro pelo mesmo meio de pagamento em até 14 dias. Seu banco pode precisar de mais alguns dias.</p></div>
+  <div class="card"><h2>O que acontece nos jogos</h2><p>O que você comprou é desativado. O progresso, as pontuações e as insígnias permanecem. Você pode comprar de novo quando quiser.</p></div>
+  <div class="card"><h2>Depois de 14 dias</h2><p>Se o que você comprou não funcionar como descrito, escreva para nós. Corrigimos ou você recebe seu dinheiro de volta. Os direitos que a lei do seu país garante continuam valendo.</p></div>
+</div>
+<div data-l="fr" hidden>
+  <p class="upd">Mis à jour : 23 décembre 2026</p>
+  <div class="card"><h2>Tu as changé d'avis ?</h2><p>Tu as <b>14 jours à compter du paiement</b> pour demander le remboursement intégral. Tu n'as pas à nous dire pourquoi.</p></div>
+  <div class="card"><h2>Comment demander le remboursement</h2><ol><li>Ouvre <a href="https://paddle.net">paddle.net</a> ou le lien de l'e-mail contenant le reçu. Paddle est le vendeur officiel et te rend l'argent.</li><li>Retrouve le paiement avec l'adresse e-mail utilisée pour l'achat.</li><li>Choisis « Request refund ».</li></ol><p>Si tu vis dans l'Union européenne, tu y verras aussi le bouton « Request withdrawal », qui te permet de te rétracter du contrat.</p></div>
+  <div class="card"><h2>Besoin d'aide ?</h2><p>Écris-nous à <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a> avec l'adresse e-mail utilisée pour l'achat et la date du paiement. Si tu es dans les 14 jours, nous approuvons nous-mêmes le remboursement. Ne nous envoie pas tes données de carte.</p></div>
+  <div class="card"><h2>Quand tu reçois l'argent</h2><p>En général, Paddle rembourse sur le même moyen de paiement, en 14 jours au plus. Ta banque peut avoir besoin de quelques jours de plus.</p></div>
+  <div class="card"><h2>Ce qui se passe dans les jeux</h2><p>Ce que tu as acheté est désactivé. La progression, les scores et les badges restent. Tu peux racheter quand tu veux.</p></div>
+  <div class="card"><h2>Après 14 jours</h2><p>Si ce que tu as acheté ne fonctionne pas comme décrit, écris-nous. Nous le réparons ou tu récupères ton argent. Les droits que te donne la loi de ton pays restent valables.</p></div>
+</div>
+<div data-l="de" hidden>
+  <p class="upd">Aktualisiert: 23. Dezember 2026</p>
+  <div class="card"><h2>Anders überlegt?</h2><p>Du hast <b>14 Tage ab der Zahlung</b>, um dein ganzes Geld zurückzuverlangen. Einen Grund musst du nicht nennen.</p></div>
+  <div class="card"><h2>So beantragst du die Erstattung</h2><ol><li>Öffne <a href="https://paddle.net">paddle.net</a> oder den Link in der E-Mail mit dem Beleg. Paddle ist der offizielle Verkäufer und zahlt dir das Geld zurück.</li><li>Suche die Zahlung mit der E-Mail-Adresse, die du beim Kauf benutzt hast.</li><li>Wähle „Request refund“.</li></ol><p>Wenn du in der Europäischen Union lebst, siehst du dort auch die Schaltfläche „Request withdrawal“, mit der du den Vertrag widerrufst.</p></div>
+  <div class="card"><h2>Brauchst du Hilfe?</h2><p>Schreib uns an <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a> mit der E-Mail-Adresse vom Kauf und dem Datum der Zahlung. Innerhalb der 14 Tage genehmigen wir die Erstattung selbst. Schick uns keine Kartendaten.</p></div>
+  <div class="card"><h2>Wann du das Geld bekommst</h2><p>In der Regel zahlt Paddle das Geld innerhalb von höchstens 14 Tagen auf dieselbe Zahlungsart zurück. Deine Bank braucht vielleicht noch ein paar Tage.</p></div>
+  <div class="card"><h2>Was in den Spielen passiert</h2><p>Das Gekaufte wird deaktiviert. Fortschritt, Punkte und Abzeichen bleiben. Du kannst jederzeit wieder kaufen.</p></div>
+  <div class="card"><h2>Nach 14 Tagen</h2><p>Funktioniert das Gekaufte nicht wie beschrieben, schreib uns. Wir beheben das oder du bekommst dein Geld zurück. Die Rechte, die dir das Gesetz deines Landes gibt, bleiben bestehen.</p></div>
+</div>
+<div data-l="it" hidden>
+  <p class="upd">Aggiornato: 23 dicembre 2026</p>
+  <div class="card"><h2>Hai cambiato idea?</h2><p>Hai <b>14 giorni dal pagamento</b> per chiedere indietro tutto il denaro. Non devi dirci perché.</p></div>
+  <div class="card"><h2>Come chiedere il rimborso</h2><ol><li>Apri <a href="https://paddle.net">paddle.net</a> o il link nell'email con la ricevuta. Paddle è il venditore ufficiale e ti restituisce il denaro.</li><li>Cerca il pagamento con l'email usata per l'acquisto.</li><li>Scegli «Request refund».</li></ol><p>Se vivi nell'Unione europea, lì trovi anche il pulsante «Request withdrawal», con cui recedi dal contratto.</p></div>
+  <div class="card"><h2>Ti serve aiuto?</h2><p>Scrivici a <a href="mailto:hello@playpastelo.com">hello@playpastelo.com</a> con l'email usata per l'acquisto e la data del pagamento. Se sei entro i 14 giorni, approviamo noi il rimborso. Non inviarci i dati della carta.</p></div>
+  <div class="card"><h2>Quando ricevi il denaro</h2><p>Di norma Paddle restituisce il denaro sullo stesso metodo di pagamento entro un massimo di 14 giorni. Alla tua banca può servire qualche giorno in più.</p></div>
+  <div class="card"><h2>Cosa succede nei giochi</h2><p>Ciò che hai acquistato viene disattivato. Progressi, punteggi e distintivi restano. Puoi acquistare di nuovo quando vuoi.</p></div>
+  <div class="card"><h2>Dopo 14 giorni</h2><p>Se ciò che hai acquistato non funziona come descritto, scrivici. Lo sistemiamo o riavrai il tuo denaro. I diritti che ti riconosce la legge del tuo paese restano validi.</p></div>
+</div>
+</div>
+<script>
+(function () {
+  try { var th = JSON.parse(localStorage.getItem("pst_uitheme") || '"auto"'); if (th !== "auto") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+  var k = "ro"; try { k = String(JSON.parse(localStorage.getItem("pst_lang") || '"ro"')).slice(0, 2); } catch (e) {}
+  var T = {"ro": "Rambursări", "en": "Refunds", "ru": "Возврат денег", "es": "Reembolsos", "pt": "Reembolsos", "fr": "Remboursements", "de": "Erstattungen", "it": "Rimborsi"}, q = /[?&]lang=([a-z]{2})/.exec(location.search); if (q && T[q[1]]) k = q[1]; if (!T[k]) k = "en";
+  var sel = document.getElementById("lng");
+  function set(l) {
+    document.documentElement.lang = l; document.title = "Pastelo · " + T[l]; sel.value = l; var h = document.querySelector("header h1"); if (h) h.textContent = T[l];
+    document.querySelectorAll("[data-l]").forEach(function (e) { e.hidden = e.dataset.l !== l; });
+  }
+  sel.onchange = function () { set(sel.value); };
+  set(k);
+})();
+</script>
+</body>
+</html>

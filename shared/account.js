@@ -373,8 +373,9 @@
         }, function () { $("accOut").disabled = false; say(navigator.onLine === false ? x.offline : x.err); });
       };
       $("accDel").onclick = function () {
-        ask(x.delQ, x.del, x.cancel).then(function (yes) { if (yes) delAcc(); });
+        ask(x.delQ + (window.PPAY && PPAY.paid && PPAY.paid() ? " " + (DELP[(window.PL && PL.code) || "en"] || DELP.en) : ""), x.del, x.cancel).then(function (yes) { if (yes) delAcc(); });
       };
+      var DELP = {"ro": "Pierzi și ce ai cumpărat.", "en": "You also lose what you bought.", "ru": "Вы потеряете и свои покупки.", "es": "También pierdes lo que has comprado.", "pt": "Você também perde o que comprou.", "fr": "Tu perds aussi ce que tu as acheté.", "de": "Du verlierst auch, was du gekauft hast.", "it": "Perdi anche ciò che hai acquistato."};
       var delAcc = function () {
         sb.rpc("delete_my_account").then(function (r) {
           if (r.error) return sb.from("progress").delete().eq("user_id", user.id);
