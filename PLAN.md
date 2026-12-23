@@ -259,3 +259,8 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## Marketing – următorul pas mare (notat 23 dec, cerut de Bogdan)
 - Întrebarea: cum află lumea de Pastelo. De lucrat împreună: public, mesaj, canale, calendar pe săptămâni, cum măsurăm.
 - De pornit de la ce există deja: provocarea zilei în 8 limbi, rezultatul de trimis prietenilor, duelul live, SEO (v142).
+
+## Când pornim reclamele și „Fără reclame” (2,99 €) – împreună (hotărât 23 dec)
+- [ ] Confidențialitate: textul nou „Cookie-uri și reclame”, aprobat de Bogdan (ciorne/reclame/confidentialitate.md, 8 limbi), plus fraza de la început despre reclamele personalizate.
+- [ ] De hotărât ce primește cel cu „Fără reclame”: acum reclamele sunt doar la alegere, deci trebuie să ia recompensa fără reclamă, altfel opțiunea nu face nimic. Apoi ultima frază din text se completează.
+- [ ] Opțiunea înapoi în vânzare: `ONLY = false` în shared/pay.js și cardul din tools/legal/preturi.py; termenii verificați. Pașii pentru reclame sunt în NOTE.md.
