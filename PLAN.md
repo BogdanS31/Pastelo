@@ -151,6 +151,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v243: linkurile de promovare se pot măsura (?de=…): admin → Invitați → De unde vin; confidențialitatea spune asta în 8 limbi
 - v242: reclamele trec printr-o singură funcție (shared/ads.js), oprită până la aprobarea Google; mementoul zilnic alertează chiar dacă cel vechi e încă necitit; marketing trecut în plan
 - v241: ads.txt și eticheta AdSense pentru verificarea site-ului (fără scripturi de reclame)
 - v240: plățile reale pornite (Paddle), doar Pastelo Plus; termenii noi se aplică la cumpărături; pagina de prețuri actualizată
@@ -258,6 +259,8 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 
 ## Marketing – următorul pas mare (notat 23 dec, cerut de Bogdan)
 - Întrebarea: cum află lumea de Pastelo. De lucrat împreună: public, mesaj, canale, calendar pe săptămâni, cum măsurăm.
+- Planul pe 4 săptămâni (RO + MD + internațional), locurile și textele: documentul „Pastelo: plan de marketing pe 4 săptămâni” din Claude.
+- Linkuri măsurate (v243): `?de=tiktok`, `?de=instagram`, `?de=youtube`, `?de=facebook`, `?de=reddit-ro`, `?de=dles`, `?de=playlin`, `?de=hn`. Se văd în admin → Invitați → De unde vin.
 - De pornit de la ce există deja: provocarea zilei în 8 limbi, rezultatul de trimis prietenilor, duelul live, SEO (v142).
 
 ## Când pornim reclamele și „Fără reclame” (2,99 €) – împreună (hotărât 23 dec)

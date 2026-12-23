@@ -454,6 +454,13 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", admCheck); else admCheck();
 
+  // De unde a venit jucătorul prima dată: linkurile noastre de promovare au „?de=tiktok”, „?de=facebook” etc. Se ține doar prima sursă; dacă omul a mai fost pe site, nu se schimbă nimic.
+  try {
+    var deQ = (location.search.match(/[?&]de=([a-z0-9-]{2,20})(?:&|$)/) || [])[1];
+    if (deQ && !localStorage.getItem("pastelo_gid") && !localStorage.getItem("pastelo_src")) localStorage.setItem("pastelo_src", deQ);
+    if (deQ && history.replaceState) history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])de=[^&]*(&|$)/, function (a, b, c) { return c ? b : ""; }) + location.hash);
+  } catch (e) {}
+
   // Jucători fără cont (invitați): un identificator aleator al dispozitivului și un rezumat al progresului
   // (fără e-mail sau alte date personale), ca să apară în panoul de admin. Se trimite cel mult o dată la 10 minute.
   function guestPing() {
@@ -474,7 +481,7 @@
         badges: Array.isArray(b) ? b.length : 0, days: Array.isArray(h) ? h.length : 0,
         plus: J("plus", false) === true, page: IS_HUB ? "hub" : location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "",
         app: ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) ? 1 : 0,
-        push: localStorage.getItem("pastelo_push") ? 1 : 0
+        push: localStorage.getItem("pastelo_push") ? 1 : 0, src: localStorage.getItem("pastelo_src") || ""
       };
       localStorage.setItem("pastelo_gping", String(now));
       fetch(SB_URL + "/rest/v1/rpc/guest_ping", { method: "POST", keepalive: true,

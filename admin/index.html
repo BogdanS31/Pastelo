@@ -209,6 +209,7 @@
 
     <section class="pane" data-p="gst">
       <div class="card gsC"><p class="gsS" id="gkpi"></p>
+        <details class="gsR" id="gSrc"><summary><b>De unde vin (30 de zile)</b><span></span></summary><div class="scroll"><table id="gSrcT"></table></div></details>
         <div class="gsF"><input type="search" id="gq" placeholder="Caută după nume"><select id="gSort" aria-label="Ordonează"><option value="last_seen">Ultima vizită</option><option value="first_seen">Cei mai noi</option><option value="visits">Vizite</option><option value="b_games">Partide</option><option value="b_best">Record Blocuri</option><option value="w_level">Nivel Cuvinte</option><option value="nm">Nume</option></select></div>
         <div id="guests"></div></div>
     </section>
@@ -629,6 +630,10 @@
     Object.keys(D.providers || {}).forEach(function (k) { u["Conectare: " + ({ email: "e-mail", google: "Google", apple: "Apple" }[k] || k)] = D.providers[k]; });
     chips("dUi", u);
     $("gkpi").innerHTML = [[G.total, "în total"], [G.active_today, "activi azi"], [G.active_7d, "în 7 zile"], [G.new_7d, "noi în 7 zile"]].map(function (x) { return '<span><b>' + fmt(x[0]) + '</b> ' + x[1] + '</span>'; }).join("");
+    // „au revenit”: din cei veniți înainte de azi, câți au intrat și în altă zi
+    var SRC = { direct: "Direct / necunoscut" };
+    $("gSrcT").innerHTML = '<tr><th>Sursa</th><th class="n">Noi</th><th class="n">Au jucat</th><th class="n">Au revenit</th></tr>' + (G.src || []).map(function (r) {
+      return '<tr><td>' + esc(SRC[r.k] || r.k) + '</td><td class="n">' + fmt(r.n) + '</td><td class="n">' + fmt(r.played) + '</td><td class="n">' + (r.old ? fmt(r.back) + " din " + fmt(r.old) : "–") + '</td></tr>'; }).join("");
     $("cN").textContent = fmt(t.accounts);
     drawTop(); drawUsers(); drawGuests(); drawSus(); drawDuels(); drawPush(); drawFb(); drawNews(); drawSrv(); loadSrv();
     $("foot").textContent = "Conturi: datele de la ultima sincronizare. Invitați: rezumat trimis anonim de dispozitiv, cel mult o dată la 10 minute. Actualizat " + new Date(D.now).toLocaleString("ro-RO") + ".";
