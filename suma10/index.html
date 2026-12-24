@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdn.paddle.com; frame-src https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com https://sandbox-cdn.paddle.com; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://mauemhmteazflyitiwzg.supabase.co wss://mauemhmteazflyitiwzg.supabase.co https://*.paddle.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display="none"}}</script>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script src="../shared/leave.js?v=244"></script>
+<script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
+addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
+<script src="../shared/lang.js?v=244"></script>
+<script src="../shared/icons.js?v=244"></script>
+<script src="../shared/push.js?v=244" defer></script>
+<script src="../shared/account.js?v=244"></script>
+<script src="../shared/pay.js?v=244"></script>
+<script src="../shared/ads.js?v=244"></script>
+<script src="../shared/names.js?v=244" defer></script>
+<script src="../shared/plusx.js?v=244"></script>
+<script src="../shared/mytheme.js?v=244"></script>
+<script src="../shared/daytop.js?v=244" defer></script>
+<script src="../shared/feedback.js?v=244" defer></script>
+<script src="../shared/newsletter.js?v=244" defer></script>
+<script src="../shared/nozoom.js?v=244"></script>
+<script src="../shared/update.js?v=244" data-v="244"></script>
+<title>Suma 10 – joc cu cifre, provocare zilnică | Pastelo</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pastelo">
+<meta property="og:title" content="Suma 10 – joc cu cifre, provocare zilnică">
+<meta property="og:description" content="Unește cifre vecine care fac 10 și golește tabla. Joc cu cifre relaxant și gratuit în browser, cu o provocare nouă în fiecare zi.">
+<meta property="og:url" content="https://playpastelo.com/suma10/">
+<meta property="og:image" content="https://playpastelo.com/og/suma10.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pastelo – Suma 10">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://playpastelo.com/og/suma10.jpg?v=1">
+<meta name="description" content="Unește cifre vecine care fac 10 și golește tabla. Joc cu cifre relaxant și gratuit în browser, cu o provocare nouă în fiecare zi.">
+<meta name="theme-color" content="#fbf7f2">
+<link rel="stylesheet" href="../shared/pastelo.css?v=244">
+<script src="../shared/figurine.js?v=244"></script>
+<script src="../shared/plus.js?v=244"></script>
+<script src="../shared/shop.js?v=244"></script>
+<script src="../shared/calm.js?v=244"></script>
+<script src="../shared/share.js?v=244"></script>
+<script src="motor.js?v=244"></script>
+<script src="texte.js?v=244"></script>
+<style>
+  /* Pastelo – Suma 10. Regula platformei: fără emoji în interfață (pictogramele sunt desenate aici sau vin din shared/icons.js). */
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  .app { max-width: 520px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: 12px 14px 12px; gap: 10px; }
+
+  .top { display: flex; align-items: center; gap: 10px; }
+  .top h1 { flex: 1; margin: 0; text-align: center; font-size: 26px; font-weight: 900; letter-spacing: .2px; }
+  .top .ico + .ico { margin-left: -4px; }
+  .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .seg { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 4px; gap: 4px; }
+  .seg button { flex: 1; padding: 9px 8px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 14px; color: var(--mut); transition: background var(--dur-2), color var(--dur-2); }
+  .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px var(--sh); }
+  .levels { display: flex; gap: 6px; justify-content: center; }
+  .levels[hidden] { display: none; }
+  .levels { align-items: center; justify-content: space-between; gap: 10px; }
+  .lvls { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
+  .lvls button { padding: 6px 12px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 13px; color: var(--mut); }
+  .lvls button.on { color: #3d3550; background: var(--p5); box-shadow: 0 1px 4px var(--sh); }
+  /* culorile nivelurilor, după greutate: Ușor verde, Mediu galben-portocaliu, Greu roz-roșu */
+  .lvls button[data-l="0"].on { background: #a8e6c4; } .lvls button[data-l="1"].on { background: #ffd69a; } .lvls button[data-l="2"].on { background: #ffa9b4; }
+  .lvls button[data-l="0"]:not(.on) { color: #4f9e74; } .lvls button[data-l="1"]:not(.on) { color: #c98a2e; } .lvls button[data-l="2"]:not(.on) { color: #d0647a; }
+  #mFree.l0 .big { background: #a8e6c4 !important; } #mFree.l1 .big { background: #ffd69a !important; } #mFree.l2 .big { background: #ffa9b4 !important; }
+  #mFree.l0 .badge { background: #dff6ea; color: #3f7d5c; } #mFree.l1 .badge { background: #fff0d6; color: #a06a1c; } #mFree.l2 .badge { background: #ffe1e5; color: #b04a60; }
+  /* „Altul nou”: buton separat, curcubeu, cu săgeată circulară */
+  .levels .new { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 11px; border-radius: var(--r-pill); font-weight: 900; font-size: 13px; color: #3d3550;
+    background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); box-shadow: 0 3px 0 rgba(0, 0, 0, .08); transition: transform var(--dur-1); }
+  .levels .new:active { transform: translateY(2px); box-shadow: none; }
+  .levels .new svg { width: 16px; height: 16px; fill: none; stroke: #3d3550; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease-out); }
+  .levels .new:active svg { transform: rotate(-120deg); }
+
+  .status { display: flex; justify-content: center; gap: 14px; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; }
+  .status b { color: var(--ink); }
+  .big.adCount[disabled] { opacity: 1; background: var(--cell); color: var(--mut); pointer-events: none; }
+  .peekRow { display: flex; justify-content: center; gap: 8px; }
+  .peekRow[hidden] { display: none; }
+  .peekBtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font-weight: 800; font-size: 13px; box-shadow: 0 2px 6px var(--sh); transition: transform var(--dur-1), opacity var(--dur-2); }
+  .peekBtn:active { transform: translateY(1px); }
+  .peekBtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .peekBtn b { min-width: 20px; height: 20px; border-radius: 10px; background: var(--p4); color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
+  .peekBtn[disabled] { opacity: .45; pointer-events: none; }
+  .peekBtn.ad { background: linear-gradient(135deg, #ffcf6b, #ff9db3); color: #3d2a2a; }
+  .peekBtn b[hidden] { display: none; }
+  /* reclama demonstrativă */
+  .adScreen { height: 150px; border-radius: 16px; margin: 10px 0; background: linear-gradient(120deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb, #ffd1e0); background-size: 300% 100%; animation: adMove 4s linear infinite; display: grid; place-items: center; }
+  .adScreen svg { width: 54px; height: 54px; fill: rgba(61, 53, 80, .55); }
+  @keyframes adMove { to { background-position: 300% 0; } }
+  .hint { text-align: center; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; transition: opacity var(--dur-3); }
+
+  .mod { position: fixed; inset: 0; background: rgba(40, 30, 55, .35); display: none; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); z-index: 20; overflow-y: auto; overscroll-behavior: contain; }
+  .mod.on { display: flex; }
+  .mod .card { width: min(92vw, 360px); margin: auto; padding: 22px; text-align: center; animation: pop .25s var(--ease-out); }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.04); } }
+  .mod h3 { margin: 0 0 8px; font-size: 22px; font-weight: 900; }
+  .mod p { color: var(--mut); margin: 6px 0; }
+  .mod .big { margin-top: 10px; }
+  .mod .ghost { background: var(--cell); color: var(--ink); }
+  .stats { display: flex; gap: 8px; margin: 12px 0 4px; }
+  .stats div { flex: 1; background: var(--bg); border-radius: 14px; padding: 10px 6px; }
+  .stats small { display: block; color: var(--mut); font-size: 12px; }
+  .stats b { font-size: 22px; font-weight: 900; }
+  .help ol { text-align: left; color: var(--ink); padding-left: 22px; margin: 8px 0; }
+  .help li { margin: 6px 0; }
+
+  /* meniul de intrare (ca la Blocuri / Cuvinte): provocarea zilei sau joc liber */
+  #menu { position: fixed; inset: 0; z-index: 15; background: var(--bg); overflow-y: auto; display: none; }
+  #menu.on { display: block; }
+  #menu .in { max-width: 480px; margin: 0 auto; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+  .mTop { display: flex; justify-content: space-between; align-items: center; }
+  .mCard { padding: 18px; text-align: left; position: relative; overflow: hidden; }
+  .mCard h3 { margin: 0; font-size: 21px; font-weight: 900; }
+  .mCard p { margin: 4px 0 12px; color: var(--mut); font-weight: 600; font-size: 14px; }
+  .mCard .big { margin: 0; }
+  .mCard .badge { position: absolute; top: 16px; right: 16px; font-weight: 900; font-size: 13px; background: var(--bg); padding: 5px 10px; border-radius: 99px; }
+  .mStats { display: flex; gap: 8px; margin: 2px 0 12px; }
+  .mStats span { flex: 1; text-align: center; padding: 7px 0; border-radius: 12px; background: var(--bg); font-weight: 800; font-size: 12px; color: var(--mut); }
+  .mStats span b { display: block; font-size: 17px; color: var(--ink); }
+  #mFree .lvls { margin: 2px 0 12px; justify-content: stretch; } #mFree .lvls button { flex: 1; padding: 8px 6px; }
+  .mHelp { align-self: center; background: none; color: var(--mut); font-weight: 800; padding: 8px 14px; }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; transition: .3s; z-index: 200; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Suma 10 ---------- */
+  :root { --s1: #c3d9ff; --s2: #9de5c8; --s3: #ffcdb0; --s4: #c9c4f6; --s5: #ffe59a; }
+  .top h1 span, .hero h2 span { background: linear-gradient(90deg, #f0956a, #f2b04f, #6bbf95, #7a9fe6, #9d8fe8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .status { gap: 16px; } .status span { white-space: nowrap; }
+  .stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
+  .board { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .board::before { content: ""; position: absolute; inset: -8px; border-radius: 22px; background: var(--cell); opacity: .55; }
+  .t { position: absolute; left: 0; top: 0; display: grid; place-items: center; border-radius: 14px; font-weight: 900; color: #3d3550; cursor: pointer; will-change: transform;
+    transition: transform .34s cubic-bezier(.34, 1.3, .55, 1), opacity .2s; box-shadow: inset 0 -3px 0 rgba(61, 53, 80, .09), inset 0 2px 0 rgba(255, 255, 255, .5); }
+  .t b { font: inherit; display: block; transition: transform .16s var(--ease-out); position: relative; z-index: 2; pointer-events: none; }
+  .t.gone { opacity: 0; pointer-events: none; }
+  .t::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 var(--ink); transition: box-shadow .12s; }
+  .t.sel::before { box-shadow: 0 0 0 3px var(--ink); }
+  .t.sel b { transform: scale(1.16); }
+  .t.sel { z-index: 3; }
+  .board.ten .t.sel::before { box-shadow: 0 0 0 4px #48b583; }
+  .board.no { animation: no .3s; } @keyframes no { 25% { transform: translateX(-6px); } 60% { transform: translateX(5px); } }
+  .t.hintS { animation: hs 1s ease-in-out infinite; z-index: 3; }
+  @keyframes hs { 0%, 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #ffb84d; } 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 10px rgba(255, 184, 77, .35); } }
+  .link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 4; }
+  .link path { fill: none; stroke: var(--ink); stroke-linecap: round; }
+  .board.ten .link path { stroke: #48b583; }
+  .pt { position: absolute; left: 0; top: 0; border-radius: 4px; pointer-events: none; z-index: 5; }
+  .fly { position: absolute; z-index: 6; font-weight: 900; color: var(--ink); pointer-events: none; transform: translate(-50%, -50%); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg), 0 0 2px var(--bg); white-space: nowrap; animation: fly .95s var(--ease-out) forwards; }
+  @keyframes fly { 0% { transform: translate(-50%, -30%) scale(.5); opacity: 0; } 25% { transform: translate(-50%, -60%) scale(1.15); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%, -170%) scale(1); opacity: 0; } }
+  /* suma care se adună, într-un loc fix, ca să nu stea sub deget */
+  .memo.sum { height: 40px; width: auto; overflow: visible; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 5px; font-weight: 900; font-size: 19px; color: var(--ink); }
+  .sum span { min-width: 32px; height: 34px; padding: 0 7px; border-radius: 11px; display: grid; place-items: center; color: #3d3550; }
+  .sum em { font-style: normal; color: var(--mut); } .sum strong { min-width: 40px; text-align: center; padding: 3px 10px; border-radius: 99px; background: var(--cell); }
+  .sum.ten strong { background: #a8e6c4; color: #1f5c40; } .sum.over strong { background: #ffc4cc; color: #8f2f45; }
+  .peekBtn.nudge { animation: nud 1s ease-in-out infinite; } @keyframes nud { 50% { box-shadow: 0 0 0 5px rgba(255, 184, 77, .45); } }
+  .peekRow { flex-wrap: wrap; }
+  .hero { text-align: center; margin: 2px 0 0; } .hero h2 { margin: 2px 0 0; font-size: 34px; font-weight: 900; letter-spacing: -.5px; } .hero p { margin: 2px 0 0; color: var(--mut); font-weight: 700; }
+  .hgrid { display: grid; grid-template-columns: repeat(5, 30px); gap: 5px; justify-content: center; margin: 6px auto 8px; }
+  .hgrid i { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 15px; color: #3d3550; animation: hIn .5s var(--ease-out) both; }
+  @keyframes hIn { from { transform: translateY(-18px) scale(.5); opacity: 0; } }
+  #mDay .big { background: #ffd3b8; color: #3d3550; } #mFree .big { background: var(--p4); color: #3d3550; }
+  .demo { display: flex; gap: 6px; justify-content: center; align-items: center; margin: 12px 0; font-weight: 900; font-size: 18px; } .demo i { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-style: normal; color: #3d3550; }
+  .perf { display: inline-block; margin: 2px auto 0; padding: 5px 14px; border-radius: 99px; background: #fff0c9; color: #7a5510; font-weight: 900; font-size: 14px; }
+  .perf[hidden] { display: none; }
+</style>
+<link rel="canonical" href="https://playpastelo.com/suma10/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Suma 10", "url": "https://playpastelo.com/suma10/", "description": "Joc cu cifre: unește cifre vecine care fac 10 și golește tabla. Provocare zilnică.", "genre": ["Puzzle", "Number puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/suma10.jpg?v=1"}</script>
+<link rel="stylesheet" href="../shared/land.css?v=244">
+<link rel="stylesheet" href="../shared/btn.css?v=244">
+<script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
+<link rel="stylesheet" href="../shared/end.css?v=244">
+</head>
+<body class="pgN pgS">
+<div class="app">
+  <div class="top">
+    <a class="ico" href="../index.html" id="home" aria-label="Meniu"><svg viewBox="0 0 24 24"><path d="M19.5 12H5.5"/><path d="M11 6l-6 6 6 6"/></svg></a>
+    <h1><span id="h1t">Suma 10</span></h1>
+    <button class="ico" id="helpBtn" aria-label="Cum se joacă"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
+    <button class="ico" id="setBtn" aria-label="Setări"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <div class="levels" id="levels" hidden>
+    <div class="lvls"><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button></div>
+    <button class="new" id="newBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.3"/><path d="M20.4 4.2v4.6h-4.6"/></svg><span id="newT"></span></button>
+  </div>
+  <div class="status" id="status"></div>
+  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="undoBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5 4.5 9l4 4"/><path d="M5 9h9.5a5 5 0 0 1 0 10H9"/></svg><span id="undoT"></span></button><button class="peekBtn" id="hintBtn"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="hintT"></span><b id="hintN"></b></button></div>
+  <div class="memo sum" id="sum" aria-live="off"></div>
+  <div class="stage" id="stage"><div class="board" id="board"></div></div>
+  
+  <div class="hint" id="hint"></div>
+</div>
+
+<div id="menu"><div class="in">
+  <div class="mTop">
+    <a class="ico" href="../index.html" id="mBack" aria-label="Toate jocurile"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></a>
+    <button class="ico" id="mSet" aria-label="Setări"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </div>
+  <div class="hero"><div class="hgrid" id="mGrid"></div><h2><span id="mTitle"></span></h2><p id="mSub"></p></div>
+  <div class="card mCard" id="mDay">
+    <span class="badge" id="mDayB"></span>
+    <h3 id="mDayT"></h3><p id="mDayP"></p>
+    <div class="mStats" id="mDayS"></div>
+    <button class="big" id="mDayGo"></button>
+  </div>
+  <div class="card mCard" id="mFree">
+    <span class="badge" id="mFreeB"></span>
+    <h3 id="mFreeT"></h3><p id="mFreeP"></p>
+    <div class="lvls" id="mLv"><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button></div>
+    <button class="big" id="mFreeGo"></button>
+  </div>
+  <button class="mHelp" id="mHelp"></button>
+</div></div>
+
+<div class="mod" id="winMod"><div class="card">
+  <h3 id="winT"></h3>
+  <p id="winP"></p>
+  <span class="perf" id="perf" hidden></span>
+  <div class="stats"><div><small id="sBackL"></small><b id="sBack">0</b></div><div><small id="sTimeL"></small><b id="sTime">0:00</b></div></div>
+  <div id="pdRes"></div>
+  <button class="big eaP eaN" id="againBtn"></button>
+  <button class="big eaS" id="shareBtn"></button>
+  <div class="eaR"><button class="big eaC" id="homeBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></button></div>
+</div></div>
+
+<div class="mod" id="helpMod"><div class="card help">
+  <h3 id="helpT"></h3>
+  <div class="demo" id="demo"></div>
+  <ol><li id="h1"></li><li id="h2"></li><li id="h3"></li><li id="h4"></li></ol>
+  <button class="big" data-close id="helpOk"></button>
+</div></div>
+
+<div class="mod" id="adMod"><div class="card">
+  <h3 id="adT"></h3>
+  <div class="adScreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></div>
+  <p id="adP"></p>
+  <button class="big adCount" id="adGet" disabled></button>
+  <button class="big ghost" id="adX"></button>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
+  var th = get("uitheme", "auto"); if (th !== "auto") document.documentElement.setAttribute("data-theme", th);
+  var RM = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || get("lite", false) === true;
+  var L = S10TX[(window.PL && PL.code) || "ro"] || S10TX.en, LOC = (window.PL && PL.loc) || "ro-RO";
+  document.title = L.title;
+  function dayKey() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function fmtT(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function backs(n) { return n === 0 ? L.u0 : n === 1 ? L.u1 : L.un.replace("{n}", n); }
+
+  // ---------- culorile: perechile care fac 10 au aceeași culoare; cu o temă aleasă, vin din temă ----------
+  function paint() {
+    var r = document.documentElement.style, on = get("theme", 0), map = [2, 1, 0, 4, 5];
+    for (var i = 1; i <= 5; i++) if (on) r.setProperty("--s" + i, "color-mix(in srgb, var(--p" + map[i - 1] + ") 80%, #fff)"); else r.removeProperty("--s" + i);
+  }
+  function colV(v) { return "var(--s" + (v > 5 ? 10 - v : v) + ")"; }
+  paint();
+
+  // ---------- starea jocului ----------
+  // G: W, H, ids[celulă] = numărul piesei (0 = gol), val[piesă], hist = [{ ids, p }], u = pași înapoi
+  var G = null, mode = "day", level = get("s10_lv", 0), gen = 0, timerH = null, path = [], drag = null, busy = 0, chain = 0;
+  function build(b) {
+    var ids = b.g.map(function (_, i) { return i + 1; }), val = [0].concat(b.g);
+    return { W: b.W, H: b.H, seed: b.seed, base: b.g, sol: b.sol, ids: ids, val: val, hist: [], u: 0, el: 0, t0: 0, hints: 0, hb: 0, done: false };
+  }
+  function grid() { return G.ids.map(function (i) { return i ? G.val[i] : 0; }); }
+  function left() { return G.ids.filter(Boolean).length; }
+  function elapsed() { return G.el + (G.t0 ? (Date.now() - G.t0) / 1000 : 0); }
+
+  // ---------- desen ----------
+  var board = $("board"), tiles = [], S = 50, GAP = 5, line = null;
+  function layout() {
+    var st = $("stage").getBoundingClientRect(); GAP = 6;
+    S = Math.max(26, Math.floor(Math.min((st.width - 22 - GAP * (G.W - 1)) / G.W, (st.height - 22 - GAP * (G.H - 1)) / G.H, 70)));
+    board.style.width = (G.W * S + (G.W - 1) * GAP) + "px"; board.style.height = (G.H * S + (G.H - 1) * GAP) + "px";
+    tiles.forEach(function (t) { if (t) { t.style.width = t.style.height = S + "px"; t.style.borderRadius = Math.round(S * .27) + "px"; t.style.fontSize = Math.round(S * .5) + "px"; } });
+    place(); link();
+  }
+  function xy(c) { return [(c % G.W) * (S + GAP), Math.floor(c / G.W) * (S + GAP)]; }
+  function mid(c) { var p = xy(c); return [p[0] + S / 2, p[1] + S / 2]; }
+  function place(delay) {
+    G.ids.forEach(function (id, c) {
+      if (!id) return; var t = tiles[id], p = xy(c); t.classList.remove("gone"); t.dataset.c = c;
+      t.style.transitionDelay = delay ? delay(c) + "ms" : ""; t.style.transform = "translate(" + p[0] + "px," + p[1] + "px)";
+    });
+  }
+  function render(drop) {
+    board.innerHTML = ""; tiles = []; path = [];
+    for (var i = 1; i < G.val.length; i++) {
+      var t = document.createElement("div"); t.className = "t gone"; t.style.background = colV(G.val[i]); t.innerHTML = "<b>" + G.val[i] + "</b>"; board.appendChild(t); tiles[i] = t;
+    }
+    board.insertAdjacentHTML("beforeend", '<svg class="link" aria-hidden="true"><path d=""/></svg>'); line = board.querySelector(".link path");
+    var me = ++gen;
+    if (drop && !RM) {
+      tiles.forEach(function (t) { t.style.transition = "none"; }); layout();
+      G.ids.forEach(function (id, c) { var t = tiles[id], p = xy(c); if (t) { t.style.transform = "translate(" + p[0] + "px," + (p[1] - 60 - S * 2) + "px)"; t.style.opacity = 0; } });
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        if (me !== gen) return; tiles.forEach(function (t) { t.style.transition = ""; t.style.opacity = ""; });
+        place(function (c) { return (G.H - 1 - Math.floor(c / G.W)) * 45 + (c % G.W) * 22; });
+        setTimeout(function () { if (me === gen) tiles.forEach(function (t) { t.style.transitionDelay = ""; }); }, 900);
+      }); });
+    } else layout();
+    status(); sumUI(); hint(G.done ? L.doneDay : L.go);
+  }
+  function status() {
+    $("status").innerHTML = "<span>" + L.left + " <b>" + left() + "</b></span><span>" + L.backs + " <b>" + G.u + "</b></span><span>" + L.time + " <b>" + fmtT(elapsed()) + "</b></span>";
+    var show = !G.done; $("peekRow").hidden = !show; if (!show) return;
+    $("undoBtn").disabled = !G.hist.length;
+    var hl = hintsLeft(), hb = $("hintBtn"); hb.classList.toggle("ad", hl <= 0);
+    $("hintT").textContent = hl <= 0 ? L.hintAd : L.hint; $("hintN").textContent = hl; $("hintN").hidden = hl <= 0;
+    hb.querySelector(".bulb").style.display = hl <= 0 ? "none" : ""; hb.querySelector(".play").style.display = hl <= 0 ? "" : "none";
+  }
+  function hint(s) { $("hint").textContent = s || ""; }
+  function sumOf() { return path.reduce(function (a, c) { return a + G.val[G.ids[c]]; }, 0); }
+  function sumUI(over) {
+    var e = $("sum"), s = sumOf(); e.className = "memo sum" + (over ? " over" : s === 10 ? " ten" : ""); board.classList.toggle("ten", s === 10);
+    if (!path.length) { e.innerHTML = ""; return; }
+    e.innerHTML = path.map(function (c) { var v = G.val[G.ids[c]]; return '<span style="background:' + colV(v) + '">' + v + "</span>"; }).join("<em>+</em>") + (over ? "<em>+</em>" + over : "") + "<em>=</em><strong>" + (over ? s + over : s) + "</strong>";
+  }
+  function link() {
+    if (!line) return; var d = "";
+    for (var i = 1; i < path.length; i++) { var a = mid(path[i - 1]), b = mid(path[i]), k = .33; d += "M" + (a[0] + (b[0] - a[0]) * k) + " " + (a[1] + (b[1] - a[1]) * k) + "L" + (b[0] - (b[0] - a[0]) * k) + " " + (b[1] - (b[1] - a[1]) * k); }
+    line.setAttribute("d", d); line.style.strokeWidth = Math.round(S * .16) + "px";
+  }
+  function mark() { tiles.forEach(function (t) { t.classList.remove("sel"); }); path.forEach(function (c) { tiles[G.ids[c]].classList.add("sel"); }); link(); sumUI(); }
+
+  // ---------- sunete și muzică (Web Audio, generate, fără fișiere) ----------
+  var SND = (function () {
+    var ac = null, sfxG, musG, calm = null;
+    var P = [62, 64, 66, 69, 71, 74, 76, 78, 81, 83, 86, 88];
+    function vol(k) { var v = get(k, 1); return typeof v === "number" ? Math.max(0, Math.min(1, v)) : 1; }
+    function ok(k) { return get(k, true) !== false; }
+    function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+    function ctx() {
+      if (ac) return ac;
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return null;
+      ac = new A();
+      var comp = ac.createDynamicsCompressor(); comp.connect(ac.destination);
+      sfxG = ac.createGain(); sfxG.connect(comp);
+      musG = ac.createGain(); musG.gain.value = 0; musG.connect(comp);
+      if (window.PCALM) calm = PCALM.create(ac, musG);
+      levels(); return ac;
+    }
+    function levels() {
+      if (!ac) return;
+      sfxG.gain.setTargetAtTime(ok("sfx") ? 0.5 * vol("sfxVol") : 0, ac.currentTime, 0.02);
+      musG.gain.setTargetAtTime(ok("mus") ? 0.9 * vol("musVol") : 0, ac.currentTime, 0.3);
+    }
+    function tone(m, t, g, len, partials) {
+      (partials || [[1, 1], [3, 0.12]]).forEach(function (p) {
+        var o = ac.createOscillator(), a = ac.createGain(); o.type = "sine"; o.frequency.value = hz(m) * p[0];
+        a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(g * p[1], t + 0.008);
+        a.gain.exponentialRampToValueAtTime(0.0001, t + len / (p[0] > 1 ? 2.5 : 1));
+        o.connect(a); a.connect(sfxG); o.start(t); o.stop(t + len + 0.05);
+      });
+    }
+    function bowl(m, t, g) { tone(m, t, g, 3.2, [[1, 1], [2.71, 0.3], [5.15, 0.1], [1.004, 0.5]]); }
+    function sfx(fn) { if (!ok("sfx") || vol("sfxVol") === 0) return; if (!ctx()) return; if (ac.state === "suspended") ac.resume(); fn(ac.currentTime); }
+    return {
+      // fiecare cifră adăugată urcă o treaptă; la 10 sună acordul; la golire, o cascadă
+      step: function (n) { sfx(function (t) { tone(P[Math.min(P.length - 1, 2 + n)], t, 0.11, 0.35); }); },
+      back: function () { sfx(function (t) { tone(69, t, 0.08, 0.25); tone(64, t + 0.07, 0.07, 0.3); }); },
+      no: function () { sfx(function (t) { tone(55, t, 0.1, 0.22); }); },
+      ten: function (k) { sfx(function (t) { tone(88, t, 0.05, 0.3); }); },
+      pop: function (n, ch) { sfx(function (t) { for (var i = 0; i < Math.min(5, n + 1); i++) tone(P[Math.min(P.length - 1, i * 2 + ch % 3)], t + i * 0.045, 0.12, 0.6); if (n > 3) bowl(P[7], t + .1, .09); }); },
+      land: function () { sfx(function (t) { tone(50, t, 0.09, 0.14, [[1, 1]]); }); },
+      win: function () { sfx(function (t) { [0, 2, 3, 5, 7, 9].forEach(function (k, i) { bowl(P[k], t + i * 0.14, 0.11); }); bowl(P[0] - 12, t + 1, 0.12); }); },
+      levels: levels,
+      music: function () {
+        var want = ok("mus") && vol("musVol") > 0 && !document.hidden;
+        if (want) { if (!ctx()) return; if (ac.state === "suspended") ac.resume(); if (calm) calm.start(); }
+        else if (calm) calm.stop();
+        levels();
+      },
+      hide: function () { if (!ac) return; if (document.hidden) { if (calm) calm.stop(); ac.suspend(); } else { ac.resume(); SND.music(); } }
+    };
+  })();
+  function firstGesture() { SND.music(); removeEventListener("pointerdown", firstGesture); removeEventListener("keydown", firstGesture); }
+  addEventListener("pastelo-audio", function () { if (get("mus", true) !== false) SND.music(); });   // la intrare sau la prima atingere (shared/leave.js)
+  addEventListener("pointerdown", firstGesture); addEventListener("keydown", firstGesture);
+  document.addEventListener("visibilitychange", function () { SND.hide(); });
+
+
+  function buzz(p) { if (navigator.vibrate && get("vib", true) !== false) try { navigator.vibrate(p); } catch (e) {} }
+
+  // ---------- mutări ----------
+  var overH = null;
+  function near(a, b) { return S10.nb(a, G.W, G.H).indexOf(b) >= 0; }
+  function start0() { if (!G.t0) { G.t0 = Date.now(); tick(); } }
+  // adaugă o căsuță la drum; întoarce true dacă s-a schimbat ceva
+  function add(c) {
+    if (!G.ids[c]) return false;
+    if (!path.length) { path = [c]; SND.step(0); buzz(5); mark(); return true; }
+    var last = path[path.length - 1];
+    if (path.length > 1 && path[path.length - 2] === c) { path.pop(); SND.step(path.length - 1); mark(); return true; }   // înapoi pe drum
+    if (path.indexOf(c) >= 0 || !near(last, c)) return false;
+    var v = G.val[G.ids[c]], s = sumOf();
+    if (s === 10) return false;
+    if (s + v > 10) { clearTimeout(overH); sumUI(v); hint(L.over + ": " + (s + v)); overH = setTimeout(function () { if (G && !G.done) { sumUI(); hint(L.go); } }, 700); return false; }
+    clearTimeout(overH); path.push(c); SND.step(path.length - 1); buzz(6); mark(); if (s + v === 10) { SND.ten(); buzz(14); } return true;
+  }
+  function clearPath(bad) { if (bad && path.length > 1) { SND.no(); board.classList.remove("no"); void board.offsetWidth; board.classList.add("no"); } path = []; mark(); }
+  function take() {
+    var p = path.slice(), me = gen, ids0 = G.ids.slice(), els = p.map(function (c) { return tiles[G.ids[c]]; }), ctr = [0, 0];
+    path = []; start0(); clearHint(); G.hist.push({ ids: ids0, p: p }); chain++;
+    p.forEach(function (c) { var m = mid(c); ctr[0] += m[0] / p.length; ctr[1] += m[1] / p.length; });
+    var g = ids0.slice(); p.forEach(function (c) { g[c] = 0; }); G.ids = S10.fall(g, G.W, G.H).g;
+    SND.pop(p.length, chain); buzz([12, 30, 16]); mark();
+    p.forEach(function (c, i) {
+      var t = els[i], q = xy(c); t.style.zIndex = 5; t.style.transitionDelay = i * 28 + "ms"; t.style.transform = "translate(" + q[0] + "px," + q[1] + "px) scale(1.22) rotate(" + (i % 2 ? 8 : -8) + "deg)"; t.classList.add("gone");
+      setTimeout(function () { t.style.zIndex = ""; t.style.transitionDelay = ""; }, 420);
+      if (!RM) sparks(mid(c), G.val[ids0[c]], i * 28);
+    });
+    if (!RM) fly(ctr, p.length > 3 ? L.good[Math.min(2, p.length - 4)] : "10", p.length > 3);
+    busy++; setTimeout(function () {
+      if (me !== gen) return; busy--; place(function (c) { return (c % G.W) * 12; });
+      if (left()) setTimeout(function () { if (me === gen) SND.land(); }, 190);
+    }, RM ? 0 : 170);
+    status(); save();
+    if (!left()) { win(); return; }
+    var dead = !S10.groups(grid(), G.W, G.H, 1).length; $("undoBtn").classList.toggle("nudge", dead); hint(dead ? L.stuck : L.go); if (dead) setTimeout(function () { SND.no(); }, 350);
+  }
+  function sparks(m, v, d) {
+    for (var i = 0; i < 6; i++) (function (i) {
+      var e = document.createElement("i"), a = Math.random() * 6.28, r = S * (.6 + Math.random() * .9), z = 5 + Math.random() * S * .13; e.className = "pt"; e.style.cssText = "width:" + z + "px;height:" + z + "px;background:" + colV(v); board.appendChild(e);
+      var an = e.animate([{ transform: "translate(" + (m[0] - z / 2) + "px," + (m[1] - z / 2) + "px) scale(1)", opacity: 1 }, { transform: "translate(" + (m[0] + Math.cos(a) * r) + "px," + (m[1] + Math.sin(a) * r + S * .35) + "px) rotate(" + (a * 60) + "deg) scale(.3)", opacity: 0 }], { duration: 520 + Math.random() * 220, delay: d + 60, easing: "cubic-bezier(.15,.7,.4,1)", fill: "both" });
+      an.onfinish = function () { e.remove(); };
+    })(i);
+  }
+  function fly(m, s, big) { var e = document.createElement("div"); e.className = "fly"; e.textContent = s; e.style.left = Math.max(S * .8, Math.min(G.W * (S + GAP) - S * .8, m[0])) + "px"; e.style.top = Math.max(S * .7, m[1]) + "px"; e.style.fontSize = Math.round(S * (big ? .62 : .72)) + "px"; board.appendChild(e); setTimeout(function () { e.remove(); }, 1000); }
+  function undo() {
+    if (!G || G.done || !G.hist.length || busy) return;
+    var h = G.hist.pop(); G.ids = h.ids; G.u++; chain = 0; path = []; clearHint(); mark(); SND.back(); start0();
+    h.p.forEach(function (c) { var t = tiles[G.ids[c]], q = xy(c); t.style.transform = "translate(" + q[0] + "px," + q[1] + "px)"; });
+    place(); $("undoBtn").classList.remove("nudge"); hint(L.go); status(); save();
+  }
+
+  // trage peste cifre (lăsarea degetului la 10 le ia) sau atinge-le pe rând
+  function cellAt(x, y, tight) {
+    var r = board.getBoundingClientRect(), u = S + GAP, px = x - r.left, py = y - r.top, c = Math.floor((px + GAP / 2) / u), q = Math.floor((py + GAP / 2) / u);
+    if (c < 0 || q < 0 || c >= G.W || q >= G.H) return -1;
+    if (tight) { var dx = px - (c * u + S / 2), dy = py - (q * u + S / 2); if (Math.hypot(dx, dy) > S * .47) return -1; }   // colțurile nu contează, ca diagonala să nu ia o cifră nedorită
+    return q * G.W + c;
+  }
+  board.addEventListener("pointerdown", function (e) {
+    if (!G || G.done || paused || busy) return; var c = cellAt(e.clientX, e.clientY); if (c < 0 || !G.ids[c]) return;
+    e.preventDefault(); clearHint(); try { board.setPointerCapture(e.pointerId); } catch (x) {}
+    var was = path.slice(), last = was[was.length - 1];
+    drag = { id: e.pointerId, c: c, moved: false, was: was, g: G };
+    if (was.length && was.indexOf(c) < 0 && near(last, c)) { if (!add(c)) drag.keep = true; else drag.tap = true; }
+    else if (was.length && c === last) { drag.off = true; }
+    else { path = []; add(c); }
+  });
+  board.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id || drag.g !== G) return;
+    // urmărim și punctele dintre două evenimente, ca la o mișcare rapidă să nu sărim peste o cifră
+    var x0 = drag.x === undefined ? e.clientX : drag.x, y0 = drag.y === undefined ? e.clientY : drag.y, n = Math.max(1, Math.ceil(Math.hypot(e.clientX - x0, e.clientY - y0) / (S * .25)));
+    for (var i = 1; i <= n; i++) {
+      var c = cellAt(x0 + (e.clientX - x0) * i / n, y0 + (e.clientY - y0) * i / n, true); if (c < 0 || c === drag.at) continue; drag.at = c;
+      if (c !== path[path.length - 1] && path.length) { if (add(c)) { drag.moved = true; drag.off = false; } }
+    }
+    drag.x = e.clientX; drag.y = e.clientY;
+  });
+  function up(e) {
+    if (!drag || e.pointerId !== drag.id) return; var d = drag; drag = null; if (d.g !== G || !path.length) return;
+    if (sumOf() === 10 && path.length > 1) { take(); return; }
+    if (d.off) { clearPath(); return; }
+    if (d.moved) clearPath(true);
+  }
+  board.addEventListener("pointerup", up);
+  board.addEventListener("pointercancel", function (e) { if (drag && drag.id === e.pointerId) { drag = null; clearPath(); } });
+  $("undoBtn").onclick = undo;
+  addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "z" && !anyMenu()) { e.preventDefault(); undo(); } });
+
+  // ---------- indiciu ----------
+  var hintH = null;
+  function hintsLeft() { return 3 + (window.PLX && PLX.plus() ? 1 : 0) + (G.hb || 0) - (G.hints || 0); }
+  function clearHint() { clearTimeout(hintH); tiles.forEach(function (t) { t.classList.remove("hintS"); }); }
+  function giveHint() {
+    if (!G || G.done || busy) return;
+    if (hintsLeft() <= 0) { showAd(); return; }
+    clearHint(); clearPath();
+    var p = null, r;
+    if (G.hist.every(function (h, i) { return G.sol[i] && h.p.slice().sort().join() === G.sol[i].slice().sort().join(); })) p = G.sol[G.hist.length];   // suntem încă pe drumul știut
+    if (!p) { r = S10.solve(grid(), G.W, G.H, 700); if (r.ok) p = r.path[0]; }
+    if (!p) { hint(r.ok === false ? L.hintDead : L.hintLost); $("undoBtn").classList.add("nudge"); SND.no(); return; }   // nu se consumă
+    G.hints++; save(); status(); hint(L.hintMsg); SND.step(3); p.forEach(function (c) { tiles[G.ids[c]].classList.add("hintS"); }); hintH = setTimeout(clearHint, 5000);
+  }
+  $("hintBtn").onclick = giveHint;
+  var adH = null;
+  function showAd() { var g = G; PADS.reward("indicii", { demo: function () { demoAd(g); }, done: function () { adDone(g); } }); }
+  function adDone(g) { if (g !== G || G.done) return; G.hb = (G.hb || 0) + 2; save(); status(); toast(L.adOk); }
+  function demoAd(g) {
+    var n = 5, m = $("adMod"), b = $("adGet"); $("adT").textContent = L.adT; $("adP").textContent = L.adP; $("adX").textContent = L.adClose;
+    b.disabled = true; b.textContent = L.adWait.replace("{s}", n); m.classList.add("on"); clearInterval(adH);
+    adH = setInterval(function () { n--; if (n > 0) { b.textContent = L.adWait.replace("{s}", n); return; } clearInterval(adH); m.classList.remove("on"); adDone(g); }, 1000);
+  }
+  $("adX").onclick = function () { clearInterval(adH); $("adMod").classList.remove("on"); };
+  function tick() { clearInterval(timerH); timerH = setInterval(function () { if (G && G.t0 && !G.done) status(); }, 500); }
+
+  // ---------- pornire, salvare ----------
+  function save() { if (mode === "day" && G && !G.done) set("s10_cur", { d: dayKey(), m: G.hist.map(function (h) { return h.p; }), u: G.u, el: Math.round(elapsed()), h: G.hints, hb: G.hb, n: left() }); }
+  function start(m, arg) {
+    gen++; mode = m; path = []; drag = null; busy = 0; chain = 0; clearInterval(timerH); clearInterval(adH); $("winMod").classList.remove("on"); $("adMod").classList.remove("on"); $("undoBtn").classList.remove("nudge");
+    $("levels").hidden = m !== "free"; document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
+    try { if (m === "arc") sessionStorage.removeItem("pst_scr_s10"); else sessionStorage.setItem("pst_scr_s10", JSON.stringify({ m: m, d: dayKey() })); } catch (e) {}
+    if (m === "free") { G = build(S10.free(arg || (Math.random() * 4294967296) >>> 0, level)); render(true); return; }
+    if (m === "arc") { G = build(S10.day(arg)); G.arc = arg; render(true); return; }
+    var dk = dayKey(), dn = get("s10_day", null), cur = get("s10_cur", null); G = build(S10.day(dk)); G.day = dk;
+    if (dn && dn.d === dk) { G.done = true; G.u = dn.u; G.el = dn.t; G.ids = G.ids.map(function () { return 0; }); render(); showWin(); return; }
+    if (cur && cur.d === dk && Array.isArray(cur.m) && cur.m.length + cur.u + cur.h > 0) {
+      try {
+        cur.m.forEach(function (p) { if (p.reduce(function (a, c) { return a + G.val[G.ids[c]]; }, 0) !== 10) throw 0; G.hist.push({ ids: G.ids.slice(), p: p }); var g = G.ids.slice(); p.forEach(function (c) { g[c] = 0; }); G.ids = S10.fall(g, G.W, G.H).g; });
+        G.u = cur.u || 0; G.el = cur.el || 0; G.hints = cur.h || 0; G.hb = cur.hb || 0; render(); if (G.hist.length) { G.t0 = Date.now(); tick(); } return;
+      } catch (e) { G = build(S10.day(dk)); G.day = dk; }
+    }
+    render(true);
+  }
+  function win() {
+    G.done = true; var t = Math.max(1, Math.round(elapsed())), perf = !G.u && !G.hints; G.el = t; G.t0 = 0; clearInterval(timerH); status(); hint("");
+    set("s10_games", (get("s10_games", 0) || 0) + 1); if (!G.u) set("s10_perf", (get("s10_perf", 0) || 0) + 1);
+    if (level === 2 && mode === "free") set("s10_hard", true);
+    if (mode === "day") {
+      var dk = G.day; set("s10_day", { d: dk, u: G.u, t: t }); try { localStorage.removeItem("pst_s10_cur"); } catch (e) {}
+      if (perf) set("s10_pd", true); if (new Date(dk + "T12:00").getDay() === 0) set("s10_sun", true);
+      var hh = get("hist", []); if (!Array.isArray(hh)) hh = []; if (hh.indexOf(dk) < 0) { hh.push(dk); set("hist", hh.sort().slice(-60)); }
+    } else if (mode === "arc" && window.PLX) PLX.arc("s", G.arc, [G.u, t]);
+    var me = gen; setTimeout(function () { if (me !== gen) return; SND.win(); confetti(); }, RM ? 0 : 260);
+    setTimeout(function () { if (me === gen) showWin(); }, RM ? 200 : 1500);
+  }
+  function confetti() {
+    if (RM) return; var w = G.W * (S + GAP), h = G.H * (S + GAP);
+    for (var i = 0; i < 46; i++) (function (i) {
+      var e = document.createElement("i"), z = 9 + Math.random() * 15, x = w / 2 + (Math.random() - .5) * w * .3, a = -Math.PI / 2 + (Math.random() - .5) * 2.2, v = h * (.5 + Math.random() * .6); e.className = "pt"; e.style.cssText = "width:" + z + "px;height:" + z + "px;border-radius:" + z * .28 + "px;background:var(--s" + (1 + i % 5) + ")"; board.appendChild(e);
+      e.animate([{ transform: "translate(" + x + "px," + h * .7 + "px) scale(.4)", opacity: 1 }, { transform: "translate(" + (x + Math.cos(a) * v) + "px," + (h * .7 + Math.sin(a) * v) + "px) rotate(" + (i * 47) + "deg) scale(1)", opacity: 1, offset: .45, easing: "cubic-bezier(.4,0,.9,.6)" }, { transform: "translate(" + (x + Math.cos(a) * v * 1.35) + "px," + (h * 1.15) + "px) rotate(" + (i * 90) + "deg) scale(.9)", opacity: 0 }], { duration: 1500 + Math.random() * 600, easing: "cubic-bezier(.1,.7,.4,1)", fill: "both" }).onfinish = function () { e.remove(); };
+    })(i);
+  }
+  function showWin() {
+    $("winT").textContent = L.winT; $("winP").textContent = mode === "day" ? L.winDay : mode === "arc" && window.PLX ? PLX.text().arc + " · " + PLX.short(G.arc) : L.winFree;
+    $("perf").hidden = !!G.u; $("perf").textContent = L.winPerf; $("shareBtn").style.display = mode === "arc" ? "none" : "";
+    $("sBack").textContent = G.u; $("sTime").textContent = fmtT(G.el); $("againBtn").textContent = mode === "day" ? L.again : L.againFree;
+    $("pdRes").className = ""; $("pdRes").innerHTML = ""; if (mode === "day" && window.PDAY) PDAY.result($("pdRes"), { g: "suma10", v: "", a: G.u, b: G.el, d: G.day });
+    $("winMod").classList.add("on"); shareP = shareBlob = null; if (mode !== "arc") try { prepShare(); } catch (e) {}
+  }
+
+  // ---------- trimiterea rezultatului ----------
+  var shareP = null, shareBlob = null;
+  function here() { return new URL("./", location.href).href.replace(/index\.html$/, ""); }
+  function prepShare() {
+    if (!window.PSHARE || !G) return null; var g0 = G, date = new Date().toLocaleDateString(LOC, { day: "numeric", month: "long" }), cs = getComputedStyle(document.documentElement), pal = ["", "#c3d9ff", "#9de5c8", "#ffcdb0", "#c9c4f6", "#ffe59a"];
+    var u0 = Math.min(74, Math.floor(460 / g0.H)), bh = g0.H * u0;
+    shareP = PSHARE.card({ sub: L.name + " · " + (mode === "day" ? L.day + " · " + date : L.free + " · " + L.lv[level]), bodyH: bh + 20,
+      draw: function (g, x, y, w, h, u) {
+        var gap = 7, c = u0 - gap, ox = x + (w - (g0.W * u0 - gap)) / 2; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "900 " + Math.round(c * .52) + "px " + u.F;
+        g0.base.forEach(function (v, i) { var X = ox + (i % g0.W) * u0, Y = y + 10 + Math.floor(i / g0.W) * u0; u.rr(g, X, Y, c, c, c * .27); g.fillStyle = pal[v > 5 ? 10 - v : v]; g.fill(); g.fillStyle = "#3d3550"; g.fillText(v, X + c / 2, Y + c * .54); });
+        g.textBaseline = "alphabetic";
+      },
+      big: fmtT(g0.el), unit: g0.u ? backs(g0.u) : L.winPerf, q: L.q, link: here() });
+    shareP.then(function (b) { if (shareP) shareBlob = b; }); return shareP;
+  }
+  $("shareBtn").onclick = function () {
+    var text = (mode === "day" ? L.invite : L.inviteFree).replace("{t}", fmtT(G.el)).replace("{u}", backs(G.u)) + "\n" + here() + "?s=1";
+    if (window.PSHARE) PSHARE.send({ blob: shareBlob || shareP || prepShare(), text: text, name: "pastelo-suma10.png" }); else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast(L.copied); });
+  };
+  function toast(s) { var t = $("toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2200); }
+
+  // ---------- butoane, texte ----------
+  $("levels").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.id !== "newBtn") { if (b.dataset.l === undefined) return; level = +b.dataset.l; set("s10_lv", level); } start("free"); });
+  $("againBtn").onclick = function () { start("free"); };
+  document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod" || m.id === "winMod") return; m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });
+  function chip(v) { return '<i style="background:' + colV(v) + '">' + v + "</i>"; }
+  function openHelp() { $("demo").innerHTML = chip(3) + "+" + chip(7) + "&nbsp;&nbsp;" + chip(2) + "+" + chip(4) + "+" + chip(4); $("helpMod").classList.add("on"); }
+  $("helpBtn").onclick = openHelp;
+  $("h1t").textContent = $("mTitle").textContent = L.name; $("newT").textContent = L.fresh; $("undoT").textContent = L.back; $("sBackL").textContent = L.backs; $("sTimeL").textContent = L.time;
+  document.querySelectorAll("#levels [data-l], #mLv [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; });
+  $("shareBtn").textContent = L.share; $("homeBtn2").setAttribute("aria-label", L.menu); $("homeBtn2").title = L.menu; $("helpT").textContent = L.helpT; ["h1", "h2", "h3", "h4"].forEach(function (k) { $(k).textContent = L[k]; }); $("helpOk").textContent = L.ok;
+  $("mSet").setAttribute("aria-label", L.set); $("setBtn").setAttribute("aria-label", L.set); $("mBack").setAttribute("aria-label", L.all); $("home").setAttribute("aria-label", L.menu); $("helpBtn").setAttribute("aria-label", L.helpL);
+
+  // ---------- setări (comune, shared/shop.js) + pauză cât e deschis un meniu ----------
+  var paused = false;
+  function anyMenu() { return !!document.querySelector(".psMod.on, .mod.on:not(#winMod), .plMod.on, #menu.on, body.adOn"); }
+  function syncPause() {
+    var p = anyMenu() && G && !G.done;
+    if (p && !paused) { paused = true; if (G.t0) { G.el = elapsed(); G.t0 = 0; save(); } status(); }
+    else if (!p && paused) { paused = false; if (G && G.hist.length && !G.done && !G.t0) { G.t0 = Date.now(); tick(); } }
+  }
+  new MutationObserver(syncPause).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  // „Reîncepe”: aceeași tablă de la început; mutările șterse se numără ca pași înapoi, ca în clasament să fie corect
+  function restart() { if (!G || G.done) return; clearPath(); clearHint(); if (G.hist.length) { G.u += G.hist.length; G.ids = G.hist[0].ids; G.hist = []; } $("undoBtn").classList.remove("nudge"); render(true); save(); }
+  if (window.PSHOP) {
+    PSHOP.init({
+      getLang: function () { return window.PL ? PL.base : "ro"; }, setLang: function (v) { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } },
+      toast: toast, audio: true, onAudio: function (k) { if (k === "mus") SND.music(); else SND.levels(); }, onChange: function () { paint(); }, dots: ["setBtn", "mSet"],
+      home: "../index.html", onMenu: function () { showMenu(); }, inGame: function () { return !$("menu").classList.contains("on"); }, onRestart: restart, canRestart: function () { return G && !G.done && G.hist.length; }
+    });
+    $("setBtn").onclick = $("mSet").onclick = function () { PSHOP.openSettings(); };
+  }
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ---------- meniul jocului ----------
+  function showMenu(keep) {
+    try { sessionStorage.removeItem("pst_scr_s10"); } catch (e) {}
+    if (G && G.t0 && !G.done) { G.el = elapsed(); G.t0 = 0; save(); } clearInterval(timerH); $("winMod").classList.remove("on");
+    var dk = dayKey(), dn = get("s10_day", null), cur = get("s10_cur", null), D = S10.DAYS[new Date().getDay()], isD = dn && dn.d === dk, isC = !isD && cur && cur.d === dk && (cur.m || []).length;
+    $("mSub").textContent = L.mSub; $("mDayT").textContent = L.day; $("mDayB").textContent = new Date().toLocaleDateString(LOC, { weekday: "long" });
+    $("mDayP").textContent = isD ? L.mDayDone.replace("{t}", fmtT(dn.t)).replace("{u}", backs(dn.u)) : isC ? L.mDayCur.replace("{n}", cur.n) : L.mDayP;
+    $("mDayS").innerHTML = ""; [[L.size, D[0] + "×" + D[1]], [L.solved, get("s10_games", 0) || 0], [L.perfect, get("s10_perf", 0) || 0]].forEach(function (q) { var sp = document.createElement("span"), b = document.createElement("b"); b.textContent = q[1]; sp.appendChild(b); sp.appendChild(document.createTextNode(q[0])); $("mDayS").appendChild(sp); });
+    $("mDayGo").textContent = isD ? L.seeRes : isC ? L.cont : L.play;
+    $("mFreeT").textContent = L.free; $("mFreeP").textContent = L.mFreeP; $("mFreeB").textContent = S10.LV[level][0] + "×" + S10.LV[level][1]; $("mFree").className = "card mCard l" + level;
+    document.querySelectorAll("#mLv [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
+    $("mFreeGo").textContent = L.start; $("mHelp").textContent = "? " + L.helpL;
+    if (!keep) $("mGrid").innerHTML = [3, 7, 1, 4, 6, 9, 5, 2, 8, 5].map(function (v, i) { return '<i style="background:' + colV(v) + ";animation-delay:" + i * 35 + 'ms">' + v + "</i>"; }).join("");
+    var sy = $("menu").scrollTop; $("menu").classList.add("on"); $("menu").scrollTop = keep ? sy : 0;
+  }
+  function hideMenu() { $("menu").classList.remove("on"); }
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.PDAY) PDAY.pill($("mDayGo"), function () { PDAY.open({ g: "suma10", v: "" }); });
+    if (window.PLX) PLX.pill(document.querySelector("#mDay .pdPill"), function () { PLX.archive({ g: "s", play: function (d) { hideMenu(); start("arc", d); } }); });
+  });
+  $("mDayGo").onclick = function () { hideMenu(); start("day"); };
+  $("mFreeGo").onclick = function () { hideMenu(); start("free"); };
+  $("mLv").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (!b) return; level = +b.dataset.l; set("s10_lv", level); showMenu(true); });
+  $("mHelp").onclick = openHelp; $("home").onclick = function (e) { e.preventDefault(); showMenu(); }; $("homeBtn2").onclick = function () { showMenu(); };
+
+  addEventListener("resize", function () { if (G) layout(); });
+  if (window.ResizeObserver) { var lw = ""; new ResizeObserver(function () { var r = $("stage").getBoundingClientRect(), k = Math.round(r.width) + "x" + Math.round(r.height); if (k !== lw && G) { lw = k; layout(); } }).observe($("stage")); }
+  document.addEventListener("visibilitychange", function () {
+    if (!G || G.done) return;
+    if (document.visibilityState === "hidden") { if (G.t0) { G.el = elapsed(); G.t0 = 0; save(); } } else if (G.hist.length && !G.t0 && !paused) { G.t0 = Date.now(); tick(); }
+  });
+  var qm = (location.search.match(/[?&]m=(day|free)\b/) || [])[1], scr = null; try { scr = JSON.parse(sessionStorage.getItem("pst_scr_s10") || "null"); } catch (e) {}
+  if (qm) start(qm); else if (scr && scr.d === dayKey() && scr.m === "day" && !((get("s10_day", null) || {}).d === dayKey())) start("day"); else showMenu();
+  if (!get("s10_help", false)) { set("s10_help", true); setTimeout(openHelp, 400); }
+  if (/[?&]test\b/.test(location.search)) window.__s10 = { G: function () { return G; }, start: start, mid: function (c) { var r = board.getBoundingClientRect(), m = mid(c); return [r.left + m[0], r.top + m[1]]; }, path: function () { return path.slice(); }, busy: function () { return busy; } };
+})();
+</script>
+</body>
+</html>

@@ -75,7 +75,7 @@
     try {
       if (STANDALONE && IOS && !localStorage.getItem("pastelo_pwaHi") && !localStorage.getItem("pastelo_sb_auth")) {
         var any = false;
-        for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^pst_(games|hist|w_stats|nu_games|wday|day)/.test(k)) { any = true; break; } }
+        for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^pst_(games|hist|w_stats|nu_games|s10_games|wday|day)/.test(k)) { any = true; break; } }
         localStorage.setItem("pastelo_pwaHi", "1");
         if (!any) setTimeout(function () {
           var x = L();

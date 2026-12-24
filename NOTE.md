@@ -394,3 +394,12 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 Toate jocurile cer reclama prin `PADS.reward(...)`. Cât `CFG.on = false` rulează reclama de probă și nu se încarcă nimic de la Google.
 Pornire, în ordinea asta: 1) site aprobat în AdSense; 2) cererea H5 Games Ads aprobată; 3) mesajul de acord publicat în AdSense (Privacy & messaging, varianta cu 3 butoane); 4) paragraful nou la confidențialitate, după acordul lui Bogdan; 5) CSP din blocuri/, cuvinte/, nuante/ și tools/cloudflare_headers.txt lărgit cu domeniile Google; 6) `CFG.on = true`.
 Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou o dată pe zi.
+
+## Suma 10 (v244)
+- Fișiere: suma10/index.html (joc), suma10/motor.js (`S10`: table, căderea cifrelor, căutarea drumului), suma10/texte.js (8 limbi). Test table: `node tools/suma10test.js`.
+- Regula: cifre vecine (sus, jos, stânga, dreapta) care fac exact 10 dispar, cele de deasupra cad. Tabla se construiește invers, deci are mereu un drum până la capăt; tabla zilei depinde numai de dată. Mărimea crește de luni (4×5) până duminică (6×7).
+- Nu schimba `S10.day`, `S10.make`, `S10.DAYS`: ar schimba tablele zilei și arhiva pentru jucători.
+- Chei: pst_s10_day {d,u,t}, s10_cur, s10_games, s10_perf, s10_pd, s10_sun, s10_hard, s10_lv, s10_help. Jurnal: litera "s" = [pași înapoi, secunde].
+- Clasament: joc `suma10` în day_submit / day_board (tools/server/day_suma10.sql); a = pași înapoi, b = secunde; contează primul rezultat.
+- Pagina principală: un joc = un rând. Provocările zilei sunt 6 din 24 dec 2026 (înainte 5: `D.tot(zi)`). La un joc nou se schimbă și pragul din shared/push.js (`dday`).
+- Joc nou, lista completă: index.html (rând, stare, total, exp., insigne, Despre), shared/i18n/*.js (hub, badges), daytop.js, plusx.js, push.js, account.js, pwa.js, bump.sh, mksw.py, build_site.py, sitemap.xml, manifest, admin PG, og/<joc>.jpg, funcțiile de pe server.

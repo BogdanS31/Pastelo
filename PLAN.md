@@ -23,7 +23,8 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [x] **Joc nou: Nuanțe** — demo publicat pe 19 dec (v64).
 - [ ] Nuanțe: traducerea textelor din joc în cele 6 limbi (acum ro + en), sunete, partajare ca imagine.
 - [ ] Următoarele jocuri posibile: Fire, Pictograme.
-- [ ] **Idee de joc: Suma 10** (notat 22 dec) — detaliile vin de la Bogdan mai târziu.
+- [x] **Suma 10** (24 dec, v244) — jocul nou, cu tabla zilei, joc liber pe 3 niveluri, clasament, arhivă, 4 insigne.
+- [ ] **Joc nou: puzzle** (cerut 24 dec) — în meniu apare deja „Puzzle – În curând”; ideea se alege cu Bogdan.
 - [x] (v201) **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
 
 - [x] (v200, în toate jocurile) Blocuri: comparația cu ceilalți jucători la provocarea zilei (scorurile în Supabase, „mai mult decât X% dintre jucătorii de azi”, clasamentul zilei). Ținta cu stele e gata (v82).
@@ -151,6 +152,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v244: joc nou Suma 10 (tabla zilei, joc liber, clasament, arhivă, 4 insigne); meniul principal pe rânduri; provocările zilei sunt 6; „Puzzle – În curând”.
 - v243: linkurile de promovare se pot măsura (?de=…): admin → Invitați → De unde vin; confidențialitatea spune asta în 8 limbi
 - v242: reclamele trec printr-o singură funcție (shared/ads.js), oprită până la aprobarea Google; mementoul zilnic alertează chiar dacă cel vechi e încă necitit; marketing trecut în plan
 - v241: ads.txt și eticheta AdSense pentru verificarea site-ului (fără scripturi de reclame)

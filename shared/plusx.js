@@ -1,7 +1,7 @@
 /* Pastelo – ce e nou în Plus: arhiva provocărilor zilei, statistici detaliate, un indiciu în plus.
    PLX.plus() – are Plus?;  PLX.log(tip, zi, valoare) – rezultatele de la provocarea zilei (pst_dlog), pentru statistici;
    PLX.arc(tip, zi, valoare) – rezultatele din arhivă (pst_arc);  PLX.archive({ g, play }) – calendarul arhivei;  PLX.stats() – statisticile.
-   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit).
+   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit), "s" = Suma 10 ([pași înapoi, secunde]).
    Arhiva începe la 1 decembrie 2026. Ziua de ieri e liberă pentru toți; restul zilelor sunt în Pastelo Plus. */
 (function () {
   var TX = {
@@ -30,6 +30,7 @@
     if (t === "w") { e.w = e.w || {}; Object.keys(v).forEach(function (k) { if (!(k in e.w)) e.w[k] = v[k]; }); }
     else if (t === "b") e.b = Math.max(e.b || 0, v);
     else if (t === "n") { if (!e.n || v[0] < e.n[0]) e.n = v; }
+    else if (t === "s") { if (!e.s || v[0] < e.s[0] || v[0] === e.s[0] && v[1] < e.s[1]) e.s = v; }
     else e[t] = v;   // pb / pn / pw: procentul față de ceilalți
     var ks = Object.keys(o).sort(); while (ks.length > 400) delete o[ks.shift()];
     set(store, o);
@@ -100,7 +101,7 @@
   }
 
   // ---------- arhiva ----------
-  // o.g: "b" | "n" | "w"; o.play(zi)
+  // o.g: "b" | "n" | "w" | "s"; o.play(zi)
   function archive(o) {
     var t = T(), m = modal(t.arcT), c = m.firstChild, last = today(1), P = plus(), cur = new Date(last + "T12:00"); cur.setDate(1);
     var sl = window.PSEL && PSEL.get("arc_" + o.g); if (sl && sl.d === last) cur = new Date(sl.m + "-01T12:00");   // luna la care rămăsese
@@ -145,7 +146,7 @@
     function card(ti, body, p) { return '<div class="plK"><h4>' + ti + "</h4>" + body + (p ? "<p>" + p + "</p>" : "") + "</div>"; }
     // calendarul ultimelor 12 săptămâni
     var dn = real ? get("dayN", {}) || {} : {}, hist = real ? get("hist", []) || [] : [], end = new Date(), wd = (end.getDay() + 6) % 7, cells = "";
-    for (var i = 11 * 7 + wd; i >= 0; i--) { var k = today(i), v = real ? Math.max(dn[k] || 0, hist.indexOf(k) >= 0 ? 1 : 0) : (i * 7 % 6); cells += '<i style="' + (v ? "background:var(--p4,#a6a1e8);opacity:" + (0.28 + 0.144 * Math.min(5, v)).toFixed(2) : "") + '"></i>'; }
+    for (var i = 11 * 7 + wd; i >= 0; i--) { var k = today(i), v = real ? Math.max(dn[k] || 0, hist.indexOf(k) >= 0 ? 1 : 0) : (i * 7 % 6); cells += '<i style="' + (v ? "background:var(--p4,#a6a1e8);opacity:" + (0.28 + 0.12 * Math.min(6, v)).toFixed(2) : "") + '"></i>'; }
     h += card(t.act, '<div class="plH">' + cells + "</div>", t.actP);
     var tot = W.dist.reduce(function (a, b) { return a + b; }, 0), mx = Math.max.apply(null, W.dist.concat(1)), av = tot ? W.dist.reduce(function (a, b, j) { return a + b * (j + 1); }, 0) / tot : 0;
     h += card(t.dist, tot ? '<div class="plD">' + W.dist.map(function (v, j) { return "<div><span>" + (j + 1) + '</span><i style="width:' + Math.round(78 * v / mx) + '%"></i>' + (v || "") + "</div>"; }).join("") + "</div>" : "", tot ? f(t.avg, { a: av.toLocaleString(loc(), { maximumFractionDigits: 1 }) }) : t.wait);
@@ -154,14 +155,14 @@
     h += card(t.prog, B.length > 1 ? bars(B, bm) : "", B.length ? (real ? f(t.progP, { d: short(ks[B.indexOf(bm)]), s: nf(bm) }) : "") : t.wait);
     var kn = real ? Object.keys(D).filter(function (k) { return D[k].n; }).sort().slice(-30) : [], Nn = real ? kn.map(function (k) { return D[k].n[0]; }) : [30, 28, 25, 27, 22, 24, 20], nm = Math.min.apply(null, Nn.concat(1e9));
     h += card(t.nu, Nn.length > 1 ? bars(Nn, nm) : "", Nn.length ? f(t.nuP, { s: nf(nm) }) : t.wait);
-    var pc = []; if (real) Object.keys(D).forEach(function (k) { ["pb", "pn", "pw"].forEach(function (q) { if (typeof D[k][q] === "number") pc.push(D[k][q]); }); }); else pc = [72];
+    var pc = []; if (real) Object.keys(D).forEach(function (k) { ["pb", "pn", "pw", "ps"].forEach(function (q) { if (typeof D[k][q] === "number") pc.push(D[k][q]); }); }); else pc = [72];
     var pa = pc.length ? Math.round(pc.reduce(function (a, b) { return a + b; }, 0) / pc.length) : 0;
     h += card(t.cmp, pc.length ? '<div class="plP"><i style="width:' + pa + '%"></i></div>' : "", pc.length ? f(t.cmpP, { p: pa }) : t.wait);
     return h;
   }
   function stats() {
     var t = T(), m = modal(t.stT), c = m.firstChild, P = plus(), W = sum(), lv = get("live", {}) || {};
-    var tiles = [[t.bRec, nf(get("best", 0) || 0)], [t.games, nf((get("games", 0) || 0) + W.played + (get("nu_games", 0) || 0))], [t.words, nf(W.won)], [t.streak, nf(get("maxStreak", 0) || 0)], [t.duels, nf(lv.w || 0)], [t.lines, nf(get("life", 0) || 0)]];
+    var tiles = [[t.bRec, nf(get("best", 0) || 0)], [t.games, nf((get("games", 0) || 0) + W.played + (get("nu_games", 0) || 0) + (get("s10_games", 0) || 0))], [t.words, nf(W.won)], [t.streak, nf(get("maxStreak", 0) || 0)], [t.duels, nf(lv.w || 0)], [t.lines, nf(get("life", 0) || 0)]];
     c.innerHTML = "<h3></h3><div class=plS>" + tiles.map(function (x) { return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>"; }).join("") + "</div>" + (P ? charts(true) : '<div class="plL"><div class="plKs" aria-hidden="true">' + charts(false) + '</div><div class="plO"><span></span><button type="button" class="plB go"></button></div></div>') + '<button type="button" class="plB cl"></button>';
     c.querySelector("h3").textContent = t.stT; c.querySelector(".cl").textContent = t.close; c.querySelector(".cl").onclick = m.close;
     if (!P) { c.querySelector(".plO span").textContent = t.lock; var g = c.querySelector(".plO .go"); g.textContent = t.get; g.onclick = function () { goPlus(m); }; }

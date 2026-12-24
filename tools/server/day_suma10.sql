@@ -1,0 +1,6 @@
+-- v244: Suma 10 în clasamentul zilei (migrarea day_scores_suma10)
+-- day_board: 'suma10' adăugat în lista de jocuri permise.
+-- day_submit, ramura nouă:
+--   elsif g = 'suma10' then
+--     if vv <> '' or a > 5000 or coalesce(b,0) < 3 then return '{}'::jsonb; end if;
+--     kk := -(a::bigint * 100000 + least(b, 99999));   -- mai puțini pași înapoi, apoi timp mai mic

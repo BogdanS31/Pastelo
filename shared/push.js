@@ -37,17 +37,17 @@
   }
   function hh(h) { var d = new Date(); d.setHours(h, 0, 0, 0); try { return d.toLocaleTimeString((window.PL && PL.loc) || "en-GB", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return h + ":00"; } }
 
-  // starea zilei din datele jocurilor (aceeași regulă ca pe pagina principală: 5 provocări)
+  // starea zilei din datele jocurilor (aceeași regulă ca pe pagina principală: 6 provocări)
   function dayKey(off) { var d = new Date(Date.now() - (off || 0) * 864e5); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function g(k) { return lsGet("pst_" + k); }
   function status() {
     var today = dayKey(0), y = dayKey(1);
-    var day = g("day") || {}, wday = g("wday") || {}, nu = g("nu_day") || {};
-    var tasks = (day.last === today ? 1 : 0) + (nu.d === today ? 1 : 0);
+    var day = g("day") || {}, wday = g("wday") || {}, nu = g("nu_day") || {}, s10 = g("s10_day") || {};
+    var tasks = (day.last === today ? 1 : 0) + (nu.d === today ? 1 : 0) + (s10.d === today ? 1 : 0);
     [5, 6, 7].forEach(function (n) { if (["ro", "en", "ru", "es", "pt", "fr", "de", "it"].some(function (l) { var s = g("w_" + l + n); return s && s.d === today && s.done; })) tasks++; });
     var bS = (day.last === today || day.last === y) ? (day.streak || 0) : 0, wS = (wday.last === today || wday.last === y) ? (wday.streak || 0) : 0;
     var playedToday = day.last === today || wday.last === today;
-    return { dday: tasks >= 5 ? today : null, stk: Math.max(bS, wS), sd: playedToday ? today : y };
+    return { dday: tasks >= 6 ? today : null, stk: Math.max(bS, wS), sd: playedToday ? today : y };
   }
 
   function rpc(fn, body, keepalive) {
