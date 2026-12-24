@@ -26,7 +26,12 @@
     rama: "........|.##..##.|........|........|........|........|.##..##.|........",
     val: "........|........|.#...#..|#.#.#.#.|...#...#|........|........|........",
     stea: "...#....|........|.#...#..|........|...#....|........|.#...#..|........",
-    puncte: "........|.#..#..#|........|........|#..#..#.|........|........|.#..#..#"
+    puncte: "........|.#..#..#|........|........|#..#..#.|........|........|.#..#..#",
+    // Luna plină (ianuarie 2027)
+    luna: "........|...##...|..#..#..|.#....#.|.#....#.|..#..#..|...##...|........",
+    secera: "...##...|..#.....|.#......|.#......|.#......|.#......|..#.....|...##...",
+    noapte: "........|..##....|.#....#.|.#......|.#......|..##....|........|........",
+    lac: "...##...|...##...|........|........|.##..##.|........|#..##..#|........"
   };
   function pat(k) { var o = []; PAT[k].split("|").join("").split("").forEach(function (c, i) { if (c === "#") o.push(i); }); return o; }
   function lv(g, p) { var o = { g: g }; if (p) { o.pat = pat(p); g.forEach(function (x) { if (x.t === "stones") x.n = Math.min(x.n, o.pat.length); }); } return o; }
@@ -64,7 +69,10 @@
   //   HAND[4] = [lv([L(8)]), lv([S(8)], "inima"), …];
   // Dacă lipsește o lună, apare aventura construită automat de gen(). Nu se schimbă o aventură deja apărută (jucătorii sunt la mijlocul ei).
   // 3 = ianuarie 2027, 4 = februarie 2027, … Desenele noi se adaugă în PAT. Greutatea se verifică cu tools/advsim.py.
-  var HAND = {};
+  var HAND = {
+    3: [lv([C(5, 8)]), lv([S(8)], "noapte"), lv([L(9)]), lv([X(9)]), lv([K(3), L(8)]), lv([S(10), C(1, 10)], "secera"), lv([M(2), L(10)]), lv([C(3, 14), X(10)]),
+      lv([S(12), K(3)], "lac"), lv([L(18)]), lv([X(13), M(2)]), lv([S(10), L(14)], "secera"), lv([K(4), C(0, 14)]), lv([M(3), C(5, 16)]), lv([S(12), X(12), K(4)], "luna")]
+  };
   function relDate(a) { return new Date(FIRST.y, FIRST.m + a - 3, 1); }   // a ≥ 3
   var now = new Date(), count = 2; while (relDate(count + 1) <= now) count++;
   var levels = A1.concat(A2), i; for (i = 3; i <= count; i++) levels = levels.concat(HAND[i] || gen(i));
