@@ -427,7 +427,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Invitat cu 1–5 jocuri: cedează numele în fața unui cont sau după 3 zile fără nicio intrare. Peste 5 jocuri: îl păstrează (90 de zile de la ultima intrare). Numele unui cont nu se pierde niciodată.
 - Fără cont, jocul verifică numele o dată pe zi; dacă l-a luat altcineva, jucătorul primește varianta liberă și un mesaj.
 
-## Puzzle (v255)
+## Puzzle (v256)
 - `puzzle/desene.js` – 12 locuri desenate din cod (fără fotografii, nimic de pe internet); `PZD.pic(cheie)` dă mereu același desen, poza zilei are cheia = data. Zile speciale: 24–25 dec. iarna, 31 dec. orașul (în `pic`). Un loc nou = încă un `S.push(...)`, dar atunci se schimbă ordinea zilelor viitoare.
 - `puzzle/motor.js` – tăierea pieselor (`jig`), 24 de siluete (`SHAPES`, # = căsuță, f = fața) împărțite în piese (`forma`), table de fire care se pot umple mereu (`fire`). Verificare: `node tools/puzzletest.js`. `PZM.API` se mărește împreună cu verificarea din `index.html` când se schimbă legătura dintre ele.
 - `puzzle/index.html` – totul pe un canvas: masa, tava, piesele. Pe telefon piesa stă deasupra degetului; în tavă, tragi în sus ca să iei piesa și în lateral ca să derulezi (sau ții apăsat).
