@@ -1,7 +1,7 @@
 /* Pastelo – ce e nou în Plus: arhiva provocărilor zilei, statistici detaliate, un indiciu în plus.
    PLX.plus() – are Plus?;  PLX.log(tip, zi, valoare) – rezultatele de la provocarea zilei (pst_dlog), pentru statistici;
    PLX.arc(tip, zi, valoare) – rezultatele din arhivă (pst_arc);  PLX.archive({ g, play }) – calendarul arhivei;  PLX.stats() – statisticile.
-   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit), "s" = Suma 10 ([pași înapoi, secunde]).
+   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit), "s" = Suma 10 ([câte „+”, secunde]).
    Arhiva începe la 1 decembrie 2026. Ziua de ieri e liberă pentru toți; restul zilelor sunt în Pastelo Plus. */
 (function () {
   var TX = {
