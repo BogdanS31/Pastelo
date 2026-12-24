@@ -3,7 +3,7 @@
 import json, os, re, shutil, sys
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from mksw import amprenta, fisier
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = os.path.join(root, "dist")
-DIRS = [".well-known", "admin", "blocuri", "confidentialitate", "cuvinte", "dezabonare", "licente", "logo", "nuante", "og", "picaturi", "preturi", "puzzle", "rambursari", "shared", "suma10", "termeni"]
+DIRS = [".well-known", "admin", "blocuri", "confidentialitate", "cuvinte", "dezabonare", "licente", "logo", "nuante", "og", "picaturi", "preturi", "puzzle", "rambursari", "shared", "suma10", "termeni", "trio"]
 FILES = ["index.html", "ads.txt", "404.html", "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js", "version.json"]
 shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
 for d in DIRS: shutil.copytree(os.path.join(root, d), os.path.join(out, d), ignore=shutil.ignore_patterns(".*", "*.md"))
@@ -17,7 +17,7 @@ for dp, _, fn in os.walk(out):
         if not f.endswith((".html", ".js", ".webmanifest")): continue
         p = os.path.join(dp, f); s = open(p, encoding="utf-8").read()
         if f == "update.js": continue   # aici „index.html” e doar comparat, nu deschis
-        t = re.sub(r'''(["'])((?:\.\./|\./)?(?:blocuri|cuvinte|nuante|picaturi|puzzle|suma10|termeni|licente|confidentialitate|rambursari|preturi|admin)/|\.\./)index\.html(?=["'?#])''', r"\1\2", s)
+        t = re.sub(r'''(["'])((?:\.\./|\./)?(?:blocuri|cuvinte|nuante|picaturi|puzzle|suma10|trio|termeni|licente|confidentialitate|rambursari|preturi|admin)/|\.\./)index\.html(?=["'?#])''', r"\1\2", s)
         t = re.sub(r'''(["'])(/?)index\.html\?''', lambda m: m[1] + (m[2] or "./") + "?", t)
         if t != s: n += 1; open(p, "w", encoding="utf-8").write(t)
 # sw.js: amprentele fișierelor așa cum ajung pe site (după scurtarea adreselor)

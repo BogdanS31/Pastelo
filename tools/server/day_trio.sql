@@ -1,0 +1,6 @@
+-- v265: Trio în clasamentul zilei (migrarea day_scores_trio)
+-- day_board: 'trio' adăugat în lista de jocuri permise. guest_plays: 't_games' numărat la jocurile invitaților.
+-- day_submit:
+--   elsif g = 'trio' then   -- a = puncte, b = piese sparte; contează cel mai mare scor al zilei
+--     if vv <> '' or a < 60 or a > 150000 or coalesce(b,0) < 3 or b > 2500 or a > 3000 + b * 200 then return '{}'; end if; kk := a;
+--   on conflict … where (g in ('blocuri','picaturi','trio') or g = 'suma10' and vv = 'p') and excluded.k > s.k

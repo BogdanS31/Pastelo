@@ -24,10 +24,10 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [ ] Nuanțe: traducerea textelor din joc în cele 6 limbi (acum ro + en), sunete, partajare ca imagine.
 - [ ] Următoarele jocuri posibile: Fire, Pictograme.
 - [x] **Suma 10** (24 dec, v244) — jocul nou, cu tabla zilei, joc liber pe 3 niveluri, clasament, arhivă, 4 insigne.
-- [ ] **3 jocuri de adăugat** (toate desenele aprobate de Bogdan pe 24 dec; planșa „Jocuri noi Pastelo”):
+- [x] **3 jocuri de adăugat** (toate desenele aprobate de Bogdan pe 24 dec; planșa „Jocuri noi Pastelo”):
   - [x] **1. Puzzle** (v256) — un joc cu trei moduri: Poza zilei (24 / 48 / 96 de piese, clasament pe timp), Umple forma (niveluri), Fire (niveluri). De făcut mai târziu: arhiva pozelor pentru Plus, siluete noi.
   - [x] **2. Picături** (v262) — provocarea zilei cu 60 de piese și clasament, joc liber, niveluri Stele, 4 insigne. De făcut mai târziu: duel pe aceleași piese.
-  - [ ] **3. Trio** (un fel de Candy Crush) — trei la fel la rând, mutări limitate, scopuri, piese speciale; piese, nume și efecte proprii.
+  - [x] **3. Trio** (v265) — trei la fel la rând: provocarea zilei cu 25 de mutări și clasament, joc liber, niveluri cu stele, piese speciale proprii (săgeată, cruce, curcubeu), 4 insigne. De făcut mai târziu: duel pe aceeași tablă.
 - [ ] **După toate jocurile:** verificare pe internet și în magazinele de aplicații (App Store, Google Play) că niciun joc nu seamănă prea mult cu altele: nume, logo, culori, piese, ecrane, texte, reguli. Pentru fiecare joc: ce există deja, ce seamănă, ce schimbăm. (cerut de Bogdan pe 24 dec)
 - [x] (v201) **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
 
@@ -156,6 +156,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v265: joc nou Trio: trei la fel la rând, provocarea zilei cu 25 de mutări și clasament, joc liber, niveluri cu stele, 4 insigne
 - v264: Cuvinte: jocul nu se mai blochează după o actualizare (lista de cuvinte se încarcă mereu; dacă nu vine, te întorci în meniu)
 - v263: pagina principală pe telefon: insignele pe un singur rând care se trage lateral, cele câștigate primele
 - v262: joc nou Picături: provocarea zilei cu 60 de piese și clasament, joc liber, niveluri Stele, 4 insigne; admin: țara din care intră jucătorii

@@ -4,8 +4,8 @@
 cd "$(dirname "$0")/.."
 V=$1
 printf '{"v":"%s"}\n' "$V" > version.json
-sed -i -E "s/(update\.js(\?v=[0-9]+)?\" data-v=\")[0-9]+/\1$V/" index.html blocuri/index.html cuvinte/index.html nuante/index.html picaturi/index.html puzzle/index.html suma10/index.html
-sed -i -E "s#((src|href)=\"(\.\./)?(shared/)?[a-z]+\.(js|css))(\?v=[0-9]+)?\"#\1?v=$V\"#g" index.html blocuri/index.html cuvinte/index.html nuante/index.html picaturi/index.html puzzle/index.html suma10/index.html
-grep -o 'update.js?v=[0-9]*" data-v="[0-9]*"' index.html blocuri/index.html cuvinte/index.html nuante/index.html picaturi/index.html puzzle/index.html suma10/index.html
+sed -i -E "s/(update\.js(\?v=[0-9]+)?\" data-v=\")[0-9]+/\1$V/" index.html blocuri/index.html cuvinte/index.html nuante/index.html picaturi/index.html puzzle/index.html suma10/index.html trio/index.html
+sed -i -E "s#((src|href)=\"(\.\./)?(shared/)?[a-z]+\.(js|css))(\?v=[0-9]+)?\"#\1?v=$V\"#g" index.html blocuri/index.html cuvinte/index.html nuante/index.html picaturi/index.html puzzle/index.html suma10/index.html trio/index.html
+grep -o 'update.js?v=[0-9]*" data-v="[0-9]*"' index.html blocuri/index.html cuvinte/index.html nuante/index.html picaturi/index.html puzzle/index.html suma10/index.html trio/index.html
 python3 tools/mksw.py "$V"
 sed -i -E "s#(src=\"(\.\./)+shared/lang\.js)(\?v=[0-9]+)?\"#\1?v=$V\"#" termeni/index.html confidentialitate/index.html licente/index.html preturi/index.html rambursari/index.html termeni/2026-12-22/index.html

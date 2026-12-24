@@ -456,6 +456,16 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Chei: `pst_pc_day` {d, s, b}, `pst_pc_best`, `pst_pc_free` (record liber), `pst_pc_l` (nivelul Stele), `pst_pc_games`, `pst_pc_days`, `pst_pc_burst`, `pst_pc_chain`, `pst_pc_big`, `pst_pc_clean`, `pst_pc_help`; partide începute: `pst_pc_D` / `_F` / `_R`.
 - Clasament: `day_submit` cu g = `picaturi`, v = "", a = puncte, b = picături sparte (`tools/server/day_picaturi.sql`). Din 25 dec. ziua plină are 8 provocări (`D.tot`, `shared/push.js`).
 
+## Trio (24 dec, v265)
+- Trei la fel la rând pe o tablă 8 × 8, cu piese, nume, efecte și ecrane proprii (șase forme zâmbitoare: cerc, pătrat, stea, triunghi, hexagon, trifoi). Fără dulciuri, fără hartă de niveluri, fără vieți.
+- `trio/motor.js` (TRM: regulile, fără desen; determinist: aceeași cheie = aceeași tablă și aceleași piese care cad pe fiecare coloană), `trio/texte.js` (TRTX, 8 limbi), `trio/index.html` (canvas; fiecare piesă se desenează o dată pe mărime). Test: `node tools/triotest.js` (reguli + un jucător automat pe trei niveluri de iscusință).
+- Piesa = culoarea 1–6 + 8 × felul (1 săgeată pe rând, 2 săgeată pe coloană, 3 cruce); 32 = curcubeu. Patru la rând → săgeată, colț / T → cruce, cinci la rând → curcubeu. Două speciale alăturate se combină.
+- Moduri: `zi` (25 de mutări, 6 culori, 3 scopuri a câte +500, stele la 3000 / 5500 / 9000; se poate relua, contează cel mai mare scor), `liber` (20 de mutări; săgeata dă +1, crucea și curcubeul +2), `nivel` (scop: culori, căsuțe de aprins sau piese speciale; mutările rămase dau câte 100 de puncte).
+- 3 indicii pe joc (4 cu Plus), apoi reclamă pentru +2; 1 amestecare pe joc, apoi reclamă +1 (nu la provocarea zilei). Fără mutări la `liber` și `nivel`: o singură dată pe joc, reclamă pentru +5 mutări (cu Plus, fără reclamă).
+- Chei: `pst_tr_day` {d, s, b, st}, `pst_tr_best`, `pst_tr_free`, `pst_tr_l` (nivelul), `pst_tr_ls` (stelele pe nivel, câte o cifră), `pst_tr_games`, `pst_tr_days`, `pst_tr_chain`, `pst_tr_rb`, `pst_tr_help`; partide începute: `pst_tr_D` / `_F` / `_R`.
+- Clasament: `day_submit` cu g = `trio`, v = "", a = puncte, b = piese sparte (`tools/server/day_trio.sql`). Din 25 dec. ziua plină are 9 provocări (`D.tot`, `shared/push.js`).
+- Pagina principală: placa „În curând” a fost scoasă (nu mai e niciun joc anunțat). Pe calculator, când ziua e plină, trofeul ocupă două coloane, ca cele 7 jocuri să umple rândurile.
+
 ## Țara jucătorilor în admin (24 dec, v262)
 - `shared/account.js` → `country()`: citește `loc` de la `/cdn-cgi/trace` (Cloudflare, pe domeniul nostru), o dată pe zi (`pastelo_cc`). Se trimite doar codul țării: în canalul „online”, în rezumatul invitaților (`cc`) și, la conturi, cu `set_cc` (tabel `account_cc`; adminul citește cu `admin_cc`). Fără adresă IP, fără oraș. E scris în pagina de confidențialitate, în toate limbile.
 - Browserul cu care verifică Claude site-ul are `bot: 1` și apare în admin ca „Claude (verificare)”.
