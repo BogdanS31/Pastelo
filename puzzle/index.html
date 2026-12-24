@@ -8,23 +8,23 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=260"></script>
+<script src="../shared/leave.js?v=261"></script>
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="../shared/lang.js?v=260"></script>
-<script src="../shared/icons.js?v=260"></script>
-<script src="../shared/push.js?v=260" defer></script>
-<script src="../shared/account.js?v=260"></script>
-<script src="../shared/pay.js?v=260"></script>
-<script src="../shared/ads.js?v=260"></script>
-<script src="../shared/names.js?v=260" defer></script>
-<script src="../shared/plusx.js?v=260"></script>
-<script src="../shared/mytheme.js?v=260"></script>
-<script src="../shared/daytop.js?v=260" defer></script>
-<script src="../shared/feedback.js?v=260" defer></script>
-<script src="../shared/newsletter.js?v=260" defer></script>
-<script src="../shared/nozoom.js?v=260"></script>
-<script src="../shared/update.js?v=260" data-v="260"></script>
+<script src="../shared/lang.js?v=261"></script>
+<script src="../shared/icons.js?v=261"></script>
+<script src="../shared/push.js?v=261" defer></script>
+<script src="../shared/account.js?v=261"></script>
+<script src="../shared/pay.js?v=261"></script>
+<script src="../shared/ads.js?v=261"></script>
+<script src="../shared/names.js?v=261" defer></script>
+<script src="../shared/plusx.js?v=261"></script>
+<script src="../shared/mytheme.js?v=261"></script>
+<script src="../shared/daytop.js?v=261" defer></script>
+<script src="../shared/feedback.js?v=261" defer></script>
+<script src="../shared/newsletter.js?v=261" defer></script>
+<script src="../shared/nozoom.js?v=261"></script>
+<script src="../shared/update.js?v=261" data-v="261"></script>
 <title>Puzzle online gratuit – o poză nouă în fiecare zi | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -39,15 +39,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/puzzle.jpg">
 <meta name="description" content="Puzzle gratuit în browser: în fiecare zi un desen nou din 24, 48 sau 96 de piese, siluete de umplut și fire de legat. Merge pe telefon, fără descărcare.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=260">
-<script src="../shared/figurine.js?v=260"></script>
-<script src="../shared/plus.js?v=260"></script>
-<script src="../shared/shop.js?v=260"></script>
-<script src="../shared/calm.js?v=260"></script>
-<script src="../shared/share.js?v=260"></script>
-<script src="desene.js?v=260"></script>
-<script src="motor.js?v=260"></script>
-<script src="texte.js?v=260"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=261">
+<script src="../shared/figurine.js?v=261"></script>
+<script src="../shared/plus.js?v=261"></script>
+<script src="../shared/shop.js?v=261"></script>
+<script src="../shared/calm.js?v=261"></script>
+<script src="../shared/share.js?v=261"></script>
+<script src="desene.js?v=261"></script>
+<script src="motor.js?v=261"></script>
+<script src="texte.js?v=261"></script>
 <style>
   /* Pastelo – Puzzle. Regula platformei: fără emoji în interfață (pictogramele sunt desenate aici sau vin din shared/icons.js). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -142,14 +142,24 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .perf { display: inline-block; margin: 2px auto 0; padding: 5px 14px; border-radius: 99px; background: #fff0c9; color: #7a5510; font-weight: 900; font-size: 14px; } .perf[hidden] { display: none; }
   #winPic { display: block; width: 132px; height: 176px; border-radius: 16px; margin: 4px auto 8px; object-fit: cover; box-shadow: 0 4px 14px var(--sh); } #winPic[hidden] { display: none; }
   .help li { font-size: 14.5px; }
+  /* colecția: tot ce ai terminat */
+  .colB { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border: 0; font: inherit; color: var(--ink); text-align: left; } .colB:active { transform: scale(.985); } .colB .fan { flex: none; position: relative; width: 58px; height: 50px; } .colB .fan i { position: absolute; left: 14px; top: 4px; width: 31px; height: 41px; border-radius: 8px; background: #ffd98a center/cover; box-shadow: 0 1px 5px var(--sh); border: 2.5px solid var(--card); } .colB .fan i:nth-child(1) { transform: rotate(-15deg) translate(-11px, 1px); background-color: #9cc6f5; } .colB .fan i:nth-child(2) { transform: rotate(14deg) translate(11px, 1px); background-color: #f7a8bd; }
+  .colB span { flex: 1; min-width: 0; } .colB b { display: block; font-weight: 900; font-size: 18px; } .colB small { display: block; color: var(--mut); font-weight: 700; font-size: 13px; line-height: 1.3; } .colB em { flex: none; font-style: normal; font-weight: 900; font-size: 14px; background: var(--bg); padding: 4px 11px; border-radius: 99px; }
+  #col { position: fixed; inset: 0; z-index: 25; background: var(--bg); display: none; overflow-y: auto; overscroll-behavior: contain; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); } #col.on { display: block; }
+  #col .in { max-width: 640px; margin: 0 auto; padding: 12px 16px 28px; } #col .top h1 { font-size: 23px; padding-right: 46px; } #col .seg { margin: 14px 0 16px; } #col .seg button { font-size: 13.5px; white-space: nowrap; } #col .seg button small { opacity: .75; font-weight: 800; margin-left: 4px; } @media (max-width: 379px) { #col .top h1 { font-size: 19px; } #col .seg button { font-size: 12px; padding: 7px 4px; white-space: normal; line-height: 1.15; min-width: 0; } #col .seg button small { display: block; margin: 1px 0 0; } }
+  .cg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } @media (min-width: 560px) { .cg { grid-template-columns: repeat(4, 1fr); } }
+  .ci { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-align: center; min-width: 0; } .ci:active { transform: scale(.97); } .ci .f { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 16px; background: var(--card); box-shadow: 0 2px 9px var(--sh); overflow: hidden; } .ci.sq .f { aspect-ratio: 1; } .ci img, .ci canvas { display: block; width: 100%; height: 100%; object-fit: cover; } .ci small { display: block; margin-top: 6px; font-weight: 800; font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ce { text-align: center; color: var(--mut); font-weight: 700; padding: 46px 24px; line-height: 1.4; }
+  #cvMod .f { display: block; width: min(62vw, 220px); margin: 4px auto 12px; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 16px var(--sh); background: var(--bg); } #cvMod .f > * { display: block; width: 100%; height: auto; } #cvMod { z-index: 30; }
+  #winMod .colL { display: block; margin: 0 auto 8px; padding: 4px 12px; background: none; border: 0; font: inherit; font-weight: 800; font-size: 13.5px; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; } #winMod .colL[hidden] { display: none; }
   @media (orientation: landscape) and (max-height: 520px) { .stage canvas { left: 0; } }
 </style>
 <link rel="canonical" href="https://playpastelo.com/puzzle/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Puzzle", "url": "https://playpastelo.com/puzzle/", "description": "Puzzle online: un desen nou în fiecare zi din 24, 48 sau 96 de piese, siluete de umplut și fire de legat.", "genre": ["Puzzle", "Jigsaw puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/puzzle.jpg"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=260">
-<link rel="stylesheet" href="../shared/btn.css?v=260">
+<link rel="stylesheet" href="../shared/land.css?v=261">
+<link rel="stylesheet" href="../shared/btn.css?v=261">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
-<link rel="stylesheet" href="../shared/end.css?v=260">
+<link rel="stylesheet" href="../shared/end.css?v=261">
 </head>
 <body class="pgN pgZ">
 <div class="app">
@@ -184,14 +194,23 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   </div>
   <div class="card mCard" id="cF"><div class="pzH"><canvas class="th sq" id="thF" width="276" height="276"></canvas><div><h3 id="cFt"></h3><p id="cFp"></p><span class="lv" id="cFl"></span></div></div><button class="big" id="cFgo" style="margin-top:12px"></button></div>
   <div class="card mCard" id="cL"><div class="pzH"><canvas class="th sq" id="thL" width="276" height="276"></canvas><div><h3 id="cLt"></h3><p id="cLp"></p><span class="lv" id="cLl"></span></div></div><button class="big" id="cLgo" style="margin-top:12px"></button></div>
+  <button class="card colB" id="colB" type="button"><span class="fan" aria-hidden="true"><i></i><i></i><i></i></span><span><b id="colT"></b><small id="colP"></small></span><em id="colN"></em></button>
   <button class="mHelp" id="mHelp"></button>
 </div></div>
+
+<div id="col"><div class="in">
+  <div class="top"><button class="ico" id="colX" type="button"><svg viewBox="0 0 24 24"><path d="M19.5 12H5.5"/><path d="M11 6l-6 6 6 6"/></svg></button><h1 id="colH"></h1></div>
+  <div class="seg" id="colS"><button type="button" data-k="poza"></button><button type="button" data-k="forma"></button><button type="button" data-k="fire"></button></div>
+  <div class="cg" id="colG"></div><p class="ce" id="colE" hidden></p>
+</div></div>
+<div class="mod" id="cvMod"><div class="card"><h3 id="cvT"></h3><span class="f" id="cvF"></span><p id="cvP"></p><button class="big" id="cvGo" type="button"></button><button class="big ghost" data-close id="cvX" type="button"></button></div></div>
 
 <div class="mod" id="winMod"><div class="card">
   <h3 id="winT"></h3>
   <img id="winPic" alt="" hidden>
   <span class="perf" id="perf" hidden></span>
   <div class="stats"><div><small id="w1L"></small><b id="w1"></b></div><div><small id="w2L"></small><b id="w2"></b></div></div>
+  <button class="colL" id="colL" type="button" hidden></button>
   <div id="pdRes"></div>
   <button class="big eaP eaN" id="againBtn"></button>
   <button class="big eaS" id="shareBtn"></button>
@@ -236,7 +255,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   function run() { if (!G.t0 && !G.done) { G.t0 = Date.now(); tick(); } }
   function clock() { var e = $("scN"), t = mmss(elapsed()); if (e.firstChild && e.firstChild.nodeType === 3) { if (e.firstChild.data !== t) e.firstChild.data = t; } else e.insertBefore(document.createTextNode(t), e.firstChild); }
   var tH = null; function tick() { clearInterval(tH); tH = setInterval(function () { if (!G || !G.t0) { clearInterval(tH); return; } clock(); }, 500); }
-  function key() { return mod === "poza" ? (G.free ? "pz_F" : "pz_D" + G.n) : "pz_r_" + mod; }
+  function key() { return G.rep ? "pz_X" : mod === "poza" ? (G.free ? "pz_F" : "pz_D" + G.n) : "pz_r_" + mod; }   // G.rep = reluat din colecție: nu atinge partida începută
 
   // ---------- desen: măsuri ----------
   var stage = $("stage"), cv = $("cv"), cx = cv.getContext("2d"), bg = document.createElement("canvas"), bx = bg.getContext("2d"), DPR = 1, W = 0, H = 0, A = {}, raf = 0, last = 0, parts = [], drag = null, press = null;
@@ -552,7 +571,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   $("adX").onclick = function () { clearInterval(adH); $("adMod").classList.remove("on"); };
   $("seeBtn").onclick = function () { see = !see; paintBg(); status(); need(); }; $("edgeBtn").onclick = function () { edge = !edge; sx = 0; trayPos(true); status(); need(); }; $("redoBtn").onclick = askRedo;
   function askRedo() { if (!G || G.done) return; if (!G.mv) return; if (mod === "fire") { redo(); return; } $("giveP").textContent = L.redoP; $("giveMod").classList.add("on"); }
-  function redo() { if (mod === "poza") begin("poza", { fresh: true, free: G.free, seed: G.seed, n: G.n }); else if (mod === "fire") { G.p = G.ends.map(function () { return []; }); G.mv++; hint(L.goL); status(); save(); need(); } else begin(mod, { fresh: true }); }
+  function redo() { if (mod === "poza") begin("poza", { fresh: true, free: G.free, seed: G.seed, n: G.n, rep: G.rep }); else if (mod === "fire") { G.p = G.ends.map(function () { return []; }); G.mv++; hint(L.goL); status(); save(); need(); } else begin(mod, { fresh: true, lv: G.lv, rep: G.rep }); }
   $("giveN").onclick = function () { $("giveMod").classList.remove("on"); }; $("giveY").onclick = function () { $("giveMod").classList.remove("on"); redo(); };
 
   // ---------- salvare ----------
@@ -573,31 +592,32 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   }
   function begin(m, o) {
     o = o || {}; gen++; var me = gen; clearInterval(tH); clearInterval(adH); drag = press = null; parts = []; sx = sv = 0; ["winMod", "adMod", "giveMod"].forEach(function (i) { $(i).classList.remove("on"); }); mod = m; see = edge = false; G = null; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); var v;
-    try { sessionStorage.setItem("pst_scr_pz", JSON.stringify({ m: m, free: !!o.free, n: o.n || cnt, d: dayKey() })); } catch (e) {}
+    try { if (o.rep) sessionStorage.removeItem("pst_scr_pz"); else sessionStorage.setItem("pst_scr_pz", JSON.stringify({ m: m, free: !!o.free, n: o.n || cnt, d: dayKey() })); } catch (e) {}
     if (m === "poza") {
-      var n = o.n || cnt, d = dayKey(), kk = o.free ? "pz_F" : "pz_D" + n; v = o.fresh ? null : saved(kk); if (v && !o.free && v.d !== d) v = null; if (v && o.free) n = v.n;
+      var n = o.n || cnt, d = dayKey(), kk = o.rep ? "pz_X" : o.free ? "pz_F" : "pz_D" + n; v = o.fresh || o.rep ? null : saved(kk); if (v && !o.free && v.d !== d) v = null; if (v && o.free) n = v.n;
       var seed = o.free ? (v ? v.seed : o.seed || "f" + Math.floor(Math.random() * 1e9)) : d, z = SIZES[n], j = PZM.jig(seed, z[0], z[1]);
-      var g = { n: n, rows: z[0], cols: z[1], free: !!o.free, seed: seed, d: d, jig: j, el: v ? v.el : 0, t0: 0, mv: v ? v.mv : 0, h: v ? v.h : 0, hb: v ? v.hb : 0, it: [], tray: [], on: [], left: n };
+      var g = { rep: !!o.rep, n: n, rows: z[0], cols: z[1], free: !!o.free, seed: seed, d: d, jig: j, el: v ? v.el : 0, t0: 0, mv: v ? v.mv : 0, h: v ? v.h : 0, hb: v ? v.hb : 0, it: [], tray: [], on: [], left: n };
       for (var i = 0; i < n; i++) g.it.push({ id: i, r: Math.floor(i / z[1]), c: i % z[1], st: "l" });
       if (v) { v.t.forEach(function (id) { if (g.it[id] && g.it[id].st === "l") { g.it[id].st = "t"; g.tray.push(id); } }); v.b.forEach(function (b) { var q = g.it[b[0]]; if (q && q.st === "l") { q.st = "b"; q.x = b[1]; q.y = b[2]; g.on.push(q.id); } }); } else j.order.forEach(function (id) { g.it[id].st = "t"; g.tray.push(id); });
       g.left = g.tray.length + g.on.length; $("modeT").textContent = (g.free ? L.otherT : L.poza + " · " + new Date().toLocaleDateString(LOC, { day: "numeric", month: "long" })) + " · " + L.pcs.replace("{n}", n); $("load").textContent = L.loading; $("load").hidden = false; hint("");
       loadPic(seed).then(function (p) { if (me !== gen) return; g.pic = p; g.ready = true; G = g; $("load").hidden = true; hint(L.goP); layout(); status(); if (g.left) { save(); if (g.mv) run(); } else win(); });
       return;
     }
-    $("load").hidden = true; var lv = o.lv || get("pz_l_" + m, 1), kv = "pz_r_" + m; v = o.fresh ? null : saved(kv); if (v && v.lv !== lv) v = null; $("modeT").textContent = L[m] + " · " + L.lvl.replace("{n}", lv);
+    $("load").hidden = true; var lv = o.lv || get("pz_l_" + m, 1), kv = "pz_r_" + m; v = o.fresh || o.rep ? null : saved(kv); if (v && v.lv !== lv) v = null; $("modeT").textContent = L[m] + " · " + L.lvl.replace("{n}", lv);
     if (m === "forma") {
-      var f = PZM.forma(lv); G = { lv: lv, w: f.w, h: f.h, cells: f.cells, has: {}, fc: f.face, turn: f.turn, el: v ? v.el : 0, t0: 0, mv: v ? v.mv : 0, it: [], tray: [], on: [], ready: true }; f.cells.forEach(function (c) { G.has[c[0] + "," + c[1]] = 1; });
+      var f = PZM.forma(lv); G = { rep: !!o.rep, lv: lv, w: f.w, h: f.h, cells: f.cells, has: {}, fc: f.face, turn: f.turn, el: v ? v.el : 0, t0: 0, mv: v ? v.mv : 0, it: [], tray: [], on: [], ready: true }; f.cells.forEach(function (c) { G.has[c[0] + "," + c[1]] = 1; });
       f.pieces.forEach(function (p, i) { var q = { id: i, cells: p.cells, at: p.at, col: p.col, st: "t" }; setRot(q, p.rot); G.it.push(q); }); G.tray = f.order.slice();
       if (v) try { var T = [], B = []; v.t.forEach(function (t) { setRot(G.it[t[0]], t[1]); T.push(t[0]); }); v.b.forEach(function (b) { var q = G.it[b[0]]; setRot(q, b[1]); q.st = "b"; q.at2 = [b[2], b[3]]; q.x = b[3] + q.pw / 2; q.y = b[2] + q.ph / 2; B.push(q.id); }); if (T.length + B.length === G.it.length) { G.tray = T; G.on = B; } else throw 0; } catch (e) { begin(m, { fresh: true, lv: lv }); return; }
       hint(f.turn ? L.goT : L.goF);
     } else {
-      var q = PZM.fire(lv), n2 = q.n, S = q.sol.map(function (p) { return p.map(function (c) { return c[0] * n2 + c[1]; }); }); G = { lv: lv, n: n2, sol: S, ends: S.map(function (p) { return [p[0], p[p.length - 1]]; }), p: v && v.p && v.p.length === S.length ? v.p : S.map(function () { return []; }), cur: -1, el: v ? v.el : 0, t0: 0, mv: v ? v.mv : 0, ready: true }; hint(L.goL);
+      var q = PZM.fire(lv), n2 = q.n, S = q.sol.map(function (p) { return p.map(function (c) { return c[0] * n2 + c[1]; }); }); G = { rep: !!o.rep, lv: lv, n: n2, sol: S, ends: S.map(function (p) { return [p[0], p[p.length - 1]]; }), p: v && v.p && v.p.length === S.length ? v.p : S.map(function () { return []; }), cur: -1, el: v ? v.el : 0, t0: 0, mv: v ? v.mv : 0, ready: true }; hint(L.goL);
     }
     layout(); status(); save(); if (G.mv) run();
   }
   function win() {
     if (G.done) return; G.el = Math.max(1, Math.round(elapsed())); G.t0 = 0; G.done = true; clearInterval(tH); var me = gen, t = G.el, best = false, k = key(); del(k); set("pz_games", (get("pz_games", 0) || 0) + 1);
     if (mod === "poza") {
+      keep(G.seed, G.n, t);
       var b = get("pz_best", {}) || {}; if (!b[G.n] || t < b[G.n]) { best = !!b[G.n]; b[G.n] = t; set("pz_best", b); } if (G.n === 96) set("pz_big", true); if (!G.h) set("pz_clean", true);
       if (!G.free) {
         var o = get("pz_day", null); if (!o || o.d !== G.d) o = { d: G.d, r: {} }; if (!o.r[G.n] || t < o.r[G.n]) o.r[G.n] = t; if (!o.n || G.n >= o.n) { o.n = G.n; o.t = o.r[G.n]; } set("pz_day", o); set("pz_days", (get("pz_days", 0) || 0) + 1);
@@ -609,7 +629,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   }
   function showEnd(best) {
     $("winT").textContent = mod === "poza" ? L.winP : mod === "forma" ? L.winF : L.winL; $("perf").hidden = !best; $("perf").textContent = L.recN; $("winPic").hidden = mod !== "poza"; if (mod === "poza") $("winPic").src = G.pic.src;
-    $("w1L").textContent = L.time; $("w1").textContent = mmss(G.el); $("w2L").textContent = mod === "poza" ? L.piecesL : L.levelL; $("w2").textContent = mod === "poza" ? G.n : G.lv; $("againBtn").textContent = mod === "poza" ? L.newPic : L.next;
+    $("w1L").textContent = L.time; $("w1").textContent = mmss(G.el); $("w2L").textContent = mod === "poza" ? L.piecesL : L.levelL; $("w2").textContent = mod === "poza" ? G.n : G.lv; $("againBtn").textContent = mod === "poza" ? L.newPic : L.next; $("colL").hidden = false; $("colL").textContent = L.colAdd + " · " + total();
     $("pdRes").className = ""; $("pdRes").innerHTML = ""; if (mod === "poza" && !G.free && window.PDAY) PDAY.result($("pdRes"), { g: "puzzle", v: String(G.n), a: G.el, b: G.h || 0, d: G.d, vars: vars() });
     $("winMod").classList.add("on"); shareP = shareBlob = null; try { prepShare(); } catch (e) {}
   }
@@ -637,7 +657,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   // ---------- setări + pauză cât e deschis un meniu ----------
   var paused = false;
-  function anyMenu() { return !!document.querySelector(".psMod.on, .mod.on:not(#winMod), .plMod.on, #menu.on, body.adOn"); }
+  function anyMenu() { return !!document.querySelector(".psMod.on, .mod.on:not(#winMod), .plMod.on, #menu.on, #col.on, body.adOn"); }
   function syncPause() { var p = anyMenu() && G && !G.done; if (p && !paused) { paused = true; if (G.t0) { G.el = elapsed(); G.t0 = 0; save(); } } else if (!p && paused) { paused = false; if (G && G.mv && !G.done) run(); } }
   new MutationObserver(syncPause).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
   if (window.PSHOP) {
@@ -645,6 +665,43 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     $("setBtn").onclick = $("mSet").onclick = function () { PSHOP.openSettings(); };
   }
   new MutationObserver(function () { layout(); if ($("menu").classList.contains("on")) thumbs(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // ---------- colecția: tot ce ai terminat ----------
+  // pozele: pz_col = [{ k: cheia desenului, d: ziua primei terminări, r: { piese: cel mai bun timp } }]; siluetele și firele ies din nivelul la care ai ajuns
+  function coll() { var c = get("pz_col", null); if (!Array.isArray(c)) { c = []; var o = get("pz_day", null); if (o && o.d && o.r) { c.push({ k: o.d, d: o.d, r: o.r }); set("pz_col", c); } } return c; }
+  function keep(k, n, t) { var c = coll(), q = c.filter(function (x) { return x.k === k; })[0]; if (!q) { q = { k: k, d: dayKey(), r: {} }; c.push(q); } if (!q.r[n] || t < q.r[n]) q.r[n] = t; set("pz_col", c.slice(-2000)); }
+  function done(m) { return Math.max(0, (get("pz_l_" + m, 1) || 1) - 1); }
+  function total() { return coll().length + done("forma") + done("fire"); }
+  function dateL(k) { var p = String(k).split("-"); return new Date(+p[0], +p[1] - 1, +p[2], 12).toLocaleDateString(LOC, { day: "numeric", month: "short", year: "numeric" }); }
+  function solved(cv, m, lv) {   // silueta umplută sau tabla legată, desenate terminate
+    var c = cv.getContext("2d"), Z = cv.width; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, Z, Z);
+    if (m === "forma") {
+      var f = PZM.forma(lv), S = Math.min(Z * .84 / f.w, Z * .84 / f.h), X = (Z - S * f.w) / 2, Y = (Z - S * f.h) / 2; c.translate(X, Y); f.pieces.forEach(function (p) { c.save(); c.translate(p.at[1] * S, p.at[0] * S); c.fillStyle = dark(PAL[p.col], .86); outline(c, p.cells, S, S * .03, S * .2); c.fill(); c.fillStyle = PAL[p.col]; outline(c, p.cells, S, S * .1, S * .14); c.fill(); c.restore(); });
+      var s = f.face[2] * S, x = f.face[0] * S, y = f.face[1] * S; c.fillStyle = c.strokeStyle = "#4a4458"; c.lineCap = "round"; c.lineWidth = s * .11; [-1, 1].forEach(function (d) { c.beginPath(); c.ellipse(x + d * s * .46, y - s * .04, s * .13, s * .18, 0, 0, 7); c.fill(); }); c.beginPath(); c.arc(x, y + s * .14, s * .24, .25, Math.PI - .25); c.stroke();
+    } else {
+      var q = PZM.fire(lv), n = q.n, z = Z * .88 / n; c.translate(Z * .06, Z * .06); c.fillStyle = CSS.cell; for (var i = 0; i < n * n; i++) { rr(c, (i % n) * z + z * .04, Math.floor(i / n) * z + z * .04, z * .92, z * .92, z * .22); c.fill(); }
+      q.sol.forEach(function (p, k) { var P = p.map(function (e) { return [(e[1] + .5) * z, (e[0] + .5) * z]; }); c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (var i = 1; i < P.length; i++) if (i < P.length - 1) c.arcTo(P[i][0], P[i][1], P[i + 1][0], P[i + 1][1], z * .34); else c.lineTo(P[i][0], P[i][1]); c.lineCap = "round"; c.strokeStyle = THR[k]; c.lineWidth = z * .32; c.stroke(); [P[0], P[P.length - 1]].forEach(function (e) { c.fillStyle = THR[k]; c.beginPath(); c.arc(e[0], e[1], z * .34, 0, 7); c.fill(); }); });
+    }
+  }
+  function pict(m, k, Z) { if (m === "poza") { var i = new Image(); i.alt = ""; i.decoding = "async"; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PZD.pic(k).svg); return i; } var c = document.createElement("canvas"); c.width = c.height = Z; solved(c, m, k); return c; }
+  var colK = "poza", eye = null;
+  function openCol(k) {
+    colK = k || colK; var G0 = $("colG"), l = colK === "poza" ? coll().slice().reverse() : [], n = colK === "poza" ? l.length : done(colK); readCss(); if (eye) eye.disconnect(); G0.textContent = ""; $("colH").textContent = L.col;
+    document.querySelectorAll("#colS button").forEach(function (b) { var q = b.dataset.k, s = document.createElement("small"); b.textContent = q === "poza" ? L.pics : L[q]; s.textContent = q === "poza" ? coll().length : done(q); b.appendChild(s); b.classList.toggle("on", q === colK); });
+    $("colE").hidden = n > 0; $("colE").textContent = colK === "poza" ? L.col0 : colK === "forma" ? L.col1 : L.col2;
+    function show(b) { if (!b.dataset.w) return; var w = b.dataset.w; b.dataset.w = ""; try { b.firstChild.appendChild(pict(colK, colK === "poza" ? w : +w, 240)); } catch (e) {} }
+    eye = window.IntersectionObserver ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { eye.unobserve(e.target); show(e.target); } }); }, { root: $("col"), rootMargin: "300px" }) : null;
+    for (var i = 0; i < n; i++) (function (q, lv) {   // cele mai noi primele
+      var b = document.createElement("button"), f = document.createElement("span"), s = document.createElement("small"); b.type = "button"; b.className = "ci" + (q ? "" : " sq"); f.className = "f"; b.dataset.w = q ? q.k : lv; s.textContent = q ? dateL(q.d) : L.lvl.replace("{n}", lv); b.appendChild(f); b.appendChild(s); b.onclick = function () { big(q, lv); }; G0.appendChild(b); if (eye) eye.observe(b); else show(b);
+    })(l[i], n - i);
+    $("col").classList.add("on"); $("col").scrollTop = 0;
+  }
+  function big(q, lv) {
+    var m = colK, F = $("cvF"); F.textContent = ""; F.appendChild(pict(m, q ? q.k : lv, 480)); $("cvT").textContent = q ? dateL(q.d) : L.lvl.replace("{n}", lv); $("cvP").textContent = q ? Object.keys(q.r).map(Number).sort(function (a, b) { return a - b; }).map(function (n) { return L.pcs.replace("{n}", n) + ": " + mmss(q.r[n]); }).join(" · ") : L[m]; $("cvGo").textContent = L.redoIt; $("cvX").textContent = L.adClose; $("cvMod").classList.add("on");
+    $("cvGo").onclick = function () { $("cvMod").classList.remove("on"); $("col").classList.remove("on"); $("winMod").classList.remove("on"); hideMenu(); if (q) begin("poza", { free: true, fresh: true, rep: true, seed: q.k, n: Math.max.apply(0, Object.keys(q.r).map(Number)) }); else begin(m, { lv: lv, rep: true, fresh: true }); };
+  }
+  $("colX").onclick = function () { $("col").classList.remove("on"); }; $("colX").setAttribute("aria-label", L.adClose); $("colB").onclick = function () { openCol(coll().length ? "poza" : done("forma") ? "forma" : done("fire") ? "fire" : "poza"); }; $("colL").onclick = function () { openCol(mod); };
+  $("colS").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) openCol(b.dataset.k); });
 
   // ---------- meniul jocului ----------
   function thumbs() {
@@ -657,7 +714,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     try { sessionStorage.removeItem("pst_scr_pz"); } catch (e) {} if (G && !G.done) { if (G.t0) { G.el = elapsed(); G.t0 = 0; } save(); } else gen++; clearInterval(tH); $("giveMod").classList.remove("on"); $("winMod").classList.remove("on");
     var d = dayKey(), o = get("pz_day", null), v = saved("pz_D" + cnt); if (o && o.d !== d) o = null; if (v && (v.d !== d || !v.mv)) v = null; $("mSub").textContent = L.sub; $("cPt").textContent = L.poza; $("cPp").textContent = o ? L.pozaD.replace("{t}", mmss(o.t)) : L.pozaP; $("cPgo").textContent = v ? L.cont : L.play; var fr = saved("pz_F"); $("cPfree").textContent = fr && fr.mv ? L.otherT + " · " + L.cont : L.other;
     document.querySelectorAll("#cPn [data-n]").forEach(function (b) { b.textContent = b.dataset.n; b.setAttribute("aria-label", L.pcs.replace("{n}", b.dataset.n)); b.classList.toggle("on", +b.dataset.n === cnt); b.classList.toggle("ok", !!(o && o.r && o.r[b.dataset.n])); });
-    [["cF", "forma"], ["cL", "fire"]].forEach(function (q) { var l = get("pz_l_" + q[1], 1), s = saved("pz_r_" + q[1]); $(q[0] + "t").textContent = L[q[1]]; $(q[0] + "p").textContent = L[q[1] + "P"]; $(q[0] + "l").textContent = L.lvl.replace("{n}", l); $(q[0] + "go").textContent = l > 1 || s && s.mv ? L.cont : L.play; }); $("mHelp").textContent = "? " + L.helpL;
+    [["cF", "forma"], ["cL", "fire"]].forEach(function (q) { var l = get("pz_l_" + q[1], 1), s = saved("pz_r_" + q[1]); $(q[0] + "t").textContent = L[q[1]]; $(q[0] + "p").textContent = L[q[1] + "P"]; $(q[0] + "l").textContent = L.lvl.replace("{n}", l); $(q[0] + "go").textContent = l > 1 || s && s.mv ? L.cont : L.play; }); $("mHelp").textContent = "? " + L.helpL; $("colT").textContent = L.col; $("colP").textContent = L.colP; $("colN").textContent = total(); var fan = document.querySelectorAll("#colB .fan i"); coll().slice(-3).reverse().forEach(function (q, i) { fan[2 - i].style.backgroundImage = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(PZD.pic(q.k).svg).replace(/'/g, "%27") + '")'; });
     $("menu").classList.add("on"); $("menu").scrollTop = 0; loadPic(d).then(function (p) { $("thP").src = p.src; }); thumbs();
   }
   function hideMenu() { $("menu").classList.remove("on"); }

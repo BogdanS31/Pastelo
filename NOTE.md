@@ -442,3 +442,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Joc nou în meniu:** un `<a class="game card" data-k="<folder>">` ca celelalte (icon, nume, stare, buton) + un desen în `homeart.js` + culoarea butonului (`.g-x .cta`). Raftul, punctele și ordinea se fac singure.
 - **Pe calculator (de la 960 px, v258)** pagina principală are două coloane: stânga toate jocurile la vedere (primul mare, clasa `lead`, restul în grilă de câte 3, ultimul loc e jocul „În curând”, `.soonT`), dreapta provocările zilei, Plus și insignele. Caruselul, punctele și raftul sunt doar pentru telefon și tabletă. Tot stilul e într-un singur bloc `@media (min-width: 960px)`.
 - **Telefonul întors pe lat (v259):** bara și titlul pe un rând, cardurile mai mici și mai multe unul lângă altul (se trag lateral, până la marginile ecranului), iar jos provocările și insignele alături. Blocul `@media (orientation: landscape) and (max-height: 520px)` din `index.html`.
+
+## Puzzle: colecția (24 dec, v261)
+- `#col` în `puzzle/index.html`, deschisă din meniul jocului („Colecția mea”) și de pe ecranul de final („Adăugată în colecție”). Trei file: Poze, Umple forma, Fire.
+- Pozele se țin în `pst_pz_col` = `[{ k: cheia desenului (ziua sau „f…”), d: ziua primei terminări, r: { piese: cel mai bun timp } }]`. Desenul se reface din cheie, deci nu se salvează nicio imagine. Siluetele și firele nu se salvează separat: ies din nivelul la care a ajuns jucătorul (`pst_pz_l_forma`, `pst_pz_l_fire`).
+- „Fă din nou” pornește jocul cu `rep: true`: se salvează în `pst_pz_X`, nu atinge partida începută, nici nivelul, nici clasamentul zilei. **Desenele din `desene.js` nu se mai schimbă pentru aceeași cheie**, altfel se schimbă și pozele din colecții.
