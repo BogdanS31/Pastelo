@@ -4,10 +4,10 @@ Il sito **Pastelo**, all'indirizzo playpastelo.com (e gli indirizzi che vi riman
 Questi Termini di utilizzo (i «**Termini**») sono l'accordo tra te (l'«**utente**») e noi per l'uso del Servizio. Accedendo al Servizio o usandolo confermi di aver letto e accettato i Termini. Se non sei d'accordo, non usare il Servizio.
 I Termini sono completati dall'[P:Informativa sulla privacy] e dalle informazioni sui terzi in [L:Licenze].
 ## Definizioni
-- **Gioco**: qualsiasi gioco disponibile nel Servizio (per esempio Blocchi, Parole, Sfumature) e quelli aggiunti in seguito.
+- **Gioco**: qualsiasi gioco disponibile nel Servizio (ora Blocchi, Parole, Sfumature, Somma 10, Puzzle, Gocce e Trio) e quelli aggiunti in seguito.
 - **Account**: il profilo creato accedendo con un'email o un fornitore (per esempio Google), che conserva i tuoi progressi.
 - **Progressi**: punteggi, serie, livelli, distintivi, statistiche e impostazioni di un Gioco.
-- **Oggetti digitali**: temi, figurine, quadri, rotazioni, indizi, sbirciate e altri oggetti o vantaggi del gioco, gratuiti o a pagamento.
+- **Oggetti digitali**: temi, figurine, quadri, rotazioni, indizi, mosse, sbirciate e altri oggetti o vantaggi del gioco, gratuiti o a pagamento.
 - **Contenuti digitali a pagamento**: Pastelo Plus, «Senza pubblicità» e ogni altro oggetto offerto a un prezzo.
 - **I tuoi contenuti**: il nome che scegli in un Gioco e qualsiasi testo o immagine che crei o invii tramite il Servizio.
 ## Chi può usare il Servizio
@@ -58,7 +58,7 @@ Per i contenuti digitali non forniti su supporto materiale, questo diritto si pe
 A prescindere da ciò, hai diritto ai rimedi di legge se i Contenuti digitali a pagamento non vengono forniti o non sono conformi (per esempio non funzionano come descritto): li correggeremo, li sostituiremo o ti rimborseremo, come richiesto dalla legge.
 Per qualsiasi problema di pagamento scrivi a @M indicando la data del pagamento e l'email del tuo Account. Per i pagamenti fatti negli store di app valgono le regole di rimborso dello store.
 ## Annunci
-Il Servizio può mostrare annunci. Per ora sono facoltativi: li guardi solo se lo scegli, in cambio di una ricompensa (per esempio rotazioni o indizi in più). Il loro numero può essere limitato. Gli annunci reali possono essere forniti da partner (per esempio Google), che possono usare cookie o tecnologie simili solo con il tuo consenso dove la legge lo richiede. Dettagli nell'[P:Informativa sulla privacy].
+Il Servizio può mostrare annunci. Per ora sono facoltativi: li guardi solo se lo scegli, in cambio di una ricompensa (per esempio rotazioni, indizi o mosse in più, o una seconda possibilità). Il loro numero può essere limitato. Gli annunci reali possono essere forniti da partner (per esempio Google), che possono usare cookie o tecnologie simili solo con il tuo consenso dove la legge lo richiede. Dettagli nell'[P:Informativa sulla privacy].
 Non siamo responsabili del contenuto degli annunci né dei siti di terzi a cui portano.
 ## Servizi di terzi
 Il Servizio usa fornitori esterni, per esempio per l'hosting (GitHub, Cloudflare), gli account e i dati (Supabase), le email (Resend) e l'accesso (Google). Possono valere anche le loro condizioni. Non rispondiamo dell'indisponibilità o dei cambiamenti di questi servizi, ma cercheremo di limitarne gli effetti per te.

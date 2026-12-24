@@ -4,10 +4,10 @@ Die Website **Pastelo** unter playpastelo.com (und Adressen, die dorthin weiterl
 Diese Nutzungsbedingungen (die „**Bedingungen**“) sind die Vereinbarung zwischen dir (dem „**Nutzer**“) und uns über die Nutzung des Dienstes. Indem du den Dienst aufrufst oder nutzt, bestätigst du, dass du die Bedingungen gelesen hast und akzeptierst. Wenn du nicht einverstanden bist, nutze den Dienst bitte nicht.
 Ergänzt werden die Bedingungen durch die [P:Datenschutzerklärung] und die Angaben zu Dritten unter [L:Lizenzen].
 ## Begriffe
-- **Spiel**: jedes im Dienst verfügbare Spiel (zum Beispiel Blöcke, Wörter, Farbtöne) und jedes später hinzugefügte.
+- **Spiel**: jedes im Dienst verfügbare Spiel (derzeit Blöcke, Wörter, Farbtöne, Summe 10, Puzzle, Tropfen und Trio) und jedes später hinzugefügte.
 - **Konto**: das Profil, das bei der Anmeldung per E-Mail oder über einen Anbieter (zum Beispiel Google) entsteht und deinen Fortschritt speichert.
 - **Fortschritt**: Punkte, Serien, Level, Abzeichen, Statistiken und Einstellungen in einem Spiel.
-- **Digitale Gegenstände**: Themen, Figuren, Bilder, Drehungen, Tipps, Blicke und andere Gegenstände oder Vorteile im Spiel, kostenlos oder bezahlt.
+- **Digitale Gegenstände**: Themen, Figuren, Bilder, Drehungen, Tipps, Züge, Blicke und andere Gegenstände oder Vorteile im Spiel, kostenlos oder bezahlt.
 - **Bezahlte digitale Inhalte**: Pastelo Plus, „Werbefrei“ und alles andere, was gegen einen Preis angeboten wird.
 - **Deine Inhalte**: der Name, den du in einem Spiel wählst, und jeder Text oder jedes Bild, das du über den Dienst erstellst oder sendest.
 ## Wer den Dienst nutzen darf
@@ -58,7 +58,7 @@ Bei digitalen Inhalten, die nicht auf einem körperlichen Datenträger geliefert
 Unabhängig davon stehen dir die gesetzlichen Rechte zu, wenn Bezahlte digitale Inhalte nicht bereitgestellt werden oder nicht vertragsgemäß sind (zum Beispiel nicht wie beschrieben funktionieren): Wir beheben den Mangel, ersetzen sie oder erstatten dir das Geld, wie es das Gesetz verlangt.
 Bei Zahlungsproblemen schreib an @M mit Zahlungsdatum und der E-Mail deines Kontos. Für Zahlungen über App-Stores gelten deren Erstattungsregeln.
 ## Werbung
-Der Dienst kann Werbung zeigen. Derzeit ist sie freiwillig: Du siehst sie nur, wenn du es möchtest, im Tausch gegen eine Belohnung (zum Beispiel zusätzliche Drehungen oder Tipps). Die Anzahl kann begrenzt sein. Echte Werbung kann von Partnern kommen (zum Beispiel Google), die Cookies oder ähnliche Techniken nur mit deiner Einwilligung nutzen dürfen, wo das Gesetz sie verlangt. Näheres in der [P:Datenschutzerklärung].
+Der Dienst kann Werbung zeigen. Derzeit ist sie freiwillig: Du siehst sie nur, wenn du es möchtest, im Tausch gegen eine Belohnung (zum Beispiel zusätzliche Drehungen, Tipps oder Züge oder eine zweite Chance). Die Anzahl kann begrenzt sein. Echte Werbung kann von Partnern kommen (zum Beispiel Google), die Cookies oder ähnliche Techniken nur mit deiner Einwilligung nutzen dürfen, wo das Gesetz sie verlangt. Näheres in der [P:Datenschutzerklärung].
 Für den Inhalt der Werbung und der verlinkten Seiten Dritter sind wir nicht verantwortlich.
 ## Dienste Dritter
 Der Dienst nutzt externe Anbieter, zum Beispiel für Hosting (GitHub, Cloudflare), Konten und Daten (Supabase), E-Mails (Resend) und Anmeldung (Google). Auch deren Bedingungen können gelten. Für Ausfälle oder Änderungen dieser Dienste haften wir nicht, versuchen aber, die Folgen für dich gering zu halten.

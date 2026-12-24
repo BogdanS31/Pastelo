@@ -4,10 +4,10 @@ El sitio **Pastelo**, en playpastelo.com (y las direcciones que redirigen a él)
 Estos Términos de uso (los «**Términos**») son el acuerdo entre tú (el «**usuario**») y nosotros para usar el Servicio. Al acceder al Servicio o usarlo confirmas que has leído y aceptas los Términos. Si no estás de acuerdo, no uses el Servicio.
 Los Términos se completan con la [P:Política de privacidad] y con la información sobre terceros de [L:Licencias].
 ## Definiciones
-- **Juego**: cualquier juego disponible en el Servicio (por ejemplo, Bloques, Palabras, Tonos) y cualquiera que se añada después.
+- **Juego**: cualquier juego disponible en el Servicio (ahora Bloques, Palabras, Matices, Suma 10, Puzle, Gotas y Trío) y cualquiera que se añada después.
 - **Cuenta**: el perfil creado al iniciar sesión con un correo o un proveedor (por ejemplo, Google), que guarda tu progreso.
 - **Progreso**: puntuaciones, rachas, niveles, insignias, estadísticas y ajustes de un Juego.
-- **Objetos digitales**: temas, figuras, cuadros, giros, pistas, vistazos y otros objetos o ventajas del juego, gratuitos o de pago.
+- **Objetos digitales**: temas, figuras, cuadros, giros, pistas, movimientos, vistazos y otros objetos o ventajas del juego, gratuitos o de pago.
 - **Contenido digital de pago**: Pastelo Plus, «Sin anuncios» y cualquier otro objeto ofrecido por un precio.
 - **Tu contenido**: el nombre que eliges en un Juego y cualquier texto o imagen que crees o envíes con el Servicio.
 ## Quién puede usar el Servicio
@@ -58,7 +58,7 @@ En el contenido digital que no se entrega en un soporte material, este derecho s
 Con independencia de lo anterior, tienes derecho a las soluciones legales si el Contenido digital de pago no se entrega o no es conforme (por ejemplo, no funciona como se describe): lo arreglaremos, lo sustituiremos o te devolveremos el dinero, según exija la ley.
 Para cualquier problema de pago, escribe a @M con la fecha del pago y el correo de tu Cuenta. A los pagos hechos en tiendas de aplicaciones se les aplican las reglas de reembolso de la tienda.
 ## Anuncios
-El Servicio puede mostrar anuncios. Por ahora son opcionales: solo los ves si quieres, a cambio de una recompensa (por ejemplo, más giros o pistas). Su número puede estar limitado. Los anuncios reales pueden proceder de socios (por ejemplo, Google), que solo pueden usar cookies o tecnologías similares con tu consentimiento cuando la ley lo exija. Más detalles en la [P:Política de privacidad].
+El Servicio puede mostrar anuncios. Por ahora son opcionales: solo los ves si quieres, a cambio de una recompensa (por ejemplo, más giros, pistas o movimientos, o una segunda oportunidad). Su número puede estar limitado. Los anuncios reales pueden proceder de socios (por ejemplo, Google), que solo pueden usar cookies o tecnologías similares con tu consentimiento cuando la ley lo exija. Más detalles en la [P:Política de privacidad].
 No somos responsables del contenido de los anuncios ni de los sitios de terceros a los que llevan.
 ## Servicios de terceros
 El Servicio usa proveedores externos, por ejemplo para el alojamiento (GitHub, Cloudflare), las cuentas y los datos (Supabase), el correo (Resend) y el inicio de sesión (Google). También pueden aplicarse sus propias condiciones. No respondemos de la falta de disponibilidad ni de los cambios de esos servicios, pero intentaremos reducir su efecto para ti.

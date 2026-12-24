@@ -4,10 +4,10 @@ Le site **Pastelo**, à l'adresse playpastelo.com (et les adresses qui y redirig
 Ces Conditions d'utilisation (les « **Conditions** ») sont l'accord entre toi (l'« **utilisateur** ») et nous pour l'utilisation du Service. En accédant au Service ou en l'utilisant, tu confirmes avoir lu et accepté les Conditions. Si tu n'es pas d'accord, n'utilise pas le Service.
 Les Conditions sont complétées par la [P:Politique de confidentialité] et par les informations sur les tiers dans [L:Licences].
 ## Définitions
-- **Jeu** : tout jeu disponible dans le Service (par exemple Blocs, Mots, Nuances) et tout jeu ajouté plus tard.
+- **Jeu** : tout jeu disponible dans le Service (actuellement Blocs, Mots, Nuances, Somme 10, Puzzle, Gouttes et Trio) et tout jeu ajouté plus tard.
 - **Compte** : le profil créé en te connectant avec un e-mail ou un fournisseur (par exemple Google), qui conserve ta progression.
 - **Progression** : scores, séries, niveaux, badges, statistiques et réglages d'un Jeu.
-- **Objets numériques** : thèmes, figurines, tableaux, rotations, indices, coups d'œil et autres objets ou avantages du jeu, gratuits ou payants.
+- **Objets numériques** : thèmes, figurines, tableaux, rotations, indices, coups, coups d'œil et autres objets ou avantages du jeu, gratuits ou payants.
 - **Contenu numérique payant** : Pastelo Plus, « Sans publicité » et tout autre objet proposé à un prix.
 - **Ton contenu** : le nom que tu choisis dans un Jeu et tout texte ou image que tu crées ou envoies par le Service.
 ## Qui peut utiliser le Service
@@ -58,7 +58,7 @@ Pour un contenu numérique non fourni sur un support matériel, ce droit est per
 Indépendamment de ce qui précède, tu as droit aux recours prévus par la loi si le Contenu numérique payant n'est pas fourni ou n'est pas conforme (par exemple s'il ne fonctionne pas comme décrit) : nous le corrigerons, le remplacerons ou te rembourserons, selon la loi.
 Pour tout problème de paiement, écris à @M en indiquant la date du paiement et l'e-mail de ton Compte. Pour les paiements faits dans les boutiques d'applications, les règles de remboursement de la boutique s'appliquent.
 ## Publicité
-Le Service peut afficher des publicités. Pour l'instant, elles sont facultatives : tu ne les regardes que si tu le choisis, en échange d'une récompense (par exemple des rotations ou des indices en plus). Leur nombre peut être limité. De vraies publicités peuvent être fournies par des partenaires (par exemple Google), qui ne peuvent utiliser des cookies ou technologies similaires qu'avec ton consentement lorsque la loi l'exige. Détails dans la [P:Politique de confidentialité].
+Le Service peut afficher des publicités. Pour l'instant, elles sont facultatives : tu ne les regardes que si tu le choisis, en échange d'une récompense (par exemple des rotations, des indices ou des coups en plus, ou une seconde chance). Leur nombre peut être limité. De vraies publicités peuvent être fournies par des partenaires (par exemple Google), qui ne peuvent utiliser des cookies ou technologies similaires qu'avec ton consentement lorsque la loi l'exige. Détails dans la [P:Politique de confidentialité].
 Nous ne sommes pas responsables du contenu des publicités ni des sites tiers vers lesquels elles mènent.
 ## Services de tiers
 Le Service fait appel à des prestataires externes, par exemple pour l'hébergement (GitHub, Cloudflare), les comptes et données (Supabase), les e-mails (Resend) et la connexion (Google). Leurs propres conditions peuvent aussi s'appliquer. Nous ne répondons pas de l'indisponibilité ou des changements de ces services, mais nous essaierons d'en limiter les effets pour toi.
