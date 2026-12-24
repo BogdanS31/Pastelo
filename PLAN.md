@@ -155,6 +155,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v258: pagina principală lată pe calculator: toate jocurile la vedere, ziua și insignele în dreapta (telefonul neschimbat)
 - v257: meniu principal nou „Jocul care urmează”: un card mare pe rând, raft cu toate jocurile, desene proprii pentru fiecare joc
 - v256: joc nou Puzzle: Poza zilei (24 / 48 / 96 de piese, desene proprii, clasament), Umple forma și Fire cu niveluri fără sfârșit, 4 insigne; „Picături – În curând”.
 - v255: Blocuri: Aventura 3 „Luna plină” (ianuarie 2027), lucrată de mână și aprobată de Bogdan; 15 niveluri, 4 desene noi din pietre. Apare singură pe 1 ianuarie.

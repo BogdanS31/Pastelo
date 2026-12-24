@@ -11,19 +11,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=257"></script>
-<script src="shared/icons.js?v=257"></script>
-<script src="shared/pwa.js?v=257" defer></script>
-<script src="shared/push.js?v=257" defer></script>
-<script src="shared/account.js?v=257" data-hub></script>
-<script src="shared/pay.js?v=257"></script>
-<script src="shared/names.js?v=257" defer></script>
-<script src="shared/plusx.js?v=257"></script>
-<script src="shared/mytheme.js?v=257"></script>
-<script src="shared/feedback.js?v=257" defer></script>
-<script src="shared/newsletter.js?v=257" defer></script>
-<script src="shared/nozoom.js?v=257"></script>
-<script src="shared/update.js?v=257" data-v="257"></script>
+<script src="shared/lang.js?v=258"></script>
+<script src="shared/icons.js?v=258"></script>
+<script src="shared/pwa.js?v=258" defer></script>
+<script src="shared/push.js?v=258" defer></script>
+<script src="shared/account.js?v=258" data-hub></script>
+<script src="shared/pay.js?v=258"></script>
+<script src="shared/names.js?v=258" defer></script>
+<script src="shared/plusx.js?v=258"></script>
+<script src="shared/mytheme.js?v=258"></script>
+<script src="shared/feedback.js?v=258" defer></script>
+<script src="shared/newsletter.js?v=258" defer></script>
+<script src="shared/nozoom.js?v=258"></script>
+<script src="shared/update.js?v=258" data-v="258"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -38,14 +38,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=3">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri, aranjează culorile la Nuanțe și golește tabla la Suma 10.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=257">
-<script src="shared/figurine.js?v=257"></script>
-<script src="shared/plus.js?v=257"></script>
-<script src="shared/shop.js?v=257"></script>
-<script src="shared/duelui.js?v=257"></script>
-<script src="shared/homeart.js?v=257"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=258">
+<script src="shared/figurine.js?v=258"></script>
+<script src="shared/plus.js?v=258"></script>
+<script src="shared/shop.js?v=258"></script>
+<script src="shared/duelui.js?v=258"></script>
+<script src="shared/homeart.js?v=258"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=257"></script>
+<script src="shared/friends.js?v=258"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -159,6 +159,23 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .nar { position: absolute; top: calc(var(--ah) / 2 + 4px); margin-top: -21px; z-index: 3; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--card); color: var(--ink); box-shadow: 0 3px 12px var(--sh); display: none; place-items: center; cursor: pointer; } .nar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .nar.l { left: 4px; } .nar.r { right: 4px; }
   @media (hover: hover) and (pointer: fine) { .nar.on { display: grid; } }
   .ndots { display: flex; justify-content: center; gap: 6px; margin: -2px 0 16px; } .ndots i { width: 8px; height: 8px; border-radius: 4px; background: var(--cell); transition: width var(--dur-2), background var(--dur-2); } .ndots i.on { width: 20px; background: var(--p4); }
+  .game.soonT { display: none; }
+  /* calculator (de la 960 px): toate jocurile la vedere – primul mare, restul în grilă – iar ziua și insignele stau în dreapta. Telefonul și tableta nu se schimbă. */
+  @media (min-width: 960px) {
+    .wrap { max-width: 1120px; padding: 22px 28px 40px; }
+    .top { max-width: none; position: relative; z-index: 2; } .top .me { flex: 0 1 330px; } .top .me + * { margin-left: auto; } .hero { margin: -57px 0 28px !important; pointer-events: none; } .hero h1 { font-size: 46px !important; } .hero h1 > * { pointer-events: auto; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 26px; align-items: start; margin-bottom: 18px; }
+    .nxt { margin: 0; } .nar, .ndots, .shelf, .col1 h3.sec { display: none !important; }
+    .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; padding: 0; -webkit-mask-image: none; mask-image: none; }
+    .game { --ah: 128px; box-shadow: 0 3px 14px var(--sh); } a.game:hover { transform: translateY(-3px); } a.game:hover .cta { filter: brightness(1.03); }
+    .game .icon { display: none; } .game .gb { padding: 13px 16px 0; align-items: flex-start; } .game .info b { font-size: 18.5px; } .game .cta { height: 42px; font-size: 15.5px; border-radius: 14px; margin: 11px 14px 14px; }
+    .game .lab { left: 11px; top: 11px; font-size: 12.5px; padding: 4px 11px; }
+    .game.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 56% 1fr; grid-template-rows: 1fr auto; border-radius: 30px; }
+    .game.lead .art { grid-row: 1 / 3; height: 292px; } .game.lead .icon { display: grid; } .game.lead .gb { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 14px; padding: 24px 26px 0; } .game.lead .info { flex: none; width: 100%; } .game.lead .info b { font-size: 30px; } .game.lead .newTag { font-size: 12.5px; vertical-align: 5px; } .game.lead .state { font-size: 15.5px; margin-top: 5px; } .game.lead .cta { height: 56px; font-size: 18.5px; border-radius: 19px; margin: 20px 26px 26px; } .game.lead .lab { left: 16px; top: 16px; font-size: 14px; padding: 6px 15px; }
+    .game.full.lead .gb { grid-row: 1 / 3; justify-content: center; text-align: left; padding: 24px 28px; }
+    .game.soonT { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 200px; background: none; box-shadow: inset 0 0 0 2px var(--cell); color: var(--mut); } .soonT i { font-style: normal; font-weight: 900; font-size: 40px; line-height: 1.1; color: var(--p4); } .soonT b { font-size: 16.5px; font-weight: 900; } .soonT small { font-size: 13px; font-weight: 700; }
+    .col2 .today { margin-bottom: 18px; } .wrap > #about, .wrap > .tmN, .wrap > .ft { max-width: 640px; margin-left: auto; margin-right: auto; }
+  }
   /* raftul cu toate jocurile */
   .shelf { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 18px; padding: 4px 10px 6px; overscroll-behavior-x: contain; } .shelf::-webkit-scrollbar { display: none; }
   .sg { flex: 0 0 auto; width: 80px; display: flex; flex-direction: column; align-items: center; gap: 7px; color: inherit; text-decoration: none; text-align: center; } a.sg:active { transform: scale(.96); }
@@ -310,7 +327,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=257">
+<link rel="stylesheet" href="shared/btn.css?v=258">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
 </head>
 <body>
@@ -346,6 +363,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   <!-- „Jocul care urmează” (v257): fiecare joc e un card mare în carusel; cele neterminate azi stau primele, iar cele noi (cu eticheta newTag vizibilă) înaintea lor.
        Un joc nou = încă un <a class="game card"> ca mai jos, cu data-k = folderul, plus un desen în shared/homeart.js. Raftul de jos se face singur din aceste carduri. -->
+  <div class="cols"><div class="col1">
   <div class="nxt"><div class="games" id="games">
     <div class="game card full" id="fullCard" hidden><div class="art" data-art="full"></div><div class="gb"><span class="info"><b data-t="fullT"></b><span class="state" id="fullS"></span></span></div></div>
     <a class="game card g-b" data-k="blocuri" href="blocuri/index.html">
@@ -384,6 +402,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       <span class="info"><b><span data-t="sum10"></span> <span class="newTag" data-t="newTag" data-new="suma10" data-since="2026-12-24"></span></b><span class="state" id="sumState"></span></span></div>
       <span class="cta"><span data-t="play"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
+    <div class="game soonT" aria-hidden="true"><i>?</i><b data-t="drops"></b><small data-t="soon"></small></div>
   </div>
   <button type="button" class="nar l" id="nPrev" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nar r" id="nNext" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="ndots" id="ndots" aria-hidden="true"></div>
@@ -391,6 +410,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   <h3 class="sec"><span data-t="allGames"></span><span id="date"></span></h3>
   <div class="shelf" id="shelf"></div>
 
+  </div><div class="col2">
   <section class="today card">
     <div class="ring">
       <svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="37"/><circle class="fg" id="ringFg" cx="43" cy="43" r="37"/></svg>
@@ -408,6 +428,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   <h3 class="sec"><span data-t="badgesT"></span><span id="bdCount"></span></h3>
   <div class="badgesWrap card"><div class="badges" id="badges"></div><div class="bdDots" id="bdDots"></div></div>
+  </div></div>
 
   <details id="about" class="about">
     <summary id="aboutS">Despre Pastelo</summary>
@@ -956,8 +977,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     [].forEach.call(box.querySelectorAll("a.game"), function (c, i) { var d = !!c.querySelector(".state.done"), n = c.querySelector(".newTag"); if (!c.dataset.i) c.dataset.i = i; st.push({ c: c, d: d, nw: !!n && !n.hidden ? Date.parse(n.dataset.since) || 1 : 0, i: +c.dataset.i }); });
     st.sort(function (a, b) { return a.d - b.d || (a.d ? 0 : b.nw - a.nw) || a.i - b.i; });
     full.hidden = !D.allDone; $("fullS").textContent = x.fullP;
-    st.forEach(function (q, i) { var l = q.c.querySelector(".lab"); l.textContent = q.d ? x.doneT : i === 0 ? x.upT : ""; l.classList.toggle("ok", q.d); });
-    var key = st.map(function (q) { return q.c.dataset.k + q.d; }).join(); if (key !== nxtKey) { nxtKey = key; st.forEach(function (q) { box.appendChild(q.c); }); box.scrollLeft = 0; }
+    st.forEach(function (q, i) { var l = q.c.querySelector(".lab"); l.textContent = q.d ? x.doneT : i === 0 ? x.upT : ""; l.classList.toggle("ok", q.d); q.c.classList.toggle("lead", !i && !D.allDone); }); full.classList.toggle("lead", D.allDone);
+    var key = st.map(function (q) { return q.c.dataset.k + q.d; }).join(); if (key !== nxtKey) { nxtKey = key; st.forEach(function (q) { box.appendChild(q.c); }); box.appendChild(box.querySelector(".soonT")); box.scrollLeft = 0; }
     // raftul: aceeași ordine mereu, ca degetul să știe unde e fiecare joc
     sh.textContent = ""; st.slice().sort(function (a, b) { return a.i - b.i; }).forEach(function (q) {
       var a = document.createElement("a"), ib = document.createElement("span"), b = document.createElement("b"); a.className = "sg"; a.href = q.c.getAttribute("href"); ib.className = "ib"; ib.appendChild(q.c.querySelector(".icon").cloneNode(true)); b.textContent = q.c.querySelector(".info b > span").textContent;
@@ -967,7 +988,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     sh.insertAdjacentHTML("beforeend", '<span class="sg soon"><span class="ib"><span class="icon pz" aria-hidden="true"><i>?</i></span></span><b><span></span><small></small></b></span>'); var sb = sh.lastChild.querySelector("b"); sb.firstChild.textContent = x.drops; sb.lastChild.textContent = x.soon;
     $("ndots").innerHTML = new Array(cardsOn().length + 1).join("<i></i>"); dotsAt();
   }
-  function cardsOn() { return [].filter.call($("games").children, function (c) { return !c.hidden; }); }
+  function cardsOn() { return [].filter.call($("games").children, function (c) { return !c.hidden && !c.classList.contains("soonT"); }); }
   function nearest() { var b = $("games"), m = b.scrollLeft + b.clientWidth / 2, k = 0, d = 1e9, cs = cardsOn(); if (b.scrollLeft < 4) return 0; if (b.scrollLeft > b.scrollWidth - b.clientWidth - 4) return cs.length - 1; cs.forEach(function (c, i) { var q = Math.abs(c.offsetLeft + c.offsetWidth / 2 - m); if (q < d) { d = q; k = i; } }); return k; }
   function dotsAt() { var k = nearest(), ds = $("ndots").children; for (var i = 0; i < ds.length; i++) ds[i].className = i === k ? "on" : ""; $("nPrev").classList.toggle("on", k > 0); $("nNext").classList.toggle("on", k < ds.length - 1); }
   function goCard(k) { var c = cardsOn()[k], b = $("games"); if (c) b.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - b.clientWidth / 2, behavior: RM ? "auto" : "smooth" }); }
