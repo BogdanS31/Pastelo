@@ -2,28 +2,28 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "267", CACHE = "pastelo-" + V;
+var V = "268", CACHE = "pastelo-" + V;
 var PRE = {
-"/": "04d6558fc40884a4",
-"/blocuri/": "cb65c161cb3ee642",
+"/": "cdfc0b6303efa3aa",
+"/blocuri/": "381521c3eb1336c0",
 "/blocuri/aventuri.js": "4e65218396753db1",
 "/blocuri/duel.js": "e8520a97b4f17e94",
 "/blocuri/goal.js": "d4aba677a338408e",
 "/blocuri/live.js": "185c53e086e6675b",
 "/blocuri/tablouri.js": "1974d19f50494b63",
-"/cuvinte/": "8d56e1cf5b8d82ab",
+"/cuvinte/": "e3b5760e63d70f1c",
 "/cuvinte/limbi.js": "a7cabf2128884141",
 "/logo/pastelo-badge-96.png": "59363bfd5a5fc238",
 "/logo/pastelo-icon-192.png": "4690aeeef75dcac1",
 "/logo/pastelo-icon.svg": "55dce424aec741ac",
 "/logo/pastelo-mark.svg": "55dce424aec741ac",
 "/manifest.webmanifest": "b21e8928128eb987",
-"/nuante/": "1f078e0ee1b473ad",
+"/nuante/": "c9fd763bb0937c3f",
 "/nuante/live.js": "7c432a6d1fe7b89c",
-"/picaturi/": "9821b5373ba24566",
+"/picaturi/": "1927241d08311830",
 "/picaturi/motor.js": "f8805b51d24c4e8b",
 "/picaturi/texte.js": "db1873e107b73c83",
-"/puzzle/": "7a5e7138bd7c5c85",
+"/puzzle/": "93d4e932de4ba4a8",
 "/puzzle/desene.js": "702043d73fa15158",
 "/puzzle/motor.js": "66120245e3ac8041",
 "/puzzle/texte.js": "dee3771bb3b7084f",
@@ -66,12 +66,12 @@ var PRE = {
 "/shared/shop.js": "471abff3d2d753df",
 "/shared/update.js": "4e1bfe382fab4cce",
 "/shared/vendor/supabase.js": "cd6b2c20154d569a",
-"/suma10/": "fcf2c448c106d405",
+"/suma10/": "60b9fbc17ab23722",
 "/suma10/motor.js": "f446597b9e3f6de8",
 "/suma10/texte.js": "8d85f9899c1c1935",
-"/trio/": "59a0b92ed3dbd627",
-"/trio/motor.js": "bfc5f4e51a2bec3f",
-"/trio/texte.js": "6db0558ea8cf8322"
+"/trio/": "1f50292c5cdd36c4",
+"/trio/motor.js": "7195763b05c3e7c3",
+"/trio/texte.js": "24c86e2d124534d4"
 };
 
 // Instalarea cere de pe site cât mai puține fișiere (Cloudflare blochează 10 secunde o adresă care cere prea multe deodată, eroarea 1015):

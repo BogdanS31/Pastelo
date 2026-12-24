@@ -1,6 +1,7 @@
 /* Pastelo – Trio: regulile jocului (fără desen). window.TRM
    Tabla: 8 × 8, g[r * 8 + c]. O piesă = culoarea (1–6) + 8 × felul: 0 simplă, 1 săgeată pe rând, 2 săgeată pe coloană, 3 cruce (rând + coloană); curcubeul = 32 (fără culoare).
-   Trei la fel la rând dispar; patru lasă o săgeată, colțul (două rânduri care se întâlnesc) o cruce, cinci un curcubeu. Piesele noi vin pe fiecare coloană într-o ordine fixă (cheia + coloana + a câta),
+   Trei la fel la rând dispar; patru (la rând sau în pătrat, 2 × 2) lasă o săgeată, colțul (două rânduri care se întâlnesc) o cruce, cinci un curcubeu.
+   O piesă specială pornește când e mutată în orice direcție (first) sau atinsă de două ori (tap). Piesele noi vin pe fiecare coloană într-o ordine fixă (cheia + coloana + a câta),
    deci aceeași cheie (data) = aceeași tablă și aceleași piese pentru toată lumea. Nume, piese și desene proprii. Test: node tools/triotest.js */
 (function (root) {
   var N = 8, RB = 32, DAY = 25, FREE = 20;
@@ -14,20 +15,23 @@
     var o = []; for (var a = 0; a < N; a++) for (var d = 0; d < 2; d++) { var s = 0; for (var b = 1; b <= N; b++) { var p = d ? s * N + a : a * N + s, q = d ? b * N + a : a * N + b, v = col(g[p]); if (b < N && v && col(g[q]) === v) continue; if (v && b - s >= 3) { var k = []; for (var i = s; i < b; i++) k.push(d ? i * N + a : a * N + i); o.push({ v: v, d: d, k: k }); } s = b; } }
     return o;
   }
-  function groups(g) {   // rândurile de aceeași culoare care se ating într-o piesă formează un singur grup
-    var r = runs(g), o = []; r.forEach(function (x) { var hit = o.filter(function (y) { return y.v === x.v && x.k.some(function (i) { return y.k.indexOf(i) >= 0; }); }), n = { v: x.v, k: x.k.slice(), r: [x] }; hit.forEach(function (y) { y.k.forEach(function (i) { if (n.k.indexOf(i) < 0) n.k.push(i); }); n.r = n.r.concat(y.r); o.splice(o.indexOf(y), 1); }); o.push(n); }); return o;
+  function square(g, i) { var v = col(g[i]); return i % N < N - 1 && i < N * (N - 1) && v && col(g[i + 1]) === v && col(g[i + N]) === v && col(g[i + N + 1]) === v; }   // i = colțul din stânga sus
+  function squares(g) { var o = []; for (var i = 0; i < N * N; i++) if (square(g, i)) o.push({ v: col(g[i]), d: 2, k: [i, i + 1, i + N, i + N + 1] }); return o; }
+  function groups(g) {   // rândurile și pătratele de aceeași culoare care se ating într-o piesă formează un singur grup
+    var r = runs(g).concat(squares(g)), o = []; r.forEach(function (x) { var hit = o.filter(function (y) { return y.v === x.v && x.k.some(function (i) { return y.k.indexOf(i) >= 0; }); }), n = { v: x.v, k: x.k.slice(), r: [x] }; hit.forEach(function (y) { y.k.forEach(function (i) { if (n.k.indexOf(i) < 0) n.k.push(i); }); n.r = n.r.concat(y.r); o.splice(o.indexOf(y), 1); }); o.push(n); }); return o;
   }
   function made(q, at) {   // ce piesă specială lasă grupul și unde: { i, v } sau null
-    var L = q.r.reduce(function (a, b) { return b.k.length > a.k.length ? b : a; }), both = q.r.some(function (x) { return x.d === 0; }) && q.r.some(function (x) { return x.d === 1; }), n = L.k.length, v = n >= 5 ? RB : both ? q.v + 24 : n === 4 ? q.v + (L.d ? 16 : 8) : 0; if (!v) return null;
-    var i = (at || []).filter(function (x) { return q.k.indexOf(x) >= 0; })[0]; if (i === undefined) { i = L.k[n >> 1]; if (both && n < 5) q.k.some(function (x) { if (q.r.filter(function (y) { return y.k.indexOf(x) >= 0; }).length > 1) { i = x; return true; } }); } return { i: i, v: v };
+    var l = q.r.filter(function (x) { return x.d < 2; }), sq = q.r.filter(function (x) { return x.d === 2; })[0], L = l.reduce(function (a, b) { return !a || b.k.length > a.k.length ? b : a; }, null), both = l.some(function (x) { return x.d === 0; }) && l.some(function (x) { return x.d === 1; }), n = L ? L.k.length : 0, i = (at || []).filter(function (x) { return q.k.indexOf(x) >= 0; })[0];
+    if (n < 4 && !both) { if (!sq) return null; if (i === undefined) i = sq.k[2]; var h = at && at.length > 1 ? Math.abs(at[0] - at[1]) === 1 : (Math.floor(i / N) + i % N) % 2 === 0; return { i: i, v: q.v + (h ? 8 : 16) }; }   // pătratul: săgeata arată în direcția mutării
+    var v = n >= 5 ? RB : both ? q.v + 24 : q.v + (L.d ? 16 : 8); if (i === undefined) { i = L.k[n >> 1]; if (both && n < 5) q.k.some(function (x) { if (l.filter(function (y) { return y.k.indexOf(x) >= 0; }).length > 1) { i = x; return true; } }); } return { i: i, v: v };
   }
 
   // ---------- mutările ----------
   function near(a, b) { return Math.abs(a - b) === N || Math.abs(a - b) === 1 && Math.floor(a / N) === Math.floor(b / N); }
   function swapped(g, a, b) { var h = g.slice(); h[a] = g[b]; h[b] = g[a]; return h; }
-  function combo(g, a, b) { var x = kind(g[a]), y = kind(g[b]); return x === 4 || y === 4 || x > 0 && y > 0; }   // două piese speciale sau un curcubeu: mutarea merge oricum
-  function touches(h, i) { var v = col(h[i]); if (!v) return false; var r = Math.floor(i / N), c = i % N; function n(dr, dc) { var k = 0, y = r + dr, x = c + dc; while (y >= 0 && y < N && x >= 0 && x < N && col(h[y * N + x]) === v) { k++; y += dr; x += dc; } return k; } return n(0, 1) + n(0, -1) >= 2 || n(1, 0) + n(-1, 0) >= 2; }
-  function can(g, a, b) { if (!near(a, b) || !g[a] || !g[b]) return false; if (combo(g, a, b)) return true; if (g[a] === g[b]) return false; var h = swapped(g, a, b); return touches(h, a) || touches(h, b); }
+  function combo(g, a, b) { var x = kind(g[a]), y = kind(g[b]); return x === 4 || y === 4 || x > 0 && y > 0; }   // două piese speciale sau un curcubeu
+  function touches(h, i) { var v = col(h[i]); if (!v) return false; var r = Math.floor(i / N), c = i % N; function n(dr, dc) { var k = 0, y = r + dr, x = c + dc; while (y >= 0 && y < N && x >= 0 && x < N && col(h[y * N + x]) === v) { k++; y += dr; x += dc; } return k; } return n(0, 1) + n(0, -1) >= 2 || n(1, 0) + n(-1, 0) >= 2 || [0, 1, N, N + 1].some(function (z) { return i - z >= 0 && (z % N === 0 || c > 0) && square(h, i - z); }); }
+  function can(g, a, b) { if (!near(a, b) || !g[a] || !g[b]) return false; if (kind(g[a]) || kind(g[b])) return true; if (g[a] === g[b]) return false; var h = swapped(g, a, b); return touches(h, a) || touches(h, b); }
   function moves(g) { var o = []; for (var i = 0; i < N * N; i++) { if (i % N < N - 1 && can(g, i, i + 1)) o.push([i, i + 1]); if (i + N < N * N && can(g, i, i + N)) o.push([i, i + N]); } return o; }
 
   // ---------- un val: ce dispare. set = { celula: 1 }; întoarce { all: {celula: valoarea}, fire: [[felul, celula, culoarea]], n, by: [câte din fiecare culoare] } și golește celulele ----------
@@ -49,22 +53,23 @@
       var rb = kx === 4 ? a : b, ot = kx === 4 ? b : a, v = col(g[ot]), kd = kind(g[ot]); T = []; g.forEach(function (w, i) { if (col(w) === v && i !== rb) { T.push(i); set[i] = 1; if (kd && !kind(w)) g[i] = v + 8 * (kd === 3 ? 3 : 1 + T.length % 2); } });
       g[rb] = 7; set[rb] = 1; r = blast(g, set); r.all[rb] = RB; r.by[7] = 0; r.fire.unshift([4, rb, v, T]);
     } else if (kx && ky) { var big = kx === 3 || ky === 3; if (!big) { g[a] = col(x) + 8; g[b] = col(y) + 16; } set[a] = set[b] = 1; if (big) g[b] = col(y) + 24; if (big && kx !== 3) g[a] = col(x); r = blast(g, set, big ? b : undefined); }
-    else return wave(g, [b, a], 1);
+    else return wave(g, [b, a], 1, kx ? a : ky ? b : -1);   // o singură piesă specială: pornește din locul în care a ajuns
     r.mk = []; r.gr = []; r.pts = 20 * r.n + 100; return r;
   }
-  function wave(g, at, ch) {   // null dacă nu mai e nimic de spart
-    var q = groups(g); if (!q.length) return null; var set = {}, mk = [], pts = 0; q.forEach(function (x) { x.k.forEach(function (i) { set[i] = 1; }); var m = made(x, at); if (m) mk.push(m); pts += x.k.length < 4 ? 60 : x.k.length === 4 ? 120 : 200 + 40 * (x.k.length - 5); });
-    var base = Object.keys(set).length, r = blast(g, set); mk.forEach(function (m) { g[m.i] = m.v; }); r.mk = mk; r.gr = q; r.pts = (pts + 20 * (r.n - base)) * ch; return r;
+  function tap(g, i) { if (!kind(g[i])) return null; var s = {}, r; s[i] = 1; r = blast(g, s); r.mk = []; r.gr = []; r.pts = 20 * r.n; return r; }   // piesa specială pornită pe loc
+  function wave(g, at, ch, ex) {   // null dacă nu mai e nimic de spart; ex = piesa specială care pornește odată cu valul
+    var q = groups(g), on = ex >= 0; if (!q.length && !on) return null; var set = {}, mk = [], pts = 0; q.forEach(function (x) { x.k.forEach(function (i) { set[i] = 1; }); var m = made(x, at); if (m) mk.push(m); pts += x.k.length < 4 ? 60 : x.k.length === 4 ? 120 : 200 + 40 * (x.k.length - 5); });
+    var base = Object.keys(set).length, r; if (on) set[ex] = 1; r = blast(g, set); mk.forEach(function (m) { g[m.i] = m.v; }); r.mk = mk; r.gr = q; r.pts = (pts + 20 * (r.n - base)) * ch; return r;
   }
   // cad piesele și vin altele: [[de unde (rând, negativ = de sus), unde (rând), coloana, valoarea]]
   function drop(g, S) {
     var mv = []; for (var c = 0; c < N; c++) { var w = N - 1; for (var r = N - 1; r >= 0; r--) { var v = g[r * N + c]; if (!v) continue; if (w !== r) { g[w * N + c] = v; g[r * N + c] = 0; mv.push([r, w, c, v]); } w--; } for (var k = 1; w >= 0; w--, k++) { v = next(S.seed, c, S.cn[c]++, S.K); g[w * N + c] = v; mv.push([-k, w, c, v]); } } return mv;
   }
   function start(seed, K) {   // tabla de început: fără grupuri gata făcute, cu cel puțin trei mutări
-    for (var t = 0; ; t++) { var q = rng(seed + "#" + t), g = []; for (var i = 0; i < N * N; i++) { var v, z = 0; do { v = 1 + Math.floor(q() * K); } while (z++ < 40 && (i % N > 1 && g[i - 1] === v && g[i - 2] === v || i >= 2 * N && g[i - N] === v && g[i - 2 * N] === v)); g.push(v); } if (!runs(g).length && moves(g).length >= 3) return g; }
+    for (var t = 0; ; t++) { var q = rng(seed + "#" + t), g = []; for (var i = 0; i < N * N; i++) { var v, z = 0; do { v = 1 + Math.floor(q() * K); } while (z++ < 40 && (i % N > 1 && g[i - 1] === v && g[i - 2] === v || i >= 2 * N && g[i - N] === v && g[i - 2 * N] === v || i >= N && i % N && g[i - 1] === v && g[i - N] === v && g[i - N - 1] === v)); g.push(v); } if (!groups(g).length && moves(g).length >= 3) return g; }
   }
   function shuffle(g, seed) {   // amestecă piesele (și cele speciale rămân pe tablă); fără grupuri gata făcute, cu mutări
-    for (var t = 0; t < 300; t++) { var q = rng(seed + "~" + t), h = g.slice(); for (var i = h.length - 1; i > 0; i--) { var j = Math.floor(q() * (i + 1)), x = h[i]; h[i] = h[j]; h[j] = x; } if (!runs(h).length && moves(h).length >= 2) return h; } return null;
+    for (var t = 0; t < 300; t++) { var q = rng(seed + "~" + t), h = g.slice(); for (var i = h.length - 1; i > 0; i--) { var j = Math.floor(q() * (i + 1)), x = h[i]; h[i] = h[j]; h[j] = x; } if (!groups(h).length && moves(h).length >= 2) return h; } return null;
   }
   function best(g) {   // indiciul: mutarea care sparge cele mai multe piese din primul val
     var b = null; moves(g).forEach(function (m) { var h = swapped(g, m[0], m[1]), r = first(h, m[0], m[1]); if (!r) return; var v = r.n + r.mk.reduce(function (a, k) { return a + (k.v === RB ? 9 : 4); }, 0); if (!b || v > b.v) b = { v: v, m: m }; }); return b && b.m;
@@ -83,8 +88,8 @@
     }
     if (easy) mv += 3; return { K: K, goals: goals, li: li, mv: mv, st: [mv * 90, mv * 200, mv * 300] };
   }
-  function day(d) { var q = rng("zi-trio" + d), cs = [1, 2, 3, 4, 5, 6], g = []; for (var i = 5; i > 0; i--) { var j = Math.floor(q() * (i + 1)), t = cs[i]; cs[i] = cs[j]; cs[j] = t; } for (i = 0; i < 3; i++) g.push({ t: "c", k: cs[i], n: 16 + Math.floor(q() * 7) }); return { K: 6, goals: g, li: null, mv: DAY, st: [3000, 5500, 9000] }; }
+  function day(d) { var q = rng("zi-trio" + d), cs = [1, 2, 3, 4, 5, 6], g = []; for (var i = 5; i > 0; i--) { var j = Math.floor(q() * (i + 1)), t = cs[i]; cs[i] = cs[j]; cs[j] = t; } for (i = 0; i < 3; i++) g.push({ t: "c", k: cs[i], n: 16 + Math.floor(q() * 7) }); return { K: 6, goals: g, li: null, mv: DAY, st: String(d) < "2026-12-25" ? [3000, 5500, 9000] : [3500, 6500, 11000] }; }
   function gain(r) { var n = 0; (r.mk || []).forEach(function (x) { n += kind(x.v) < 3 ? 1 : 2; }); return n; }   // Joc liber: câte mutări câștigi (4 la rând = 1, colț sau 5 = 2)
 
-  root.TRM = { API: 1, N: N, RB: RB, DAY: DAY, FREE: FREE, BONUS: 500, rng: rng, col: col, kind: kind, next: next, groups: groups, near: near, swapped: swapped, combo: combo, can: can, moves: moves, first: first, wave: wave, drop: drop, start: start, shuffle: shuffle, best: best, level: level, day: day, gain: gain };
+  root.TRM = { API: 2, N: N, RB: RB, DAY: DAY, FREE: FREE, BONUS: 500, rng: rng, col: col, kind: kind, next: next, groups: groups, near: near, swapped: swapped, combo: combo, can: can, moves: moves, first: first, tap: tap, wave: wave, drop: drop, start: start, shuffle: shuffle, best: best, level: level, day: day, gain: gain };
 })(typeof window !== "undefined" ? window : globalThis);

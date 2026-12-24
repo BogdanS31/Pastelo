@@ -9,6 +9,10 @@ h = g.slice(); [0, 1, 2, 8, 16].forEach(function (i) { h[i] = 3; }); r = P.wave(
 h = g.slice(); h[9] = 4 + 8; h[10] = 5 + 16; r = P.first(h, 9, 10); ok(r.n === 15, "săgeată + săgeată = rând și coloană: " + r.n);
 h = g.slice(); h[27] = P.RB; h[28] = 2; var c2 = h.filter(function (v) { return v === 2; }).length; r = P.first(h, 27, 28); ok(r.n === c2 + 1 && r.by[2] === c2, "curcubeu = toate de o culoare");
 h = g.slice(); h[27] = P.RB; h[28] = P.RB; r = P.first(h, 27, 28); ok(r.n === 64, "două curcubee = toată tabla " + r.n);
+h = g.slice(); h[0] = h[1] = h[8] = 6; h[9] = 5; h[10] = 6; ok(P.can(h, 9, 10), "mutare care face pătrat"); h = P.swapped(h, 9, 10); r = P.first(h, 10, 9); ok(r.mk.some(function (m) { return m.v === 14 && m.i === 9; }), "pătrat la o mutare orizontală = săgeată pe rând");
+h = g.slice(); h[0] = h[1] = h[8] = h[9] = 4; r = P.wave(h, [], 1); ok(r.n === 4 && r.mk.length === 1 && r.mk[0].i === 8, "pătrat căzut singur = săgeată");
+h = g.slice(); h[58] = 4 + 16; ok(P.can(h, 58, 50) && P.can(h, 58, 59) && P.can(h, 58, 57), "piesa specială se mută în orice direcție"); r = P.first(P.swapped(h, 58, 59), 58, 59); ok([3, 11, 19, 27, 35, 43, 51, 59].every(function (i) { return i in r.all; }), "săgeata pornește din locul în care a ajuns");
+h = g.slice(); h[58] = 4 + 16; r = P.tap(h, 58); ok(r.n === 8 && r.pts === 160, "atinsă de două ori"); ok(P.tap(g.slice(), 3) === null, "piesa simplă nu pornește");
 for (var i = 0; i < 400; i++) { var a = P.start("t" + i, 5 + i % 2); ok(!P.groups(a).length && P.moves(a).length >= 3, "tabla de început"); }
 // jucătorul automat: skill = cât de des vede cea mai bună mutare
 function need(S) { return S.goals.map(function (x, i) { return Math.max(0, x.n - S.pr[i]); }); }
