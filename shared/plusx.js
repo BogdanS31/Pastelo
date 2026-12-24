@@ -1,7 +1,7 @@
 /* Pastelo – ce e nou în Plus: arhiva provocărilor zilei, statistici detaliate, un indiciu în plus.
    PLX.plus() – are Plus?;  PLX.log(tip, zi, valoare) – rezultatele de la provocarea zilei (pst_dlog), pentru statistici;
    PLX.arc(tip, zi, valoare) – rezultatele din arhivă (pst_arc);  PLX.archive({ g, play }) – calendarul arhivei;  PLX.stats() – statisticile.
-   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit), "s" = Suma 10 ([câte „+”, secunde]).
+   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit), "s" = Suma 10 (puncte).
    Arhiva începe la 1 decembrie 2026. Ziua de ieri e liberă pentru toți; restul zilelor sunt în Pastelo Plus. */
 (function () {
   var TX = {
@@ -30,7 +30,7 @@
     if (t === "w") { e.w = e.w || {}; Object.keys(v).forEach(function (k) { if (!(k in e.w)) e.w[k] = v[k]; }); }
     else if (t === "b") e.b = Math.max(e.b || 0, v);
     else if (t === "n") { if (!e.n || v[0] < e.n[0]) e.n = v; }
-    else if (t === "s") { if (!e.s || v[0] < e.s[0] || v[0] === e.s[0] && v[1] < e.s[1]) e.s = v; }
+    else if (t === "s") { if (typeof e.s !== "number" || v > e.s) e.s = v; }
     else e[t] = v;   // pb / pn / pw: procentul față de ceilalți
     var ks = Object.keys(o).sort(); while (ks.length > 400) delete o[ks.shift()];
     set(store, o);

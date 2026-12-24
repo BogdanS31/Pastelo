@@ -2,7 +2,7 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "250", CACHE = "pastelo-" + V;
+var V = "251", CACHE = "pastelo-" + V;
 var PRE = [
 "/",
 "/blocuri/",
@@ -76,7 +76,7 @@ var PRE = [
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     // câte unul, ca un fișier lipsă să nu oprească instalarea
-    return Promise.all(PRE.map(function (u) { return c.add(new Request(u, { cache: "reload" })).catch(function () {
+    return Promise.all(PRE.map(function (u) { return fetch(new Request(u, { cache: "reload" })).then(function (r) { if (!r.ok || mixed(V, r)) throw r; return c.put(u, r); }).catch(function () {
       return caches.match(u, { ignoreSearch: true }).then(function (o) { return o && c.put(u, o); });   // n-a venit: păstrăm copia din versiunea dinainte
     }).catch(function () {}); }));
   }).then(function () { return self.skipWaiting(); }));
@@ -87,6 +87,12 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+// Versiuni amestecate: pagina cere fișier.js?v=N, dar pe site e deja versiunea M (antetul X-PV). Nu le lăsăm împreună (o pagină veche cu un fișier nou se strică):
+// scriptul e înlocuit cu o reîncărcare a paginii la versiunea nouă, de cel mult 3 ori la rând.
+function mixed(v, r) { var p = r && r.headers && r.headers.get("X-PV"); return !!p && /^\d{3,}$/.test(String(v)) && p !== String(v) ? p : ""; }
+function again(v) {
+  return new Response('(function(){var k="pst_mix",n=0;try{n=+sessionStorage.getItem(k)||0;if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){}if(window.__mix)return;window.__mix=1;document.documentElement.style.visibility="hidden";var u=new URL(location.href);u.searchParams.set("v","' + v + '");location.replace(u.href)})();', { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" } });
+}
 // paginile aduse chiar acum (shared/leave.js le cere când ajungi pe buton) se deschid direct din memorie
 var fresh = {};
 function put(req, res) {
@@ -124,11 +130,14 @@ self.addEventListener("fetch", function (e) {
   }
   // fișiere: cu versiune în adresă → memorie întâi; altfel (sau la reîmprospătare cerută) → internet întâi
   var versioned = /[?&]v=/.test(u.search) && req.cache !== "reload" && req.cache !== "no-store";
+  var ver = u.searchParams.get("v"), own = versioned && ver === V;
   e.respondWith(
     (versioned ? caches.match(req) : Promise.resolve(null)).then(function (hit) {
+      return hit || !own ? hit : caches.open(CACHE).then(function (c) { return c.match(u.pathname); });   // fișierul păstrat la instalare, din aceeași versiune cu pagina
+    }).then(function (hit) {
       if (hit) return hit;
       // răspuns greșit sau rețea întreruptă: mai încercăm o dată, apoi copia din memorie (altfel pagina rămâne fără stil)
-      function get() { return fetch(req).then(function (r) { if (!r.ok && r.status !== 0 && r.status !== 304) throw r; return put(req, r); }); }
+      function get() { return fetch(req).then(function (r) { if (!r.ok && r.status !== 0 && r.status !== 304) throw r; var p = versioned && (req.destination === "script" || req.destination === "style") && mixed(ver, r); return p ? req.destination === "script" ? again(p) : r : put(req, r); }); }
       return get().catch(function () { return new Promise(function (w) { setTimeout(w, 350); }).then(get); })
         .catch(function (bad) { return fallback(req).then(function (r) { return r && r.type !== "error" ? r : bad instanceof Response ? bad : Response.error(); }); });
     })

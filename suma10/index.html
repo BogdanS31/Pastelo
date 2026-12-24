@@ -8,23 +8,23 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=250"></script>
+<script src="../shared/leave.js?v=251"></script>
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="../shared/lang.js?v=250"></script>
-<script src="../shared/icons.js?v=250"></script>
-<script src="../shared/push.js?v=250" defer></script>
-<script src="../shared/account.js?v=250"></script>
-<script src="../shared/pay.js?v=250"></script>
-<script src="../shared/ads.js?v=250"></script>
-<script src="../shared/names.js?v=250" defer></script>
-<script src="../shared/plusx.js?v=250"></script>
-<script src="../shared/mytheme.js?v=250"></script>
-<script src="../shared/daytop.js?v=250" defer></script>
-<script src="../shared/feedback.js?v=250" defer></script>
-<script src="../shared/newsletter.js?v=250" defer></script>
-<script src="../shared/nozoom.js?v=250"></script>
-<script src="../shared/update.js?v=250" data-v="250"></script>
+<script src="../shared/lang.js?v=251"></script>
+<script src="../shared/icons.js?v=251"></script>
+<script src="../shared/push.js?v=251" defer></script>
+<script src="../shared/account.js?v=251"></script>
+<script src="../shared/pay.js?v=251"></script>
+<script src="../shared/ads.js?v=251"></script>
+<script src="../shared/names.js?v=251" defer></script>
+<script src="../shared/plusx.js?v=251"></script>
+<script src="../shared/mytheme.js?v=251"></script>
+<script src="../shared/daytop.js?v=251" defer></script>
+<script src="../shared/feedback.js?v=251" defer></script>
+<script src="../shared/newsletter.js?v=251" defer></script>
+<script src="../shared/nozoom.js?v=251"></script>
+<script src="../shared/update.js?v=251" data-v="251"></script>
 <title>Suma 10 – joc cu cifre, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -39,14 +39,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/suma10.jpg?v=2">
 <meta name="description" content="Găsește perechi de cifre egale sau care fac 10 și golește tabla. Joc cu cifre relaxant și gratuit în browser, cu o provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=250">
-<script src="../shared/figurine.js?v=250"></script>
-<script src="../shared/plus.js?v=250"></script>
-<script src="../shared/shop.js?v=250"></script>
-<script src="../shared/calm.js?v=250"></script>
-<script src="../shared/share.js?v=250"></script>
-<script src="motor.js?v=250"></script>
-<script src="texte.js?v=250"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=251">
+<script src="../shared/figurine.js?v=251"></script>
+<script src="../shared/plus.js?v=251"></script>
+<script src="../shared/shop.js?v=251"></script>
+<script src="../shared/calm.js?v=251"></script>
+<script src="../shared/share.js?v=251"></script>
+<script src="motor.js?v=251"></script>
+<script src="texte.js?v=251"></script>
 <style>
   /* Pastelo – Suma 10. Regula platformei: fără emoji în interfață (pictogramele sunt desenate aici sau vin din shared/icons.js). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -132,7 +132,16 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   /* ---------- Suma 10 ---------- */
   :root { --s1: #c3d9ff; --s2: #9de5c8; --s3: #ffcdb0; --s4: #c9c4f6; --s5: #ffe59a; }
   .top h1 span, .hero h2 span { background: linear-gradient(90deg, #f0956a, #f2b04f, #6bbf95, #7a9fe6, #9d8fe8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .status { gap: 16px; } .status span { white-space: nowrap; }
+  .score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 0 4px; min-height: 40px; }
+  .score span { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; } .score .r { align-items: flex-end; } .score span b { font-weight: 900; font-size: 15px; white-space: nowrap; } .score small { font-weight: 800; font-size: 12.5px; color: var(--mut); white-space: nowrap; }
+  .score .n { font-size: 34px; font-weight: 900; line-height: 1; letter-spacing: -.5px; font-variant-numeric: tabular-nums; } .score .n.up { animation: scUp .32s var(--ease-out); } @keyframes scUp { 35% { transform: scale(1.16); } }
+  .score .r b { display: inline-flex; align-items: center; gap: 4px; } .score .r svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .score .r i { font-style: normal; }
+  .digs { display: flex; justify-content: center; gap: 6px; } .digs i { font-style: normal; font-weight: 900; font-size: 13px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 7px; background: var(--card); box-shadow: 0 1px 2px var(--sh); transition: opacity .3s, transform .3s, background .3s; } .digs i.off { background: none; box-shadow: none; opacity: .28; transform: scale(.86); }
+  .levels .new { white-space: nowrap; } @media (max-width: 379px) { .levels { gap: 6px; } .levels .lvls button { padding: 6px 9px; font-size: 12px; } .levels .new { font-size: 12px; padding: 7px 11px 7px 9px; } .score .n { font-size: 28px; } .score small { font-size: 11.5px; } } @media (max-width: 345px) { .levels .new span { display: none; } .levels .new { padding: 8px 11px; } }
+  .modeT { font-weight: 900; font-size: 14px; color: var(--mut); padding-left: 6px; } .modeT[hidden] { display: none; }
+  .ban { position: absolute; left: 50%; top: 38%; z-index: 8; transform: translate(-50%, -50%); text-align: center; pointer-events: none; font-weight: 900; font-size: 30px; line-height: 1.15; color: var(--ink); white-space: nowrap; text-shadow: 0 0 14px var(--bg), 0 0 6px var(--bg), 0 0 3px var(--bg); animation: ban 1.5s var(--ease-out) both; } .ban small { display: block; font-size: 24px; color: #2f9a6a; }
+  @keyframes ban { 0% { transform: translate(-50%, -20%) scale(.6); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 28% { transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; } 100% { transform: translate(-50%, -90%); opacity: 0; } }
+  .fly.pt2 { color: #2f7d58; z-index: 7; } .fly.far { color: #b4632a; }
   .stage, .pgS .stage { position: relative; flex: 1; min-height: 0; width: 100%; display: grid; justify-content: center; align-content: start; overflow: hidden auto; padding: 5px 0 9px; overscroll-behavior: contain; scrollbar-width: none; }
   .stage::-webkit-scrollbar { display: none; }
   .board { position: relative; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -161,7 +170,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .peekBtn.nudge { animation: nud 1s ease-in-out infinite; } @keyframes nud { 50% { box-shadow: 0 0 0 5px rgba(255, 184, 77, .45); } }
   #addBtn svg { color: #e07f4f; } #undoBtn b, #addBtn b { min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; background: #ffd3b8; color: #7a3d1c; font-size: 11.5px; font-weight: 900; padding: 0 5px; } #undoBtn b { background: #dfe9ff; color: #35518c; } .peekBtn:disabled { opacity: .45; }
   .peekRow { flex-wrap: wrap; } @media (max-width: 420px) { .pgS .peekRow { gap: 6px; } .pgS .peekBtn { padding: 6px 9px 6px 8px; gap: 5px; font-size: 12.5px; } } @media (max-width: 379px) { .pgS .peekRow { gap: 5px; } .pgS .peekBtn { padding: 6px 7px 6px 6px; gap: 3px; font-size: 11.5px; } .pgS .peekBtn svg { width: 15px; height: 15px; } }
-  #lostNew[hidden], #lostNew::before { display: none !important; } @media (max-width: 420px) { :lang(ru) .peekRow { gap: 4px; } :lang(ru) .peekBtn { padding: 6px 7px 6px 6px !important; gap: 4px !important; font-size: 11.5px !important; } }
+  @media (max-width: 420px) { :lang(ru) .peekRow { gap: 4px; } :lang(ru) .peekBtn { padding: 6px 7px 6px 6px !important; gap: 4px !important; font-size: 11.5px !important; } }
   .lostB .t:not(.dead) { background: var(--cell) !important; color: var(--mut) !important; box-shadow: none; transition: background-color .5s, color .5s; cursor: default; }   /* s-a pierdut: cifrele rămase se sting */
   .hero { text-align: center; margin: 2px 0 0; } .hero h2 { margin: 2px 0 0; font-size: 34px; font-weight: 900; letter-spacing: -.5px; } .hero p { margin: 2px 0 0; color: var(--mut); font-weight: 700; }
   .hgrid { display: grid; grid-template-columns: repeat(5, 30px); gap: 5px; justify-content: center; margin: 6px auto 8px; }
@@ -174,10 +183,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 </style>
 <link rel="canonical" href="https://playpastelo.com/suma10/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Suma 10", "url": "https://playpastelo.com/suma10/", "description": "Joc cu cifre: găsește perechi de cifre egale sau care fac 10 și golește tabla. Provocare zilnică.", "genre": ["Puzzle", "Number puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/suma10.jpg?v=2"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=250">
-<link rel="stylesheet" href="../shared/btn.css?v=250">
+<link rel="stylesheet" href="../shared/land.css?v=251">
+<link rel="stylesheet" href="../shared/btn.css?v=251">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
-<link rel="stylesheet" href="../shared/end.css?v=250">
+<link rel="stylesheet" href="../shared/end.css?v=251">
 </head>
 <body class="pgN pgS">
 <div class="app">
@@ -189,9 +198,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   </div>
   <div class="levels" id="levels" hidden>
     <div class="lvls"><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button></div>
-    <button class="new" id="newBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.3"/><path d="M20.4 4.2v4.6h-4.6"/></svg><span id="newT"></span></button>
+    <b class="modeT" id="modeT" hidden></b><button class="new" id="newBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.3"/><path d="M20.4 4.2v4.6h-4.6"/></svg><span id="newT"></span></button>
   </div>
-  <div class="status" id="status"></div>
+  <div class="score" id="score" aria-live="off"><span class="l"><b id="scT"></b><small id="scL"></small></span><b class="n" id="scN">0</b><span class="r"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffe08a"/><path d="M7 5.5H4c0 3 1.3 4.8 3.4 5M17 5.5h3c0 3-1.3 4.8-3.4 5M12 14v3M8.5 20h7l-1-3h-5z"/></svg><i id="scR">0</i></b><small id="scRL"></small></span></div>
+  <div class="digs" id="digs" aria-hidden="true"></div>
   <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="undoBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5 4.5 9l4 4"/><path d="M5 9h9.5a5 5 0 0 1 0 10H9"/></svg><span id="undoT"></span><b id="undoN">3</b></button><button class="peekBtn" id="addBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="addT"></span><b id="addN">5</b></button><button class="peekBtn" id="hintBtn"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="hintT"></span><b id="hintN"></b></button></div>
   <div class="stage" id="stage"><div class="board" id="board"></div></div>
   
@@ -223,12 +233,17 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   <h3 id="winT"></h3>
   <p id="winP"></p>
   <span class="perf" id="perf" hidden></span>
-  <div class="stats"><div><small id="sBackL"></small><b id="sBack">0</b></div><div><small id="sTimeL"></small><b id="sTime">0:00</b></div></div>
+  <div class="stats"><div><small id="sScoreL"></small><b id="sScore">0</b></div><div><small id="sTblL"></small><b id="sTbl">1</b></div></div>
   <div id="pdRes"></div>
   <button class="big eaP eaN" id="againBtn"></button>
   <button class="big eaS" id="shareBtn"></button>
-  <button class="big eaS" id="lostNew" hidden></button>
   <div class="eaR"><button class="big eaC" id="homeBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></button></div>
+</div></div>
+
+<div class="mod" id="giveMod"><div class="card">
+  <h3 id="giveT"></h3><p id="giveP"></p>
+  <button class="big" id="giveN"></button>
+  <button class="big ghost" id="giveY"></button>
 </div></div>
 
 <div class="mod" id="helpMod"><div class="card help">
@@ -250,6 +265,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
 <script>
 (function () {
+  if (!window.S10 || !window.S10TX || S10.API !== 2 || !(S10TX.ro || {}).recL) {   // pagină și fișiere din versiuni diferite: luăm totul din nou, în loc să arătăm o tablă stricată
+    try { var nr = +sessionStorage.getItem("pst_mix") || 0; if (nr < 3) { sessionStorage.setItem("pst_mix", nr + 1); fetch("../version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { var fs = ["motor.js", "texte.js"].map(function (f) { return fetch(f + "?v=" + j.v, { cache: "reload" }); }); return Promise.all(fs).then(function () { var u = new URL(location.href); u.searchParams.set("v", j.v); location.replace(u.href); }); }); } } catch (e) {}
+    return;
+  }
+  try { sessionStorage.removeItem("pst_mix"); } catch (e) {}
   var $ = function (id) { return document.getElementById(id); };
   function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
@@ -258,8 +278,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   var L = S10TX[(window.PL && PL.code) || "ro"] || S10TX.en, LOC = (window.PL && PL.loc) || "ro-RO";
   document.title = L.title;
   function dayKey() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function fmtT(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
-  function backs(n) { return n === 0 ? L.u0 : n === 1 ? L.u1 : L.un.replace("{n}", n); }
+  function nf(x) { return Number(x).toLocaleString(LOC); }
+  function tbl(s, n) { return s.replace("{n}", n); }
 
   // ---------- culorile: perechile care fac 10 au aceeași culoare; cu o temă aleasă, vin din temă ----------
   function paint() {
@@ -270,10 +290,18 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   paint();
 
   // ---------- starea jocului ----------
-  // G: c = piesele în ordinea citirii (9 pe rând), val[piesă] = cifra, dead[piesă] = folosită, hist = [{ c, dead, p: [piesa, piesa] sau 0 pentru „+” }]
-  var W = S10.W, G = null, mode = "day", level = get("s10_lv", 0), gen = 0, timerH = null, sel = 0, chain = 0;
-  function build(b) { return { seed: b.seed, base: b.g, W: W, H: Math.ceil(b.g.length / W), sol: b.sol, c: b.g.map(function (_, i) { return i + 1; }), val: [0].concat(b.g), dead: {}, hist: [], el: 0, t0: 0, hints: 0, hb: 0, done: false }; }
-  function adds() { return G.done && G.u !== undefined ? G.u : G.hist.filter(function (h) { return !h.p; }).length; }
+  // Jocul nu se termină când golești tabla: vine alta, mai grea, până rămâi fără perechi și fără „+” sau te dai bătut. R = jocul întreg: { s: a câta tablă, sc: punctele de dinaintea ei, pr: perechile găsite până la ea, d: ziua (provocarea zilei, arhivă) }
+  // Puncte: pereche alăturată 1, pereche peste cifre folosite 4, rând golit 10, tablă golită 150 + 50 de fiecare „+” rămas; înmulțite cu 1 / 2 / 3 (Ușor / Mediu / Greu; la provocarea zilei cu 3).
+  // G = tabla: c = piesele în ordinea citirii (9 pe rând), val[piesă] = cifra, dead[piesă] = folosită, hist = [{ c, dead, p: [piesa, piesa] sau 0 pentru „+” }]
+  var W = S10.W, G = null, R = null, mode = "day", level = get("s10_lv", 0), gen = 0, timerH = null, sel = 0, chain = 0;
+  function build(b) { return { seed: b.seed, base: b.g, W: W, H: Math.ceil(b.g.length / W), sol: b.sol, c: b.g.map(function (_, i) { return i + 1; }), val: [0].concat(b.g), dead: {}, hist: [], el: 0, t0: 0, hints: 0, hb: 0, sc: 0, pr: 0, done: false }; }
+  function mult() { return mode === "free" ? level + 1 : 3; }
+  function cap() { return Math.min(S10.MAX, S10.runMax(R ? R.s : 1)); }
+  function score() { return (R ? R.sc : 0) + G.sc; }
+  function key() { return "s10_run" + (mode === "free" ? level : mode === "arc" ? "A" : "D"); }
+  function recKey() { return mode === "free" ? String(level) : "D"; }
+  function rec() { return ((get("s10_rec", {}) || {})[recKey()] || [0, 0]); }
+  function adds() { return G.hist.filter(function (h) { return !h.p; }).length; }
   function left() { return G.c.filter(function (id) { return !G.dead[id]; }).length; }
   function elapsed() { return G.el + (G.t0 ? (Date.now() - G.t0) / 1000 : 0); }
 
@@ -316,20 +344,22 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     status(); idle();
   }
   function status() {
-    $("status").innerHTML = "<span>" + L.left + " <b>" + left() + "</b></span><span>" + L.backs + " <b>" + adds() + "</b></span><span>" + L.time + " <b>" + fmtT(elapsed()) + "</b></span>";
+    var sc = score(), n = $("scN"), t0 = nf(sc); if (n.textContent !== t0) { n.textContent = t0; if (!RM) { n.classList.remove("up"); void n.offsetWidth; n.classList.add("up"); } }
+    $("scT").textContent = tbl(L.tbl, R.s); $("scL").textContent = L.left + " " + left(); $("scR").textContent = nf(Math.max(rec()[0], sc));
+    var on = {}; G.c.forEach(function (id) { if (!G.dead[id]) on[G.val[id]] = 1; }); [].forEach.call($("digs").children, function (e, i) { e.classList.toggle("off", !on[i + 1]); });
     var show = !G.done; $("peekRow").hidden = !show; if (!show) return;
-    var bk = undos(); $("undoN").textContent = bk; $("undoBtn").disabled = !G.hist.length || bk <= 0; var a = S10.MAX - adds(); $("addN").textContent = a; $("addBtn").disabled = a <= 0;
+    var bk = undos(); $("undoN").textContent = bk; $("undoBtn").disabled = !G.hist.length || bk <= 0; var a = cap() - adds(); $("addN").textContent = a; $("addBtn").disabled = a <= 0;
     var hl = hintsLeft(), hb = $("hintBtn"); hb.classList.toggle("ad", hl <= 0);
     $("hintT").textContent = hl <= 0 ? L.hintAd : L.hint; $("hintN").textContent = hl; $("hintN").hidden = hl <= 0;
     hb.querySelector(".bulb").style.display = hl <= 0 ? "none" : ""; hb.querySelector(".play").style.display = hl <= 0 ? "" : "none";
   }
   function hint(s) { $("hint").textContent = s || ""; }
   var BACK = 3; function undos() { return Math.max(0, BACK - (G.b || 0)); }   // „Înapoi” merge de cel mult 3 ori pe tablă
-  function dead() { return !G.done && G.c.length > 0 && adds() >= S10.MAX && !S10.pairs(G.c, G.dead, G.val, 1).length; }   // nicio pereche și niciun „+”: jocul e pierdut
+  function dead() { return !G.done && G.c.length > 0 && adds() >= cap() && !S10.pairs(G.c, G.dead, G.val, 1).length; }   // nicio pereche și niciun „+”: jocul e pierdut
   // mesajul de jos când nu se întâmplă nimic. Nu dăm de gol că nu mai sunt perechi cât timp se poate apăsa „+”: jucătorul află doar dacă apasă pe „Indiciu” (tell), iar indiciul nu se consumă
   var tell = false;
   function idle() {
-    if (G.done) { hint(G.lost ? "" : L.doneDay); return; }
+    if (G.done) { hint(""); return; }
     var none = tell && !S10.pairs(G.c, G.dead, G.val, 1).length; if (!none) tell = false;
     $("addBtn").classList.toggle("nudge", none); hint(none ? L.stuck : L.go);
   }
@@ -399,7 +429,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   // ---------- mutări ----------
   function start0() { if (!G.t0) { G.t0 = Date.now(); tick(); } }
-  function snap(p) { G.hist.push({ c: G.c.slice(), dead: Object.assign({}, G.dead), p: p }); }
+  function snap(p) { G.hist.push({ c: G.c.slice(), dead: Object.assign({}, G.dead), p: p, sc: G.sc, pr: G.pr }); }
+  function near(a, b) { return b - a === 1 || Math.floor(b / W) - Math.floor(a / W) === 1 && Math.abs(a % W - b % W) <= 1; }   // alăturate; altfel perechea trece peste cifre folosite
+  // scoate perechea de pe tablă și adună punctele; o folosesc și mutarea, și reluarea unui joc salvat
+  function apply(a, b) { var x = G.c[a], y = G.c[b], p = (near(a, b) ? 1 : 4) * mult(), f; G.dead[x] = G.dead[y] = true; f = S10.full(G.c, G.dead); G.c = S10.clean(G.c, G.dead); G.sc += p + f.length * 10 * mult(); G.pr++; return { p: p, f: f }; }
+  function more() { G.c.slice().forEach(function (id) { if (!G.dead[id]) { G.val.push(G.val[id]); G.c.push(G.val.length - 1); } }); }
   var selAt = 0;
   function tap(id) {
     var c = G.c.indexOf(id); if (c < 0 || G.dead[id]) return; clearHint(); start0();
@@ -415,9 +449,9 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   var pend = null;
   function flush() { if (!pend) return; var p = pend; pend = null; clearTimeout(p.h); p.end(); }
   function take(a, b) {
-    flush(); var me = gen, x = G.c[a], y = G.c[b], at = [mid(a), mid(b)], old = G.c, f; if (a > b) { var q = a; a = b; b = q; }
-    pick(0); snap([x, y]); chain++; G.dead[x] = G.dead[y] = true; f = S10.full(G.c, G.dead); G.c = S10.clean(G.c, G.dead);
-    trace(a, b); SND.pop(f.length ? 4 : 2, chain); buzz(f.length ? [12, 30, 16] : 12);
+    flush(); var me = gen, x = G.c[a], y = G.c[b], at = [mid(a), mid(b)], old = G.c, f, got; if (a > b) { var q = a; a = b; b = q; }
+    pick(0); snap([x, y]); chain++; got = apply(a, b); f = got.f;
+    trace(a, b); if (!RM) fly([Math.max(S * .7, Math.min(W * (S + GAP) - S * .7, (at[0][0] + at[1][0]) / 2)), (at[0][1] + at[1][1]) / 2 - S * .3], "+" + got.p, got.p > mult() ? "pt2 far" : "pt2"); SND.pop(f.length ? 4 : 2, chain); buzz(f.length ? [12, 30, 16] : 12);
     [x, y].forEach(function (id, i) { var t = tiles[id]; t.classList.remove("sel", "no"); t.classList.add("hit"); setTimeout(function () { t.classList.remove("hit"); t.classList.add("dead"); }, RM ? 0 : 230); if (!RM) sparks(at[i], G.val[id], 60); });
     status(); save();
     if (f.length) {   // rândurile folosite tot dispar, cele de dedesubt urcă
@@ -427,10 +461,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
         if (me !== gen || pend !== q0) return; hide(); if (!RM) f.forEach(function (r) { for (var i = 0; i < W; i += 2) sparks(mid(r * W + i), 1 + i % 5, i * 14); });
         q0.h = setTimeout(function () { if (pend === q0) flush(); }, RM ? 0 : 130);
       }, RM ? 0 : 200);
-      if (!RM && G.c.length) fly([W * (S + GAP) / 2, mid(f[0] * W)[1]], L.row);
+      if (!RM && G.c.length) fly([W * (S + GAP) / 2, mid(f[0] * W)[1]], L.row + " +" + f.length * 10 * mult());
     }
     if (!G.c.length) { win(); return; }
-    tell = false; idle(); if (dead()) lose();
+    tell = false; idle(); if (dead()) finish(true);
   }
   // legătura dintre cele două cifre: o linie subțire care se desenează o clipă
   function trace(a, b) {
@@ -440,13 +474,13 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); g.setAttribute("class", "link"); g.innerHTML = d.map(function (z, i) { return '<path pathLength="1" d="' + z + '" style="animation-delay:' + i * 90 + 'ms,320ms"/>'; }).join(""); board.appendChild(g); setTimeout(function () { g.remove(); }, 640);
   }
   function plus() {
-    if (!G || G.done || adds() >= S10.MAX) return; flush(); tell = false; clearHint(); pick(0); start0(); snap(0); chain = 0;
-    var al = G.c.filter(function (id) { return !G.dead[id]; }), from = G.c.length, me = gen; G.c = G.c.slice(); al.forEach(function (id) { G.val.push(G.val[id]); G.c.push(G.val.length - 1); });
+    if (!G || G.done || adds() >= cap()) return; flush(); tell = false; clearHint(); pick(0); start0(); snap(0); chain = 0;
+    var from = G.c.length, me = gen; G.c = G.c.slice(); more();
     paper(); G.c.slice(from).forEach(function (id, i) {
       var t = mkTile(id), p = xy(from + i); t.style.transition = "none"; t.style.transform = "translate(" + p[0] + "px," + p[1] + "px) scale(.3)"; void t.offsetWidth; t.style.transition = "";
       t.style.transitionDelay = RM ? "" : Math.min(i, 40) * 16 + "ms"; t._p = p; t.classList.remove("gone"); t.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; setTimeout(function () { t.style.transitionDelay = ""; }, 900);
     });
-    SND.pop(3, 0); buzz(14); status(); idle(); save(); if (dead()) lose(); setTimeout(function () { if (me === gen) see(from); }, 60);
+    SND.pop(3, 0); buzz(14); status(); idle(); save(); if (dead()) finish(true); setTimeout(function () { if (me === gen) see(from); }, 60);
   }
   function see(c) { var y = xy(c)[1], h = stage.clientHeight; if (y < stage.scrollTop + 10 || y + S * 2 > stage.scrollTop + h) stage.scrollTo({ top: Math.max(0, y - h * .45), behavior: RM ? "auto" : "smooth" }); }
   function sparks(m, v, d) {
@@ -456,10 +490,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       an.onfinish = function () { e.remove(); };
     })(i);
   }
-  function fly(m, s) { var e = document.createElement("div"); e.className = "fly"; e.textContent = s; e.style.left = m[0] + "px"; e.style.top = Math.max(S * .7, m[1]) + "px"; e.style.fontSize = Math.round(S * .58) + "px"; board.appendChild(e); setTimeout(function () { e.remove(); }, 1000); }
+  function fly(m, s, k) { var e = document.createElement("div"); e.className = "fly " + (k || ""); e.textContent = s; e.style.left = m[0] + "px"; e.style.top = Math.max(S * .7, m[1]) + "px"; e.style.fontSize = Math.round(S * .58) + "px"; board.appendChild(e); setTimeout(function () { e.remove(); }, 1000); }
   function undo() {
     if (!G || G.done || !G.hist.length || undos() <= 0) return; flush(); tell = false; G.b = (G.b || 0) + 1;
-    var h = G.hist.pop(), n = G.val.length; G.c = h.c; G.dead = h.dead; chain = 0; clearHint(); pick(0); SND.back(); start0();
+    var h = G.hist.pop(), n = G.val.length; G.c = h.c; G.dead = h.dead; G.sc = h.sc; G.pr = h.pr; chain = 0; clearHint(); pick(0); SND.back(); start0();
     if (!h.p) { n = Math.max.apply(null, G.c) + 1; G.hist.forEach(function (q) { q.c.forEach(function (id) { if (id >= n) n = id + 1; }); }); while (G.val.length > n) { tiles.pop().remove(); G.val.pop(); } }   // „+” anulat: piesele adăugate pleacă
     place(); paper(); status(); idle(); save(); if (h.p) see(Math.min(G.c.indexOf(h.p[0]), G.c.indexOf(h.p[1])));
   }
@@ -510,52 +544,70 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     adH = setInterval(function () { n--; if (n > 0) { b.textContent = L.adWait.replace("{s}", n); return; } clearInterval(adH); m.classList.remove("on"); adDone(g); }, 1000);
   }
   $("adX").onclick = function () { clearInterval(adH); $("adMod").classList.remove("on"); };
-  function tick() { clearInterval(timerH); timerH = setInterval(function () { if (G && G.t0 && !G.done) status(); }, 500); }
+  function tick() { clearInterval(timerH); }
 
   // ---------- pornire, salvare ----------
-  function save() { if (mode === "day" && G && !G.done) set("s10_cur", { r: 2, d: dayKey(), m: G.hist.map(function (h) { return h.p; }), el: Math.round(elapsed()), h: G.hints, hb: G.hb, b: G.b || 0, n: left() }); }
-  function start(m, arg) {
-    gen++; mode = m; sel = 0; press = {}; pend = null; tell = false; chain = 0; clearInterval(timerH); clearInterval(adH); $("winMod").classList.remove("on"); $("adMod").classList.remove("on"); $("undoBtn").classList.remove("nudge"); $("addBtn").classList.remove("nudge");
-    $("levels").hidden = m !== "free"; document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
+  // Jocul se salvează la fiecare mutare, separat pentru provocarea zilei, arhivă și fiecare nivel de la jocul liber: revii oricând de unde ai rămas
+  function save() { if (!G || !R || G.done) return; set(key(), { r: 1, d: R.d, s: R.s, sc: R.sc, pr: R.pr, seed: G.seed, m: G.hist.map(function (h) { return h.p; }), h: G.hints, hb: G.hb, b: G.b || 0, n: left(), now: score() }); }
+  function drop() { try { localStorage.removeItem("pst_" + key()); } catch (e) {} }
+  function saved(k, d) { var v = get("s10_run" + k, null); return v && v.r === 1 && v.s > 0 && Array.isArray(v.m) && (!d || v.d === d) ? v : null; }
+  function rnd() { return (Math.random() * 4294967296) >>> 0; }
+  function make(s, seed) { var b = mode === "free" ? S10.run(seed || rnd(), level, s) : s > 1 ? S10.serie(R.d, s) : S10.day(R.d); return build(b); }
+  function replay(v) {
+    v.m.forEach(function (p) {
+      snap(p); if (!p) { G.c = G.c.slice(); more(); return; }
+      var a = G.c.indexOf(p[0]), b = G.c.indexOf(p[1]); if (a < 0 || b < 0 || !S10.ok(G.val[p[0]], G.val[p[1]]) || !S10.linked(G.c, G.dead, a, b)) throw 0; apply(Math.min(a, b), Math.max(a, b));
+    });
+    G.hints = v.h || 0; G.hb = v.hb || 0; G.b = v.b || 0;
+  }
+  function start(m, arg, fresh) {
+    gen++; mode = m; sel = 0; press = {}; pend = null; tell = false; chain = 0; clearInterval(timerH); clearInterval(adH); ["winMod", "adMod", "giveMod"].forEach(function (i) { $(i).classList.remove("on"); }); $("undoBtn").classList.remove("nudge"); $("addBtn").classList.remove("nudge");
+    var d = m === "free" ? "" : m === "arc" ? arg : dayKey(); document.querySelector("#levels .lvls").hidden = m !== "free"; document.querySelector("#levels .lvls").style.display = m === "free" ? "" : "none"; $("modeT").hidden = m === "free"; $("modeT").textContent = m === "arc" && window.PLX ? PLX.text().arc + " · " + PLX.short(d) : L.day;
+    $("levels").hidden = false; document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
     try { if (m === "arc") sessionStorage.removeItem("pst_scr_s10"); else sessionStorage.setItem("pst_scr_s10", JSON.stringify({ m: m, d: dayKey() })); } catch (e) {}
-    if (m === "free") { G = build(S10.free(arg || (Math.random() * 4294967296) >>> 0, level)); render(true); return; }
-    if (m === "arc") { G = build(S10.day(arg)); G.arc = arg; render(true); return; }
-    var dk = dayKey(), dn = get("s10_day", null), cur = get("s10_cur", null); G = build(S10.day(dk)); G.day = dk;
-    if (dn && dn.d === dk && dn.r === 2) { G.done = true; G.u = dn.u; G.el = dn.t; G.c = []; render(); showWin(); return; }
-    if (cur && cur.r === 2 && cur.d === dk && Array.isArray(cur.m) && cur.m.length + cur.h + cur.el > 0) {
-      try {
-        cur.m.forEach(function (p) {
-          snap(p); if (!p) { G.c = G.c.slice(); G.hist[G.hist.length - 1].c.forEach(function (id) { if (!G.dead[id]) { G.val.push(G.val[id]); G.c.push(G.val.length - 1); } }); return; }
-          var a = G.c.indexOf(p[0]), b = G.c.indexOf(p[1]); if (a < 0 || b < 0 || !S10.ok(G.val[p[0]], G.val[p[1]]) || !S10.linked(G.c, G.dead, a, b)) throw 0; G.dead[p[0]] = G.dead[p[1]] = true; G.c = S10.clean(G.c, G.dead);
-        });
-        G.el = cur.el || 0; G.hints = cur.h || 0; G.hb = cur.hb || 0; G.b = cur.b || 0; render(); if (dead()) { lose(); return; } if (G.hist.length) { G.t0 = Date.now(); tick(); } return;
-      } catch (e) { G = build(S10.day(dk)); G.day = dk; }
-    }
-    render(true);
+    var v = fresh ? null : saved(key().slice(7), d), old = m === "day" && !fresh && !v ? get("s10_cur", null) : null;
+    if (old && old.r === 2 && old.d === d && Array.isArray(old.m) && old.m.length) v = { s: 1, sc: 0, pr: 0, m: old.m, h: old.h, hb: old.hb, b: old.b };   // început înainte de scor (v250): mutările rămân, punctele se adună acum
+    if (m === "day") try { localStorage.removeItem("pst_s10_cur"); } catch (e) {}
+    R = { s: v ? v.s : 1, sc: v ? v.sc || 0 : 0, pr: v ? v.pr || 0 : 0, d: d };
+    if (v) try { G = make(R.s, v.seed); replay(v); render(); save(); if (dead()) finish(true); else if (G.hist.length) start0(); return; } catch (e) { G = null; }
+    G = make(R.s); render(true); save();
   }
-  function win() {
-    G.u = adds(); G.done = true; var t = Math.max(3, Math.round(elapsed())), perf = !G.u && !G.hints; G.el = t; G.t0 = 0; clearInterval(timerH); status(); hint("");
-    set("s10_games", (get("s10_games", 0) || 0) + 1); if (!G.u) set("s10_perf", (get("s10_perf", 0) || 0) + 1);
-    if (level === 2 && mode === "free") set("s10_hard", true);
-    if (mode === "day") {
-      var dk = G.day; set("s10_day", { r: 2, d: dk, u: G.u, t: t }); try { localStorage.removeItem("pst_s10_cur"); } catch (e) {}
-      if (perf) set("s10_pd", true); if (new Date(dk + "T12:00").getDay() === 0) set("s10_sun", true);
+  function keepBest() {   // recordul pe nivel, scorul zilei și clasamentul; b = câte perechi au adus punctele
+    var s = score(), a = get("s10_rec", {}) || {}, k = recKey(), r = a[k] || [0, 0], better = s > r[0]; if (better || R.s > r[1]) { a[k] = [Math.max(s, r[0]), Math.max(R.s, r[1])]; set("s10_rec", a); }
+    if (mode === "day") { var t = get("s10_top", null); if (!t || t.d !== R.d || s > t.s) set("s10_top", { d: R.d, s: s, n: R.s }); }
+    if (mode === "arc" && window.PLX && s) PLX.arc("s", R.d, s);
+    return better && s > 0;
+  }
+  function win() {   // tabla e golită: puncte în plus și mergem mai departe
+    var gain = (150 + 50 * (cap() - adds())) * mult(), n = R.s, u = adds(), t = Math.max(3, Math.round(elapsed())); G.sc += gain; G.done = true; G.t0 = 0; clearInterval(timerH); keepBest(); status(); hint("");
+    set("s10_games", (get("s10_games", 0) || 0) + 1); if (!u) set("s10_perf", (get("s10_perf", 0) || 0) + 1); if (level === 2 && mode === "free") set("s10_hard", true);
+    if (mode === "day" && n === 1) {
+      var dk = R.d; set("s10_day", { r: 3, d: dk, u: u, t: t }); if (!u && !G.hints) set("s10_pd", true); if (new Date(dk + "T12:00").getDay() === 0) set("s10_sun", true);
       var hh = get("hist", []); if (!Array.isArray(hh)) hh = []; if (hh.indexOf(dk) < 0) { hh.push(dk); set("hist", hh.sort().slice(-60)); }
-    } else if (mode === "arc" && window.PLX) PLX.arc("s", G.arc, [G.u, t]);
-    var me = gen; setTimeout(function () { if (me !== gen) return; SND.win(); confetti(); }, RM ? 0 : 560);
-    setTimeout(function () { if (me === gen) showWin(); }, RM ? 200 : 1900);
+    }
+    if (mode === "day" && window.PDAY) PDAY.submit({ g: "suma10", v: "p", a: score(), b: R.pr + G.pr, d: R.d }).catch(function () {});
+    var me = gen; R = { s: n + 1, sc: score(), pr: R.pr + G.pr, d: R.d }; var next = make(R.s); set(key(), { r: 1, d: R.d, s: R.s, sc: R.sc, pr: R.pr, seed: next.seed, m: [], h: 0, hb: 0, b: 0, n: next.c.length, now: R.sc });
+    G.sc = 0;   // punctele tablei sunt deja în R.sc
+    setTimeout(function () { if (me !== gen) return; SND.win(); confetti(); banner(tbl(L.clr, n), "+" + nf(gain)); }, RM ? 0 : 520);
+    setTimeout(function () { if (me !== gen) return; G = next; chain = 0; sel = 0; press = {}; pend = null; tell = false; render(true); }, RM ? 900 : 1950);
   }
-  // pierdere: nu mai e nicio pereche și niciun „+”. Aceeași tablă se poate relua de la început; timpul merge mai departe
-  function lose() {
-    save(); var me = gen; G.u = adds(); G.el = Math.round(elapsed()); G.t0 = 0; G.done = G.lost = true; clearInterval(timerH); clearHint(); pick(0); status(); hint("");
-    setTimeout(function () { if (me !== gen) return; board.classList.add("lostB"); SND.lose(); buzz([20, 60, 30]); }, RM ? 0 : 450);
-    setTimeout(function () { if (me === gen) showLost(); }, RM ? 200 : 1350);
+  function banner(a, b) { var e = document.createElement("div"); e.className = "ban"; e.textContent = a; var s = document.createElement("small"); s.textContent = b; e.appendChild(s); stage.appendChild(e); setTimeout(function () { e.remove(); }, 1550); }
+  // sfârșitul jocului: pierdut (nicio pereche și niciun „+”) sau „mă dau bătut”
+  function finish(lost) {
+    var me = ++gen, best = keepBest(); G.t0 = 0; G.done = G.lost = true; clearInterval(timerH); clearHint(); pick(0); status(); hint(""); drop();
+    setTimeout(function () { if (me !== gen) return; board.classList.add("lostB"); SND.lose(); buzz([20, 60, 30]); }, RM || !lost ? 0 : 450);
+    setTimeout(function () { if (me === gen) showEnd(lost, best); }, RM ? 200 : lost ? 1350 : 500);
   }
-  function showLost() {
-    $("winT").textContent = L.lostT; $("winP").textContent = L.lostP; $("perf").hidden = true; $("shareBtn").style.display = "none"; $("pdRes").className = ""; $("pdRes").innerHTML = "";
-    $("sBackL").textContent = L.left; $("sBack").textContent = left(); $("sTime").textContent = fmtT(G.el); $("againBtn").textContent = L.retry; $("lostNew").hidden = mode !== "free"; $("lostNew").textContent = L.fresh; shareP = shareBlob = null; $("winMod").classList.add("on");
+  function showEnd(lost, best) {
+    $("winT").textContent = lost ? L.lostT : L.overT; $("winP").textContent = tbl(L.reach, R.s); $("perf").hidden = !best; $("perf").textContent = L.recN;
+    $("sScore").textContent = nf(score()); $("sTbl").textContent = R.s; $("againBtn").textContent = L.newRun; $("shareBtn").style.display = score() ? "" : "none";
+    $("pdRes").className = ""; $("pdRes").innerHTML = ""; if (mode === "day" && window.PDAY && score()) PDAY.result($("pdRes"), { g: "suma10", v: "p", a: score(), b: R.pr + G.pr, d: R.d });
+    $("winMod").classList.add("on"); shareP = shareBlob = null; if (score()) try { prepShare(); } catch (e) {}
   }
-  function retry() { if (!G || !G.lost) return; $("winMod").classList.remove("on"); board.classList.remove("lostB"); G.done = G.lost = false; G.u = undefined; restart(); }
+  function giveUp() {   // „Joc nou”: întrebăm doar dacă are ce pierde
+    if (!G || G.done && !G.lost && !G.c.length) return; if (G.lost || !score() && !G.hist.length) { start(mode, R.d, true); return; }
+    $("giveP").textContent = tbl(L.giveP, R.s).replace("{s}", nf(score())); $("giveMod").classList.add("on");
+  }
   function confetti() {
     if (RM) return; var w = W * (S + GAP), h = Math.min(stage.clientHeight, 9 * (S + GAP)); stage.scrollTop = 0;
     for (var i = 0; i < 46; i++) (function (i) {
@@ -563,44 +615,36 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       e.animate([{ transform: "translate(" + x + "px," + h * .7 + "px) scale(.4)", opacity: 1 }, { transform: "translate(" + (x + Math.cos(a) * v) + "px," + (h * .7 + Math.sin(a) * v) + "px) rotate(" + (i * 47) + "deg) scale(1)", opacity: 1, offset: .45, easing: "cubic-bezier(.4,0,.9,.6)" }, { transform: "translate(" + (x + Math.cos(a) * v * 1.35) + "px," + (h * 1.15) + "px) rotate(" + (i * 90) + "deg) scale(.9)", opacity: 0 }], { duration: 1500 + Math.random() * 600, easing: "cubic-bezier(.1,.7,.4,1)", fill: "both" }).onfinish = function () { e.remove(); };
     })(i);
   }
-  function showWin() {
-    $("lostNew").hidden = true; $("winT").textContent = L.winT; $("winP").textContent = mode === "day" ? L.winDay : mode === "arc" && window.PLX ? PLX.text().arc + " · " + PLX.short(G.arc) : L.winFree;
-    $("perf").hidden = !!G.u; $("perf").textContent = L.winPerf; $("shareBtn").style.display = mode === "arc" ? "none" : "";
-    $("sBackL").textContent = L.backs; $("sBack").textContent = G.u; $("sTime").textContent = fmtT(G.el); $("againBtn").textContent = mode === "day" ? L.again : L.againFree;
-    $("pdRes").className = ""; $("pdRes").innerHTML = ""; if (mode === "day" && window.PDAY) PDAY.result($("pdRes"), { g: "suma10", v: "", a: G.u, b: G.el, d: G.day });
-    $("winMod").classList.add("on"); shareP = shareBlob = null; if (mode !== "arc") try { prepShare(); } catch (e) {}
-  }
-
   // ---------- trimiterea rezultatului ----------
   var shareP = null, shareBlob = null;
   function here() { return new URL("./", location.href).href.replace(/index\.html$/, ""); }
   function prepShare() {
     if (!window.PSHARE || !G) return null; var g0 = G, date = new Date().toLocaleDateString(LOC, { day: "numeric", month: "long" }), cs = getComputedStyle(document.documentElement), pal = ["", "#c3d9ff", "#9de5c8", "#ffcdb0", "#c9c4f6", "#ffe59a"];
     var u0 = Math.min(80, Math.floor(480 / g0.H)), bh = g0.H * u0;
-    shareP = PSHARE.card({ sub: L.name + " · " + (mode === "day" ? L.day + " · " + date : L.free + " · " + L.lv[level]), bodyH: bh + 20,
+    shareP = PSHARE.card({ sub: L.name + " · " + (mode === "free" ? L.free + " · " + L.lv[level] : mode === "arc" && window.PLX ? PLX.short(R.d) : L.day + " · " + date), bodyH: bh + 20,
       draw: function (g, x, y, w, h, u) {
         var gap = 7, c = u0 - gap, ox = x + (w - (g0.W * u0 - gap)) / 2; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "900 " + Math.round(c * .52) + "px " + u.F;
         g0.base.forEach(function (v, i) { var X = ox + (i % g0.W) * u0, Y = y + 10 + Math.floor(i / g0.W) * u0; u.rr(g, X, Y, c, c, c * .27); g.fillStyle = pal[v > 5 ? 10 - v : v]; g.fill(); g.fillStyle = "#3d3550"; g.fillText(v, X + c / 2, Y + c * .54); });
         g.textBaseline = "alphabetic";
       },
-      big: fmtT(g0.el), unit: g0.u ? backs(g0.u) : L.winPerf, q: L.q, link: here() });
+      big: nf(score()), unit: tbl(L.tbl, R.s), q: L.q, link: here() });
     shareP.then(function (b) { if (shareP) shareBlob = b; }); return shareP;
   }
   $("shareBtn").onclick = function () {
-    var text = (mode === "day" ? L.invite : L.inviteFree).replace("{t}", fmtT(G.el)).replace("{u}", backs(G.u)) + "\n" + here() + "?s=1";
+    var text = (mode === "day" ? L.invite : L.inviteFree).replace("{s}", nf(score())).replace("{n}", R.s) + "\n" + here() + "?s=1";
     if (window.PSHARE) PSHARE.send({ blob: shareBlob || shareP || prepShare(), text: text, name: "pastelo-suma10.png" }); else if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast(L.copied); });
   };
   function toast(s) { var t = $("toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2200); }
 
   // ---------- butoane, texte ----------
-  $("levels").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.id !== "newBtn") { if (b.dataset.l === undefined) return; level = +b.dataset.l; set("s10_lv", level); } start("free"); });
-  $("lostNew").onclick = function () { start("free"); };
-  $("againBtn").onclick = function () { if (G && G.lost) retry(); else start("free"); };
+  $("levels").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.id === "newBtn") { giveUp(); return; } if (b.dataset.l === undefined || +b.dataset.l === level) return; level = +b.dataset.l; set("s10_lv", level); start("free"); });
+  $("giveN").onclick = function () { $("giveMod").classList.remove("on"); }; $("giveY").onclick = function () { $("giveMod").classList.remove("on"); finish(false); };
+  $("againBtn").onclick = function () { start(mode, R && R.d, true); };
   document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod" || m.id === "winMod") return; m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });
   function chip(v) { return '<i style="background:' + colV(v) + '">' + v + "</i>"; }
   function openHelp() { $("demo").innerHTML = chip(7) + chip(7) + "&nbsp;&nbsp;&nbsp;" + chip(3) + "+" + chip(7) + "&nbsp;=&nbsp;10"; $("helpMod").classList.add("on"); }
   $("helpBtn").onclick = openHelp;
-  $("h1t").textContent = $("mTitle").textContent = L.name; $("newT").textContent = L.fresh; $("undoT").textContent = L.back; $("addT").textContent = L.add; $("addBtn").title = L.addT; $("sBackL").textContent = L.backs; $("sTimeL").textContent = L.time;
+  $("h1t").textContent = $("mTitle").textContent = L.name; $("newT").textContent = L.newRun; $("newBtn").setAttribute("aria-label", L.newRun); $("giveT").textContent = L.giveT; $("giveY").textContent = L.giveY; $("giveN").textContent = L.giveN; $("scRL").textContent = L.recL; $("digs").innerHTML = "123456789".replace(/./g, "<i>$&</i>"); $("undoT").textContent = L.back; $("addT").textContent = L.add; $("addBtn").title = L.addT; $("sScoreL").textContent = L.scoreL; $("sTblL").textContent = L.tblL;
   document.querySelectorAll("#levels [data-l], #mLv [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; });
   $("shareBtn").textContent = L.share; $("homeBtn2").setAttribute("aria-label", L.menu); $("homeBtn2").title = L.menu; $("helpT").textContent = L.helpT; ["h1", "h2", "h3", "h4"].forEach(function (k) { $(k).textContent = L[k]; }); $("helpOk").textContent = L.ok;
   $("mSet").setAttribute("aria-label", L.set); $("setBtn").setAttribute("aria-label", L.set); $("mBack").setAttribute("aria-label", L.all); $("home").setAttribute("aria-label", L.menu); $("helpBtn").setAttribute("aria-label", L.helpL);
@@ -614,13 +658,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     else if (!p && paused) { paused = false; if (G && G.hist.length && !G.done && !G.t0) { G.t0 = Date.now(); tick(); } }
   }
   new MutationObserver(syncPause).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
-  // „Reîncepe”: aceeași tablă de la început; timpul merge mai departe, ca în clasament să fie corect
-  function restart() { if (!G || G.done) return; flush(); clearHint(); tell = false; G.b = 0; if (G.hist.length) { var h = G.hist[0]; G.c = h.c; G.dead = h.dead; G.hist = []; G.val = [0].concat(G.base); } render(true); save(); }
   if (window.PSHOP) {
     PSHOP.init({
       getLang: function () { return window.PL ? PL.base : "ro"; }, setLang: function (v) { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } },
       toast: toast, audio: true, onAudio: function (k) { if (k === "mus") SND.music(); else SND.levels(); }, onChange: function () { paint(); }, dots: ["setBtn", "mSet"],
-      home: "../index.html", onMenu: function () { showMenu(); }, inGame: function () { return !$("menu").classList.contains("on"); }, onRestart: restart, canRestart: function () { return G && !G.done && (G.hist.length || G.b); }
+      home: "../index.html", onMenu: function () { showMenu(); }, inGame: function () { return !$("menu").classList.contains("on"); }, onRestart: giveUp, canRestart: function () { return G && !G.done && (G.hist.length || R.s > 1); }
     });
     $("setBtn").onclick = $("mSet").onclick = function () { PSHOP.openSettings(); };
   }
@@ -629,21 +671,21 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   // ---------- meniul jocului ----------
   function showMenu(keep) {
     try { sessionStorage.removeItem("pst_scr_s10"); } catch (e) {}
-    if (G && G.t0 && !G.done) { G.el = elapsed(); G.t0 = 0; save(); } clearInterval(timerH); $("winMod").classList.remove("on");
-    var dk = dayKey(), dn = get("s10_day", null), cur = get("s10_cur", null), D = S10.DAYS[new Date().getDay()], isD = dn && dn.d === dk && dn.r === 2, isC = !isD && cur && cur.r === 2 && cur.d === dk && (cur.m || []).length;
+    if (G && G.t0 && !G.done) { G.el = elapsed(); G.t0 = 0; save(); } else if (G && G.done && !G.lost) gen++; clearInterval(timerH); $("giveMod").classList.remove("on"); $("winMod").classList.remove("on");
+    var dk = dayKey(), top = get("s10_top", null), cur = saved("D", dk), D = S10.DAYS[new Date().getDay()], fr = saved(level), best = (get("s10_rec", {}) || {})[level]; if (top && top.d !== dk) top = null; if (cur && cur.s < 2 && !cur.m.length) cur = null; if (fr && fr.s < 2 && !fr.m.length) fr = null;
     $("mSub").textContent = L.mSub; $("mDayT").textContent = L.day; $("mDayB").textContent = new Date().toLocaleDateString(LOC, { weekday: "long" });
-    $("mDayP").textContent = isD ? L.mDayDone.replace("{t}", fmtT(dn.t)).replace("{u}", backs(dn.u)) : isC ? L.mDayCur.replace("{n}", cur.n) : L.mDayP;
-    $("mDayS").innerHTML = ""; [[L.size, D[0]], [L.solved, get("s10_games", 0) || 0], [L.perfect, get("s10_perf", 0) || 0]].forEach(function (q) { var sp = document.createElement("span"), b = document.createElement("b"); b.textContent = q[1]; sp.appendChild(b); sp.appendChild(document.createTextNode(q[0])); $("mDayS").appendChild(sp); });
-    $("mDayGo").textContent = isD ? L.seeRes : isC ? L.cont : L.play;
-    $("mFreeT").textContent = L.free; $("mFreeP").textContent = L.mFreeP; $("mFreeB").textContent = S10.LV[level][0]; $("mFree").className = "card mCard l" + level;
+    $("mDayP").textContent = cur ? tbl(L.mFreeCur, cur.s).replace("{s}", nf(cur.now || 0)) : top ? L.mDayDone.replace("{s}", nf(top.s)) : L.mDayP;
+    $("mDayS").innerHTML = ""; [[L.size, D[0]], [L.solved, get("s10_games", 0) || 0], [L.todayS, top ? nf(Math.max(top.s, cur ? cur.now || 0 : 0)) : cur ? nf(cur.now || 0) : "–"]].forEach(function (q) { var sp = document.createElement("span"), b = document.createElement("b"); b.textContent = q[1]; sp.appendChild(b); sp.appendChild(document.createTextNode(q[0])); $("mDayS").appendChild(sp); });
+    $("mDayGo").textContent = cur ? L.cont : top ? L.newRun : L.play;
+    $("mFreeT").textContent = L.free; $("mFreeP").textContent = fr ? tbl(L.mFreeCur, fr.s).replace("{s}", nf(fr.now || 0)) : L.mFreeP; $("mFreeB").textContent = best ? L.recL + " " + nf(best[0]) : ""; $("mFreeB").hidden = !best; $("mFree").className = "card mCard l" + level;
     document.querySelectorAll("#mLv [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
-    $("mFreeGo").textContent = L.start; $("mHelp").textContent = "? " + L.helpL;
+    $("mFreeGo").textContent = fr ? L.cont : L.start; $("mHelp").textContent = "? " + L.helpL;
     if (!keep) $("mGrid").innerHTML = [3, 7, 1, 4, 6, 9, 5, 2, 8, 5].map(function (v, i) { return '<i style="background:' + colV(v) + ";animation-delay:" + i * 35 + 'ms">' + v + "</i>"; }).join("");
     var sy = $("menu").scrollTop; $("menu").classList.add("on"); $("menu").scrollTop = keep ? sy : 0;
   }
   function hideMenu() { $("menu").classList.remove("on"); }
   document.addEventListener("DOMContentLoaded", function () {
-    if (window.PDAY) PDAY.pill($("mDayGo"), function () { PDAY.open({ g: "suma10", v: "" }); });
+    if (window.PDAY) PDAY.pill($("mDayGo"), function () { PDAY.open({ g: "suma10", v: "p" }); });
     if (window.PLX) PLX.pill(document.querySelector("#mDay .pdPill"), function () { PLX.archive({ g: "s", play: function (d) { hideMenu(); start("arc", d); } }); });
   });
   $("mDayGo").onclick = function () { hideMenu(); start("day"); };
@@ -658,7 +700,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     if (document.visibilityState === "hidden") { if (G.t0) { G.el = elapsed(); G.t0 = 0; save(); } } else if (G.hist.length && !G.t0 && !paused) { G.t0 = Date.now(); tick(); }
   });
   var qm = (location.search.match(/[?&]m=(day|free)\b/) || [])[1], scr = null; try { scr = JSON.parse(sessionStorage.getItem("pst_scr_s10") || "null"); } catch (e) {}
-  if (qm) start(qm); else if (scr && scr.d === dayKey() && scr.m === "day" && !((get("s10_day", null) || {}).d === dayKey())) start("day"); else showMenu();
+  if (qm) start(qm); else if (scr && scr.d === dayKey() && (scr.m === "day" || scr.m === "free")) start(scr.m); else showMenu();
   if (!get("s10_help", false)) { set("s10_help", true); setTimeout(openHelp, 400); }
   if (/[?&]test\b/.test(location.search)) window.__s10 = { at: function (id) { var b = tiles[id].getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, G: function () { return G; }, start: start, mid: function (id) { var r = board.getBoundingClientRect(), m = mid(G.c.indexOf(id)); return [r.left + m[0], r.top + m[1]]; }, busy: function () { return 0; }, see: function (id) { stage.scrollTop = Math.max(0, xy(G.c.indexOf(id))[1] - 120); } };
 })();

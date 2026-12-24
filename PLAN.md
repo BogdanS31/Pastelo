@@ -152,6 +152,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v251: Suma 10: scor în loc de timp; jocul nu se mai termină când golești tabla (vine alta, mai grea), se salvează la fiecare mutare; clasamentul zilei pe puncte. O pagină veche nu mai poate primi fișiere noi (tabla strânsă într-un punct).
 - v250: Suma 10: butonul „Altă tablă” de la pierdere, fără pictograma de trimitere.
 - v249: Suma 10: „Înapoi” de cel mult 3 ori pe tablă; fără perechi și fără „+” = pierdere, cu „Încearcă din nou”; jocul liber are cifre colorate la toate nivelurile.
 - v248: Suma 10: dacă perechea nu se potrivește, amândouă cifrele se deselectează.

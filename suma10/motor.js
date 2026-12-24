@@ -66,8 +66,13 @@
   // zilele, de duminică (0) la sâmbătă: [câte cifre, cât de bine sunt ascunse perechile]; aceeași tablă pentru toți
   var DAYS = [[62, .9], [36, .3], [36, .6], [44, .4], [44, .7], [54, .5], [54, .8]], LV = [[28, .2], [44, .5], [62, .8]];   // mereu număr par
   function mk(seed, d) { var b = make(seed, d[0], { hard: d[1] }); b.seed = seed; return b; }
+  // jocul fără sfârșit: tabla s (1, 2, 3 …) a unei serii pornite de la nivelul lv; fiecare are mai multe cifre și perechi mai bine ascunse. Din când în când scade și numărul de „+”
+  function step(k) { return [Math.min(90, 28 + 4 * k), Math.min(.95, .2 + .075 * k)]; }
+  function run(seed, lv, s) { return mk(seed, step([0, 4, 8][lv] + s - 1)); }
+  function serie(key, s) { var n = DAYS[new Date(key + "T12:00").getDay()][0]; return mk(hash("suma10b-" + key + "-" + s), step(Math.round((n - 28) / 4) + s - 1)); }   // continuarea provocării zilei: aceleași table pentru toți
+  function runMax(s) { return s < 4 ? 5 : s < 7 ? 4 : s < 11 ? 3 : s < 16 ? 2 : 1; }
   function day(key) { return mk(hash("suma10b-" + key), DAYS[new Date(key + "T12:00").getDay()]); }
   function free(seed, lv) { return mk(seed, LV[lv]); }
-  var A = { W: W, MAX: 5, rng: rng, hash: hash, ok: ok, sees: sees, linked: linked, pairs: pairs, full: full, clean: clean, make: make, follow: follow, solve: solve, day: day, free: free, DAYS: DAYS, LV: LV };
+  var A = { API: 2, W: W, MAX: 5, rng: rng, hash: hash, ok: ok, sees: sees, linked: linked, pairs: pairs, full: full, clean: clean, make: make, follow: follow, solve: solve, day: day, free: free, step: step, run: run, serie: serie, runMax: runMax, DAYS: DAYS, LV: LV };
   if (typeof module !== "undefined" && module.exports) module.exports = A; else root.S10 = A;
 })(this);

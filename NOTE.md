@@ -404,3 +404,12 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Clasament: joc `suma10` în day_submit / day_board (tools/server/day_suma10.sql); a = câte „+”, b = secunde; contează primul rezultat.
 - Pagina principală: un joc = un rând. Provocările zilei sunt 6 din 24 dec 2026 (înainte 5: `D.tot(zi)`). La un joc nou se schimbă și pragul din shared/push.js (`dday`).
 - Joc nou, lista completă: index.html (rând, stare, total, exp., insigne, Despre), shared/i18n/*.js (hub, badges), daytop.js, plusx.js, push.js, account.js, pwa.js, bump.sh, mksw.py, build_site.py, sitemap.xml, manifest, admin PG, og/<joc>.jpg, funcțiile de pe server.
+
+**Din v251: scor și joc fără sfârșit**
+- Un joc = un șir de table. Tabla golită aduce următoarea, mai grea (`S10.step`: 28 + 4·k cifre, cel mult 90; perechi tot mai bine ascunse). Pornire: Ușor k = 0, Mediu 4, Greu 8; provocarea zilei continuă cu `S10.serie(zi, s)`, aceleași table pentru toți.
+- „+” pe tablă (`S10.runMax`): tablele 1–3: 5, 4–6: 4, 7–10: 3, 11–15: 2, apoi 1. „Înapoi”: 3 pe tablă. Fără perechi și fără „+” = jocul s-a terminat; „Joc nou” întreabă „Te dai bătut?”.
+- Puncte: pereche alăturată 1, depărtată 4, rând golit 10, tablă golită 150 + 50 de fiecare „+” rămas; ×1 / ×2 / ×3 (Ușor / Mediu / Greu), ×3 la provocarea zilei. Timpul nu se mai arată și nu mai contează.
+- Salvare la fiecare mutare: `pst_s10_run0/1/2` (joc liber), `pst_s10_runD` (azi), `pst_s10_runA` (arhivă); recorduri `pst_s10_rec`, scorul zilei `pst_s10_top`.
+- Clasament: `day_submit` cu g = 'suma10', v = 'p', a = puncte, b = perechi; rămâne cel mai mare scor al zilei (migrarea `day_scores_suma10_points`). Rândurile vechi (v = '') nu se mai citesc.
+
+**Versiuni amestecate (v251).** O pagină veche păstrată pe telefon putea primi `motor.js` nou și tabla se strângea într-un punct. Acum: `_headers` pune `X-PV` pe fiecare fișier, `sw.js` dă paginii fișierele din aceeași versiune sau o reîncarcă la cea nouă, iar Suma 10 verifică `S10.API` la pornire. Dacă schimbi felul în care pagina folosește `motor.js`, crește `API` în ambele fișiere.

@@ -4,3 +4,8 @@
 --   elsif g = 'suma10' then
 --     if vv <> '' or a > 5000 or coalesce(b,0) < 3 then return '{}'::jsonb; end if;
 --     kk := -(a::bigint * 100000 + least(b, 99999));   -- a = câte „+” (din v245), apoi timp mai mic
+
+-- v251: scor în loc de timp (migrarea day_scores_suma10_points)
+--   elsif g = 'suma10' and vv = 'p' then
+--     if a < 1 or a > 5000000 or a > 2500 + coalesce(b,0)::bigint * 200 then return '{}'::jsonb; end if; kk := a;   -- a = puncte, b = perechi
+--   on conflict … where (g = 'blocuri' or g = 'suma10' and vv = 'p') and excluded.k > s.k
