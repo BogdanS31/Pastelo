@@ -434,3 +434,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Provocarea zilei e doar poza (contează orice mărime); din 25 dec. 2026 sunt 7 provocări pe zi. Clasament: g = "puzzle", v = 24 / 48 / 96, a = secunde, b = indicii; contează primul rezultat (migrarea `day_scores_puzzle`).
 - Indicii: 3 la fiecare poză (fiecare adaugă 15 secunde), 3 pe zi la niveluri împreună (`pst_pz_hi`); +1 cu Plus, +2 cu reclamă.
 - Chei: `pst_pz_n` (câte piese), `pst_pz_D24/48/96`, `pst_pz_F` (poza liberă), `pst_pz_r_forma`, `pst_pz_r_fire` (partide începute), `pst_pz_l_forma`, `pst_pz_l_fire` (nivelul), `pst_pz_day`, `pst_pz_best`, `pst_pz_games`, `pst_pz_big`.
+
+## Meniul principal „Jocul care urmează” (24 dec, v257)
+- Sus: un carusel cu un card mare pentru fiecare joc (`#games > a.game[data-k]`). Ordinea o face `paintNext()` din `index.html`: jocurile noi neterminate (cel mai nou primul), restul neterminate, apoi cele gata azi. Când e gata tot, primul e cardul „Zi plină!” (`#fullCard`).
+- Sub el: raftul „Toate jocurile” (`#shelf`), făcut automat din carduri, mereu în aceeași ordine; bifă = gata azi, punct roz = nou. Ultimul e jocul „În curând” (textul `drops`).
+- Desenele mari: `shared/homeart.js` (`PART.get(folder)`, 360 × 212, partea stângă-sus rămâne liberă pentru etichetă). La Puzzle e chiar poza zilei (`puzzle/desene.js`, încărcat după restul paginii).
+- **Joc nou în meniu:** un `<a class="game card" data-k="<folder>">` ca celelalte (icon, nume, stare, buton) + un desen în `homeart.js` + culoarea butonului (`.g-x .cta`). Raftul, punctele și ordinea se fac singure.

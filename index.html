@@ -11,19 +11,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=256"></script>
-<script src="shared/icons.js?v=256"></script>
-<script src="shared/pwa.js?v=256" defer></script>
-<script src="shared/push.js?v=256" defer></script>
-<script src="shared/account.js?v=256" data-hub></script>
-<script src="shared/pay.js?v=256"></script>
-<script src="shared/names.js?v=256" defer></script>
-<script src="shared/plusx.js?v=256"></script>
-<script src="shared/mytheme.js?v=256"></script>
-<script src="shared/feedback.js?v=256" defer></script>
-<script src="shared/newsletter.js?v=256" defer></script>
-<script src="shared/nozoom.js?v=256"></script>
-<script src="shared/update.js?v=256" data-v="256"></script>
+<script src="shared/lang.js?v=257"></script>
+<script src="shared/icons.js?v=257"></script>
+<script src="shared/pwa.js?v=257" defer></script>
+<script src="shared/push.js?v=257" defer></script>
+<script src="shared/account.js?v=257" data-hub></script>
+<script src="shared/pay.js?v=257"></script>
+<script src="shared/names.js?v=257" defer></script>
+<script src="shared/plusx.js?v=257"></script>
+<script src="shared/mytheme.js?v=257"></script>
+<script src="shared/feedback.js?v=257" defer></script>
+<script src="shared/newsletter.js?v=257" defer></script>
+<script src="shared/nozoom.js?v=257"></script>
+<script src="shared/update.js?v=257" data-v="257"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -38,13 +38,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=3">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri, aranjează culorile la Nuanțe și golește tabla la Suma 10.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=256">
-<script src="shared/figurine.js?v=256"></script>
-<script src="shared/plus.js?v=256"></script>
-<script src="shared/shop.js?v=256"></script>
-<script src="shared/duelui.js?v=256"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=257">
+<script src="shared/figurine.js?v=257"></script>
+<script src="shared/plus.js?v=257"></script>
+<script src="shared/shop.js?v=257"></script>
+<script src="shared/duelui.js?v=257"></script>
+<script src="shared/homeart.js?v=257"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=256"></script>
+<script src="shared/friends.js?v=257"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -102,13 +103,13 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .lvl { display: block; font-size: 12px; color: var(--mut); font-weight: 800; white-space: nowrap; }
 
   /* ---------- titlu ---------- */
-  .hero { text-align: center; margin: 22px 0 18px; }
-  h1 { margin: 0; font-size: 48px; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
+  .hero { text-align: center; margin: 10px 0 6px; }
+  h1 { margin: 0; font-size: 40px; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
   h1 span { display: inline-block; animation: drop .6s var(--ease-out) both; }
   h1 span.hop { animation: hop .5s ease; }
   @keyframes drop { from { opacity: 0; transform: translateY(-30px) scale(.6); } }
   @keyframes hop { 40% { transform: translateY(-14px) rotate(-6deg); color: var(--p3); } }
-  .sub { margin: 4px 0 0; color: var(--mut); }
+  .sub { display: none; }   /* textul rămâne pentru titlul paginii */
 
   /* ---------- azi ---------- */
   .today { padding: 16px; display: grid; grid-template-columns: 86px 1fr; gap: 14px; align-items: center; margin-bottom: 22px; }
@@ -133,27 +134,44 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   /* ---------- jocuri ---------- */
   h3.sec { font-size: 15px; font-weight: 800; color: var(--mut); margin: 0 4px 10px; display: flex; justify-content: space-between; }
-  .games { display: grid; gap: 10px; margin-bottom: 26px; }
-  .game { padding: 12px 14px; display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px; gap: 13px; align-items: center; color: inherit; text-decoration: none; transition: transform var(--dur-2) var(--ease-out); }
+  .nxt { --ah: clamp(150px, 27vh, 224px); position: relative; margin: 0 -16px; }
+  @media (orientation: landscape) and (max-height: 500px) { .nxt { --ah: 108px; } .hero h1 { font-size: 30px !important; } .hero { margin: 4px 0 2px !important; } }
+  @media (min-width: 500px) { .games { -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent); } }
+  .games { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding: 4px 16px 14px; }
+  .games::-webkit-scrollbar { display: none; }
+  .game { flex: 0 0 calc(100% - 54px); scroll-snap-align: center; display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: 26px; color: inherit; text-decoration: none; transition: transform var(--dur-2) var(--ease-out); -webkit-user-drag: none; }
+  .game[hidden] { display: none; }
   a.game:active { transform: scale(.985); }
-  @media (hover: hover) { a.game:hover { transform: translateY(-2px); } }
-  .game .info b { font-size: 18.5px; display: block; line-height: 1.25; }
-  .game .state { display: block; margin-top: 1px; font-size: 13.5px; font-weight: 700; color: var(--mut); line-height: 1.3; }
+  .art { position: relative; height: var(--ah); overflow: hidden; background: var(--cell); }
+  .art > svg, .art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; display: block; }
+  .lab { position: absolute; left: 13px; top: 13px; z-index: 2; background: #fff; color: #3d3550; border-radius: 99px; padding: 5px 13px; font-weight: 900; font-size: 13px; box-shadow: 0 2px 8px rgba(74, 68, 88, .16); } .lab:empty { display: none; } .lab.ok { background: #dcf4e6; color: #2c7a55; }
+  .gb { display: flex; align-items: center; gap: 13px; padding: 13px 16px 0; flex: 1; }
+  .game .info { flex: 1; min-width: 0; }
+  .game .info b { font-size: 20px; display: block; line-height: 1.2; }
+  .game .state { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; color: var(--mut); line-height: 1.3; }
   .game .state.done { color: #3f9b6e; font-weight: 800; }
-  .game .go { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #3d3550; }
-  .game .go svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
-  .game .go .ck { display: none; }
-  .game:has(.state.done) .go { background: #dcf4e6 !important; color: #3f9b6e; } .game:has(.state.done) .ck { display: block; } .game:has(.state.done) .ar { display: none; }
-  .g-b .go { background: var(--p5); } .g-w .go { background: var(--p2); } .g-s .go { background: #ffd3b8; }
-  .g-n .go { background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); }
-  .g-new:has(.newTag:not([hidden])) { order: -1; }   /* jocul nou stă primul cât are eticheta „Nou” */
-  .game.soon { border: 2px dashed var(--cell); border-radius: var(--r-md); padding: 10px 12px; opacity: .8; }
-  .game.soon b { color: var(--mut); }
+  .cta { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 12px 16px 16px; height: 50px; border-radius: 17px; font-weight: 900; font-size: 17px; color: #3d3550; background: var(--p5); }
+  .cta svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .g-b .cta { background: var(--p5); } .g-w .cta { background: var(--p2); } .g-s .cta { background: #ffd3b8; } .g-p .cta { background: #ffcbd9; }
+  .g-n .cta { background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); }
+  .game.full .gb { padding: 14px 16px 18px; text-align: center; }
   .game .langNote { display: block; }
+  .nar { position: absolute; top: calc(var(--ah) / 2 + 4px); margin-top: -21px; z-index: 3; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--card); color: var(--ink); box-shadow: 0 3px 12px var(--sh); display: none; place-items: center; cursor: pointer; } .nar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .nar.l { left: 4px; } .nar.r { right: 4px; }
+  @media (hover: hover) and (pointer: fine) { .nar.on { display: grid; } }
+  .ndots { display: flex; justify-content: center; gap: 6px; margin: -2px 0 16px; } .ndots i { width: 8px; height: 8px; border-radius: 4px; background: var(--cell); transition: width var(--dur-2), background var(--dur-2); } .ndots i.on { width: 20px; background: var(--p4); }
+  /* raftul cu toate jocurile */
+  .shelf { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 18px; padding: 4px 10px 6px; overscroll-behavior-x: contain; } .shelf::-webkit-scrollbar { display: none; }
+  .sg { flex: 0 0 auto; width: 80px; display: flex; flex-direction: column; align-items: center; gap: 7px; color: inherit; text-decoration: none; text-align: center; } a.sg:active { transform: scale(.96); }
+  .sg .ib { position: relative; display: block; } .sg .icon { width: 64px; height: 64px; border-radius: 20px; padding: 9px; background: var(--card); box-shadow: 0 2px 8px var(--sh); } .sg .icon.jig svg { width: 46px; height: 46px; }
+  .sg b { font-size: 13px; font-weight: 900; line-height: 1.15; max-width: 100%; overflow-wrap: anywhere; }
+  .sg .ck { position: absolute; right: -5px; bottom: -4px; width: 24px; height: 24px; border-radius: 50%; background: #57b98a; box-shadow: 0 0 0 3px var(--bg); display: grid; place-items: center; } .sg .ck svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .icon.words i[style*="background"] { color: #3d3550; } .sg .icon.words i:not([style*="background"]) { background: var(--cell); }
+  .sg .nw { position: absolute; right: -4px; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: #ff8fa8; box-shadow: 0 0 0 3px var(--bg); }
+  .sg.soon b { color: var(--mut); } .sg.soon small { display: block; font-size: 11px; font-weight: 700; } .sg.soon .icon { background: none; box-shadow: inset 0 0 0 2px var(--cell); }
+  @media (min-width: 700px) { .shelf { flex-wrap: wrap; justify-content: center; gap: 14px 0; } .sg { width: 72px; } }
   .icon { width: 56px; height: 56px; border-radius: 15px; background: var(--cell); display: grid; gap: 3px; padding: 7px; }
   .icon.pz { place-items: center; background: color-mix(in srgb, var(--p4) 24%, var(--card)); } .icon.pz i { font-style: normal; font-weight: 900; font-size: 27px; color: var(--p4); }
   .icon.jig { padding: 6px; } .icon.jig svg { width: 44px; height: 44px; overflow: visible; } .icon.jig .mv { animation: jigP 4.2s infinite var(--ease-out); } @keyframes jigP { 0%, 12%, 100% { transform: none; } 22%, 40% { transform: translate(5px, -5px) rotate(6deg); } 50% { transform: none; } }
-  .g-p .go { background: #ffcbd9; }
   .icon.sum { grid-template-columns: repeat(2, 1fr); }
   .icon.sum i { border-radius: 6px; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 14px; color: #3d3550; background: #cfe0ff; }
   .icon.sum i:nth-child(1), .icon.sum i:nth-child(4) { background: #ffcdb0; animation: s10P 3.6s infinite var(--ease-out); }
@@ -292,7 +310,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=256">
+<link rel="stylesheet" href="shared/btn.css?v=257">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
 </head>
 <body>
@@ -326,6 +344,53 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     <p class="sub" data-t="sub"></p>
   </header>
 
+  <!-- „Jocul care urmează” (v257): fiecare joc e un card mare în carusel; cele neterminate azi stau primele, iar cele noi (cu eticheta newTag vizibilă) înaintea lor.
+       Un joc nou = încă un <a class="game card"> ca mai jos, cu data-k = folderul, plus un desen în shared/homeart.js. Raftul de jos se face singur din aceste carduri. -->
+  <div class="nxt"><div class="games" id="games">
+    <div class="game card full" id="fullCard" hidden><div class="art" data-art="full"></div><div class="gb"><span class="info"><b data-t="fullT"></b><span class="state" id="fullS"></span></span></div></div>
+    <a class="game card g-b" data-k="blocuri" href="blocuri/index.html">
+      <div class="art" data-art="blocuri"><span class="lab"></span></div>
+      <div class="gb"><div class="icon blocks" aria-hidden="true">
+        <i style="background:var(--p0);animation-delay:0s"></i><i style="background:var(--p1);animation-delay:.1s"></i><i style="animation:none"></i>
+        <i style="background:var(--p4);animation-delay:.2s"></i><i style="background:var(--p1);animation-delay:.3s"></i><i style="background:var(--p2);animation-delay:.4s"></i>
+        <i style="animation:none"></i><i style="background:var(--p5);animation-delay:.5s"></i><i style="background:var(--p3);animation-delay:.6s"></i>
+      </div>
+      <span class="info"><b><span data-t="blocks"></span></b><span class="state" id="blocksState"></span></span></div>
+      <span class="cta"><span data-t="play"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="game card g-w" data-k="cuvinte" href="cuvinte/index.html">
+      <div class="art" data-art="cuvinte"><span class="lab"></span></div>
+      <div class="gb"><div class="icon words" aria-hidden="true">
+        <i style="background:var(--p1)">P</i><i style="animation-delay:.15s">A</i><i style="background:#ffe28a;animation-delay:.3s">S</i><i style="animation-delay:.45s">T</i>
+      </div>
+      <span class="info"><b><span data-t="words"></span></b><small class="langNote" id="wordsNote" hidden></small><span class="state" id="wordsState"></span></span></div>
+      <span class="cta"><span data-t="play"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="game card g-n" data-k="nuante" href="nuante/index.html">
+      <div class="art" data-art="nuante"><span class="lab"></span></div>
+      <div class="gb"><div class="icon shades" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span class="info"><b><span data-t="shades"></span> <span class="newTag" data-t="newTag" data-new="nuante" data-since="2026-12-15"></span></b><span class="state" id="shadesState"></span></span></div>
+      <span class="cta"><span data-t="play"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="game card g-p" data-k="puzzle" href="puzzle/index.html">
+      <div class="art" data-art="puzzle"><span class="lab"></span></div>
+      <div class="gb"><div class="icon jig" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M2 5a3 3 0 0 1 3-3h15v5.500c0 1.500 1 2 2 1.300a3.600 3.600 0 1 1 0 5.900c-1-.7-2-.2-2 1.300V20h-4c-1.500 0-2-1-1.300-2a3.600 3.600 0 1 0-5.900 0c.7 1 .2 2-1.300 2H2z" fill="#f7a8bd"/><path class="mv" d="M22 2h15a3 3 0 0 1 3 3v15h-5.500c-1.500 0-2 1-1.300 2a3.600 3.600 0 1 1-5.900 0c.7-1 .2-2-1.300-2h-4v-4c0-1 .5-1.200 1.200-.7a5.600 5.600 0 1 0 0-8.600C22.500 7.200 22 7 22 6z" fill="#ffd98a"/><path d="M2 22h5.500c1.500 0 2 1 1.300 2a3.600 3.600 0 1 0 5.900 0c-.7-1-.2-2 1.300-2h4v5.500c0 1.500 1 2 2 1.300a3.600 3.600 0 1 1 0 5.900c-1-.7-2-.2-2 1.300v4H5a3 3 0 0 1-3-3z" fill="#9ddfb8"/><path d="M40 22v15a3 3 0 0 1-3 3H22v-4c0-1 .5-1.200 1.200-.7a5.600 5.600 0 1 0 0-8.600c-.7.500-1.200.3-1.200-.7v-4h2.500c.8 0 1 .5.600 1.200a5.600 5.600 0 1 0 9.700 0c-.4-.7-.2-1.200.7-1.200z" fill="#9cc6f5"/></svg></div>
+      <span class="info"><b><span data-t="puzzle"></span> <span class="newTag" data-t="newTag" data-new="puzzle" data-since="2026-12-24"></span></b><span class="state" id="pzState"></span></span></div>
+      <span class="cta"><span data-t="play"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="game card g-s" data-k="suma10" href="suma10/index.html">
+      <div class="art" data-art="suma10"><span class="lab"></span></div>
+      <div class="gb"><div class="icon sum" aria-hidden="true"><i>7</i><i>4</i><i>6</i><i>3</i></div>
+      <span class="info"><b><span data-t="sum10"></span> <span class="newTag" data-t="newTag" data-new="suma10" data-since="2026-12-24"></span></b><span class="state" id="sumState"></span></span></div>
+      <span class="cta"><span data-t="play"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+    </a>
+  </div>
+  <button type="button" class="nar l" id="nPrev" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nar r" id="nNext" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <div class="ndots" id="ndots" aria-hidden="true"></div>
+
+  <h3 class="sec"><span data-t="allGames"></span><span id="date"></span></h3>
+  <div class="shelf" id="shelf"></div>
+
   <section class="today card">
     <div class="ring">
       <svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="37"/><circle class="fg" id="ringFg" cx="43" cy="43" r="37"/></svg>
@@ -338,42 +403,6 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     </div>
   </section>
 
-  <h3 class="sec"><span data-t="daily"></span><span id="date"></span></h3>
-  <!-- Un joc = un rând. Un joc nou: un rând la fel, cu eticheta newTag; cât timp jucătorul vede eticheta, rândul stă primul (clasa g-new). -->
-  <div class="games">
-    <a class="game card g-b" href="blocuri/index.html">
-      <div class="icon blocks" aria-hidden="true">
-        <i style="background:var(--p0);animation-delay:0s"></i><i style="background:var(--p1);animation-delay:.1s"></i><i style="animation:none"></i>
-        <i style="background:var(--p4);animation-delay:.2s"></i><i style="background:var(--p1);animation-delay:.3s"></i><i style="background:var(--p2);animation-delay:.4s"></i>
-        <i style="animation:none"></i><i style="background:var(--p5);animation-delay:.5s"></i><i style="background:var(--p3);animation-delay:.6s"></i>
-      </div>
-      <span class="info"><b><span data-t="blocks"></span></b><span class="state" id="blocksState"></span></span>
-      <span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-    </a>
-    <a class="game card g-w" href="cuvinte/index.html">
-      <div class="icon words" aria-hidden="true">
-        <i style="background:var(--p1)">P</i><i style="animation-delay:.15s">A</i><i style="background:#ffe28a;animation-delay:.3s">S</i><i style="animation-delay:.45s">T</i>
-      </div>
-      <span class="info"><b><span data-t="words"></span></b><small class="langNote" id="wordsNote" hidden></small><span class="state" id="wordsState"></span></span>
-      <span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-    </a>
-    <a class="game card g-n" href="nuante/index.html">
-      <div class="icon shades" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <span class="info"><b><span data-t="shades"></span> <span class="newTag" data-t="newTag" data-new="nuante" data-since="2026-12-15"></span></b><span class="state" id="shadesState"></span></span>
-      <span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-    </a>
-    <a class="game card g-p g-new" href="puzzle/index.html">
-      <div class="icon jig" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M2 5a3 3 0 0 1 3-3h15v5.500c0 1.500 1 2 2 1.300a3.600 3.600 0 1 1 0 5.900c-1-.7-2-.2-2 1.300V20h-4c-1.500 0-2-1-1.300-2a3.600 3.600 0 1 0-5.900 0c.7 1 .2 2-1.300 2H2z" fill="#f7a8bd"/><path class="mv" d="M22 2h15a3 3 0 0 1 3 3v15h-5.500c-1.500 0-2 1-1.300 2a3.600 3.600 0 1 1-5.900 0c.7-1 .2-2-1.300-2h-4v-4c0-1 .5-1.200 1.200-.7a5.600 5.600 0 1 0 0-8.600C22.500 7.200 22 7 22 6z" fill="#ffd98a"/><path d="M2 22h5.500c1.500 0 2 1 1.300 2a3.600 3.600 0 1 0 5.900 0c-.7-1-.2-2 1.300-2h4v5.500c0 1.500 1 2 2 1.300a3.600 3.600 0 1 1 0 5.900c-1-.7-2-.2-2 1.300v4H5a3 3 0 0 1-3-3z" fill="#9ddfb8"/><path d="M40 22v15a3 3 0 0 1-3 3H22v-4c0-1 .5-1.200 1.200-.7a5.600 5.600 0 1 0 0-8.600c-.7.500-1.200.3-1.200-.7v-4h2.500c.8 0 1 .5.600 1.200a5.600 5.600 0 1 0 9.700 0c-.4-.7-.2-1.200.7-1.200z" fill="#9cc6f5"/></svg></div>
-      <span class="info"><b><span data-t="puzzle"></span> <span class="newTag" data-t="newTag" data-new="puzzle" data-since="2026-12-24"></span></b><span class="state" id="pzState"></span></span>
-      <span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-    </a>
-    <a class="game card g-s g-new" href="suma10/index.html">
-      <div class="icon sum" aria-hidden="true"><i>7</i><i>4</i><i>6</i><i>3</i></div>
-      <span class="info"><b><span data-t="sum10"></span> <span class="newTag" data-t="newTag" data-new="suma10" data-since="2026-12-24"></span></b><span class="state" id="sumState"></span></span>
-      <span class="go" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-    </a>
-    <div class="game soon"><div class="icon pz" aria-hidden="true"><i>?</i></div><span class="info"><b data-t="drops"></b><span class="state" data-t="soon"></span></span></div>
-  </div>
   <!-- Pastelo Plus: apare doar când plata e pornită (PPAY.real) și jucătorul nu are deja Plus -->
   <button type="button" class="hpRow" id="hpRow" hidden><span class="hpI"></span><span class="hpX"><b>Pastelo Plus</b><small id="hpS"></small></span><svg class="hpA" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 
@@ -476,7 +505,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       sub: "Jocuri mici, în fiecare zi.", todayT: "Provocările de azi",
       next: "Provocări noi în {t}", allDone: "Gata pe azi! Revino peste {t}",
       daily: "Joacă azi", blocks: "Blocuri", blocksDesc: "Pune piesele, completează linii, fă serii.",
-      words: "Cuvinte", wordsDesc: "Ghicește cuvântul zilei: 5, 6 sau 7 litere.", play: "Joacă", sum10: "Suma 10", sum10Desc: "Perechi de cifre egale sau cu suma 10.", sum10Done: "Scor azi: {s}", puzzle: "Puzzle", puzzleDesc: "Un desen nou în fiecare zi, din piese.", puzzleDone: "Poza de azi: {t}", drops: "Picături", soon: "În curând",
+      words: "Cuvinte", wordsDesc: "Ghicește cuvântul zilei: 5, 6 sau 7 litere.", play: "Joacă", sum10: "Suma 10", sum10Desc: "Perechi de cifre egale sau cu suma 10.", sum10Done: "Scor azi: {s}", puzzle: "Puzzle", puzzleDesc: "Un desen nou în fiecare zi, din piese.", puzzleDone: "Poza de azi: {t}", upT: "Urmează", doneT: "Gata azi", allGames: "Toate jocurile", fullT: "Zi plină!", fullP: "Ai terminat toate provocările de azi. Mâine vin altele.", drops: "Picături", soon: "În curând",
       doneToday: "✓ Jucat azi · {n} puncte", notYet: "Provocarea de azi te așteaptă", wordsDone: "Azi: {k}/3 niveluri terminate",
       badgesT: "Insigne", footer: "Pastelo · jocuri minimaliste",
       profile: "Profilul tău", level: "Nivel", gamesN: "Jocuri", save: "Salvează", close: "Închide",
@@ -488,7 +517,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       sub: "Small games, every day.", todayT: "Today's challenges",
       next: "New challenges in {t}", allDone: "All done today! Back in {t}",
       daily: "Play today", blocks: "Blocks", blocksDesc: "Place pieces, clear lines, chain combos.",
-      words: "Words", wordsDesc: "Guess the word of the day: 5, 6 or 7 letters.", play: "Play", sum10: "Sum 10", sum10Desc: "Pairs of numbers that match or make 10.", sum10Done: "Today: {s}", puzzle: "Puzzle", puzzleDesc: "A new picture every day, in pieces.", puzzleDone: "Today's picture: {t}", drops: "Drops", soon: "Coming soon",
+      words: "Words", wordsDesc: "Guess the word of the day: 5, 6 or 7 letters.", play: "Play", sum10: "Sum 10", sum10Desc: "Pairs of numbers that match or make 10.", sum10Done: "Today: {s}", puzzle: "Puzzle", puzzleDesc: "A new picture every day, in pieces.", puzzleDone: "Today's picture: {t}", upT: "Up next", doneT: "Done today", allGames: "All games", fullT: "Full day!", fullP: "You finished all of today's challenges. New ones tomorrow.", drops: "Drops", soon: "Coming soon",
       doneToday: "✓ Played today · {n} points", notYet: "Today's challenge is waiting", wordsDone: "Today: {k}/3 levels finished",
       badgesT: "Badges", footer: "Pastelo · minimalist games",
       profile: "Your profile", level: "Level", gamesN: "Games", save: "Save", close: "Close",
@@ -906,6 +935,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var sm = $("sumState"); sm.textContent = D.sScore ? x.sum10Done.replace("{s}", nf(D.sScore)) : D.sGames ? x.notYet : x.sum10Desc;
     sm.className = "state" + (D.sToday ? " done" : "");
 
+    window.PNEXT = function () { paintNext(t(), D); }; PNEXT();
     renderBadges(D, announce);
 
     // confetti o singură dată pe zi, când ai terminat tot
@@ -916,6 +946,38 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     window.__allDone = D.allDone;
     tick();
   }
+
+  // ---------- jocul care urmează + raftul cu toate jocurile ----------
+  // ordinea: noi neterminate, restul neterminate, apoi cele gata azi; când e gata tot, primul card e trofeul zilei
+  var nxtKey = "";
+  function paintNext(x, D) {
+    var box = $("games"), full = $("fullCard"), sh = $("shelf"), st = [];
+    box.querySelectorAll(".art").forEach(function (a) { if (!a.dataset.ok && window.PART) { a.dataset.ok = 1; a.insertAdjacentHTML("afterbegin", PART.get(a.dataset.art)); } });
+    [].forEach.call(box.querySelectorAll("a.game"), function (c, i) { var d = !!c.querySelector(".state.done"), n = c.querySelector(".newTag"); if (!c.dataset.i) c.dataset.i = i; st.push({ c: c, d: d, nw: !!n && !n.hidden ? Date.parse(n.dataset.since) || 1 : 0, i: +c.dataset.i }); });
+    st.sort(function (a, b) { return a.d - b.d || (a.d ? 0 : b.nw - a.nw) || a.i - b.i; });
+    full.hidden = !D.allDone; $("fullS").textContent = x.fullP;
+    st.forEach(function (q, i) { var l = q.c.querySelector(".lab"); l.textContent = q.d ? x.doneT : i === 0 ? x.upT : ""; l.classList.toggle("ok", q.d); });
+    var key = st.map(function (q) { return q.c.dataset.k + q.d; }).join(); if (key !== nxtKey) { nxtKey = key; st.forEach(function (q) { box.appendChild(q.c); }); box.scrollLeft = 0; }
+    // raftul: aceeași ordine mereu, ca degetul să știe unde e fiecare joc
+    sh.textContent = ""; st.slice().sort(function (a, b) { return a.i - b.i; }).forEach(function (q) {
+      var a = document.createElement("a"), ib = document.createElement("span"), b = document.createElement("b"); a.className = "sg"; a.href = q.c.getAttribute("href"); ib.className = "ib"; ib.appendChild(q.c.querySelector(".icon").cloneNode(true)); b.textContent = q.c.querySelector(".info b > span").textContent;
+      if (q.d) { ib.insertAdjacentHTML("beforeend", '<span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'); a.setAttribute("aria-label", b.textContent + ", " + x.doneT); } else if (q.nw) ib.insertAdjacentHTML("beforeend", '<span class="nw"></span>');
+      a.appendChild(ib); a.appendChild(b); sh.appendChild(a);
+    });
+    sh.insertAdjacentHTML("beforeend", '<span class="sg soon"><span class="ib"><span class="icon pz" aria-hidden="true"><i>?</i></span></span><b><span></span><small></small></b></span>'); var sb = sh.lastChild.querySelector("b"); sb.firstChild.textContent = x.drops; sb.lastChild.textContent = x.soon;
+    $("ndots").innerHTML = new Array(cardsOn().length + 1).join("<i></i>"); dotsAt();
+  }
+  function cardsOn() { return [].filter.call($("games").children, function (c) { return !c.hidden; }); }
+  function nearest() { var b = $("games"), m = b.scrollLeft + b.clientWidth / 2, k = 0, d = 1e9, cs = cardsOn(); if (b.scrollLeft < 4) return 0; if (b.scrollLeft > b.scrollWidth - b.clientWidth - 4) return cs.length - 1; cs.forEach(function (c, i) { var q = Math.abs(c.offsetLeft + c.offsetWidth / 2 - m); if (q < d) { d = q; k = i; } }); return k; }
+  function dotsAt() { var k = nearest(), ds = $("ndots").children; for (var i = 0; i < ds.length; i++) ds[i].className = i === k ? "on" : ""; $("nPrev").classList.toggle("on", k > 0); $("nNext").classList.toggle("on", k < ds.length - 1); }
+  function goCard(k) { var c = cardsOn()[k], b = $("games"); if (c) b.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - b.clientWidth / 2, behavior: RM ? "auto" : "smooth" }); }
+  $("games").addEventListener("scroll", function () { requestAnimationFrame(dotsAt); }, { passive: true }); $("nPrev").onclick = function () { goCard(nearest() - 1); }; $("nNext").onclick = function () { goCard(nearest() + 1); }; addEventListener("resize", function () { dotsAt(); });
+  // desenul de la Puzzle e chiar poza zilei: fișierul cu poze se încarcă abia după restul paginii
+  addEventListener("load", function () { setTimeout(function () {
+    var s = document.createElement("script"), v = document.querySelector("script[data-v]"); s.src = "puzzle/desene.js?v=" + (v ? v.dataset.v : 1);
+    s.onload = function () { var a = document.querySelector('.art[data-art="puzzle"]'), m = new Image(); if (!window.PZD || !a) return; m.alt = ""; m.onload = function () { var o = a.querySelector("svg"); if (o) o.replaceWith(m); else a.appendChild(m); }; m.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(PZD.pic(dayKey(0)).svg); };
+    document.head.appendChild(s);
+  }, 60); });
 
   // numărătoare până la miezul nopții
   function tick() {
@@ -1200,8 +1262,9 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       if (new URL(a.href, location.href).pathname.indexOf("/" + id + "/") >= 0) { var o = load(); o[id] = o[id] || { n: 0, f: Date.now() }; o[id].n++; save(o); }
     });
   }, true);
-  apply();
-  addEventListener("pageshow", apply);
+  function both() { apply(); if (window.PNEXT) PNEXT(); }   // eticheta schimbă și ordinea cardurilor
+  both();
+  addEventListener("pageshow", both);
 })();
 </script>
 </body>
