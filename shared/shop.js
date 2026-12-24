@@ -9,25 +9,25 @@
   function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
   function $(id) { return document.getElementById(id); }
 
-  // ok / near = culorile literelor din Cuvinte: corect e mereu o nuanță de verde, „în alt loc” mereu una de galben,
-  // potrivite cu tema, ca să nu se schimbe înțelesul culorilor de la o temă la alta
+  // ok / near = culorile literelor din Cuvinte: aceleași în toate temele, ca să nu se schimbe înțelesul lor.
+  // La locul ei = lavandă, pătrat; în alt loc = piersică, rotund (forma ajută și dacă nu se văd bine culorile)
   var THEMES = [
-    { ro: "Ocean", en: "Ocean", unlock: 0, colors: ["#7ec8e3","#9de5c8","#c3d9ff","#5fa8d3","#a6a1e8","#e0f0a8"], ok: "#9de5c8", near: "#ffe28a" },
-    { ro: "Mentă", en: "Mint", unlock: 15, colors: ["#9fe0c4","#c9ec9a","#f1e88f","#7fd3d3","#f5b7c3","#b9c9f2"], ok: "#9fe0c4", near: "#f1e88f" },
-    { ro: "Apus", en: "Sunset", unlock: 40, colors: ["#ff9aa2","#ffc285","#ffe58a","#f4a6d0","#d6a3ee","#ff8f6b"], ok: "#9fd8a8", near: "#ffe58a" },
-    { ro: "Pastel", en: "Pastel", unlock: 90, colors: ["#f6a9bd","#ffd3a3","#f3e99a","#a9e5cc","#a3d4f0","#cbb5f2"], ok: "#a9e5cc", near: "#f3e99a" },
-    { ro: "Lavandă", en: "Lavender", unlock: 180, colors: ["#c9b1f2","#e6b8f0","#f5b5d6","#b3bff5","#d9d2ff","#a8e0f0"], ok: "#9fdcc0", near: "#f5e28f" },
-    { id: "retro", prem: 1, ro: "Retro", en: "Retro", colors: ["#e8b86d","#d98b6c","#a7c4a0","#7fb3b1","#c9a3c4","#f2d6a2"], ok: "#a7c4a0", near: "#e8c46d" },
-    { id: "classic", prem: 1, ro: "Clasic", en: "Classic", colors: ["#f4a3a3","#f8c99a","#f7e59a","#a8dba8","#9cc9ef","#c3a8e6"], ok: "#a8dba8", near: "#f7e59a" },
-    { id: "sakura", prem: 1, ro: "Sakura", en: "Sakura", colors: ["#f4a7bf","#f9d27e","#e58fae","#a9d3a3","#f6c1a3","#c8aee6"], ok: "#a9d3a3", near: "#f9d27e" },
-    { id: "autumn", prem: 1, ro: "Toamnă", en: "Autumn", colors: ["#e9a46f","#f2c879","#c98f6a","#b5c98e","#e7b3a0","#d4a5a5"], ok: "#b5c98e", near: "#f2c879" },
-    { id: "winter", prem: 1, ro: "Iarnă", en: "Winter", colors: ["#8ec9ee","#b8e3e0","#c9c0f0","#7fb0dd","#e8b8d8","#a8d8f0"], ok: "#9ed9c4", near: "#f4dc8e" },
-    { id: "candy", prem: 1, ro: "Bomboane", en: "Candy", colors: ["#ff9ecf","#ffd36e","#8fe3d1","#b69cff","#ff9f8a","#9ad8ff"], ok: "#8fe3c1", near: "#ffd36e" },
-    { id: "arcade", prem: 1, ro: "Arcade", en: "Arcade", colors: ["#7ee0f0","#f59fe0","#fff08a","#9af0a6","#b39cf5","#ff9f9f"], ok: "#9af0a6", near: "#fff08a" },
-    { id: "garden", prem: 1, ro: "Grădină", en: "Garden", colors: ["#a8d8a0","#f5c6d6","#f8e29a","#9cc7a4","#d6b8e8","#c4e3b0"], ok: "#a8d8a0", near: "#f8e29a" }
+    { ro: "Ocean", en: "Ocean", unlock: 0, colors: ["#7ec8e3","#9de5c8","#c3d9ff","#5fa8d3","#a6a1e8","#e0f0a8"], ok: "#b9aef5", near: "#ffc9a6" },
+    { ro: "Mentă", en: "Mint", unlock: 15, colors: ["#9fe0c4","#c9ec9a","#f1e88f","#7fd3d3","#f5b7c3","#b9c9f2"], ok: "#b9aef5", near: "#ffc9a6" },
+    { ro: "Apus", en: "Sunset", unlock: 40, colors: ["#ff9aa2","#ffc285","#ffe58a","#f4a6d0","#d6a3ee","#ff8f6b"], ok: "#b9aef5", near: "#ffc9a6" },
+    { ro: "Pastel", en: "Pastel", unlock: 90, colors: ["#f6a9bd","#ffd3a3","#f3e99a","#a9e5cc","#a3d4f0","#cbb5f2"], ok: "#b9aef5", near: "#ffc9a6" },
+    { ro: "Lavandă", en: "Lavender", unlock: 180, colors: ["#c9b1f2","#e6b8f0","#f5b5d6","#b3bff5","#d9d2ff","#a8e0f0"], ok: "#b9aef5", near: "#ffc9a6" },
+    { id: "retro", prem: 1, ro: "Retro", en: "Retro", colors: ["#e8b86d","#d98b6c","#a7c4a0","#7fb3b1","#c9a3c4","#f2d6a2"], ok: "#b9aef5", near: "#ffc9a6" },
+    { id: "classic", prem: 1, ro: "Clasic", en: "Classic", colors: ["#f4a3a3","#f8c99a","#f7e59a","#a8dba8","#9cc9ef","#c3a8e6"], ok: "#b9aef5", near: "#ffc9a6" },
+    { id: "sakura", prem: 1, ro: "Sakura", en: "Sakura", colors: ["#f4a7bf","#f9d27e","#e58fae","#a9d3a3","#f6c1a3","#c8aee6"], ok: "#b9aef5", near: "#ffc9a6" },
+    { id: "autumn", prem: 1, ro: "Toamnă", en: "Autumn", colors: ["#e9a46f","#f2c879","#c98f6a","#b5c98e","#e7b3a0","#d4a5a5"], ok: "#b9aef5", near: "#ffc9a6" },
+    { id: "winter", prem: 1, ro: "Iarnă", en: "Winter", colors: ["#8ec9ee","#b8e3e0","#c9c0f0","#7fb0dd","#e8b8d8","#a8d8f0"], ok: "#b9aef5", near: "#ffc9a6" },
+    { id: "candy", prem: 1, ro: "Bomboane", en: "Candy", colors: ["#ff9ecf","#ffd36e","#8fe3d1","#b69cff","#ff9f8a","#9ad8ff"], ok: "#b9aef5", near: "#ffc9a6" },
+    { id: "arcade", prem: 1, ro: "Arcade", en: "Arcade", colors: ["#7ee0f0","#f59fe0","#fff08a","#9af0a6","#b39cf5","#ff9f9f"], ok: "#b9aef5", near: "#ffc9a6" },
+    { id: "garden", prem: 1, ro: "Grădină", en: "Garden", colors: ["#a8d8a0","#f5c6d6","#f8e29a","#9cc7a4","#d6b8e8","#c4e3b0"], ok: "#b9aef5", near: "#ffc9a6" }
   ];
   // „Culorile tale” (shared/mytheme.js): mereu ultima
-  if (window.PMINE) THEMES.push({ id: "mine", prem: 1, ro: PMINE.name(), en: PMINE.name(), colors: PMINE.colors(), ok: "#9fdcc0", near: "#f5e28f" });
+  if (window.PMINE) THEMES.push({ id: "mine", prem: 1, ro: PMINE.name(), en: PMINE.name(), colors: PMINE.colors(), ok: "#b9aef5", near: "#ffc9a6" });
 
   var TX = {
     ro: { set: "Setări", lang: "Limbă", look: "Aspect", auto: "Automat", light: "Luminos", dark: "Întunecat", colors: "Temă culori", fig: "Figurină",

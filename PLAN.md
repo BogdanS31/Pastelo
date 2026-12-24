@@ -28,7 +28,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
   - [x] **1. Puzzle** (v256) — un joc cu trei moduri: Poza zilei (24 / 48 / 96 de piese, clasament pe timp), Umple forma (niveluri), Fire (niveluri). De făcut mai târziu: arhiva pozelor pentru Plus, siluete noi.
   - [x] **2. Picături** (v262) — provocarea zilei cu 60 de piese și clasament, joc liber, niveluri Stele, 4 insigne. De făcut mai târziu: duel pe aceleași piese.
   - [x] **3. Trio** (v265) — trei la fel la rând: provocarea zilei cu 25 de mutări și clasament, joc liber, niveluri cu stele, piese speciale proprii (săgeată, cruce, curcubeu), 4 insigne. De făcut mai târziu: duel pe aceeași tablă.
-- [ ] **După toate jocurile:** verificare pe internet și în magazinele de aplicații (App Store, Google Play) că niciun joc nu seamănă prea mult cu altele: nume, logo, culori, piese, ecrane, texte, reguli. Pentru fiecare joc: ce există deja, ce seamănă, ce schimbăm. (cerut de Bogdan pe 24 dec)
+- [x] (v266) **După toate jocurile:** verificare pe internet și în magazinele de aplicații (App Store, Google Play) că niciun joc nu seamănă prea mult cu altele: nume, logo, culori, piese, ecrane, texte, reguli. Pentru fiecare joc: ce există deja, ce seamănă, ce schimbăm. (cerut de Bogdan pe 24 dec)
 - [x] (v201) **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
 
 - [x] (v200, în toate jocurile) Blocuri: comparația cu ceilalți jucători la provocarea zilei (scorurile în Supabase, „mai mult decât X% dintre jucătorii de azi”, clasamentul zilei). Ținta cu stele e gata (v82).
@@ -54,7 +54,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - Nicio marcă „PASTELO” pentru jocuri/aplicații (clasele 9, 28, 41, 42) nicăieri; la EUIPO nu există „Pastelo”; la AGEPI singura e expirată (EKON-91, vopsele); la OSIM „Pastelo” e pentru paste (clasele 30, 35).
 - Atenție: „PASTELOT” (Franța, Marie-France Pastelot, din 2009, clasele 9, 41, 42) — sună aproape la fel în franceză; contează doar pentru o marcă în toată UE.
 - [ ] Când proiectul devine serios: marcă „Pastelo” la AGEPI, clasele 9 și 41. Pentru marcă UE: întâi un consilier în proprietate intelectuală.
-- Proiecte asemănătoare: Puzzmo, MinCalc, Daypop (are și „Plus”), Inkwell Games; Nuanțe seamănă cu I Love Hue. Ce ne deosebește: limba română, stilul pastel unitar, calendarul și seria comune, insigne/teme/figurine, duelul prin link.
+- Proiecte asemănătoare: Puzzmo, MinCalc, Daypop (are și „Plus”), Inkwell Games. Ce ne deosebește: limba română, stilul pastel unitar, calendarul și seria comune, insigne/teme/figurine, duelul prin link.
 
 **Browser sau aplicație — hotărât: browser acum**
 - [ ] Aplicație web instalabilă (PWA): iconiță pe ecranul principal, pe tot ecranul, merge fără internet, buton „Instalează Pastelo” + ghid pentru iPhone.
@@ -156,6 +156,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v266: aspect propriu: floare la seria din Blocuri, culori și forme noi la Cuvinte, pătrățele care zâmbesc la Nuanțe, perechi care fac 10 la Suma 10; imagini de distribuire noi
 - v265: joc nou Trio: trei la fel la rând, provocarea zilei cu 25 de mutări și clasament, joc liber, niveluri cu stele, 4 insigne
 - v264: Cuvinte: jocul nu se mai blochează după o actualizare (lista de cuvinte se încarcă mereu; dacă nu vine, te întorci în meniu)
 - v263: pagina principală pe telefon: insignele pe un singur rând care se trage lateral, cele câștigate primele
@@ -176,7 +177,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - v248: Suma 10: dacă perechea nu se potrivește, amândouă cifrele se deselectează.
 - v247: Suma 10: jocul nu mai arată singur că nu mai sunt perechi; abia dacă apeși pe Indiciu, fără să-l consume.
 - v246: Suma 10: cifra se alege în clipa în care pui degetul; merge rapid, cu două degete, puțin pe lângă sau trăgând; nu mai așteaptă animațiile.
-- v245: Suma 10 cu regula nouă (ca Number Match): perechi egale sau cu suma 10, pe rând, coloană, diagonală; „+” adaugă cifrele rămase; linie subțire de legătură.
+- v245: Suma 10 cu regula nouă: perechi egale sau cu suma 10, pe rând, coloană, diagonală; „+” adaugă cifrele rămase; linie subțire de legătură.
 - v244: joc nou Suma 10 (tabla zilei, joc liber, clasament, arhivă, 4 insigne); meniul principal pe rânduri; provocările zilei sunt 6; „Puzzle – În curând”.
 - v243: linkurile de promovare se pot măsura (?de=…): admin → Invitați → De unde vin; confidențialitatea spune asta în 8 limbi
 - v242: reclamele trec printr-o singură funcție (shared/ads.js), oprită până la aprobarea Google; mementoul zilnic alertează chiar dacă cel vechi e încă necitit; marketing trecut în plan
