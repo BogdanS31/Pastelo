@@ -152,6 +152,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v248: Suma 10: dacă perechea nu se potrivește, amândouă cifrele se deselectează.
 - v247: Suma 10: jocul nu mai arată singur că nu mai sunt perechi; abia dacă apeși pe Indiciu, fără să-l consume.
 - v246: Suma 10: cifra se alege în clipa în care pui degetul; merge rapid, cu două degete, puțin pe lângă sau trăgând; nu mai așteaptă animațiile.
 - v245: Suma 10 cu regula nouă (ca Number Match): perechi egale sau cu suma 10, pe rând, coloană, diagonală; „+” adaugă cifrele rămase; linie subțire de legătură.

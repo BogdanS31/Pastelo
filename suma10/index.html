@@ -8,23 +8,23 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=247"></script>
+<script src="../shared/leave.js?v=248"></script>
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="../shared/lang.js?v=247"></script>
-<script src="../shared/icons.js?v=247"></script>
-<script src="../shared/push.js?v=247" defer></script>
-<script src="../shared/account.js?v=247"></script>
-<script src="../shared/pay.js?v=247"></script>
-<script src="../shared/ads.js?v=247"></script>
-<script src="../shared/names.js?v=247" defer></script>
-<script src="../shared/plusx.js?v=247"></script>
-<script src="../shared/mytheme.js?v=247"></script>
-<script src="../shared/daytop.js?v=247" defer></script>
-<script src="../shared/feedback.js?v=247" defer></script>
-<script src="../shared/newsletter.js?v=247" defer></script>
-<script src="../shared/nozoom.js?v=247"></script>
-<script src="../shared/update.js?v=247" data-v="247"></script>
+<script src="../shared/lang.js?v=248"></script>
+<script src="../shared/icons.js?v=248"></script>
+<script src="../shared/push.js?v=248" defer></script>
+<script src="../shared/account.js?v=248"></script>
+<script src="../shared/pay.js?v=248"></script>
+<script src="../shared/ads.js?v=248"></script>
+<script src="../shared/names.js?v=248" defer></script>
+<script src="../shared/plusx.js?v=248"></script>
+<script src="../shared/mytheme.js?v=248"></script>
+<script src="../shared/daytop.js?v=248" defer></script>
+<script src="../shared/feedback.js?v=248" defer></script>
+<script src="../shared/newsletter.js?v=248" defer></script>
+<script src="../shared/nozoom.js?v=248"></script>
+<script src="../shared/update.js?v=248" data-v="248"></script>
 <title>Suma 10 – joc cu cifre, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -39,14 +39,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/suma10.jpg?v=2">
 <meta name="description" content="Găsește perechi de cifre egale sau care fac 10 și golește tabla. Joc cu cifre relaxant și gratuit în browser, cu o provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=247">
-<script src="../shared/figurine.js?v=247"></script>
-<script src="../shared/plus.js?v=247"></script>
-<script src="../shared/shop.js?v=247"></script>
-<script src="../shared/calm.js?v=247"></script>
-<script src="../shared/share.js?v=247"></script>
-<script src="motor.js?v=247"></script>
-<script src="texte.js?v=247"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=248">
+<script src="../shared/figurine.js?v=248"></script>
+<script src="../shared/plus.js?v=248"></script>
+<script src="../shared/shop.js?v=248"></script>
+<script src="../shared/calm.js?v=248"></script>
+<script src="../shared/share.js?v=248"></script>
+<script src="motor.js?v=248"></script>
+<script src="texte.js?v=248"></script>
 <style>
   /* Pastelo – Suma 10. Regula platformei: fără emoji în interfață (pictogramele sunt desenate aici sau vin din shared/icons.js). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -149,7 +149,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .t.hit, .tint .t.hit { background: #bfebd2; color: #1f5c40; box-shadow: 0 0 0 1.5px #6cc79b; z-index: 3; } .t.hit b { transform: scale(1.18); }
   .t.dead, .tint .t.dead { background: transparent; color: var(--mut); box-shadow: none; opacity: .3; cursor: default; } .t.dead b { font-weight: 700; }
   .t.gone { opacity: 0 !important; pointer-events: none; }
-  .t.no b { animation: no .3s; } @keyframes no { 25% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
+  .t.no, .tint .t.no { background: #ffd3d8; color: #8f2f45; box-shadow: 0 0 0 1.5px #f3a0ac; } .t.no b { animation: no .28s; } @keyframes no { 25% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
   .t.hintS { animation: hs 1s ease-in-out infinite; z-index: 3; }
   @keyframes hs { 0%, 100% { box-shadow: 0 0 0 2px #ffb84d; } 50% { box-shadow: 0 0 0 2px #ffb84d, 0 0 0 7px rgba(255, 184, 77, .35); } }
   .link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 4; }
@@ -172,10 +172,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 </style>
 <link rel="canonical" href="https://playpastelo.com/suma10/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Suma 10", "url": "https://playpastelo.com/suma10/", "description": "Joc cu cifre: găsește perechi de cifre egale sau care fac 10 și golește tabla. Provocare zilnică.", "genre": ["Puzzle", "Number puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/suma10.jpg?v=2"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=247">
-<link rel="stylesheet" href="../shared/btn.css?v=247">
+<link rel="stylesheet" href="../shared/land.css?v=248">
+<link rel="stylesheet" href="../shared/btn.css?v=248">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
-<link rel="stylesheet" href="../shared/end.css?v=247">
+<link rel="stylesheet" href="../shared/end.css?v=248">
 </head>
 <body class="pgN pgS">
 <div class="app">
@@ -400,11 +400,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     if (sel === id) { if (Date.now() - selAt > 320) { pick(0); SND.step(0); } return; }   // două atingeri foarte rapide pe aceeași cifră nu o deselectează
     selAt = Date.now(); if (!sel) { pick(id); SND.step(0); buzz(5); return; }
     var a = G.c.indexOf(sel);
-    if (S10.ok(G.val[sel], G.val[id])) {
-      if (S10.linked(G.c, G.dead, a, c)) { take(a, c); return; }
-      [tiles[sel], tiles[id]].forEach(function (t) { t.classList.remove("no"); void t.offsetWidth; t.classList.add("no"); }); SND.no(); say(L.blocked);
-    } else SND.step(0);
-    pick(id); buzz(5);
+    var same = S10.ok(G.val[sel], G.val[id]); if (same && S10.linked(G.c, G.dead, a, c)) { take(a, c); return; }
+    // nu se potrivesc: amândouă tresar și se deselectează
+    var two = [tiles[sel], tiles[id]], me = gen; pick(0); two.forEach(function (t) { t.classList.remove("no"); void t.offsetWidth; t.classList.add("no"); }); setTimeout(function () { if (me === gen) two.forEach(function (t) { t.classList.remove("no"); }); }, 300);
+    SND.no(); buzz(5); if (same) say(L.blocked);
   }
   // rândurile golite urcă puțin mai târziu; dacă jucătorul e mai rapid, le așezăm pe loc, fără să așteptăm animația
   var pend = null;
@@ -461,7 +460,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   // Atingerea: cifra se alege în clipa în care pui degetul, nu când îl ridici. Merge cu două degete pe rând, cu degetul puțin mișcat, lângă cifră sau trăgând de la o cifră la alta.
   var press = {};
   function hit(e) {   // cea mai apropiată cifră nefolosită de locul atins
-    var r = board.getBoundingClientRect(), x = e.clientX - r.left - S / 2, y = e.clientY - r.top - S / 2, best = 0, bd = (S + GAP) * .95, mv = Date.now() - movedAt < 320;   // mv: rândurile încă urcă, ne luăm după ce se vede
+    var r = board.getBoundingClientRect(), x = e.clientX - r.left - S / 2, y = e.clientY - r.top - S / 2, best = 0, bd = (S + GAP) * (e.pointerType === "mouse" ? .66 : .9), mv = Date.now() - movedAt < 320;   // mv: rândurile încă urcă, ne luăm după ce se vede
     for (var i = 0; i < G.c.length; i++) { var id = G.c[i], t = tiles[id]; if (!t || G.dead[id] || !t._p) continue; var q = t._p; if (mv) { var b = t.getBoundingClientRect(); q = [b.left - r.left, b.top - r.top]; } var d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = id; } }
     return best;
   }
