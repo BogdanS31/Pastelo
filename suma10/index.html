@@ -8,23 +8,23 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=245"></script>
+<script src="../shared/leave.js?v=246"></script>
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="../shared/lang.js?v=245"></script>
-<script src="../shared/icons.js?v=245"></script>
-<script src="../shared/push.js?v=245" defer></script>
-<script src="../shared/account.js?v=245"></script>
-<script src="../shared/pay.js?v=245"></script>
-<script src="../shared/ads.js?v=245"></script>
-<script src="../shared/names.js?v=245" defer></script>
-<script src="../shared/plusx.js?v=245"></script>
-<script src="../shared/mytheme.js?v=245"></script>
-<script src="../shared/daytop.js?v=245" defer></script>
-<script src="../shared/feedback.js?v=245" defer></script>
-<script src="../shared/newsletter.js?v=245" defer></script>
-<script src="../shared/nozoom.js?v=245"></script>
-<script src="../shared/update.js?v=245" data-v="245"></script>
+<script src="../shared/lang.js?v=246"></script>
+<script src="../shared/icons.js?v=246"></script>
+<script src="../shared/push.js?v=246" defer></script>
+<script src="../shared/account.js?v=246"></script>
+<script src="../shared/pay.js?v=246"></script>
+<script src="../shared/ads.js?v=246"></script>
+<script src="../shared/names.js?v=246" defer></script>
+<script src="../shared/plusx.js?v=246"></script>
+<script src="../shared/mytheme.js?v=246"></script>
+<script src="../shared/daytop.js?v=246" defer></script>
+<script src="../shared/feedback.js?v=246" defer></script>
+<script src="../shared/newsletter.js?v=246" defer></script>
+<script src="../shared/nozoom.js?v=246"></script>
+<script src="../shared/update.js?v=246" data-v="246"></script>
 <title>Suma 10 – joc cu cifre, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -39,14 +39,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/suma10.jpg?v=2">
 <meta name="description" content="Găsește perechi de cifre egale sau care fac 10 și golește tabla. Joc cu cifre relaxant și gratuit în browser, cu o provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=245">
-<script src="../shared/figurine.js?v=245"></script>
-<script src="../shared/plus.js?v=245"></script>
-<script src="../shared/shop.js?v=245"></script>
-<script src="../shared/calm.js?v=245"></script>
-<script src="../shared/share.js?v=245"></script>
-<script src="motor.js?v=245"></script>
-<script src="texte.js?v=245"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=246">
+<script src="../shared/figurine.js?v=246"></script>
+<script src="../shared/plus.js?v=246"></script>
+<script src="../shared/shop.js?v=246"></script>
+<script src="../shared/calm.js?v=246"></script>
+<script src="../shared/share.js?v=246"></script>
+<script src="motor.js?v=246"></script>
+<script src="texte.js?v=246"></script>
 <style>
   /* Pastelo – Suma 10. Regula platformei: fără emoji în interfață (pictogramele sunt desenate aici sau vin din shared/icons.js). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -135,15 +135,16 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .status { gap: 16px; } .status span { white-space: nowrap; }
   .stage, .pgS .stage { position: relative; flex: 1; min-height: 0; width: 100%; display: grid; justify-content: center; align-content: start; overflow: hidden auto; padding: 5px 0 9px; overscroll-behavior: contain; scrollbar-width: none; }
   .stage::-webkit-scrollbar { display: none; }
-  .board { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .board { position: relative; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .stage.still { overflow: hidden; } .stage.still, .stage.still .board { touch-action: none; }   /* tabla încape: nu e nimic de derulat, deci atingerea se simte imediat */
   .paper { position: absolute; inset: 0; display: grid; } .paper i { border-radius: var(--r); background: var(--cell); opacity: .5; }
   /* cifrele: albe, ca să cauți perechile; la „Ușor” (tint) perechile care fac 10 au aceeași culoare */
   .t { position: absolute; left: 0; top: 0; display: grid; place-items: center; font-weight: 900; color: var(--ink); background: var(--card); cursor: pointer; will-change: transform;
-    transition: transform .32s cubic-bezier(.34, 1.2, .55, 1), opacity .22s, background-color .16s, box-shadow .16s; box-shadow: 0 1px 2px rgba(61, 53, 80, .07), inset 0 -2.5px 0 rgba(61, 53, 80, .06); }
+    transition: transform .26s cubic-bezier(.34, 1.2, .55, 1), opacity .18s, background-color .12s, box-shadow .12s; box-shadow: 0 1px 2px rgba(61, 53, 80, .07), inset 0 -2.5px 0 rgba(61, 53, 80, .06); }
   .tint .t { background: var(--c); color: #3d3550; }
-  .t b { font: inherit; display: block; transition: transform .16s var(--ease-out); pointer-events: none; }
+  .t b { font: inherit; display: block; transition: transform .1s var(--ease-out); pointer-events: none; }
   @media (hover: hover) { .t:not(.dead):hover { box-shadow: 0 1px 2px rgba(61, 53, 80, .07), inset 0 0 0 2px color-mix(in srgb, var(--s3) 80%, #f0956a); } }
-  .t.sel { background: var(--s3); color: #3d3550; box-shadow: 0 0 0 2px #f0956a, 0 4px 10px rgba(240, 149, 106, .28); z-index: 3; } .t.sel b { transform: scale(1.12); }
+  .t.sel { transition: transform .26s cubic-bezier(.34, 1.2, .55, 1); background: var(--s3); color: #3d3550; box-shadow: 0 0 0 2px #f0956a, 0 4px 10px rgba(240, 149, 106, .28); z-index: 3; } .t.sel b { transform: scale(1.12); }
   .tint .t.sel { background: var(--c); box-shadow: 0 0 0 2px var(--ink), 0 4px 10px rgba(61, 53, 80, .18); }
   .t.hit, .tint .t.hit { background: #bfebd2; color: #1f5c40; box-shadow: 0 0 0 1.5px #6cc79b; z-index: 3; } .t.hit b { transform: scale(1.18); }
   .t.dead, .tint .t.dead { background: transparent; color: var(--mut); box-shadow: none; opacity: .3; cursor: default; } .t.dead b { font-weight: 700; }
@@ -171,10 +172,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 </style>
 <link rel="canonical" href="https://playpastelo.com/suma10/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Suma 10", "url": "https://playpastelo.com/suma10/", "description": "Joc cu cifre: găsește perechi de cifre egale sau care fac 10 și golește tabla. Provocare zilnică.", "genre": ["Puzzle", "Number puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/suma10.jpg?v=2"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=245">
-<link rel="stylesheet" href="../shared/btn.css?v=245">
+<link rel="stylesheet" href="../shared/land.css?v=246">
+<link rel="stylesheet" href="../shared/btn.css?v=246">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
-<link rel="stylesheet" href="../shared/end.css?v=245">
+<link rel="stylesheet" href="../shared/end.css?v=246">
 </head>
 <body class="pgN pgS">
 <div class="app">
@@ -267,7 +268,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   // ---------- starea jocului ----------
   // G: c = piesele în ordinea citirii (9 pe rând), val[piesă] = cifra, dead[piesă] = folosită, hist = [{ c, dead, p: [piesa, piesa] sau 0 pentru „+” }]
-  var W = S10.W, G = null, mode = "day", level = get("s10_lv", 0), gen = 0, timerH = null, sel = 0, busy = 0, chain = 0;
+  var W = S10.W, G = null, mode = "day", level = get("s10_lv", 0), gen = 0, timerH = null, sel = 0, chain = 0;
   function build(b) { return { seed: b.seed, base: b.g, W: W, H: Math.ceil(b.g.length / W), sol: b.sol, c: b.g.map(function (_, i) { return i + 1; }), val: [0].concat(b.g), dead: {}, hist: [], el: 0, t0: 0, hints: 0, hb: 0, done: false }; }
   function adds() { return G.done && G.u !== undefined ? G.u : G.hist.filter(function (h) { return !h.p; }).length; }
   function left() { return G.c.filter(function (id) { return !G.dead[id]; }).length; }
@@ -287,11 +288,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var n = Math.max(rows(), Math.floor((stage.clientHeight - 14) / (S + GAP))), p = $("paper"), k = n * W; board.style.height = (n * (S + GAP) - GAP) + "px";
     while (p.children.length > k) p.lastChild.remove(); while (p.children.length < k) p.appendChild(document.createElement("i"));
     p.style.gridTemplateColumns = "repeat(" + W + ", " + S + "px)"; p.style.gridAutoRows = S + "px"; p.style.gap = GAP + "px"; p.style.setProperty("--r", Math.round(S * .26) + "px");
+    stage.classList.toggle("still", n * (S + GAP) - GAP + 14 <= stage.clientHeight + 1); if (stage.classList.contains("still")) stage.scrollTop = 0;
   }
   function xy(c) { return [(c % W) * (S + GAP), Math.floor(c / W) * (S + GAP)]; }
   function mid(c) { var p = xy(c); return [p[0] + S / 2, p[1] + S / 2]; }
+  var movedAt = 0;
   function place(delay) {
-    G.c.forEach(function (id, c) { var t = tiles[id], p = xy(c); if (!t) return; t.classList.remove("gone"); t.classList.toggle("dead", !!G.dead[id]); t.style.transitionDelay = delay ? delay(c) + "ms" : ""; t.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; });
+    movedAt = Date.now();
+    G.c.forEach(function (id, c) { var t = tiles[id], p = xy(c); if (!t) return; t._p = p; t.classList.remove("gone"); t.classList.toggle("dead", !!G.dead[id]); t.style.transitionDelay = delay ? delay(c) + "ms" : ""; t.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; });
   }
   function mkTile(id) { var t = document.createElement("div"); t.className = "t gone"; t.style.setProperty("--c", colV(G.val[id])); t.innerHTML = "<b>" + G.val[id] + "</b>"; board.appendChild(t); tiles[id] = t; size(t); return t; }
   function render(drop) {
@@ -374,6 +378,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
         else if (calm) calm.stop();
         levels();
       },
+      wake: function () { if (ac && ac.state === "suspended" && !document.hidden) ac.resume(); },   // iPhone: sunetul pornește abia la ridicarea degetului
       hide: function () { if (!ac) return; if (document.hidden) { if (calm) calm.stop(); ac.suspend(); } else { ac.resume(); SND.music(); } }
     };
   })();
@@ -388,10 +393,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   // ---------- mutări ----------
   function start0() { if (!G.t0) { G.t0 = Date.now(); tick(); } }
   function snap(p) { G.hist.push({ c: G.c.slice(), dead: Object.assign({}, G.dead), p: p }); }
-  function tap(c) {
-    var id = G.c[c]; if (!id || G.dead[id]) return; clearHint(); start0();
-    if (sel === id) { pick(0); SND.step(0); return; }
-    if (!sel) { pick(id); SND.step(0); buzz(5); return; }
+  var selAt = 0;
+  function tap(id) {
+    var c = G.c.indexOf(id); if (c < 0 || G.dead[id]) return; clearHint(); start0();
+    if (sel === id) { if (Date.now() - selAt > 320) { pick(0); SND.step(0); } return; }   // două atingeri foarte rapide pe aceeași cifră nu o deselectează
+    selAt = Date.now(); if (!sel) { pick(id); SND.step(0); buzz(5); return; }
     var a = G.c.indexOf(sel);
     if (S10.ok(G.val[sel], G.val[id])) {
       if (S10.linked(G.c, G.dead, a, c)) { take(a, c); return; }
@@ -399,19 +405,22 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     } else SND.step(0);
     pick(id); buzz(5);
   }
+  // rândurile golite urcă puțin mai târziu; dacă jucătorul e mai rapid, le așezăm pe loc, fără să așteptăm animația
+  var pend = null;
+  function flush() { if (!pend) return; var p = pend; pend = null; clearTimeout(p.h); p.end(); }
   function take(a, b) {
-    var me = gen, x = G.c[a], y = G.c[b], at = [mid(a), mid(b)], old = G.c, f; if (a > b) { var q = a; a = b; b = q; }
+    flush(); var me = gen, x = G.c[a], y = G.c[b], at = [mid(a), mid(b)], old = G.c, f; if (a > b) { var q = a; a = b; b = q; }
     pick(0); snap([x, y]); chain++; G.dead[x] = G.dead[y] = true; f = S10.full(G.c, G.dead); G.c = S10.clean(G.c, G.dead);
     trace(a, b); SND.pop(f.length ? 4 : 2, chain); buzz(f.length ? [12, 30, 16] : 12);
     [x, y].forEach(function (id, i) { var t = tiles[id]; t.classList.remove("sel", "no"); t.classList.add("hit"); setTimeout(function () { t.classList.remove("hit"); t.classList.add("dead"); }, RM ? 0 : 230); if (!RM) sparks(at[i], G.val[id], 60); });
     status(); save();
     if (f.length) {   // rândurile folosite tot dispar, cele de dedesubt urcă
-      busy++; var gone = old.filter(function (_, i) { return f.indexOf(Math.floor(i / W)) >= 0; });
-      setTimeout(function () {
-        if (me !== gen) return; busy--; gone.forEach(function (id, i) { var t = tiles[id]; t.style.transitionDelay = (i % W) * 22 + "ms"; t.classList.add("gone"); });
-        if (!RM) f.forEach(function (r) { for (var i = 0; i < W; i += 2) sparks(mid(r * W + i), 1 + i % 5, i * 22); });
-        setTimeout(function () { if (me !== gen) return; place(); paper(); if (G.c.length) SND.land(); }, RM ? 0 : 210);
-      }, RM ? 0 : 300);
+      var gone = old.filter(function (_, i) { return f.indexOf(Math.floor(i / W)) >= 0; }), out = false, hide = function () { if (out) return; out = true; gone.forEach(function (id, i) { var t = tiles[id]; t.style.transitionDelay = (i % W) * 12 + "ms"; t.classList.add("gone"); }); };
+      var q0 = pend = { end: function () { if (me !== gen) return; hide(); place(); paper(); if (G.c.length) SND.land(); } };
+      q0.h = setTimeout(function () {
+        if (me !== gen || pend !== q0) return; hide(); if (!RM) f.forEach(function (r) { for (var i = 0; i < W; i += 2) sparks(mid(r * W + i), 1 + i % 5, i * 14); });
+        q0.h = setTimeout(function () { if (pend === q0) flush(); }, RM ? 0 : 130);
+      }, RM ? 0 : 200);
       if (!RM && G.c.length) fly([W * (S + GAP) / 2, mid(f[0] * W)[1]], L.row);
     }
     if (!G.c.length) { win(); return; }
@@ -425,11 +434,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var g = document.createElementNS("http://www.w3.org/2000/svg", "svg"); g.setAttribute("class", "link"); g.innerHTML = d.map(function (z, i) { return '<path pathLength="1" d="' + z + '" style="animation-delay:' + i * 90 + 'ms,320ms"/>'; }).join(""); board.appendChild(g); setTimeout(function () { g.remove(); }, 640);
   }
   function plus() {
-    if (!G || G.done || busy || adds() >= S10.MAX) return; clearHint(); pick(0); start0(); snap(0); chain = 0;
+    if (!G || G.done || adds() >= S10.MAX) return; flush(); clearHint(); pick(0); start0(); snap(0); chain = 0;
     var al = G.c.filter(function (id) { return !G.dead[id]; }), from = G.c.length, me = gen; G.c = G.c.slice(); al.forEach(function (id) { G.val.push(G.val[id]); G.c.push(G.val.length - 1); });
     paper(); G.c.slice(from).forEach(function (id, i) {
       var t = mkTile(id), p = xy(from + i); t.style.transition = "none"; t.style.transform = "translate(" + p[0] + "px," + p[1] + "px) scale(.3)"; void t.offsetWidth; t.style.transition = "";
-      t.style.transitionDelay = RM ? "" : Math.min(i, 40) * 16 + "ms"; t.classList.remove("gone"); t.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; setTimeout(function () { t.style.transitionDelay = ""; }, 900);
+      t.style.transitionDelay = RM ? "" : Math.min(i, 40) * 16 + "ms"; t._p = p; t.classList.remove("gone"); t.style.transform = "translate(" + p[0] + "px," + p[1] + "px)"; setTimeout(function () { t.style.transitionDelay = ""; }, 900);
     });
     SND.pop(3, 0); buzz(14); status(); idle(); save(); setTimeout(function () { if (me === gen) see(from); }, 60);
   }
@@ -443,15 +452,34 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   }
   function fly(m, s) { var e = document.createElement("div"); e.className = "fly"; e.textContent = s; e.style.left = m[0] + "px"; e.style.top = Math.max(S * .7, m[1]) + "px"; e.style.fontSize = Math.round(S * .58) + "px"; board.appendChild(e); setTimeout(function () { e.remove(); }, 1000); }
   function undo() {
-    if (!G || G.done || !G.hist.length || busy) return;
+    if (!G || G.done || !G.hist.length) return; flush();
     var h = G.hist.pop(), n = G.val.length; G.c = h.c; G.dead = h.dead; chain = 0; clearHint(); pick(0); SND.back(); start0();
     if (!h.p) { n = Math.max.apply(null, G.c) + 1; G.hist.forEach(function (q) { q.c.forEach(function (id) { if (id >= n) n = id + 1; }); }); while (G.val.length > n) { tiles.pop().remove(); G.val.pop(); } }   // „+” anulat: piesele adăugate pleacă
     place(); paper(); status(); idle(); save(); if (h.p) see(Math.min(G.c.indexOf(h.p[0]), G.c.indexOf(h.p[1])));
   }
-  board.addEventListener("click", function (e) {
-    if (!G || G.done || paused || busy) return; var r = board.getBoundingClientRect(), u = S + GAP, c = Math.floor((e.clientX - r.left + GAP / 2) / u), q = Math.floor((e.clientY - r.top + GAP / 2) / u);
-    if (c >= 0 && q >= 0 && c < W && q * W + c < G.c.length) tap(q * W + c);
+  // Atingerea: cifra se alege în clipa în care pui degetul, nu când îl ridici. Merge cu două degete pe rând, cu degetul puțin mișcat, lângă cifră sau trăgând de la o cifră la alta.
+  var press = {};
+  function hit(e) {   // cea mai apropiată cifră nefolosită de locul atins
+    var r = board.getBoundingClientRect(), x = e.clientX - r.left - S / 2, y = e.clientY - r.top - S / 2, best = 0, bd = (S + GAP) * .95, mv = Date.now() - movedAt < 320;   // mv: rândurile încă urcă, ne luăm după ce se vede
+    for (var i = 0; i < G.c.length; i++) { var id = G.c[i], t = tiles[id]; if (!t || G.dead[id] || !t._p) continue; var q = t._p; if (mv) { var b = t.getBoundingClientRect(); q = [b.left - r.left, b.top - r.top]; } var d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = id; } }
+    return best;
+  }
+  stage.addEventListener("pointerdown", function (e) {
+    if (!G || G.done || paused || e.button > 0) return; var id = hit(e); if (!id) return;
+    var p = press[e.pointerId] = { id: id, x: e.clientX, y: e.clientY, was: sel, g: G };
+    if (!stage.classList.contains("still") && e.pointerType !== "mouse" && sel && sel !== id && S10.ok(G.val[sel], G.val[id])) { p.wait = true; tiles[id].classList.add("sel"); return; }   // tabla se poate derula: perechea se ia la ridicarea degetului
+    tap(id);
   });
+  function lift(e, cancel) {
+    if (!cancel) SND.wake();
+    var p = press[e.pointerId]; if (!p) return; delete press[e.pointerId]; if (p.g !== G || G.done) return;
+    if (p.wait && sel !== p.id && tiles[p.id]) tiles[p.id].classList.remove("sel");
+    if (cancel) { if (!G.dead[p.id] && sel === p.id && p.was !== p.id) pick(p.was && !G.dead[p.was] ? p.was : 0); return; }   // era derulare, nu atingere
+    var far = Math.hypot(e.clientX - p.x, e.clientY - p.y) > S * .7, to = far ? hit(e) : 0;
+    if (p.wait) { if (!far) tap(p.id); return; }
+    if (to && to !== p.id && !G.dead[p.id]) { if (sel !== p.id) pick(p.id); tap(to); }   // tras de la o cifră la alta
+  }
+  addEventListener("pointerup", function (e) { lift(e); }); addEventListener("pointercancel", function (e) { lift(e, true); });
   $("undoBtn").onclick = undo; $("addBtn").onclick = plus;
   addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "z" && !anyMenu()) { e.preventDefault(); undo(); } });
 
@@ -460,7 +488,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   function hintsLeft() { return 3 + (window.PLX && PLX.plus() ? 1 : 0) + (G.hb || 0) - (G.hints || 0); }
   function clearHint() { clearTimeout(hintH); tiles.forEach(function (t) { t.classList.remove("hintS"); }); }
   function giveHint() {
-    if (!G || G.done || busy) return;
+    if (!G || G.done) return; flush();
     if (hintsLeft() <= 0) { showAd(); return; }
     clearHint(); pick(0); var any = S10.pairs(G.c, G.dead, G.val, 1)[0]; if (!any) { idle(); SND.no(); return; }   // nu se consumă
     var r = S10.follow(G.c, G.dead, G.val, G.sol) || S10.solve(G.c, G.dead, G.val, 260), p = r ? r[0] : [G.c[any[0]], G.c[any[1]]]; if (r) G.sol = r;   // întâi un drum care golește tabla
@@ -481,7 +509,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   // ---------- pornire, salvare ----------
   function save() { if (mode === "day" && G && !G.done) set("s10_cur", { r: 2, d: dayKey(), m: G.hist.map(function (h) { return h.p; }), el: Math.round(elapsed()), h: G.hints, hb: G.hb, n: left() }); }
   function start(m, arg) {
-    gen++; mode = m; sel = 0; busy = 0; chain = 0; clearInterval(timerH); clearInterval(adH); $("winMod").classList.remove("on"); $("adMod").classList.remove("on"); $("undoBtn").classList.remove("nudge"); $("addBtn").classList.remove("nudge");
+    gen++; mode = m; sel = 0; press = {}; pend = null; chain = 0; clearInterval(timerH); clearInterval(adH); $("winMod").classList.remove("on"); $("adMod").classList.remove("on"); $("undoBtn").classList.remove("nudge"); $("addBtn").classList.remove("nudge");
     $("levels").hidden = m !== "free"; document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
     try { if (m === "arc") sessionStorage.removeItem("pst_scr_s10"); else sessionStorage.setItem("pst_scr_s10", JSON.stringify({ m: m, d: dayKey() })); } catch (e) {}
     if (m === "free") { G = build(S10.free(arg || (Math.random() * 4294967296) >>> 0, level)); render(true); return; }
@@ -614,7 +642,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   var qm = (location.search.match(/[?&]m=(day|free)\b/) || [])[1], scr = null; try { scr = JSON.parse(sessionStorage.getItem("pst_scr_s10") || "null"); } catch (e) {}
   if (qm) start(qm); else if (scr && scr.d === dayKey() && scr.m === "day" && !((get("s10_day", null) || {}).d === dayKey())) start("day"); else showMenu();
   if (!get("s10_help", false)) { set("s10_help", true); setTimeout(openHelp, 400); }
-  if (/[?&]test\b/.test(location.search)) window.__s10 = { G: function () { return G; }, start: start, mid: function (id) { var r = board.getBoundingClientRect(), m = mid(G.c.indexOf(id)); return [r.left + m[0], r.top + m[1]]; }, busy: function () { return busy; }, see: function (id) { stage.scrollTop = Math.max(0, xy(G.c.indexOf(id))[1] - 120); } };
+  if (/[?&]test\b/.test(location.search)) window.__s10 = { at: function (id) { var b = tiles[id].getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, G: function () { return G; }, start: start, mid: function (id) { var r = board.getBoundingClientRect(), m = mid(G.c.indexOf(id)); return [r.left + m[0], r.top + m[1]]; }, busy: function () { return 0; }, see: function (id) { stage.scrollTop = Math.max(0, xy(G.c.indexOf(id))[1] - 120); } };
 })();
 </script>
 </body>
