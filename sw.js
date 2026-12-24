@@ -2,83 +2,107 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "252", CACHE = "pastelo-" + V;
-var PRE = [
-"/",
-"/blocuri/",
-"/blocuri/aventuri.js",
-"/blocuri/duel.js",
-"/blocuri/goal.js",
-"/blocuri/live.js",
-"/blocuri/tablouri.js",
-"/cuvinte/",
-"/cuvinte/limbi.js",
-"/logo/pastelo-apple-180.png",
-"/logo/pastelo-badge-96.png",
-"/logo/pastelo-favicon-192.png",
-"/logo/pastelo-favicon-96.png",
-"/logo/pastelo-icon-120.png",
-"/logo/pastelo-icon-180.png",
-"/logo/pastelo-icon-192.png",
-"/logo/pastelo-icon-32.png",
-"/logo/pastelo-icon-48.png",
-"/logo/pastelo-icon-512.png",
-"/logo/pastelo-icon.svg",
-"/logo/pastelo-mark.svg",
-"/logo/pastelo-maskable-192.png",
-"/logo/pastelo-maskable-512.png",
-"/manifest.webmanifest",
-"/nuante/",
-"/nuante/live.js",
-"/shared/account.js",
-"/shared/ads.js",
-"/shared/btn.css",
-"/shared/calm.js",
-"/shared/daytop.js",
-"/shared/duelui.js",
-"/shared/end.css",
-"/shared/feedback.js",
-"/shared/figurine.js",
-"/shared/fonts.css",
-"/shared/fonts/nunito-latin-ext.woff2",
-"/shared/fonts/nunito-latin.woff2",
-"/shared/friends.js",
-"/shared/i18n/de.js",
-"/shared/i18n/es.js",
-"/shared/i18n/fr.js",
-"/shared/i18n/it.js",
-"/shared/i18n/pt.js",
-"/shared/i18n/ru.js",
-"/shared/icons.js",
-"/shared/land.css",
-"/shared/lang.js",
-"/shared/leave.js",
-"/shared/live.js",
-"/shared/mytheme.js",
-"/shared/names.js",
-"/shared/newsletter.js",
-"/shared/nozoom.js",
-"/shared/pastelo.css",
-"/shared/pay.js",
-"/shared/plus.js",
-"/shared/plusx.js",
-"/shared/push.js",
-"/shared/pwa.js",
-"/shared/share.js",
-"/shared/shop.js",
-"/shared/update.js",
-"/shared/vendor/supabase.js",
-"/suma10/",
-"/suma10/motor.js",
-"/suma10/texte.js"
-];
+var V = "253", CACHE = "pastelo-" + V;
+var PRE = {
+"/": "aea5c8450f7a5972",
+"/blocuri/": "36853a1d9496ea07",
+"/blocuri/aventuri.js": "c1308a10d5b70e68",
+"/blocuri/duel.js": "e8520a97b4f17e94",
+"/blocuri/goal.js": "d4aba677a338408e",
+"/blocuri/live.js": "185c53e086e6675b",
+"/blocuri/tablouri.js": "1974d19f50494b63",
+"/cuvinte/": "6c36eb9777e91579",
+"/cuvinte/limbi.js": "a7cabf2128884141",
+"/logo/pastelo-badge-96.png": "59363bfd5a5fc238",
+"/logo/pastelo-icon-192.png": "4690aeeef75dcac1",
+"/logo/pastelo-icon.svg": "55dce424aec741ac",
+"/logo/pastelo-mark.svg": "55dce424aec741ac",
+"/manifest.webmanifest": "de1fd8e747e37d78",
+"/nuante/": "c5a901a379c8e847",
+"/nuante/live.js": "7c432a6d1fe7b89c",
+"/shared/account.js": "68d0adef757c835f",
+"/shared/ads.js": "f65f6f0b2b088323",
+"/shared/btn.css": "3d56ec4cd5224f61",
+"/shared/calm.js": "8e7a7c58e029c30d",
+"/shared/daytop.js": "31e2f4eb7f3a793c",
+"/shared/duelui.js": "ffce5aae0116e4c8",
+"/shared/end.css": "7ac86ef55479aaf8",
+"/shared/feedback.js": "77b8dfc27d5eb247",
+"/shared/figurine.js": "b51ed7e9064dd1f6",
+"/shared/fonts.css": "200d5ac9506a433d",
+"/shared/fonts/nunito-latin-ext.woff2": "f682eec1df25f15c",
+"/shared/fonts/nunito-latin.woff2": "1a48b70f97555c13",
+"/shared/friends.js": "93e2dc08615ea666",
+"/shared/i18n/de.js": "cf17ef0df7364d62",
+"/shared/i18n/es.js": "e79cf36d0b06972f",
+"/shared/i18n/fr.js": "705787c4815bafdd",
+"/shared/i18n/it.js": "063e0060e2166a25",
+"/shared/i18n/pt.js": "d507854b9514ba6f",
+"/shared/i18n/ru.js": "f9b50c76f5ce5e9b",
+"/shared/icons.js": "018d5a894c88b38b",
+"/shared/land.css": "d539450c96c09745",
+"/shared/lang.js": "cbd7cefadba2ebf8",
+"/shared/leave.js": "8ce229ad3b542b68",
+"/shared/live.js": "febe1233483ed0ac",
+"/shared/mytheme.js": "bb5cc8fd8aa08b80",
+"/shared/names.js": "56dd77cf1572277e",
+"/shared/newsletter.js": "204b16570871044a",
+"/shared/nozoom.js": "7b6dec654ad625ec",
+"/shared/pastelo.css": "2442a7712738ed81",
+"/shared/pay.js": "bb5f0471243f0baa",
+"/shared/plus.js": "589f8c8bbc574030",
+"/shared/plusx.js": "a7db00f21004af02",
+"/shared/push.js": "baaf93e57a00ab13",
+"/shared/pwa.js": "bc4875b3bcdc2736",
+"/shared/share.js": "b2133b530974c6b1",
+"/shared/shop.js": "51c0b1ea2c6a1910",
+"/shared/update.js": "4e1bfe382fab4cce",
+"/shared/vendor/supabase.js": "cd6b2c20154d569a",
+"/suma10/": "5276424ec67e93ea",
+"/suma10/motor.js": "f446597b9e3f6de8",
+"/suma10/texte.js": "8d85f9899c1c1935"
+};
 
+// Instalarea cere de pe site cât mai puține fișiere (Cloudflare blochează 10 secunde o adresă care cere prea multe deodată, eroarea 1015):
+// 1. ce avem deja la fel (amprenta din PRE), în memoria altei versiuni sau în cea a browserului, se copiază fără internet;
+// 2. restul vine pe rând, la GAP ms unul de altul. Limbile (OPT) se iau doar dacă jucătorul le-a folosit deja.
+var GAP = 400, OPT = /\/i18n\//;
+function print(r) { return r.clone().arrayBuffer().then(function (b) { return crypto.subtle.digest("SHA-256", b); }).then(function (h) { return Array.prototype.map.call(new Uint8Array(h, 0, 8), function (x) { return (x + 256).toString(16).slice(1); }).join(""); }); }
+function same(u, list) {   // prima copie cu amprenta potrivită
+  return Promise.all(list.map(function (r) { return r && r.ok ? print(r).catch(function () { return ""; }) : ""; })).then(function (h) { var i = h.indexOf(PRE[u]); return i < 0 ? null : list[i]; });
+}
+function kept(u) {
+  return caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("pastelo-") === 0; }).map(function (k) { return caches.open(k).then(function (c) { return c.matchAll(u, { ignoreSearch: true }); }); })); }).then(function (a) { return [].concat.apply([], a); });
+}
+function mem(x) { return Promise.resolve().then(function () { return fetch(new Request(x, { cache: "only-if-cached", mode: "same-origin" })); }).catch(function () { return null; }); }
+var memOk = null;   // o adresă care nu poate fi în memorie: dacă totuși vine răspuns, browserul nu știe „doar din memorie” și sărim pasul
+function seen(u) {   // memoria browserului, fără nicio cerere spre site
+  memOk = memOk || mem("/version.json?m=" + Date.now()).then(function (r) { return !(r && r.ok); });
+  return memOk.then(function (ok) { return ok ? Promise.all([mem(u + "?v=" + V), mem(u)]) : []; });
+}
+function wait(ms) { return new Promise(function (w) { setTimeout(w, ms); }); }
+function busy(r) { return !!r && (r.status === 429 || r.status >= 500); }
+function bring(c, u, n) {
+  return fetch(new Request(u, { cache: "reload" })).then(function (r) {
+    if (busy(r) && n) return wait(1000 * Math.min(30, (+r.headers.get("Retry-After") || 10) + 1)).then(function () { return bring(c, u, n - 1); });
+    if (!r.ok || mixed(V, r)) throw r;
+    return c.put(u, r);
+  });
+}
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    // câte unul, ca un fișier lipsă să nu oprească instalarea
-    return Promise.all(PRE.map(function (u) { return fetch(new Request(u, { cache: "reload" })).then(function (r) { if (!r.ok || mixed(V, r)) throw r; return c.put(u, r); }).catch(function () {
-      return caches.match(u, { ignoreSearch: true }).then(function (o) { return o && c.put(u, o); });   // n-a venit: păstrăm copia din versiunea dinainte
-    }).catch(function () {}); }));
+    var need = [];
+    return Promise.all(Object.keys(PRE).map(function (u) {
+      return kept(u).then(function (old) {
+        return same(u, old).then(function (r) { return r || seen(u).then(function (l) { return same(u, l); }); }).then(function (r) { if (r) return c.put(u, r.clone()); if (old.length || !OPT.test(u)) need.push(u); });
+      }).catch(function () { need.push(u); });
+    })).then(function () {
+      return need.sort().reduce(function (p, u, i) {
+        return p.then(function () { return i ? wait(GAP) : 0; }).then(function () { return bring(c, u, 2); }).catch(function () {
+          return caches.match(u, { ignoreSearch: true }).then(function (o) { return o && c.put(u, o); });   // n-a venit: păstrăm copia din versiunea dinainte
+        }).catch(function () {});
+      }, Promise.resolve());
+    });
   }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
@@ -123,7 +147,11 @@ self.addEventListener("fetch", function (e) {
     e.respondWith(new Promise(function (ok) {
       var done = false, t = setTimeout(function () { fallback(req).then(function (r) { if (!done && r && r.ok) { done = true; ok(r); } }); }, /[?&]v=/.test(u.search) ? 4000 : 300);
       // „no-cache”: pagina se verifică mereu la site (răspuns scurt dacă nu s-a schimbat), ca să nu rămână o versiune veche
-      fetch(req.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" }).then(function (r) { clearTimeout(t); if (!done) { done = true; ok(put(req, r)); } else put(req, r); })
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" }).then(function (r) {
+        clearTimeout(t); if (done) { put(req, r); return; }
+        if (!busy(r)) { done = true; ok(put(req, r)); return; }
+        return fallback(req).then(function (h) { if (!done) { done = true; ok(h && h.ok ? h : r); } });   // site-ul refuză (prea multe cereri) sau are o problemă: jocul din memorie, nu pagina de eroare
+      })
         .catch(function () { clearTimeout(t); if (!done) { done = true; ok(fallback(req)); } });
     }));
     return;
@@ -138,7 +166,7 @@ self.addEventListener("fetch", function (e) {
       if (hit) return hit;
       // răspuns greșit sau rețea întreruptă: mai încercăm o dată, apoi copia din memorie (altfel pagina rămâne fără stil)
       function get() { return fetch(req).then(function (r) { if (!r.ok && r.status !== 0 && r.status !== 304) throw r; var p = versioned && (req.destination === "script" || req.destination === "style") && mixed(ver, r); return p ? req.destination === "script" ? again(p) : r : put(req, r); }); }
-      return get().catch(function () { return new Promise(function (w) { setTimeout(w, 350); }).then(get); })
+      return get().catch(function (bad) { if (bad && bad.status === 429) throw bad; return wait(350).then(get); })
         .catch(function (bad) { return fallback(req).then(function (r) { return r && r.type !== "error" ? r : bad instanceof Response ? bad : Response.error(); }); });
     })
   );

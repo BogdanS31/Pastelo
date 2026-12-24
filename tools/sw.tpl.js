@@ -5,12 +5,46 @@
 var V = "__V__", CACHE = "pastelo-" + V;
 var PRE = __PRE__;
 
+// Instalarea cere de pe site cât mai puține fișiere (Cloudflare blochează 10 secunde o adresă care cere prea multe deodată, eroarea 1015):
+// 1. ce avem deja la fel (amprenta din PRE), în memoria altei versiuni sau în cea a browserului, se copiază fără internet;
+// 2. restul vine pe rând, la GAP ms unul de altul. Limbile (OPT) se iau doar dacă jucătorul le-a folosit deja.
+var GAP = 400, OPT = /\/i18n\//;
+function print(r) { return r.clone().arrayBuffer().then(function (b) { return crypto.subtle.digest("SHA-256", b); }).then(function (h) { return Array.prototype.map.call(new Uint8Array(h, 0, 8), function (x) { return (x + 256).toString(16).slice(1); }).join(""); }); }
+function same(u, list) {   // prima copie cu amprenta potrivită
+  return Promise.all(list.map(function (r) { return r && r.ok ? print(r).catch(function () { return ""; }) : ""; })).then(function (h) { var i = h.indexOf(PRE[u]); return i < 0 ? null : list[i]; });
+}
+function kept(u) {
+  return caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("pastelo-") === 0; }).map(function (k) { return caches.open(k).then(function (c) { return c.matchAll(u, { ignoreSearch: true }); }); })); }).then(function (a) { return [].concat.apply([], a); });
+}
+function mem(x) { return Promise.resolve().then(function () { return fetch(new Request(x, { cache: "only-if-cached", mode: "same-origin" })); }).catch(function () { return null; }); }
+var memOk = null;   // o adresă care nu poate fi în memorie: dacă totuși vine răspuns, browserul nu știe „doar din memorie” și sărim pasul
+function seen(u) {   // memoria browserului, fără nicio cerere spre site
+  memOk = memOk || mem("/version.json?m=" + Date.now()).then(function (r) { return !(r && r.ok); });
+  return memOk.then(function (ok) { return ok ? Promise.all([mem(u + "?v=" + V), mem(u)]) : []; });
+}
+function wait(ms) { return new Promise(function (w) { setTimeout(w, ms); }); }
+function busy(r) { return !!r && (r.status === 429 || r.status >= 500); }
+function bring(c, u, n) {
+  return fetch(new Request(u, { cache: "reload" })).then(function (r) {
+    if (busy(r) && n) return wait(1000 * Math.min(30, (+r.headers.get("Retry-After") || 10) + 1)).then(function () { return bring(c, u, n - 1); });
+    if (!r.ok || mixed(V, r)) throw r;
+    return c.put(u, r);
+  });
+}
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
-    // câte unul, ca un fișier lipsă să nu oprească instalarea
-    return Promise.all(PRE.map(function (u) { return fetch(new Request(u, { cache: "reload" })).then(function (r) { if (!r.ok || mixed(V, r)) throw r; return c.put(u, r); }).catch(function () {
-      return caches.match(u, { ignoreSearch: true }).then(function (o) { return o && c.put(u, o); });   // n-a venit: păstrăm copia din versiunea dinainte
-    }).catch(function () {}); }));
+    var need = [];
+    return Promise.all(Object.keys(PRE).map(function (u) {
+      return kept(u).then(function (old) {
+        return same(u, old).then(function (r) { return r || seen(u).then(function (l) { return same(u, l); }); }).then(function (r) { if (r) return c.put(u, r.clone()); if (old.length || !OPT.test(u)) need.push(u); });
+      }).catch(function () { need.push(u); });
+    })).then(function () {
+      return need.sort().reduce(function (p, u, i) {
+        return p.then(function () { return i ? wait(GAP) : 0; }).then(function () { return bring(c, u, 2); }).catch(function () {
+          return caches.match(u, { ignoreSearch: true }).then(function (o) { return o && c.put(u, o); });   // n-a venit: păstrăm copia din versiunea dinainte
+        }).catch(function () {});
+      }, Promise.resolve());
+    });
   }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
@@ -55,7 +89,11 @@ self.addEventListener("fetch", function (e) {
     e.respondWith(new Promise(function (ok) {
       var done = false, t = setTimeout(function () { fallback(req).then(function (r) { if (!done && r && r.ok) { done = true; ok(r); } }); }, /[?&]v=/.test(u.search) ? 4000 : 300);
       // „no-cache”: pagina se verifică mereu la site (răspuns scurt dacă nu s-a schimbat), ca să nu rămână o versiune veche
-      fetch(req.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" }).then(function (r) { clearTimeout(t); if (!done) { done = true; ok(put(req, r)); } else put(req, r); })
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin", redirect: "manual" }).then(function (r) {
+        clearTimeout(t); if (done) { put(req, r); return; }
+        if (!busy(r)) { done = true; ok(put(req, r)); return; }
+        return fallback(req).then(function (h) { if (!done) { done = true; ok(h && h.ok ? h : r); } });   // site-ul refuză (prea multe cereri) sau are o problemă: jocul din memorie, nu pagina de eroare
+      })
         .catch(function () { clearTimeout(t); if (!done) { done = true; ok(fallback(req)); } });
     }));
     return;
@@ -70,7 +108,7 @@ self.addEventListener("fetch", function (e) {
       if (hit) return hit;
       // răspuns greșit sau rețea întreruptă: mai încercăm o dată, apoi copia din memorie (altfel pagina rămâne fără stil)
       function get() { return fetch(req).then(function (r) { if (!r.ok && r.status !== 0 && r.status !== 304) throw r; var p = versioned && (req.destination === "script" || req.destination === "style") && mixed(ver, r); return p ? req.destination === "script" ? again(p) : r : put(req, r); }); }
-      return get().catch(function () { return new Promise(function (w) { setTimeout(w, 350); }).then(get); })
+      return get().catch(function (bad) { if (bad && bad.status === 429) throw bad; return wait(350).then(get); })
         .catch(function (bad) { return fallback(req).then(function (r) { return r && r.type !== "error" ? r : bad instanceof Response ? bad : Response.error(); }); });
     })
   );

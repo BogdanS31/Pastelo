@@ -415,3 +415,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Clasament: `day_submit` cu g = 'suma10', v = 'p', a = puncte, b = perechi; rămâne cel mai mare scor al zilei (migrarea `day_scores_suma10_points`). Rândurile vechi (v = '') nu se mai citesc.
 
 **Versiuni amestecate (v251).** O pagină veche păstrată pe telefon putea primi `motor.js` nou și tabla se strângea într-un punct. Acum: `_headers` pune `X-PV` pe fiecare fișier, `sw.js` dă paginii fișierele din aceeași versiune sau o reîncarcă la cea nouă, iar Suma 10 verifică `S10.API` la pornire. Dacă schimbi felul în care pagina folosește `motor.js`, crește `API` în ambele fișiere.
+
+## Prea multe cereri deodată (eroarea Cloudflare 1015, v253)
+- Regula de limitare din Cloudflare (planul gratuit: numără pe 10 secunde, blochează 10 secunde, pe adresă IP) poate opri un jucător real; pe date mobile mai mulți oameni au aceeași adresă IP.
+- O actualizare cerea 100–122 de fișiere în câteva secunde; acum cam 37: `update.js` doar reîncarcă pagina, iar `sw.js` copiază din telefon fișierele neschimbate (amprenta SHA-256 din `PRE`, calculată în `mksw.py` și refăcută de `build_site.py` peste `dist/`) și ia restul pe rând, la 0,4 s.
+- Dacă site-ul răspunde 429 sau 5xx și jocul e în memorie, se deschide din memorie, nu pagina de eroare.
+- Un vizitator nou nu are nimic în memorie: pentru el contează regula din Cloudflare (trebuie largă, mai ales înainte de reclame).
