@@ -12,13 +12,14 @@
     de: { taken: "Der Name „{n}“ ist schon vergeben.", use: "„{s}“ nehmen", wait: "Wird geprüft…", limit: "Zu viele Versuche. Versuch es später.", ren: "Der Name „{n}“ war schon vergeben. Du heißt jetzt „{s}“; du kannst ihn jederzeit ändern." },
     it: { taken: "Il nome «{n}» è già in uso.", use: "Usa «{s}»", wait: "Controllo…", limit: "Troppi tentativi. Riprova più tardi.", ren: "Il nome «{n}» era già in uso. Ora ti chiami «{s}»; puoi cambiarlo quando vuoi." }
   };
-  var OK = "pastelo_name_ok";
+  var OK = "pastelo_name_ok", DAY = "pastelo_name_day";   // fără cont, numele se verifică o dată pe zi: după puține jocuri îl poate lua cineva cu cont
+  function today() { return new Date().toISOString().slice(0, 10); }
   function x() { return TX[(window.PL && PL.code) || "ro"] || TX.en; }
   function f(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
   function name() { try { return String(JSON.parse(localStorage.getItem("pst_lbName") || '""') || "").trim(); } catch (e) { return ""; } }
   function signed() { try { return !!localStorage.getItem("pastelo_sb_auth"); } catch (e) { return false; } }
-  function mark(n) { try { localStorage.setItem(OK, (signed() ? "a:" : "g:") + n); } catch (e) {} }
-  function marked(n) { try { return localStorage.getItem(OK) === (signed() ? "a:" : "g:") + n; } catch (e) { return true; } }
+  function mark(n) { try { localStorage.setItem(OK, (signed() ? "a:" : "g:") + n); localStorage.setItem(DAY, today()); } catch (e) {} }
+  function marked(n) { try { return localStorage.getItem(OK) === (signed() ? "a:" : "g:") + n && (signed() || localStorage.getItem(DAY) === today()); } catch (e) { return true; } }
 
   // → { r: "ok" | "taken" | "limit" | "err", s: nume liber propus }
   function claim(n) {

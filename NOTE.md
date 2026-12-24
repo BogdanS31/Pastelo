@@ -420,4 +420,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Regula de limitare din Cloudflare (planul gratuit: numără pe 10 secunde, blochează 10 secunde, pe adresă IP) poate opri un jucător real; pe date mobile mai mulți oameni au aceeași adresă IP.
 - O actualizare cerea 100–122 de fișiere în câteva secunde; acum cam 37: `update.js` doar reîncarcă pagina, iar `sw.js` copiază din telefon fișierele neschimbate (amprenta SHA-256 din `PRE`, calculată în `mksw.py` și refăcută de `build_site.py` peste `dist/`) și ia restul pe rând, la 0,4 s.
 - Dacă site-ul răspunde 429 sau 5xx și jocul e în memorie, se deschide din memorie, nu pagina de eroare.
-- Un vizitator nou nu are nimic în memorie: pentru el contează regula din Cloudflare (trebuie largă, mai ales înainte de reclame).
+- Un vizitator nou nu are nimic în memorie: pentru el contează regula din Cloudflare (trebuie largă, mai ales înainte de reclame). Regula „Prea multe cereri” (Security → Security rules, orice adresă de pe site) era la 100 de cereri / 10 s; recomandat 1000 / 10 s (24 dec 2026, o schimbă utilizatorul din contul lui).
+
+## Nume de joc: cine cedează (v254)
+- Browserul din Instagram / Telegram are memoria lui, deci același om apare acolo ca alt invitat decât în Safari sau Chrome. De aceea numele rezervat de un invitat care n-a jucat nimic e liber pentru oricine (`name_free` + `guest_plays`).
+- Invitat cu 1–5 jocuri: cedează numele în fața unui cont sau după 3 zile fără nicio intrare. Peste 5 jocuri: îl păstrează (90 de zile de la ultima intrare). Numele unui cont nu se pierde niciodată.
+- Fără cont, jocul verifică numele o dată pe zi; dacă l-a luat altcineva, jucătorul primește varianta liberă și un mesaj.
