@@ -7,8 +7,8 @@ LOGO = ("pastelo-icon.svg", "pastelo-mark.svg", "pastelo-icon-192.png", "pastelo
 def main():
     V = sys.argv[1]
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    pre = ["/", "/blocuri/", "/cuvinte/", "/nuante/", "/suma10/", "/manifest.webmanifest"]
-    for d in ["shared", "blocuri", "cuvinte", "nuante", "suma10", "logo"]:
+    pre = ["/", "/blocuri/", "/cuvinte/", "/nuante/", "/puzzle/", "/suma10/", "/manifest.webmanifest"]
+    for d in ["shared", "blocuri", "cuvinte", "nuante", "puzzle", "suma10", "logo"]:
         for dp, dn, fn in os.walk(os.path.join(root, d)):
             for f in sorted(fn):
                 if "/liste" in dp.replace(os.sep, "/"): continue   # listele de cuvinte se păstrează la prima folosire (doar limba jucătorului)

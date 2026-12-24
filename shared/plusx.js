@@ -162,7 +162,7 @@
   }
   function stats() {
     var t = T(), m = modal(t.stT), c = m.firstChild, P = plus(), W = sum(), lv = get("live", {}) || {};
-    var tiles = [[t.bRec, nf(get("best", 0) || 0)], [t.games, nf((get("games", 0) || 0) + W.played + (get("nu_games", 0) || 0) + (get("s10_games", 0) || 0))], [t.words, nf(W.won)], [t.streak, nf(get("maxStreak", 0) || 0)], [t.duels, nf(lv.w || 0)], [t.lines, nf(get("life", 0) || 0)]];
+    var tiles = [[t.bRec, nf(get("best", 0) || 0)], [t.games, nf((get("games", 0) || 0) + W.played + (get("nu_games", 0) || 0) + (get("s10_games", 0) || 0) + (get("pz_games", 0) || 0))], [t.words, nf(W.won)], [t.streak, nf(get("maxStreak", 0) || 0)], [t.duels, nf(lv.w || 0)], [t.lines, nf(get("life", 0) || 0)]];
     c.innerHTML = "<h3></h3><div class=plS>" + tiles.map(function (x) { return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>"; }).join("") + "</div>" + (P ? charts(true) : '<div class="plL"><div class="plKs" aria-hidden="true">' + charts(false) + '</div><div class="plO"><span></span><button type="button" class="plB go"></button></div></div>') + '<button type="button" class="plB cl"></button>';
     c.querySelector("h3").textContent = t.stT; c.querySelector(".cl").textContent = t.close; c.querySelector(".cl").onclick = m.close;
     if (!P) { c.querySelector(".plO span").textContent = t.lock; var g = c.querySelector(".plO .go"); g.textContent = t.get; g.onclick = function () { goPlus(m); }; }

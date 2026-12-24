@@ -426,3 +426,11 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Browserul din Instagram / Telegram are memoria lui, deci același om apare acolo ca alt invitat decât în Safari sau Chrome. De aceea numele rezervat de un invitat care n-a jucat nimic e liber pentru oricine (`name_free` + `guest_plays`).
 - Invitat cu 1–5 jocuri: cedează numele în fața unui cont sau după 3 zile fără nicio intrare. Peste 5 jocuri: îl păstrează (90 de zile de la ultima intrare). Numele unui cont nu se pierde niciodată.
 - Fără cont, jocul verifică numele o dată pe zi; dacă l-a luat altcineva, jucătorul primește varianta liberă și un mesaj.
+
+## Puzzle (v255)
+- `puzzle/desene.js` – 12 locuri desenate din cod (fără fotografii, nimic de pe internet); `PZD.pic(cheie)` dă mereu același desen, poza zilei are cheia = data. Zile speciale: 24–25 dec. iarna, 31 dec. orașul (în `pic`). Un loc nou = încă un `S.push(...)`, dar atunci se schimbă ordinea zilelor viitoare.
+- `puzzle/motor.js` – tăierea pieselor (`jig`), 24 de siluete (`SHAPES`, # = căsuță, f = fața) împărțite în piese (`forma`), table de fire care se pot umple mereu (`fire`). Verificare: `node tools/puzzletest.js`. `PZM.API` se mărește împreună cu verificarea din `index.html` când se schimbă legătura dintre ele.
+- `puzzle/index.html` – totul pe un canvas: masa, tava, piesele. Pe telefon piesa stă deasupra degetului; în tavă, tragi în sus ca să iei piesa și în lateral ca să derulezi (sau ții apăsat).
+- Provocarea zilei e doar poza (contează orice mărime); din 25 dec. 2026 sunt 7 provocări pe zi. Clasament: g = "puzzle", v = 24 / 48 / 96, a = secunde, b = indicii; contează primul rezultat (migrarea `day_scores_puzzle`).
+- Indicii: 3 la fiecare poză (fiecare adaugă 15 secunde), 3 pe zi la niveluri împreună (`pst_pz_hi`); +1 cu Plus, +2 cu reclamă.
+- Chei: `pst_pz_n` (câte piese), `pst_pz_D24/48/96`, `pst_pz_F` (poza liberă), `pst_pz_r_forma`, `pst_pz_r_fire` (partide începute), `pst_pz_l_forma`, `pst_pz_l_fire` (nivelul), `pst_pz_day`, `pst_pz_best`, `pst_pz_games`, `pst_pz_big`.

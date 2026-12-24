@@ -51,7 +51,7 @@
   function hasProgress(o) {
     if (gamesIn(o) > 0) return true;
     for (var k in o) {
-      if (/^pst_(w_|wlv_|wday|day$|duels|nu_games|s10_games)/.test(k)) return true;
+      if (/^pst_(w_|wlv_|wday|day$|duels|nu_games|s10_games|pz_games)/.test(k)) return true;
       if (/^pst_(hist|badges)$/.test(k)) { try { if ((JSON.parse(o[k]) || []).length) return true; } catch (e) {} }
     }
     return false;
@@ -477,7 +477,7 @@
         nm: String(J("lbName", "") || "").slice(0, 24), lang: String(J("lang", "") || "").slice(0, 5),
         b_best: num(J("best", 0)), b_games: num(J("games", 0)), b_lines: num(J("life", 0)),
         w_level: num(J("w_level", 0)), w_played: num(ws(5).played) + num(ws(6).played) + num(ws(7).played), w_won: num(ws(5).won) + num(ws(6).won) + num(ws(7).won),
-        n_games: num(J("nu_games", 0)), n_maxlv: num(J("nu_maxlv", 0)), s_games: num(J("s10_games", 0)),
+        n_games: num(J("nu_games", 0)), n_maxlv: num(J("nu_maxlv", 0)), s_games: num(J("s10_games", 0)), p_games: num(J("pz_games", 0)),
         badges: Array.isArray(b) ? b.length : 0, days: Array.isArray(h) ? h.length : 0,
         plus: J("plus", false) === true, page: IS_HUB ? "hub" : location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "",
         app: ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) ? 1 : 0,
@@ -545,7 +545,7 @@
     try { days = (JSON.parse(o.pst_hist || "[]") || []).length; } catch (e) {}
     var wp = 0; try { for (var k in o) if (/^pst_w_stats/.test(k)) wp += +(JSON.parse(o[k]) || {}).played || 0; } catch (e) {}
     try { wp += +JSON.parse(o.pst_nu_games || "0") || 0; } catch (e) {}
-    try { wp += +JSON.parse(o.pst_s10_games || "0") || 0; } catch (e) {}
+    try { wp += (+JSON.parse(o.pst_s10_games || "0") || 0) + (+JSON.parse(o.pst_pz_games || "0") || 0); } catch (e) {}
     return mins >= 15 || games + wp >= 6 || days >= 2;
   }
   var nudgeEl = null;

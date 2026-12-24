@@ -24,7 +24,10 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 - [ ] Nuanțe: traducerea textelor din joc în cele 6 limbi (acum ro + en), sunete, partajare ca imagine.
 - [ ] Următoarele jocuri posibile: Fire, Pictograme.
 - [x] **Suma 10** (24 dec, v244) — jocul nou, cu tabla zilei, joc liber pe 3 niveluri, clasament, arhivă, 4 insigne.
-- [ ] **Joc nou: puzzle** (cerut 24 dec) — în meniu apare deja „Puzzle – În curând”; ideea se alege cu Bogdan.
+- [ ] **3 jocuri de adăugat** (toate desenele aprobate de Bogdan pe 24 dec; planșa „Jocuri noi Pastelo”):
+  - [x] **1. Puzzle** (v255) — un joc cu trei moduri: Poza zilei (24 / 48 / 96 de piese, clasament pe timp), Umple forma (niveluri), Fire (niveluri). De făcut mai târziu: arhiva pozelor pentru Plus, siluete noi.
+  - [ ] **2. Picături** (un fel de Tetris, cu regulile noastre) — cad picături, cele de aceeași culoare se lipesc, 5 unite se sparg. Nume, piese și reguli proprii: „Tetris” e marcă înregistrată (cazul Xio, 2012).
+  - [ ] **3. Trio** (un fel de Candy Crush) — trei la fel la rând, mutări limitate, scopuri, piese speciale; piese, nume și efecte proprii.
 - [x] (v201) **Cuvinte în cele 6 limbi noi** (ru, es, pt, fr, de, it) — Blocuri, pagina principală și magazinul sunt deja traduse.
 
 - [x] (v200, în toate jocurile) Blocuri: comparația cu ceilalți jucători la provocarea zilei (scorurile în Supabase, „mai mult decât X% dintre jucătorii de azi”, clasamentul zilei). Ținta cu stele e gata (v82).
@@ -152,6 +155,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v255: joc nou Puzzle: Poza zilei (24 / 48 / 96 de piese, desene proprii, clasament), Umple forma și Fire cu niveluri fără sfârșit, 4 insigne; „Picături – În curând”.
 - v254: Numele „e luat”: cine și-a pus numele în Instagram și trece în Safari îl poate folosi; invitații fără jocuri nu mai blochează nume.
 - v253: Eroarea 1015 (prea multe cereri): actualizarea cere cam 37 de fișiere în loc de 100–122; dacă site-ul refuză, jocul se deschide din memoria telefonului.
 - v252: Suma 10: fără „Înapoi”; „Joc nou” doar în meniu; 3 indicii pe tot jocul; reclama pentru indicii merge și când nu mai sunt perechi; provocarea zilei mai grea din 25 decembrie.
