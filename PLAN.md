@@ -152,6 +152,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v255: Blocuri: Aventura 3 „Luna plină” (ianuarie 2027), lucrată de mână și aprobată de Bogdan; 15 niveluri, 4 desene noi din pietre. Apare singură pe 1 ianuarie.
 - v254: Numele „e luat”: cine și-a pus numele în Instagram și trece în Safari îl poate folosi; invitații fără jocuri nu mai blochează nume.
 - v253: Eroarea 1015 (prea multe cereri): actualizarea cere cam 37 de fișiere în loc de 100–122; dacă site-ul refuză, jocul se deschide din memoria telefonului.
 - v252: Suma 10: fără „Înapoi”; „Joc nou” doar în meniu; 3 indicii pe tot jocul; reclama pentru indicii merge și când nu mai sunt perechi; provocarea zilei mai grea din 25 decembrie.
