@@ -2,28 +2,28 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "263", CACHE = "pastelo-" + V;
+var V = "264", CACHE = "pastelo-" + V;
 var PRE = {
-"/": "47c547868d815d31",
-"/blocuri/": "85a1be686a8bd415",
+"/": "05d98019da28485f",
+"/blocuri/": "c70a996e6b4e29b7",
 "/blocuri/aventuri.js": "4e65218396753db1",
 "/blocuri/duel.js": "e8520a97b4f17e94",
 "/blocuri/goal.js": "d4aba677a338408e",
 "/blocuri/live.js": "185c53e086e6675b",
 "/blocuri/tablouri.js": "1974d19f50494b63",
-"/cuvinte/": "96e045fe2c353249",
+"/cuvinte/": "04b638fc9d2ad9c5",
 "/cuvinte/limbi.js": "a7cabf2128884141",
 "/logo/pastelo-badge-96.png": "59363bfd5a5fc238",
 "/logo/pastelo-icon-192.png": "4690aeeef75dcac1",
 "/logo/pastelo-icon.svg": "55dce424aec741ac",
 "/logo/pastelo-mark.svg": "55dce424aec741ac",
 "/manifest.webmanifest": "f4febb38618f75d4",
-"/nuante/": "3da89783adb43ecd",
+"/nuante/": "e29ef708d960978e",
 "/nuante/live.js": "7c432a6d1fe7b89c",
-"/picaturi/": "c7903a37e3e982fe",
+"/picaturi/": "ed2279795675ec5c",
 "/picaturi/motor.js": "f8805b51d24c4e8b",
 "/picaturi/texte.js": "db1873e107b73c83",
-"/puzzle/": "0cee8c90e9814b93",
+"/puzzle/": "b04df9b45fe9a103",
 "/puzzle/desene.js": "702043d73fa15158",
 "/puzzle/motor.js": "66120245e3ac8041",
 "/puzzle/texte.js": "dee3771bb3b7084f",
@@ -66,7 +66,7 @@ var PRE = {
 "/shared/shop.js": "51c0b1ea2c6a1910",
 "/shared/update.js": "4e1bfe382fab4cce",
 "/shared/vendor/supabase.js": "cd6b2c20154d569a",
-"/suma10/": "e56e6e0f3d46f79d",
+"/suma10/": "8da547f35b5d5096",
 "/suma10/motor.js": "f446597b9e3f6de8",
 "/suma10/texte.js": "8d85f9899c1c1935"
 };
@@ -105,6 +105,8 @@ self.addEventListener("install", function (e) {
         return same(u, old).then(function (r) { return r || seen(u).then(function (l) { return same(u, l); }); }).then(function (r) { if (r) return c.put(u, r.clone()); if (old.length || !OPT.test(u)) need.push(u); });
       }).catch(function () { need.push(u); });
     })).then(function () {
+      return Promise.all(Object.keys(LST).map(function (u) { return kept(u).then(function (old) { return Promise.all(old.map(function (r) { return print(r).then(function (h) { return h === LST[u] ? c.put(u, r.clone()) : 0; }); })); }).catch(function () {}); }));
+    }).then(function () {
       return need.sort().reduce(function (p, u, i) {
         return p.then(function () { return i ? wait(GAP) : 0; }).then(function () { return bring(c, u, 2); }).catch(function () {
           return caches.match(u, { ignoreSearch: true }).then(function (o) { return o && c.put(u, o); });   // n-a venit: păstrăm copia din versiunea dinainte
@@ -121,7 +123,33 @@ self.addEventListener("activate", function (e) {
 
 // Versiuni amestecate: pagina cere fișier.js?v=N, dar pe site e deja versiunea M (antetul X-PV). Nu le lăsăm împreună (o pagină veche cu un fișier nou se strică):
 // scriptul e înlocuit cu o reîncărcare a paginii la versiunea nouă, de cel mult 3 ori la rând.
-function mixed(v, r) { var p = r && r.headers && r.headers.get("X-PV"); return !!p && /^\d{3,}$/.test(String(v)) && p !== String(v) ? p : ""; }
+var LST = {
+"/cuvinte/liste/de-5.js": "b5f0679eff42c9c0",
+"/cuvinte/liste/de-6.js": "8f1485a45e9ea612",
+"/cuvinte/liste/de-7.js": "7d659d26ad77ef0d",
+"/cuvinte/liste/en-5.js": "40a710cc902fe47e",
+"/cuvinte/liste/en-6.js": "69f2e50c70ae1267",
+"/cuvinte/liste/en-7.js": "a54c0c272f67d0ba",
+"/cuvinte/liste/es-5.js": "b5c714e19b663885",
+"/cuvinte/liste/es-6.js": "2e8fadc6a0f58238",
+"/cuvinte/liste/es-7.js": "18a65dbd7a42278b",
+"/cuvinte/liste/fr-5.js": "c7c894de444efc64",
+"/cuvinte/liste/fr-6.js": "5d33dc59f956d9e2",
+"/cuvinte/liste/fr-7.js": "8d7e396f3443cb49",
+"/cuvinte/liste/it-5.js": "a7c0abcf6b1a1d81",
+"/cuvinte/liste/it-6.js": "77e74f4fd29cd8ab",
+"/cuvinte/liste/it-7.js": "609d573fdad41aac",
+"/cuvinte/liste/pt-5.js": "c29dc87461c3f295",
+"/cuvinte/liste/pt-6.js": "c459cf4841c11d61",
+"/cuvinte/liste/pt-7.js": "0c92232bf778e600",
+"/cuvinte/liste/ro-5.js": "aa9554603b84469f",
+"/cuvinte/liste/ro-6.js": "71c2a3d51cee1462",
+"/cuvinte/liste/ro-7.js": "fa5d992caf931c33",
+"/cuvinte/liste/ru-5.js": "e4b2a8321e58a00a",
+"/cuvinte/liste/ru-6.js": "fbea4ad18d32b215",
+"/cuvinte/liste/ru-7.js": "9b9cd50d7729c701"
+};   // listele de cuvinte: nu se cer la instalare, dar cele folosite deja se păstrează la actualizare
+function mixed(v, r) { if (r && /\/liste\//.test(r.url || "")) return ""; var p = r && r.headers && r.headers.get("X-PV"); return !!p && /^\d{3,}$/.test(String(v)) && p !== String(v) ? p : ""; }
 function again(v) {
   return new Response('(function(){var k="pst_mix",n=0;try{n=+sessionStorage.getItem(k)||0;if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){}if(window.__mix)return;window.__mix=1;document.documentElement.style.visibility="hidden";var u=new URL(location.href);u.searchParams.set("v","' + v + '");location.replace(u.href)})();', { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" } });
 }
@@ -166,7 +194,7 @@ self.addEventListener("fetch", function (e) {
   }
   // fișiere: cu versiune în adresă → memorie întâi; altfel (sau la reîmprospătare cerută) → internet întâi
   var versioned = /[?&]v=/.test(u.search) && req.cache !== "reload" && req.cache !== "no-store";
-  var ver = u.searchParams.get("v"), own = versioned && ver === V;
+  var ver = u.searchParams.get("v"), own = versioned && (ver === V || u.pathname in LST);
   e.respondWith(
     (versioned ? caches.match(req) : Promise.resolve(null)).then(function (hit) {
       return hit || !own ? hit : caches.open(CACHE).then(function (c) { return c.match(u.pathname); });   // fișierul păstrat la instalare, din aceeași versiune cu pagina

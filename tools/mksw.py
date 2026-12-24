@@ -8,13 +8,14 @@ def main():
     V = sys.argv[1]
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     pre = ["/", "/blocuri/", "/cuvinte/", "/nuante/", "/picaturi/", "/puzzle/", "/suma10/", "/manifest.webmanifest"]
+    lst = []
     for d in ["shared", "blocuri", "cuvinte", "nuante", "picaturi", "puzzle", "suma10", "logo"]:
         for dp, dn, fn in os.walk(os.path.join(root, d)):
             for f in sorted(fn):
-                if "/liste" in dp.replace(os.sep, "/"): continue   # listele de cuvinte se păstrează la prima folosire (doar limba jucătorului)
+                if "/liste" in dp.replace(os.sep, "/"): lst.append("/" + os.path.relpath(os.path.join(dp, f), root).replace(os.sep, "/")); continue   # listele de cuvinte se păstrează la prima folosire (doar limba jucătorului)
                 if f.endswith((".js", ".css", ".woff2", ".png", ".svg")) and (d != "logo" or f in LOGO):
                     pre.append("/" + os.path.relpath(os.path.join(dp, f), root).replace(os.sep, "/"))
     tpl = open(os.path.join(root, "tools", "sw.tpl.js")).read()
-    open(os.path.join(root, "sw.js"), "w").write(tpl.replace("__V__", V).replace("__PRE__", json.dumps({u: amprenta(fisier(root, u)) for u in sorted(set(pre))}, indent=0)))
+    open(os.path.join(root, "sw.js"), "w").write(tpl.replace("__V__", V).replace("__LST__", json.dumps({u: amprenta(fisier(root, u)) for u in sorted(lst)}, indent=0)).replace("__PRE__", json.dumps({u: amprenta(fisier(root, u)) for u in sorted(set(pre))}, indent=0)))
     print("sw.js", V, len(pre), "fisiere")
 if __name__ == "__main__": main()

@@ -39,6 +39,8 @@ self.addEventListener("install", function (e) {
         return same(u, old).then(function (r) { return r || seen(u).then(function (l) { return same(u, l); }); }).then(function (r) { if (r) return c.put(u, r.clone()); if (old.length || !OPT.test(u)) need.push(u); });
       }).catch(function () { need.push(u); });
     })).then(function () {
+      return Promise.all(Object.keys(LST).map(function (u) { return kept(u).then(function (old) { return Promise.all(old.map(function (r) { return print(r).then(function (h) { return h === LST[u] ? c.put(u, r.clone()) : 0; }); })); }).catch(function () {}); }));
+    }).then(function () {
       return need.sort().reduce(function (p, u, i) {
         return p.then(function () { return i ? wait(GAP) : 0; }).then(function () { return bring(c, u, 2); }).catch(function () {
           return caches.match(u, { ignoreSearch: true }).then(function (o) { return o && c.put(u, o); });   // n-a venit: păstrăm copia din versiunea dinainte
@@ -55,7 +57,8 @@ self.addEventListener("activate", function (e) {
 
 // Versiuni amestecate: pagina cere fișier.js?v=N, dar pe site e deja versiunea M (antetul X-PV). Nu le lăsăm împreună (o pagină veche cu un fișier nou se strică):
 // scriptul e înlocuit cu o reîncărcare a paginii la versiunea nouă, de cel mult 3 ori la rând.
-function mixed(v, r) { var p = r && r.headers && r.headers.get("X-PV"); return !!p && /^\d{3,}$/.test(String(v)) && p !== String(v) ? p : ""; }
+var LST = __LST__;   // listele de cuvinte: nu se cer la instalare, dar cele folosite deja se păstrează la actualizare
+function mixed(v, r) { if (r && /\/liste\//.test(r.url || "")) return ""; var p = r && r.headers && r.headers.get("X-PV"); return !!p && /^\d{3,}$/.test(String(v)) && p !== String(v) ? p : ""; }
 function again(v) {
   return new Response('(function(){var k="pst_mix",n=0;try{n=+sessionStorage.getItem(k)||0;if(n>=3)return;sessionStorage.setItem(k,n+1)}catch(e){}if(window.__mix)return;window.__mix=1;document.documentElement.style.visibility="hidden";var u=new URL(location.href);u.searchParams.set("v","' + v + '");location.replace(u.href)})();', { headers: { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" } });
 }
@@ -100,7 +103,7 @@ self.addEventListener("fetch", function (e) {
   }
   // fișiere: cu versiune în adresă → memorie întâi; altfel (sau la reîmprospătare cerută) → internet întâi
   var versioned = /[?&]v=/.test(u.search) && req.cache !== "reload" && req.cache !== "no-store";
-  var ver = u.searchParams.get("v"), own = versioned && ver === V;
+  var ver = u.searchParams.get("v"), own = versioned && (ver === V || u.pathname in LST);
   e.respondWith(
     (versioned ? caches.match(req) : Promise.resolve(null)).then(function (hit) {
       return hit || !own ? hit : caches.open(CACHE).then(function (c) { return c.match(u.pathname); });   // fișierul păstrat la instalare, din aceeași versiune cu pagina
