@@ -8,23 +8,23 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=251"></script>
+<script src="../shared/leave.js?v=252"></script>
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="../shared/lang.js?v=251"></script>
-<script src="../shared/icons.js?v=251"></script>
-<script src="../shared/push.js?v=251" defer></script>
-<script src="../shared/account.js?v=251"></script>
-<script src="../shared/pay.js?v=251"></script>
-<script src="../shared/ads.js?v=251"></script>
-<script src="../shared/names.js?v=251" defer></script>
-<script src="../shared/plusx.js?v=251"></script>
-<script src="../shared/mytheme.js?v=251"></script>
-<script src="../shared/daytop.js?v=251" defer></script>
-<script src="../shared/feedback.js?v=251" defer></script>
-<script src="../shared/newsletter.js?v=251" defer></script>
-<script src="../shared/nozoom.js?v=251"></script>
-<script src="../shared/update.js?v=251" data-v="251"></script>
+<script src="../shared/lang.js?v=252"></script>
+<script src="../shared/icons.js?v=252"></script>
+<script src="../shared/push.js?v=252" defer></script>
+<script src="../shared/account.js?v=252"></script>
+<script src="../shared/pay.js?v=252"></script>
+<script src="../shared/ads.js?v=252"></script>
+<script src="../shared/names.js?v=252" defer></script>
+<script src="../shared/plusx.js?v=252"></script>
+<script src="../shared/mytheme.js?v=252"></script>
+<script src="../shared/daytop.js?v=252" defer></script>
+<script src="../shared/feedback.js?v=252" defer></script>
+<script src="../shared/newsletter.js?v=252" defer></script>
+<script src="../shared/nozoom.js?v=252"></script>
+<script src="../shared/update.js?v=252" data-v="252"></script>
 <title>Suma 10 – joc cu cifre, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -39,14 +39,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/suma10.jpg?v=2">
 <meta name="description" content="Găsește perechi de cifre egale sau care fac 10 și golește tabla. Joc cu cifre relaxant și gratuit în browser, cu o provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=251">
-<script src="../shared/figurine.js?v=251"></script>
-<script src="../shared/plus.js?v=251"></script>
-<script src="../shared/shop.js?v=251"></script>
-<script src="../shared/calm.js?v=251"></script>
-<script src="../shared/share.js?v=251"></script>
-<script src="motor.js?v=251"></script>
-<script src="texte.js?v=251"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=252">
+<script src="../shared/figurine.js?v=252"></script>
+<script src="../shared/plus.js?v=252"></script>
+<script src="../shared/shop.js?v=252"></script>
+<script src="../shared/calm.js?v=252"></script>
+<script src="../shared/share.js?v=252"></script>
+<script src="motor.js?v=252"></script>
+<script src="texte.js?v=252"></script>
 <style>
   /* Pastelo – Suma 10. Regula platformei: fără emoji în interfață (pictogramele sunt desenate aici sau vin din shared/icons.js). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -62,7 +62,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px var(--sh); }
   .levels { display: flex; gap: 6px; justify-content: center; }
   .levels[hidden] { display: none; }
-  .levels { align-items: center; justify-content: space-between; gap: 10px; }
+  .levels { align-items: center; justify-content: center; gap: 10px; }
   .lvls { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
   .lvls button { padding: 6px 12px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 13px; color: var(--mut); }
   .lvls button.on { color: #3d3550; background: var(--p5); box-shadow: 0 1px 4px var(--sh); }
@@ -71,12 +71,6 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .lvls button[data-l="0"]:not(.on) { color: #4f9e74; } .lvls button[data-l="1"]:not(.on) { color: #c98a2e; } .lvls button[data-l="2"]:not(.on) { color: #d0647a; }
   #mFree.l0 .big { background: #a8e6c4 !important; } #mFree.l1 .big { background: #ffd69a !important; } #mFree.l2 .big { background: #ffa9b4 !important; }
   #mFree.l0 .badge { background: #dff6ea; color: #3f7d5c; } #mFree.l1 .badge { background: #fff0d6; color: #a06a1c; } #mFree.l2 .badge { background: #ffe1e5; color: #b04a60; }
-  /* „Altul nou”: buton separat, curcubeu, cu săgeată circulară */
-  .levels .new { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px 8px 11px; border-radius: var(--r-pill); font-weight: 900; font-size: 13px; color: #3d3550;
-    background: linear-gradient(90deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb); box-shadow: 0 3px 0 rgba(0, 0, 0, .08); transition: transform var(--dur-1); }
-  .levels .new:active { transform: translateY(2px); box-shadow: none; }
-  .levels .new svg { width: 16px; height: 16px; fill: none; stroke: #3d3550; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease-out); }
-  .levels .new:active svg { transform: rotate(-120deg); }
 
   .status { display: flex; justify-content: center; gap: 14px; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; }
   .status b { color: var(--ink); }
@@ -125,6 +119,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .mStats span { flex: 1; text-align: center; padding: 7px 0; border-radius: 12px; background: var(--bg); font-weight: 800; font-size: 12px; color: var(--mut); }
   .mStats span b { display: block; font-size: 17px; color: var(--ink); }
   #mFree .lvls { margin: 2px 0 12px; justify-content: stretch; } #mFree .lvls button { flex: 1; padding: 8px 6px; }
+  .mNew { display: block; margin: 8px auto 0; padding: 8px 18px; background: none; color: var(--mut); font-weight: 900; font-size: 15px; } .mNew[hidden] { display: none; }
   .mHelp { align-self: center; background: none; color: var(--mut); font-weight: 800; padding: 8px 14px; }
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; transition: .3s; z-index: 200; pointer-events: none; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
@@ -137,8 +132,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .score .n { font-size: 34px; font-weight: 900; line-height: 1; letter-spacing: -.5px; font-variant-numeric: tabular-nums; } .score .n.up { animation: scUp .32s var(--ease-out); } @keyframes scUp { 35% { transform: scale(1.16); } }
   .score .r b { display: inline-flex; align-items: center; gap: 4px; } .score .r svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .score .r i { font-style: normal; }
   .digs { display: flex; justify-content: center; gap: 6px; } .digs i { font-style: normal; font-weight: 900; font-size: 13px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 7px; background: var(--card); box-shadow: 0 1px 2px var(--sh); transition: opacity .3s, transform .3s, background .3s; } .digs i.off { background: none; box-shadow: none; opacity: .28; transform: scale(.86); }
-  .levels .new { white-space: nowrap; } @media (max-width: 379px) { .levels { gap: 6px; } .levels .lvls button { padding: 6px 9px; font-size: 12px; } .levels .new { font-size: 12px; padding: 7px 11px 7px 9px; } .score .n { font-size: 28px; } .score small { font-size: 11.5px; } } @media (max-width: 345px) { .levels .new span { display: none; } .levels .new { padding: 8px 11px; } }
-  .modeT { font-weight: 900; font-size: 14px; color: var(--mut); padding-left: 6px; } .modeT[hidden] { display: none; }
+  @media (max-width: 379px) { .score .n { font-size: 28px; } .score small { font-size: 11.5px; } }
+  .modeT { font-weight: 900; font-size: 14px; color: var(--mut); } .modeT[hidden] { display: none; }
   .ban { position: absolute; left: 50%; top: 38%; z-index: 8; transform: translate(-50%, -50%); text-align: center; pointer-events: none; font-weight: 900; font-size: 30px; line-height: 1.15; color: var(--ink); white-space: nowrap; text-shadow: 0 0 14px var(--bg), 0 0 6px var(--bg), 0 0 3px var(--bg); animation: ban 1.5s var(--ease-out) both; } .ban small { display: block; font-size: 24px; color: #2f9a6a; }
   @keyframes ban { 0% { transform: translate(-50%, -20%) scale(.6); opacity: 0; } 18% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; } 28% { transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; } 100% { transform: translate(-50%, -90%); opacity: 0; } }
   .fly.pt2 { color: #2f7d58; z-index: 7; } .fly.far { color: #b4632a; }
@@ -168,7 +163,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .fly { position: absolute; z-index: 6; font-weight: 900; color: var(--ink); pointer-events: none; transform: translate(-50%, -50%); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg), 0 0 2px var(--bg); white-space: nowrap; animation: fly .95s var(--ease-out) forwards; }
   @keyframes fly { 0% { transform: translate(-50%, -30%) scale(.5); opacity: 0; } 25% { transform: translate(-50%, -60%) scale(1.15); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%, -170%) scale(1); opacity: 0; } }
   .peekBtn.nudge { animation: nud 1s ease-in-out infinite; } @keyframes nud { 50% { box-shadow: 0 0 0 5px rgba(255, 184, 77, .45); } }
-  #addBtn svg { color: #e07f4f; } #undoBtn b, #addBtn b { min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; background: #ffd3b8; color: #7a3d1c; font-size: 11.5px; font-weight: 900; padding: 0 5px; } #undoBtn b { background: #dfe9ff; color: #35518c; } .peekBtn:disabled { opacity: .45; }
+  #addBtn svg { color: #e07f4f; } #addBtn b { min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; background: #ffd3b8; color: #7a3d1c; font-size: 11.5px; font-weight: 900; padding: 0 5px; } .peekBtn:disabled { opacity: .45; }
   .peekRow { flex-wrap: wrap; } @media (max-width: 420px) { .pgS .peekRow { gap: 6px; } .pgS .peekBtn { padding: 6px 9px 6px 8px; gap: 5px; font-size: 12.5px; } } @media (max-width: 379px) { .pgS .peekRow { gap: 5px; } .pgS .peekBtn { padding: 6px 7px 6px 6px; gap: 3px; font-size: 11.5px; } .pgS .peekBtn svg { width: 15px; height: 15px; } }
   @media (max-width: 420px) { :lang(ru) .peekRow { gap: 4px; } :lang(ru) .peekBtn { padding: 6px 7px 6px 6px !important; gap: 4px !important; font-size: 11.5px !important; } }
   .lostB .t:not(.dead) { background: var(--cell) !important; color: var(--mut) !important; box-shadow: none; transition: background-color .5s, color .5s; cursor: default; }   /* s-a pierdut: cifrele rămase se sting */
@@ -183,10 +178,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 </style>
 <link rel="canonical" href="https://playpastelo.com/suma10/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Suma 10", "url": "https://playpastelo.com/suma10/", "description": "Joc cu cifre: găsește perechi de cifre egale sau care fac 10 și golește tabla. Provocare zilnică.", "genre": ["Puzzle", "Number puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/suma10.jpg?v=2"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=251">
-<link rel="stylesheet" href="../shared/btn.css?v=251">
+<link rel="stylesheet" href="../shared/land.css?v=252">
+<link rel="stylesheet" href="../shared/btn.css?v=252">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
-<link rel="stylesheet" href="../shared/end.css?v=251">
+<link rel="stylesheet" href="../shared/end.css?v=252">
 </head>
 <body class="pgN pgS">
 <div class="app">
@@ -198,11 +193,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   </div>
   <div class="levels" id="levels" hidden>
     <div class="lvls"><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button></div>
-    <b class="modeT" id="modeT" hidden></b><button class="new" id="newBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12a7.4 7.4 0 1 1-2.2-5.3"/><path d="M20.4 4.2v4.6h-4.6"/></svg><span id="newT"></span></button>
+    <b class="modeT" id="modeT" hidden></b>
   </div>
   <div class="score" id="score" aria-live="off"><span class="l"><b id="scT"></b><small id="scL"></small></span><b class="n" id="scN">0</b><span class="r"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffe08a"/><path d="M7 5.5H4c0 3 1.3 4.8 3.4 5M17 5.5h3c0 3-1.3 4.8-3.4 5M12 14v3M8.5 20h7l-1-3h-5z"/></svg><i id="scR">0</i></b><small id="scRL"></small></span></div>
   <div class="digs" id="digs" aria-hidden="true"></div>
-  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="undoBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5 4.5 9l4 4"/><path d="M5 9h9.5a5 5 0 0 1 0 10H9"/></svg><span id="undoT"></span><b id="undoN">3</b></button><button class="peekBtn" id="addBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="addT"></span><b id="addN">5</b></button><button class="peekBtn" id="hintBtn"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="hintT"></span><b id="hintN"></b></button></div>
+  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="addBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="addT"></span><b id="addN">5</b></button><button class="peekBtn" id="hintBtn"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="hintT"></span><b id="hintN"></b></button></div>
   <div class="stage" id="stage"><div class="board" id="board"></div></div>
   
   <div class="hint" id="hint"></div>
@@ -219,12 +214,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     <h3 id="mDayT"></h3><p id="mDayP"></p>
     <div class="mStats" id="mDayS"></div>
     <button class="big" id="mDayGo"></button>
+    <button class="mNew" id="mDayNew" hidden></button>
   </div>
   <div class="card mCard" id="mFree">
     <span class="badge" id="mFreeB"></span>
     <h3 id="mFreeT"></h3><p id="mFreeP"></p>
     <div class="lvls" id="mLv"><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button></div>
     <button class="big" id="mFreeGo"></button>
+    <button class="mNew" id="mFreeNew" hidden></button>
   </div>
   <button class="mHelp" id="mHelp"></button>
 </div></div>
@@ -265,7 +262,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
 <script>
 (function () {
-  if (!window.S10 || !window.S10TX || S10.API !== 2 || !(S10TX.ro || {}).recL) {   // pagină și fișiere din versiuni diferite: luăm totul din nou, în loc să arătăm o tablă stricată
+  if (!window.S10 || !window.S10TX || S10.API !== 3 || !(S10TX.ro || {}).recL) {   // pagină și fișiere din versiuni diferite: luăm totul din nou, în loc să arătăm o tablă stricată
     try { var nr = +sessionStorage.getItem("pst_mix") || 0; if (nr < 3) { sessionStorage.setItem("pst_mix", nr + 1); fetch("../version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { var fs = ["motor.js", "texte.js"].map(function (f) { return fetch(f + "?v=" + j.v, { cache: "reload" }); }); return Promise.all(fs).then(function () { var u = new URL(location.href); u.searchParams.set("v", j.v); location.replace(u.href); }); }); } } catch (e) {}
     return;
   }
@@ -294,9 +291,9 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   // Puncte: pereche alăturată 1, pereche peste cifre folosite 4, rând golit 10, tablă golită 150 + 50 de fiecare „+” rămas; înmulțite cu 1 / 2 / 3 (Ușor / Mediu / Greu; la provocarea zilei cu 3).
   // G = tabla: c = piesele în ordinea citirii (9 pe rând), val[piesă] = cifra, dead[piesă] = folosită, hist = [{ c, dead, p: [piesa, piesa] sau 0 pentru „+” }]
   var W = S10.W, G = null, R = null, mode = "day", level = get("s10_lv", 0), gen = 0, timerH = null, sel = 0, chain = 0;
-  function build(b) { return { seed: b.seed, base: b.g, W: W, H: Math.ceil(b.g.length / W), sol: b.sol, c: b.g.map(function (_, i) { return i + 1; }), val: [0].concat(b.g), dead: {}, hist: [], el: 0, t0: 0, hints: 0, hb: 0, sc: 0, pr: 0, done: false }; }
+  function build(b) { return { seed: b.seed, base: b.g, W: W, H: Math.ceil(b.g.length / W), sol: b.sol, c: b.g.map(function (_, i) { return i + 1; }), val: [0].concat(b.g), dead: {}, hist: [], el: 0, t0: 0, sc: 0, pr: 0, done: false }; }
   function mult() { return mode === "free" ? level + 1 : 3; }
-  function cap() { return Math.min(S10.MAX, S10.runMax(R ? R.s : 1)); }
+  function cap() { return Math.min(S10.MAX, R && mode !== "free" ? S10.dayMax(R.d, R.s) : S10.runMax(R ? R.s : 1)); }
   function score() { return (R ? R.sc : 0) + G.sc; }
   function key() { return "s10_run" + (mode === "free" ? level : mode === "arc" ? "A" : "D"); }
   function recKey() { return mode === "free" ? String(level) : "D"; }
@@ -348,13 +345,12 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     $("scT").textContent = tbl(L.tbl, R.s); $("scL").textContent = L.left + " " + left(); $("scR").textContent = nf(Math.max(rec()[0], sc));
     var on = {}; G.c.forEach(function (id) { if (!G.dead[id]) on[G.val[id]] = 1; }); [].forEach.call($("digs").children, function (e, i) { e.classList.toggle("off", !on[i + 1]); });
     var show = !G.done; $("peekRow").hidden = !show; if (!show) return;
-    var bk = undos(); $("undoN").textContent = bk; $("undoBtn").disabled = !G.hist.length || bk <= 0; var a = cap() - adds(); $("addN").textContent = a; $("addBtn").disabled = a <= 0;
+    var a = cap() - adds(); $("addN").textContent = a; $("addBtn").disabled = a <= 0;
     var hl = hintsLeft(), hb = $("hintBtn"); hb.classList.toggle("ad", hl <= 0);
     $("hintT").textContent = hl <= 0 ? L.hintAd : L.hint; $("hintN").textContent = hl; $("hintN").hidden = hl <= 0;
     hb.querySelector(".bulb").style.display = hl <= 0 ? "none" : ""; hb.querySelector(".play").style.display = hl <= 0 ? "" : "none";
   }
   function hint(s) { $("hint").textContent = s || ""; }
-  var BACK = 3; function undos() { return Math.max(0, BACK - (G.b || 0)); }   // „Înapoi” merge de cel mult 3 ori pe tablă
   function dead() { return !G.done && G.c.length > 0 && adds() >= cap() && !S10.pairs(G.c, G.dead, G.val, 1).length; }   // nicio pereche și niciun „+”: jocul e pierdut
   // mesajul de jos când nu se întâmplă nimic. Nu dăm de gol că nu mai sunt perechi cât timp se poate apăsa „+”: jucătorul află doar dacă apasă pe „Indiciu” (tell), iar indiciul nu se consumă
   var tell = false;
@@ -429,7 +425,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   // ---------- mutări ----------
   function start0() { if (!G.t0) { G.t0 = Date.now(); tick(); } }
-  function snap(p) { G.hist.push({ c: G.c.slice(), dead: Object.assign({}, G.dead), p: p, sc: G.sc, pr: G.pr }); }
+  function snap(p) { G.hist.push({ p: p }); }
   function near(a, b) { return b - a === 1 || Math.floor(b / W) - Math.floor(a / W) === 1 && Math.abs(a % W - b % W) <= 1; }   // alăturate; altfel perechea trece peste cifre folosite
   // scoate perechea de pe tablă și adună punctele; o folosesc și mutarea, și reluarea unui joc salvat
   function apply(a, b) { var x = G.c[a], y = G.c[b], p = (near(a, b) ? 1 : 4) * mult(), f; G.dead[x] = G.dead[y] = true; f = S10.full(G.c, G.dead); G.c = S10.clean(G.c, G.dead); G.sc += p + f.length * 10 * mult(); G.pr++; return { p: p, f: f }; }
@@ -491,12 +487,6 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     })(i);
   }
   function fly(m, s, k) { var e = document.createElement("div"); e.className = "fly " + (k || ""); e.textContent = s; e.style.left = m[0] + "px"; e.style.top = Math.max(S * .7, m[1]) + "px"; e.style.fontSize = Math.round(S * .58) + "px"; board.appendChild(e); setTimeout(function () { e.remove(); }, 1000); }
-  function undo() {
-    if (!G || G.done || !G.hist.length || undos() <= 0) return; flush(); tell = false; G.b = (G.b || 0) + 1;
-    var h = G.hist.pop(), n = G.val.length; G.c = h.c; G.dead = h.dead; G.sc = h.sc; G.pr = h.pr; chain = 0; clearHint(); pick(0); SND.back(); start0();
-    if (!h.p) { n = Math.max.apply(null, G.c) + 1; G.hist.forEach(function (q) { q.c.forEach(function (id) { if (id >= n) n = id + 1; }); }); while (G.val.length > n) { tiles.pop().remove(); G.val.pop(); } }   // „+” anulat: piesele adăugate pleacă
-    place(); paper(); status(); idle(); save(); if (h.p) see(Math.min(G.c.indexOf(h.p[0]), G.c.indexOf(h.p[1])));
-  }
   // Atingerea: cifra se alege în clipa în care pui degetul, nu când îl ridici. Merge cu două degete pe rând, cu degetul puțin mișcat, lângă cifră sau trăgând de la o cifră la alta.
   var press = {};
   function hit(e) {   // cea mai apropiată cifră nefolosită de locul atins
@@ -520,24 +510,23 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     if (to && to !== p.id && !G.dead[p.id]) { if (sel !== p.id) pick(p.id); tap(to); }   // tras de la o cifră la alta
   }
   addEventListener("pointerup", function (e) { lift(e); }); addEventListener("pointercancel", function (e) { lift(e, true); });
-  $("undoBtn").onclick = undo; $("addBtn").onclick = plus;
-  addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "z" && !anyMenu()) { e.preventDefault(); undo(); } });
+  $("addBtn").onclick = plus;
 
   // ---------- indiciu ----------
   var hintH = null;
-  function hintsLeft() { return 3 + (window.PLX && PLX.plus() ? 1 : 0) + (G.hb || 0) - (G.hints || 0); }
+  function hintsLeft() { return 3 + (window.PLX && PLX.plus() ? 1 : 0) + (R.hb || 0) - (R.h || 0); }   // 3 pe tot jocul, oricâte table ar avea (4 cu Pastelo Plus)
   function clearHint() { clearTimeout(hintH); tiles.forEach(function (t) { t.classList.remove("hintS"); }); }
   function giveHint() {
     if (!G || G.done) return; flush();
-    clearHint(); pick(0); var any = S10.pairs(G.c, G.dead, G.val, 1)[0]; if (!any) { tell = true; idle(); SND.no(); return; }   // nicio pereche: spunem ce se poate face, fără să consumăm indiciul și fără reclamă
-    if (hintsLeft() <= 0) { showAd(); return; }
+    clearHint(); pick(0); if (hintsLeft() <= 0) { showAd(); return; }   // reclama se poate vedea oricând, chiar dacă acum nu e nicio pereche
+    var any = S10.pairs(G.c, G.dead, G.val, 1)[0]; if (!any) { tell = true; idle(); SND.no(); return; }   // nicio pereche: spunem ce se poate face, fără să consumăm indiciul
     var r = S10.follow(G.c, G.dead, G.val, G.sol) || S10.solve(G.c, G.dead, G.val, 260), p = r ? r[0] : [G.c[any[0]], G.c[any[1]]]; if (r) G.sol = r;   // întâi un drum care golește tabla
-    G.hints++; save(); status(); say(L.hintMsg); SND.step(3); p.forEach(function (id) { tiles[id].classList.add("hintS"); }); see(Math.min(G.c.indexOf(p[0]), G.c.indexOf(p[1]))); hintH = setTimeout(clearHint, 5000);
+    R.h = (R.h || 0) + 1; save(); status(); say(L.hintMsg); SND.step(3); p.forEach(function (id) { tiles[id].classList.add("hintS"); }); see(Math.min(G.c.indexOf(p[0]), G.c.indexOf(p[1]))); hintH = setTimeout(clearHint, 5000);
   }
   $("hintBtn").onclick = giveHint;
   var adH = null;
   function showAd() { var g = G; PADS.reward("indicii", { demo: function () { demoAd(g); }, done: function () { adDone(g); } }); }
-  function adDone(g) { if (g !== G || G.done) return; G.hb = (G.hb || 0) + 2; save(); status(); toast(L.adOk); }
+  function adDone(g) { if (g !== G || G.done) return; R.hb = (R.hb || 0) + 2; save(); status(); toast(L.adOk); }
   function demoAd(g) {
     var n = 5, m = $("adMod"), b = $("adGet"); $("adT").textContent = L.adT; $("adP").textContent = L.adP; $("adX").textContent = L.adClose;
     b.disabled = true; b.textContent = L.adWait.replace("{s}", n); m.classList.add("on"); clearInterval(adH);
@@ -548,7 +537,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   // ---------- pornire, salvare ----------
   // Jocul se salvează la fiecare mutare, separat pentru provocarea zilei, arhivă și fiecare nivel de la jocul liber: revii oricând de unde ai rămas
-  function save() { if (!G || !R || G.done) return; set(key(), { r: 1, d: R.d, s: R.s, sc: R.sc, pr: R.pr, seed: G.seed, m: G.hist.map(function (h) { return h.p; }), h: G.hints, hb: G.hb, b: G.b || 0, n: left(), now: score() }); }
+  function save() { if (!G || !R || G.done) return; set(key(), { r: 1, d: R.d, s: R.s, sc: R.sc, pr: R.pr, seed: G.seed, m: G.hist.map(function (h) { return h.p; }), h: R.h || 0, hb: R.hb || 0, n: left(), now: score() }); }
   function drop() { try { localStorage.removeItem("pst_" + key()); } catch (e) {} }
   function saved(k, d) { var v = get("s10_run" + k, null); return v && v.r === 1 && v.s > 0 && Array.isArray(v.m) && (!d || v.d === d) ? v : null; }
   function rnd() { return (Math.random() * 4294967296) >>> 0; }
@@ -558,17 +547,16 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       snap(p); if (!p) { G.c = G.c.slice(); more(); return; }
       var a = G.c.indexOf(p[0]), b = G.c.indexOf(p[1]); if (a < 0 || b < 0 || !S10.ok(G.val[p[0]], G.val[p[1]]) || !S10.linked(G.c, G.dead, a, b)) throw 0; apply(Math.min(a, b), Math.max(a, b));
     });
-    G.hints = v.h || 0; G.hb = v.hb || 0; G.b = v.b || 0;
   }
   function start(m, arg, fresh) {
-    gen++; mode = m; sel = 0; press = {}; pend = null; tell = false; chain = 0; clearInterval(timerH); clearInterval(adH); ["winMod", "adMod", "giveMod"].forEach(function (i) { $(i).classList.remove("on"); }); $("undoBtn").classList.remove("nudge"); $("addBtn").classList.remove("nudge");
+    gen++; mode = m; sel = 0; press = {}; pend = null; tell = false; chain = 0; clearInterval(timerH); clearInterval(adH); ["winMod", "adMod", "giveMod"].forEach(function (i) { $(i).classList.remove("on"); }); $("addBtn").classList.remove("nudge");
     var d = m === "free" ? "" : m === "arc" ? arg : dayKey(); document.querySelector("#levels .lvls").hidden = m !== "free"; document.querySelector("#levels .lvls").style.display = m === "free" ? "" : "none"; $("modeT").hidden = m === "free"; $("modeT").textContent = m === "arc" && window.PLX ? PLX.text().arc + " · " + PLX.short(d) : L.day;
     $("levels").hidden = false; document.querySelectorAll("#levels [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
     try { if (m === "arc") sessionStorage.removeItem("pst_scr_s10"); else sessionStorage.setItem("pst_scr_s10", JSON.stringify({ m: m, d: dayKey() })); } catch (e) {}
     var v = fresh ? null : saved(key().slice(7), d), old = m === "day" && !fresh && !v ? get("s10_cur", null) : null;
-    if (old && old.r === 2 && old.d === d && Array.isArray(old.m) && old.m.length) v = { s: 1, sc: 0, pr: 0, m: old.m, h: old.h, hb: old.hb, b: old.b };   // început înainte de scor (v250): mutările rămân, punctele se adună acum
+    if (old && old.r === 2 && old.d === d && Array.isArray(old.m) && old.m.length) v = { s: 1, sc: 0, pr: 0, m: old.m, h: old.h, hb: old.hb };   // început înainte de scor (v250): mutările rămân, punctele se adună acum
     if (m === "day") try { localStorage.removeItem("pst_s10_cur"); } catch (e) {}
-    R = { s: v ? v.s : 1, sc: v ? v.sc || 0 : 0, pr: v ? v.pr || 0 : 0, d: d };
+    R = { s: v ? v.s : 1, sc: v ? v.sc || 0 : 0, pr: v ? v.pr || 0 : 0, h: v ? v.h || 0 : 0, hb: v ? v.hb || 0 : 0, d: d };
     if (v) try { G = make(R.s, v.seed); replay(v); render(); save(); if (dead()) finish(true); else if (G.hist.length) start0(); return; } catch (e) { G = null; }
     G = make(R.s); render(true); save();
   }
@@ -582,11 +570,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var gain = (150 + 50 * (cap() - adds())) * mult(), n = R.s, u = adds(), t = Math.max(3, Math.round(elapsed())); G.sc += gain; G.done = true; G.t0 = 0; clearInterval(timerH); keepBest(); status(); hint("");
     set("s10_games", (get("s10_games", 0) || 0) + 1); if (!u) set("s10_perf", (get("s10_perf", 0) || 0) + 1); if (level === 2 && mode === "free") set("s10_hard", true);
     if (mode === "day" && n === 1) {
-      var dk = R.d; set("s10_day", { r: 3, d: dk, u: u, t: t }); if (!u && !G.hints) set("s10_pd", true); if (new Date(dk + "T12:00").getDay() === 0) set("s10_sun", true);
+      var dk = R.d; set("s10_day", { r: 3, d: dk, u: u, t: t }); if (!u && !R.h) set("s10_pd", true); if (new Date(dk + "T12:00").getDay() === 0) set("s10_sun", true);
       var hh = get("hist", []); if (!Array.isArray(hh)) hh = []; if (hh.indexOf(dk) < 0) { hh.push(dk); set("hist", hh.sort().slice(-60)); }
     }
     if (mode === "day" && window.PDAY) PDAY.submit({ g: "suma10", v: "p", a: score(), b: R.pr + G.pr, d: R.d }).catch(function () {});
-    var me = gen; R = { s: n + 1, sc: score(), pr: R.pr + G.pr, d: R.d }; var next = make(R.s); set(key(), { r: 1, d: R.d, s: R.s, sc: R.sc, pr: R.pr, seed: next.seed, m: [], h: 0, hb: 0, b: 0, n: next.c.length, now: R.sc });
+    var me = gen; R = { s: n + 1, sc: score(), pr: R.pr + G.pr, h: R.h, hb: R.hb, d: R.d }; var next = make(R.s); set(key(), { r: 1, d: R.d, s: R.s, sc: R.sc, pr: R.pr, seed: next.seed, m: [], h: R.h || 0, hb: R.hb || 0, n: next.c.length, now: R.sc });
     G.sc = 0;   // punctele tablei sunt deja în R.sc
     setTimeout(function () { if (me !== gen) return; SND.win(); confetti(); banner(tbl(L.clr, n), "+" + nf(gain)); }, RM ? 0 : 520);
     setTimeout(function () { if (me !== gen) return; G = next; chain = 0; sel = 0; press = {}; pend = null; tell = false; render(true); }, RM ? 900 : 1950);
@@ -604,7 +592,9 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     $("pdRes").className = ""; $("pdRes").innerHTML = ""; if (mode === "day" && window.PDAY && score()) PDAY.result($("pdRes"), { g: "suma10", v: "p", a: score(), b: R.pr + G.pr, d: R.d });
     $("winMod").classList.add("on"); shareP = shareBlob = null; if (score()) try { prepShare(); } catch (e) {}
   }
-  function giveUp() {   // „Joc nou”: întrebăm doar dacă are ce pierde
+  var giveM = null;   // jocul din meniu pentru care s-a apăsat „Joc nou”; gol = jocul de pe ecran (Setări → Reîncepe)
+  function giveUp() {   // întrebăm doar dacă are ce pierde
+    giveM = null;
     if (!G || G.done && !G.lost && !G.c.length) return; if (G.lost || !score() && !G.hist.length) { start(mode, R.d, true); return; }
     $("giveP").textContent = tbl(L.giveP, R.s).replace("{s}", nf(score())); $("giveMod").classList.add("on");
   }
@@ -637,14 +627,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   function toast(s) { var t = $("toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove("on"); }, 2200); }
 
   // ---------- butoane, texte ----------
-  $("levels").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.id === "newBtn") { giveUp(); return; } if (b.dataset.l === undefined || +b.dataset.l === level) return; level = +b.dataset.l; set("s10_lv", level); start("free"); });
-  $("giveN").onclick = function () { $("giveMod").classList.remove("on"); }; $("giveY").onclick = function () { $("giveMod").classList.remove("on"); finish(false); };
+  $("levels").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.l === undefined || +b.dataset.l === level) return; level = +b.dataset.l; set("s10_lv", level); start("free"); });
+  $("giveN").onclick = function () { $("giveMod").classList.remove("on"); }; $("giveY").onclick = function () { $("giveMod").classList.remove("on"); var m = giveM; giveM = null; if (m) { endSaved(m); hideMenu(); start(m, null, true); } else finish(false); };
   $("againBtn").onclick = function () { start(mode, R && R.d, true); };
   document.querySelectorAll(".mod").forEach(function (m) { if (m.id === "adMod" || m.id === "winMod") return; m.addEventListener("click", function (e) { if (e.target === m || e.target.hasAttribute("data-close")) m.classList.remove("on"); }); });
   function chip(v) { return '<i style="background:' + colV(v) + '">' + v + "</i>"; }
   function openHelp() { $("demo").innerHTML = chip(7) + chip(7) + "&nbsp;&nbsp;&nbsp;" + chip(3) + "+" + chip(7) + "&nbsp;=&nbsp;10"; $("helpMod").classList.add("on"); }
   $("helpBtn").onclick = openHelp;
-  $("h1t").textContent = $("mTitle").textContent = L.name; $("newT").textContent = L.newRun; $("newBtn").setAttribute("aria-label", L.newRun); $("giveT").textContent = L.giveT; $("giveY").textContent = L.giveY; $("giveN").textContent = L.giveN; $("scRL").textContent = L.recL; $("digs").innerHTML = "123456789".replace(/./g, "<i>$&</i>"); $("undoT").textContent = L.back; $("addT").textContent = L.add; $("addBtn").title = L.addT; $("sScoreL").textContent = L.scoreL; $("sTblL").textContent = L.tblL;
+  $("h1t").textContent = $("mTitle").textContent = L.name; $("giveT").textContent = L.giveT; $("giveY").textContent = L.giveY; $("giveN").textContent = L.giveN; $("scRL").textContent = L.recL; $("digs").innerHTML = "123456789".replace(/./g, "<i>$&</i>"); $("addT").textContent = L.add; $("addBtn").title = L.addT; $("sScoreL").textContent = L.scoreL; $("sTblL").textContent = L.tblL;
   document.querySelectorAll("#levels [data-l], #mLv [data-l]").forEach(function (b) { b.textContent = L.lv[+b.dataset.l]; });
   $("shareBtn").textContent = L.share; $("homeBtn2").setAttribute("aria-label", L.menu); $("homeBtn2").title = L.menu; $("helpT").textContent = L.helpT; ["h1", "h2", "h3", "h4"].forEach(function (k) { $(k).textContent = L[k]; }); $("helpOk").textContent = L.ok;
   $("mSet").setAttribute("aria-label", L.set); $("setBtn").setAttribute("aria-label", L.set); $("mBack").setAttribute("aria-label", L.all); $("home").setAttribute("aria-label", L.menu); $("helpBtn").setAttribute("aria-label", L.helpL);
@@ -672,7 +662,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   function showMenu(keep) {
     try { sessionStorage.removeItem("pst_scr_s10"); } catch (e) {}
     if (G && G.t0 && !G.done) { G.el = elapsed(); G.t0 = 0; save(); } else if (G && G.done && !G.lost) gen++; clearInterval(timerH); $("giveMod").classList.remove("on"); $("winMod").classList.remove("on");
-    var dk = dayKey(), top = get("s10_top", null), cur = saved("D", dk), D = S10.DAYS[new Date().getDay()], fr = saved(level), best = (get("s10_rec", {}) || {})[level]; if (top && top.d !== dk) top = null; if (cur && cur.s < 2 && !cur.m.length) cur = null; if (fr && fr.s < 2 && !fr.m.length) fr = null;
+    var dk = dayKey(), top = get("s10_top", null), cur = saved("D", dk), D = S10.def(dk), fr = saved(level), best = (get("s10_rec", {}) || {})[level]; if (top && top.d !== dk) top = null; if (cur && cur.s < 2 && !cur.m.length) cur = null; if (fr && fr.s < 2 && !fr.m.length) fr = null;
     $("mSub").textContent = L.mSub; $("mDayT").textContent = L.day; $("mDayB").textContent = new Date().toLocaleDateString(LOC, { weekday: "long" });
     $("mDayP").textContent = cur ? tbl(L.mFreeCur, cur.s).replace("{s}", nf(cur.now || 0)) : top ? L.mDayDone.replace("{s}", nf(top.s)) : L.mDayP;
     $("mDayS").innerHTML = ""; [[L.size, D[0]], [L.solved, get("s10_games", 0) || 0], [L.todayS, top ? nf(Math.max(top.s, cur ? cur.now || 0 : 0)) : cur ? nf(cur.now || 0) : "–"]].forEach(function (q) { var sp = document.createElement("span"), b = document.createElement("b"); b.textContent = q[1]; sp.appendChild(b); sp.appendChild(document.createTextNode(q[0])); $("mDayS").appendChild(sp); });
@@ -680,6 +670,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     $("mFreeT").textContent = L.free; $("mFreeP").textContent = fr ? tbl(L.mFreeCur, fr.s).replace("{s}", nf(fr.now || 0)) : L.mFreeP; $("mFreeB").textContent = best ? L.recL + " " + nf(best[0]) : ""; $("mFreeB").hidden = !best; $("mFree").className = "card mCard l" + level;
     document.querySelectorAll("#mLv [data-l]").forEach(function (b) { b.classList.toggle("on", +b.dataset.l === level); });
     $("mFreeGo").textContent = fr ? L.cont : L.start; $("mHelp").textContent = "? " + L.helpL;
+    $("mDayNew").textContent = $("mFreeNew").textContent = L.newRun; $("mDayNew").hidden = !cur; $("mFreeNew").hidden = !fr;
     if (!keep) $("mGrid").innerHTML = [3, 7, 1, 4, 6, 9, 5, 2, 8, 5].map(function (v, i) { return '<i style="background:' + colV(v) + ";animation-delay:" + i * 35 + 'ms">' + v + "</i>"; }).join("");
     var sy = $("menu").scrollTop; $("menu").classList.add("on"); $("menu").scrollTop = keep ? sy : 0;
   }
@@ -690,6 +681,13 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   });
   $("mDayGo").onclick = function () { hideMenu(); start("day"); };
   $("mFreeGo").onclick = function () { hideMenu(); start("free"); };
+  // „Joc nou” din meniu: jocul început se încheie (scorul lui rămâne la record și în clasament), apoi începe altul
+  function askNew(m) { var v = saved(m === "day" ? "D" : level, m === "day" ? dayKey() : ""); if (!v) { hideMenu(); start(m, null, true); return; } giveM = m; $("giveP").textContent = tbl(L.giveP, v.s).replace("{s}", nf(v.now || 0)); $("giveMod").classList.add("on"); }
+  function endSaved(m) {
+    var d = m === "day" ? dayKey() : "", v = saved(m === "day" ? "D" : level, d); if (!v) return; mode = m; R = { s: v.s, sc: v.now || 0, pr: v.pr || 0, d: d }; G = { sc: 0, pr: v.m.filter(function (p) { return p; }).length };
+    keepBest(); if (m === "day" && v.now && window.PDAY) PDAY.submit({ g: "suma10", v: "p", a: v.now, b: R.pr + G.pr, d: d }).catch(function () {}); drop();
+  }
+  $("mDayNew").onclick = function () { askNew("day"); }; $("mFreeNew").onclick = function () { askNew("free"); };
   $("mLv").addEventListener("click", function (e) { var b = e.target.closest("[data-l]"); if (!b) return; level = +b.dataset.l; set("s10_lv", level); showMenu(true); });
   $("mHelp").onclick = openHelp; $("home").onclick = function (e) { e.preventDefault(); showMenu(); }; $("homeBtn2").onclick = function () { showMenu(); };
 

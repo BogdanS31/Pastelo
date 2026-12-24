@@ -407,7 +407,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 **Din v251: scor și joc fără sfârșit**
 - Un joc = un șir de table. Tabla golită aduce următoarea, mai grea (`S10.step`: 28 + 4·k cifre, cel mult 90; perechi tot mai bine ascunse). Pornire: Ușor k = 0, Mediu 4, Greu 8; provocarea zilei continuă cu `S10.serie(zi, s)`, aceleași table pentru toți.
-- „+” pe tablă (`S10.runMax`): tablele 1–3: 5, 4–6: 4, 7–10: 3, 11–15: 2, apoi 1. „Înapoi”: 3 pe tablă. Fără perechi și fără „+” = jocul s-a terminat; „Joc nou” întreabă „Te dai bătut?”.
+- „+” pe tablă (`S10.runMax`): tablele 1–3: 5, 4–6: 4, 7–10: 3, 11–15: 2, apoi 1. Fără perechi și fără „+” = jocul s-a terminat. Nu există „Înapoi” (scos în v252). „Joc nou” e doar în meniul jocului (și în Setări → Reîncepe) și întreabă „Te dai bătut?”; scorul jocului încheiat rămâne la record și în clasament.
+- Indicii: 3 pe tot jocul, nu pe tablă (4 cu Plus); când se termină, reclama dă +2 și se poate vedea oricând, și fără perechi pe tablă (v252).
+- Provocarea zilei din 25 dec 2026 (`HARD` în motor.js) e mai grea: 54–80 de cifre, tabla cu cele mai puține perechi la vedere din 20, „+” 3 / 2 / 2 / 1. Zilele de dinainte (și arhiva lor) au rămas neschimbate.
 - Puncte: pereche alăturată 1, depărtată 4, rând golit 10, tablă golită 150 + 50 de fiecare „+” rămas; ×1 / ×2 / ×3 (Ușor / Mediu / Greu), ×3 la provocarea zilei. Timpul nu se mai arată și nu mai contează.
 - Salvare la fiecare mutare: `pst_s10_run0/1/2` (joc liber), `pst_s10_runD` (azi), `pst_s10_runA` (arhivă); recorduri `pst_s10_rec`, scorul zilei `pst_s10_top`.
 - Clasament: `day_submit` cu g = 'suma10', v = 'p', a = puncte, b = perechi; rămâne cel mai mare scor al zilei (migrarea `day_scores_suma10_points`). Rândurile vechi (v = '') nu se mai citesc.

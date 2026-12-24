@@ -69,10 +69,18 @@
   // jocul fără sfârșit: tabla s (1, 2, 3 …) a unei serii pornite de la nivelul lv; fiecare are mai multe cifre și perechi mai bine ascunse. Din când în când scade și numărul de „+”
   function step(k) { return [Math.min(90, 28 + 4 * k), Math.min(.95, .2 + .075 * k)]; }
   function run(seed, lv, s) { return mk(seed, step([0, 4, 8][lv] + s - 1)); }
-  function serie(key, s) { var n = DAYS[new Date(key + "T12:00").getDay()][0]; return mk(hash("suma10b-" + key + "-" + s), step(Math.round((n - 28) / 4) + s - 1)); }   // continuarea provocării zilei: aceleași table pentru toți
+  function serie(key, s) { if (key >= HARD) return tight(hash("suma10c-" + key + "-" + s), [Math.min(90, def(key)[0] + 4 * (s - 1)), .95]); var n = DAYS[new Date(key + "T12:00").getDay()][0]; return mk(hash("suma10b-" + key + "-" + s), step(Math.round((n - 28) / 4) + s - 1)); }   // continuarea provocării zilei: aceleași table pentru toți
   function runMax(s) { return s < 4 ? 5 : s < 7 ? 4 : s < 11 ? 3 : s < 16 ? 2 : 1; }
-  function day(key) { return mk(hash("suma10b-" + key), DAYS[new Date(key + "T12:00").getDay()]); }
+  // Din 25 decembrie 2026 provocarea zilei e mai grea: mai multe cifre, tabla cu cele mai puține perechi la vedere din 20 încercate și mai puține „+” (3, apoi 2, apoi 1). Zilele de dinainte rămân cum au fost.
+  var HARD = "2026-12-25", DAYS2 = [[80, .95], [54, .7], [54, .85], [62, .8], [62, .9], [72, .85], [72, .95]];
+  function def(key) { return (key >= HARD ? DAYS2 : DAYS)[new Date(key + "T12:00").getDay()]; }
+  function tight(seed, d) {
+    var best = null; for (var i = 0; i < 20; i++) { var b = make((seed + i * 7919) >>> 0, d[0], { hard: d[1] }); b.p = pairs(b.g.map(function (_, j) { return j + 1; }), {}, [0].concat(b.g)).length; if (!best || b.p < best.p) best = b; }
+    best.seed = seed; return best;
+  }
+  function day(key) { return key >= HARD ? tight(hash("suma10c-" + key), def(key)) : mk(hash("suma10b-" + key), def(key)); }
+  function dayMax(key, s) { return key >= HARD ? (s === 1 ? 3 : s < 4 ? 2 : 1) : runMax(s); }
   function free(seed, lv) { return mk(seed, LV[lv]); }
-  var A = { API: 2, W: W, MAX: 5, rng: rng, hash: hash, ok: ok, sees: sees, linked: linked, pairs: pairs, full: full, clean: clean, make: make, follow: follow, solve: solve, day: day, free: free, step: step, run: run, serie: serie, runMax: runMax, DAYS: DAYS, LV: LV };
+  var A = { API: 3, W: W, MAX: 5, rng: rng, hash: hash, ok: ok, sees: sees, linked: linked, pairs: pairs, full: full, clean: clean, make: make, follow: follow, solve: solve, day: day, free: free, step: step, run: run, serie: serie, runMax: runMax, def: def, dayMax: dayMax, DAYS: DAYS, LV: LV };
   if (typeof module !== "undefined" && module.exports) module.exports = A; else root.S10 = A;
 })(this);
