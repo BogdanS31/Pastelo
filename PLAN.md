@@ -156,6 +156,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v263: pagina principală pe telefon: insignele pe un singur rând care se trage lateral, cele câștigate primele
 - v262: joc nou Picături: provocarea zilei cu 60 de piese și clasament, joc liber, niveluri Stele, 4 insigne; admin: țara din care intră jucătorii
 - v261: Puzzle: colecția cu toate pozele, siluetele și firele terminate, care se pot deschide și reface
 - v260: logo-ul de pe pagina principală sare din nou la apăsare și pe calculator (era acoperit de bara de sus)
