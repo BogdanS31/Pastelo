@@ -155,6 +155,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v260: logo-ul de pe pagina principală sare din nou la apăsare și pe calculator (era acoperit de bara de sus)
 - v259: pagina principală cu telefonul întors pe lat: mai multe jocuri alături, ziua și insignele pe două coloane
 - v258: pagina principală lată pe calculator: toate jocurile la vedere, ziua și insignele în dreapta (telefonul neschimbat)
 - v257: meniu principal nou „Jocul care urmează”: un card mare pe rând, raft cu toate jocurile, desene proprii pentru fiecare joc
