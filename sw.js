@@ -2,33 +2,36 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "261", CACHE = "pastelo-" + V;
+var V = "262", CACHE = "pastelo-" + V;
 var PRE = {
-"/": "f150b1c1f1c50410",
-"/blocuri/": "f163b58655a8fb6a",
+"/": "2dc8f28779ad6027",
+"/blocuri/": "32f94f2ae4d48828",
 "/blocuri/aventuri.js": "4e65218396753db1",
 "/blocuri/duel.js": "e8520a97b4f17e94",
 "/blocuri/goal.js": "d4aba677a338408e",
 "/blocuri/live.js": "185c53e086e6675b",
 "/blocuri/tablouri.js": "1974d19f50494b63",
-"/cuvinte/": "8fbe90656940d546",
+"/cuvinte/": "e85f037318c56e67",
 "/cuvinte/limbi.js": "a7cabf2128884141",
 "/logo/pastelo-badge-96.png": "59363bfd5a5fc238",
 "/logo/pastelo-icon-192.png": "4690aeeef75dcac1",
 "/logo/pastelo-icon.svg": "55dce424aec741ac",
 "/logo/pastelo-mark.svg": "55dce424aec741ac",
-"/manifest.webmanifest": "330600c0745d9764",
-"/nuante/": "ec1535913d42a346",
+"/manifest.webmanifest": "f4febb38618f75d4",
+"/nuante/": "ea4dfeb973f61f29",
 "/nuante/live.js": "7c432a6d1fe7b89c",
-"/puzzle/": "5496fe5730a6682b",
+"/picaturi/": "448fe2d1b3a55834",
+"/picaturi/motor.js": "f8805b51d24c4e8b",
+"/picaturi/texte.js": "db1873e107b73c83",
+"/puzzle/": "0ea9a9b54115b187",
 "/puzzle/desene.js": "702043d73fa15158",
 "/puzzle/motor.js": "66120245e3ac8041",
 "/puzzle/texte.js": "dee3771bb3b7084f",
-"/shared/account.js": "d963f37fd6e16c29",
+"/shared/account.js": "fb47894975dab7bb",
 "/shared/ads.js": "f65f6f0b2b088323",
 "/shared/btn.css": "3d56ec4cd5224f61",
 "/shared/calm.js": "8e7a7c58e029c30d",
-"/shared/daytop.js": "62ed003a3c26e150",
+"/shared/daytop.js": "065af5b7298d9fb0",
 "/shared/duelui.js": "ffce5aae0116e4c8",
 "/shared/end.css": "7ac86ef55479aaf8",
 "/shared/feedback.js": "77b8dfc27d5eb247",
@@ -37,13 +40,13 @@ var PRE = {
 "/shared/fonts/nunito-latin-ext.woff2": "f682eec1df25f15c",
 "/shared/fonts/nunito-latin.woff2": "1a48b70f97555c13",
 "/shared/friends.js": "93e2dc08615ea666",
-"/shared/homeart.js": "ccbb83b141f080db",
-"/shared/i18n/de.js": "d8cbea0864208638",
-"/shared/i18n/es.js": "1dcca18169e85ef3",
-"/shared/i18n/fr.js": "8f541e912ad6fbf3",
-"/shared/i18n/it.js": "3a2fdc0df4016f14",
-"/shared/i18n/pt.js": "ab0f7524173dd915",
-"/shared/i18n/ru.js": "805ad954e848a0b5",
+"/shared/homeart.js": "244632f698fffd29",
+"/shared/i18n/de.js": "4056883edc1079aa",
+"/shared/i18n/es.js": "f10a64930250464e",
+"/shared/i18n/fr.js": "94bda4b3ee270ac1",
+"/shared/i18n/it.js": "1d0f0a21b3273cc6",
+"/shared/i18n/pt.js": "81aa60c48958b582",
+"/shared/i18n/ru.js": "2224ffaa43990223",
 "/shared/icons.js": "018d5a894c88b38b",
 "/shared/land.css": "d539450c96c09745",
 "/shared/lang.js": "cbd7cefadba2ebf8",
@@ -56,14 +59,14 @@ var PRE = {
 "/shared/pastelo.css": "2442a7712738ed81",
 "/shared/pay.js": "bb5f0471243f0baa",
 "/shared/plus.js": "589f8c8bbc574030",
-"/shared/plusx.js": "c5ce8bae0fe58f82",
-"/shared/push.js": "8cbd3f6149f34ec0",
-"/shared/pwa.js": "d1660559f50bbd8a",
+"/shared/plusx.js": "0d560cd67fe76b18",
+"/shared/push.js": "0c0578362b7b742b",
+"/shared/pwa.js": "dab984b8f01b3055",
 "/shared/share.js": "b2133b530974c6b1",
 "/shared/shop.js": "51c0b1ea2c6a1910",
 "/shared/update.js": "4e1bfe382fab4cce",
 "/shared/vendor/supabase.js": "cd6b2c20154d569a",
-"/suma10/": "a20ab86240f7e517",
+"/suma10/": "6a81d38f9ddcda92",
 "/suma10/motor.js": "f446597b9e3f6de8",
 "/suma10/texte.js": "8d85f9899c1c1935"
 };
@@ -144,7 +147,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var u = new URL(req.url);
   if (u.origin !== location.origin) return;
-  if (/\/(version\.json|sw\.js)$/.test(u.pathname) || u.pathname.indexOf("/admin/") === 0) return;
+  if (/\/(version\.json|sw\.js)$/.test(u.pathname) || u.pathname.indexOf("/admin/") === 0 || u.pathname.indexOf("/cdn-cgi/") === 0) return;
 
   // pagini: internet întâi (cu limită de 0,3 s dacă o avem deja; 4 s la actualizare), apoi memorie
   if (req.mode === "navigate") {

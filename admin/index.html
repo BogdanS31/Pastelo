@@ -142,7 +142,7 @@
         <div class="card chart"><h3>Conturi noi · 30 de zile</h3><div class="bars" id="cSign"></div><div class="axis" id="aSign"></div></div>
         <div class="card chart"><h3>Conturi active · 30 de zile</h3><div class="bars" id="cAct"></div><div class="axis" id="aAct"></div></div>
       </div>
-      <div class="card"><h3>Limbi</h3><div class="chips" id="dLang"></div><h3 style="margin-top:12px">Aspect și conectare</h3><div class="chips" id="dUi"></div></div>
+      <div class="card"><h3>Limbi</h3><div class="chips" id="dLang"></div><h3 style="margin-top:12px">Țări</h3><div class="chips" id="dCc"></div><h3 style="margin-top:12px">Aspect și conectare</h3><div class="chips" id="dUi"></div></div>
     </section>
 
     <section class="pane" data-p="on">
@@ -247,6 +247,11 @@
   function tile(v, l, c) { return '<div class="tile"><i style="background:' + c + '"></i><b>' + v + '</b><span>' + esc(l) + '</span></div>'; }
   function who(r) { return '<div class="who"><b>' + esc(r.nm || "(fără nume)") + (r.guest ? '<span class="tag">invitat</span>' : "") + '</b><small>' + esc(r.email || "") + '</small></div>'; }
 
+  // țara: codul din două litere → numele în română
+  var CCN = null, UCC = {}; try { CCN = new Intl.DisplayNames(["ro"], { type: "region" }); } catch (e) {}
+  function cn(c) { if (!c || c === "XX") return ""; if (c === "T1") return "Tor"; try { return (CCN && CCN.of(c)) || c; } catch (e) { return c; } }
+  var BOTN = "Claude (verificare)";
+
   function bars(el, ax, list) {
     var m = {}; (list || []).forEach(function (x) { m[x.d] = x.n; });
     var days = [], mx = 1;
@@ -286,7 +291,7 @@
     
     $("users").innerHTML = '<tr>' + UC.map(function (c) { return '<th data-k="' + c[1] + '"' + (c[2] ? ' class="n"' : "") + '>' + c[0] + (SORT.k === c[1] ? (SORT.d > 0 ? " ↑" : " ↓") : "") + '</th>'; }).join("") + '</tr>' +
       rows.map(function (r) {
-        var tags = (r.banned ? '<span class="tag ban">suspendat</span>' : "") + (r.plus ? '<span class="tag p">Plus</span>' : r.noads ? '<span class="tag">Fără reclame</span>' : "") + (r.confirmed ? "" : '<span class="tag">neconfirmat</span>') + '<span class="tag">' + esc(r.lang || "") + '</span>';
+        var tags = (r.banned ? '<span class="tag ban">suspendat</span>' : "") + (r.plus ? '<span class="tag p">Plus</span>' : r.noads ? '<span class="tag">Fără reclame</span>' : "") + (r.confirmed ? "" : '<span class="tag">neconfirmat</span>') + '<span class="tag">' + esc(r.lang || "") + '</span>' + (UCC[r.id] ? '<span class="tag">' + esc(cn(UCC[r.id])) + '</span>' : "");
         return '<tr><td><div class="who"><b>' + esc(r.nm || "(fără nume)") + tags + '</b><small>' + esc(r.email) + '</small></div></td><td>' + when(r.created_at) + '</td><td>' + when(r.updated_at) + '</td>' +
           ["b_best", "b_games", "w_level", "n_games", "days_played", "badges"].map(function (k) { return '<td class="n">' + fmt(r[k]) + '</td>'; }).join("") + '<td><button class="mini" data-u="' + esc(r.id) + '">Profil</button></td></tr>';
       }).join("");
@@ -297,23 +302,23 @@
   var gMax = 25;
   function drawGuests() {
     var q = $("gq").value.trim().toLowerCase();
-    var rows = (G.list || []).map(function (x) { var d = x.data || {}, o = { id: x.id, first_seen: x.first_seen, last_seen: x.last_seen, visits: x.visits }; for (var k in d) o[k] = d[k]; o.nm = d.nm || ""; return o; })
-      .filter(function (r) { return !q || r.nm.toLowerCase().indexOf(q) >= 0 || String(r.id).indexOf(q) === 0; });
+    var rows = (G.list || []).map(function (x) { var d = x.data || {}, o = { id: x.id, first_seen: x.first_seen, last_seen: x.last_seen, visits: x.visits }; for (var k in d) o[k] = d[k]; o.nm = d.nm || (d.bot ? BOTN : ""); return o; })
+      .filter(function (r) { return !q || r.nm.toLowerCase().indexOf(q) >= 0 || cn(r.cc).toLowerCase().indexOf(q) >= 0 || String(r.id).indexOf(q) === 0; });
     rows.sort(function (a, b) { var x = a[GS.k], y = b[GS.k]; if (x == null) x = ""; if (y == null) y = ""; return (x > y ? 1 : x < y ? -1 : 0) * GS.d; });
     $("gN").textContent = fmt(G.total || 0);
     if (!rows.length) { $("guests").innerHTML = '<div class="empty">' + (q ? "Niciun invitat cu numele ăsta." : "Niciun invitat încă. Apar aici după ce cineva joacă fără cont.") + '</div>'; return; }
     var open = {}; $("guests").querySelectorAll("details[open]").forEach(function (e) { open[e.dataset.g] = 1; });
     $("guests").innerHTML = rows.slice(0, gMax).map(function (r) {
       var st = []; if (+r.b_games) st.push(fmt(r.b_games) + (+r.b_games === 1 ? " partidă" : " partide")); if (+r.b_best) st.push("record " + fmt(r.b_best)); if (+r.w_level > 1) st.push("Cuvinte niv. " + fmt(r.w_level)); if (+r.n_games) st.push("Nuanțe " + fmt(r.n_games));
-      var dl = [["Prima vizită", when(r.first_seen)], ["Vizite", fmt(r.visits)], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Cod", esc(String(r.id).slice(0, 8))]];
-      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b><span>' + (st.join(" · ") || "doar a vizitat") + '</span><time>' + when(r.last_seen) + '</time></summary><div>' +
+      var dl = [["Prima vizită", when(r.first_seen)], ["Vizite", fmt(r.visits)], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Țara", esc(cn(r.cc)) || "–"], ["Cod", esc(String(r.id).slice(0, 8))]];
+      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b><span>' + (r.cc ? esc(cn(r.cc)) + " · " : "") + (st.join(" · ") || "doar a vizitat") + '</span><time>' + when(r.last_seen) + '</time></summary><div>' +
         dl.map(function (x) { return '<span>' + x[0] + ' <b>' + x[1] + '</b></span>'; }).join("") + '</div></details>';
     }).join("") + (rows.length > gMax ? '<button class="mini gsM" id="gMore">Arată încă ' + Math.min(25, rows.length - gMax) + ' din ' + (rows.length - gMax) + '</button>' : "");
     if ($("gMore")) $("gMore").onclick = function () { gMax += 25; drawGuests(); };
   }
 
   // ---- Profil și suspendare ----
-  var PG = { hub: "Pagina principală", blocuri: "Blocuri", cuvinte: "Cuvinte", nuante: "Nuanțe", suma10: "Suma 10", puzzle: "Puzzle", admin: "Admin", termeni: "Termeni", confidentialitate: "Confidențialitate", licente: "Licențe" };
+  var PG = { hub: "Pagina principală", blocuri: "Blocuri", cuvinte: "Cuvinte", nuante: "Nuanțe", suma10: "Suma 10", puzzle: "Puzzle", picaturi: "Picături", admin: "Admin", termeni: "Termeni", confidentialitate: "Confidențialitate", licente: "Licențe" };
   function J(d, k) { try { var v = d[k]; return v == null ? null : (typeof v === "string" ? JSON.parse(v) : v); } catch (e) { return d[k]; } }
   function profile(id) {
     $("pmC").innerHTML = '<p class="mut">Se încarcă…</p>'; $("pm").classList.add("on");
@@ -389,12 +394,12 @@
       Object.keys(per).sort().map(function (p) { return K(per[p], PG[p] || p, "#aed4ef"); }).join("");
     if (!ON.length) { $("onT").innerHTML = '<tr><td class="empty">Nimeni online în acest moment.</td></tr>'; return; }
     var U = {}; ((D && D.users) || []).forEach(function (u) { U[u.id] = u; });
-    $("onT").innerHTML = '<tr><th>Jucător</th><th>Unde</th><th>De</th><th>Limba</th><th></th></tr>' + ON.map(function (m) {
+    $("onT").innerHTML = '<tr><th>Jucător</th><th>Unde</th><th>De</th><th>Țara</th><th>Limba</th><th></th></tr>' + ON.map(function (m) {
       var u = m.k === "acc" ? U[m.id] : null;
-      var nm = m.n || (u && u.nm) || (m.k === "acc" ? "(fără nume)" : "Invitat");
+      var nm = m.n || (u && u.nm) || (m.k === "acc" ? "(fără nume)" : m.b ? BOTN : "Invitat");
       var sub = m.k === "acc" ? (u ? esc(u.email) : "cont") : "invitat · " + esc(String(m.id).slice(0, 8));
       var dl = m.d ? (m.d.s === "seek" ? '<span class="tag live">caută duel</span>' : '<span class="tag live">duel ' + (m.d.gm === "nuante" ? "Nuanțe " : "") + esc(m.d.c === "BOT" ? "cu botul" : m.d.c || "") + (m.d.s === "play" ? " · " + fmt(m.d.my) + ":" + fmt(m.d.os) : "") + '</span>') : "";
-      return '<tr><td><div class="who"><b><span class="dot"></span>' + esc(nm) + (m.a ? '<span class="tag app">aplicație</span>' : "") + dl + (u && u.banned ? '<span class="tag ban">suspendat</span>' : "") + '</b><small>' + sub + '</small></div></td><td>' + esc(PG[m.p] || m.p) + (m.tabs > 1 ? ' <span class="tag">' + m.tabs + ' file</span>' : "") + '</td><td>' + since(m.t) + '</td><td>' + esc(m.l || "") + '</td><td>' +
+      return '<tr><td><div class="who"><b><span class="dot"></span>' + esc(nm) + (m.a ? '<span class="tag app">aplicație</span>' : "") + dl + (u && u.banned ? '<span class="tag ban">suspendat</span>' : "") + '</b><small>' + sub + '</small></div></td><td>' + esc(PG[m.p] || m.p) + (m.tabs > 1 ? ' <span class="tag">' + m.tabs + ' file</span>' : "") + '</td><td>' + since(m.t) + '</td><td>' + (esc(cn(m.c)) || "–") + '</td><td>' + esc(m.l || "") + '</td><td>' +
         (m.k === "acc" ? '<button class="mini" data-u="' + esc(m.id) + '">Profil</button>' : "") + '</td></tr>';
     }).join("");
     $("onT").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
@@ -626,6 +631,7 @@
     bars("cSign", "aSign", D.signups); bars("cAct", "aAct", D.active);
     var LN = { ro: "Română", en: "English", ru: "Русский", es: "Español", pt: "Português", fr: "Français", de: "Deutsch", it: "Italiano" };
     chips("dLang", D.langs, LN);
+    var cc = {}; (G.list || []).forEach(function (x) { var c = x.data && !x.data.bot && cn(x.data.cc); if (c) cc[c] = (cc[c] || 0) + 1; }); Object.keys(UCC).forEach(function (u) { var c = cn(UCC[u]); if (c) cc[c] = (cc[c] || 0) + 1; }); chips("dCc", cc);
     var u = {}; Object.keys(D.ui || {}).forEach(function (k) { u[{ auto: "Automat", light: "Luminos", dark: "Întunecat" }[k] || k] = D.ui[k]; });
     Object.keys(D.providers || {}).forEach(function (k) { u["Conectare: " + ({ email: "e-mail", google: "Google", apple: "Apple" }[k] || k)] = D.providers[k]; });
     chips("dUi", u);
@@ -645,8 +651,8 @@
       var s = r.data && r.data.session;
       if (!s) { $("who").textContent = "Pastelo"; return state("Nu ești conectat", "Conectează-te pe pagina principală cu contul de administrator, apoi revino aici.", true); }
       $("who").textContent = s.user.email;
-      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_duels").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_push").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_feedback").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_newsletter").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
-        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null; FB = (rr[5] && rr[5].data) || null; NL = (rr[6] && rr[6].data) || null;
+      return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_duels").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_push").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_feedback").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_newsletter").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_cc").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
+        var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null; FB = (rr[5] && rr[5].data) || null; NL = (rr[6] && rr[6].data) || null; UCC = (rr[7] && rr[7].data) || {};
         if (res.error) {
           if (/not_admin/.test(res.error.message || "")) return state("Acces refuzat", "Contul " + s.user.email + " nu are drept de administrator.", true);
           down(); return state("Nu s-au putut încărca datele", res.error.message || "");

@@ -1,7 +1,7 @@
 /* Pastelo – ce e nou în Plus: arhiva provocărilor zilei, statistici detaliate, un indiciu în plus.
    PLX.plus() – are Plus?;  PLX.log(tip, zi, valoare) – rezultatele de la provocarea zilei (pst_dlog), pentru statistici;
    PLX.arc(tip, zi, valoare) – rezultatele din arhivă (pst_arc);  PLX.archive({ g, play }) – calendarul arhivei;  PLX.stats() – statisticile.
-   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit), "s" = Suma 10 (puncte).
+   tip: "b" = Blocuri (puncte), "n" = Nuanțe ([mutări, secunde, nivel]), "w" = Cuvinte ({ ro5: încercări, … }, 7 = neghicit), "s" = Suma 10 (puncte), "d" = Picături (puncte).
    Arhiva începe la 1 decembrie 2026. Ziua de ieri e liberă pentru toți; restul zilelor sunt în Pastelo Plus. */
 (function () {
   var TX = {
@@ -30,7 +30,7 @@
     if (t === "w") { e.w = e.w || {}; Object.keys(v).forEach(function (k) { if (!(k in e.w)) e.w[k] = v[k]; }); }
     else if (t === "b") e.b = Math.max(e.b || 0, v);
     else if (t === "n") { if (!e.n || v[0] < e.n[0]) e.n = v; }
-    else if (t === "s") { if (typeof e.s !== "number" || v > e.s) e.s = v; }
+    else if (t === "s" || t === "d") { if (typeof e[t] !== "number" || v > e[t]) e[t] = v; }
     else e[t] = v;   // pb / pn / pw: procentul față de ceilalți
     var ks = Object.keys(o).sort(); while (ks.length > 400) delete o[ks.shift()];
     set(store, o);
@@ -162,7 +162,7 @@
   }
   function stats() {
     var t = T(), m = modal(t.stT), c = m.firstChild, P = plus(), W = sum(), lv = get("live", {}) || {};
-    var tiles = [[t.bRec, nf(get("best", 0) || 0)], [t.games, nf((get("games", 0) || 0) + W.played + (get("nu_games", 0) || 0) + (get("s10_games", 0) || 0) + (get("pz_games", 0) || 0))], [t.words, nf(W.won)], [t.streak, nf(get("maxStreak", 0) || 0)], [t.duels, nf(lv.w || 0)], [t.lines, nf(get("life", 0) || 0)]];
+    var tiles = [[t.bRec, nf(get("best", 0) || 0)], [t.games, nf((get("games", 0) || 0) + W.played + (get("nu_games", 0) || 0) + (get("s10_games", 0) || 0) + (get("pz_games", 0) || 0) + (get("pc_games", 0) || 0))], [t.words, nf(W.won)], [t.streak, nf(get("maxStreak", 0) || 0)], [t.duels, nf(lv.w || 0)], [t.lines, nf(get("life", 0) || 0)]];
     c.innerHTML = "<h3></h3><div class=plS>" + tiles.map(function (x) { return "<div><small>" + x[0] + "</small><b>" + x[1] + "</b></div>"; }).join("") + "</div>" + (P ? charts(true) : '<div class="plL"><div class="plKs" aria-hidden="true">' + charts(false) + '</div><div class="plO"><span></span><button type="button" class="plB go"></button></div></div>') + '<button type="button" class="plB cl"></button>';
     c.querySelector("h3").textContent = t.stT; c.querySelector(".cl").textContent = t.close; c.querySelector(".cl").onclick = m.close;
     if (!P) { c.querySelector(".plO span").textContent = t.lock; var g = c.querySelector(".plO .go"); g.textContent = t.get; g.onclick = function () { goPlus(m); }; }

@@ -447,3 +447,15 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - `#col` în `puzzle/index.html`, deschisă din meniul jocului („Colecția mea”) și de pe ecranul de final („Adăugată în colecție”). Trei file: Poze, Umple forma, Fire.
 - Pozele se țin în `pst_pz_col` = `[{ k: cheia desenului (ziua sau „f…”), d: ziua primei terminări, r: { piese: cel mai bun timp } }]`. Desenul se reface din cheie, deci nu se salvează nicio imagine. Siluetele și firele nu se salvează separat: ies din nivelul la care a ajuns jucătorul (`pst_pz_l_forma`, `pst_pz_l_fire`).
 - „Fă din nou” pornește jocul cu `rep: true`: se salvează în `pst_pz_X`, nu atinge partida începută, nici nivelul, nici clasamentul zilei. **Desenele din `desene.js` nu se mai schimbă pentru aceeași cheie**, altfel se schimbă și pozele din colecții.
+
+## Picături (24 dec, v262)
+- Joc cu piese care cad, cu reguli, nume și desene proprii: borcan 8 × 14, piese din 2–3 picături colorate; după ce ating ceva, fiecare picătură curge singură până jos; 5+ unite de aceeași culoare se sparg, 8+ stropesc și vecinii, valurile fac lanț (punctele se înmulțesc), borcan golit = +300.
+- `picaturi/motor.js` (PCM: regulile, fără desen; determinist), `picaturi/texte.js` (PCTX, 8 limbi), `picaturi/index.html` (desen pe canvas: plăcuțe pe vecini, ca picăturile să se lipească fără cusătură). Test: `node tools/picaturitest.js` (reguli + un jucător automat care arată cât de greu e).
+- Moduri: `zi` (60 de piese, aceleași pentru toți; 4 culori, 5 în weekend; contează cel mai mare scor), `liber` (fără sfârșit, tot mai repede, nivel nou la 40 de picături sparte), `stele` (niveluri: sparge toate picăturile cu stea).
+- Borcan plin: în `liber` și `stele`, o singură dată pe joc, reclamă („continua”) care golește partea de sus; cu Plus, fără reclamă. La provocarea zilei nu există a doua șansă.
+- Chei: `pst_pc_day` {d, s, b}, `pst_pc_best`, `pst_pc_free` (record liber), `pst_pc_l` (nivelul Stele), `pst_pc_games`, `pst_pc_days`, `pst_pc_burst`, `pst_pc_chain`, `pst_pc_big`, `pst_pc_clean`, `pst_pc_help`; partide începute: `pst_pc_D` / `_F` / `_R`.
+- Clasament: `day_submit` cu g = `picaturi`, v = "", a = puncte, b = picături sparte (`tools/server/day_picaturi.sql`). Din 25 dec. ziua plină are 8 provocări (`D.tot`, `shared/push.js`).
+
+## Țara jucătorilor în admin (24 dec, v262)
+- `shared/account.js` → `country()`: citește `loc` de la `/cdn-cgi/trace` (Cloudflare, pe domeniul nostru), o dată pe zi (`pastelo_cc`). Se trimite doar codul țării: în canalul „online”, în rezumatul invitaților (`cc`) și, la conturi, cu `set_cc` (tabel `account_cc`; adminul citește cu `admin_cc`). Fără adresă IP, fără oraș. E scris în pagina de confidențialitate, în toate limbile.
+- Browserul cu care verifică Claude site-ul are `bot: 1` și apare în admin ca „Claude (verificare)”.

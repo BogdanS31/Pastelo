@@ -51,7 +51,7 @@
   function hasProgress(o) {
     if (gamesIn(o) > 0) return true;
     for (var k in o) {
-      if (/^pst_(w_|wlv_|wday|day$|duels|nu_games|s10_games|pz_games)/.test(k)) return true;
+      if (/^pst_(w_|wlv_|wday|day$|duels|nu_games|s10_games|pz_games|pc_games)/.test(k)) return true;
       if (/^pst_(hist|badges)$/.test(k)) { try { if ((JSON.parse(o[k]) || []).length) return true; } catch (e) {} }
     }
     return false;
@@ -152,7 +152,7 @@
       }, function () {});
     }, 0);
   }
-  function emit() { syncLang(); banCheck(); presUpdate(); if (user && user.email) { try { localStorage.setItem(LAST, user.email); } catch (e) {} } listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
+  function emit() { syncLang(); banCheck(); presUpdate(); sendCc(); if (user && user.email) { try { localStorage.setItem(LAST, user.email); } catch (e) {} } listeners.forEach(function (f) { try { f(user); } catch (e) {} }); admCheck(); }
 
   function fetchRow() {
     return sb.from("progress").select("data, updated_at").eq("user_id", user.id).maybeSingle()
@@ -477,11 +477,11 @@
         nm: String(J("lbName", "") || "").slice(0, 24), lang: String(J("lang", "") || "").slice(0, 5),
         b_best: num(J("best", 0)), b_games: num(J("games", 0)), b_lines: num(J("life", 0)),
         w_level: num(J("w_level", 0)), w_played: num(ws(5).played) + num(ws(6).played) + num(ws(7).played), w_won: num(ws(5).won) + num(ws(6).won) + num(ws(7).won),
-        n_games: num(J("nu_games", 0)), n_maxlv: num(J("nu_maxlv", 0)), s_games: num(J("s10_games", 0)), p_games: num(J("pz_games", 0)),
+        n_games: num(J("nu_games", 0)), n_maxlv: num(J("nu_maxlv", 0)), s_games: num(J("s10_games", 0)), p_games: num(J("pz_games", 0)), d_games: num(J("pc_games", 0)),
         badges: Array.isArray(b) ? b.length : 0, days: Array.isArray(h) ? h.length : 0,
         plus: J("plus", false) === true, page: IS_HUB ? "hub" : location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "",
         app: ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) ? 1 : 0,
-        push: localStorage.getItem("pastelo_push") ? 1 : 0, src: localStorage.getItem("pastelo_src") || ""
+        push: localStorage.getItem("pastelo_push") ? 1 : 0, src: localStorage.getItem("pastelo_src") || "", cc: CC, bot: BOT ? 1 : 0
       };
       localStorage.setItem("pastelo_gping", String(now));
       fetch(SB_URL + "/rest/v1/rpc/guest_ping", { method: "POST", keepalive: true,
@@ -491,7 +491,7 @@
   }
 
   // „Online acum” pentru panoul de admin: fiecare pagină deschisă se anunță pe canalul Realtime „pastelo-online”
-  // (fără e-mail: tip cont/invitat, id, numele ales în joc, pagina, limba).
+  // (fără e-mail: tip cont/invitat, id, numele ales în joc, pagina, limba, codul țării).
   function getGid() {
     var gid = localStorage.getItem("pastelo_gid");
     if (!gid || !/^[0-9a-f-]{36}$/.test(gid)) {
@@ -500,13 +500,27 @@
     }
     return gid;
   }
+  // țara din care se intră: o spune Cloudflare la /cdn-cgi/trace (adresa noastră, fără alt serviciu); păstrăm doar codul țării, o dată pe zi
+  var CC = "", BOT = /Claude-Agent|HeadlessChrome/i.test(navigator.userAgent);
+  function dayS() { return new Date().toISOString().slice(0, 10); }
+  function country() {
+    try { var o = JSON.parse(localStorage.getItem("pastelo_cc") || "null"); if (o && o.d === dayS() && /^[A-Z][A-Z0-9]$/.test(o.c)) CC = o.c; } catch (e) {}
+    if (CC) { sendCc(); return; }
+    fetch("/cdn-cgi/trace", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      var m = /^loc=([A-Z][A-Z0-9])\s*$/m.exec(t); if (!m) return; CC = m[1]; try { localStorage.setItem("pastelo_cc", JSON.stringify({ c: CC, d: dayS() })); } catch (e) {} presUpdate(); sendCc();
+    }).catch(function () {});
+  }
+  function sendCc() {   // la cont: o dată pe zi sau când se schimbă
+    if (!user || !CC || !sb) return; var k = user.id.slice(0, 8) + CC + dayS(); try { if (localStorage.getItem("pastelo_ccs") === k) return; } catch (e) {}
+    sb.rpc("set_cc", { c: CC }).then(function (r) { if (!r.error) try { localStorage.setItem("pastelo_ccs", k); } catch (e) {} });
+  }
   var pres = null, presT = Date.now();
   function presPayload() {
     var nm = ""; try { nm = String(JSON.parse(localStorage.getItem("pst_lbName") || '""') || "").slice(0, 24); } catch (e) {}
     var pg = IS_HUB ? "hub" : (location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "hub");
     var app = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     // d = starea duelului live (pusă de blocuri/live.js), a = jocul e deschis ca aplicație instalată
-    return { k: user ? "acc" : "gst", id: user ? user.id : getGid(), n: nm, p: pg, l: curLang(), t: presT, a: app ? 1 : 0, d: window.__presDuel || null };
+    return { k: user ? "acc" : "gst", id: user ? user.id : getGid(), n: nm, p: pg, l: curLang(), t: presT, a: app ? 1 : 0, c: CC, b: BOT ? 1 : 0, d: window.__presDuel || null };
   }
   function presStart() {
     if (pres || !window.WebSocket) return;
@@ -518,6 +532,7 @@
   }
   function presUpdate() { if (pres) setTimeout(function () { try { pres.track(presPayload()); } catch (e) {} }, 0); }
   window.__presUpdate = presUpdate;
+  setTimeout(country, 1200); setTimeout(sendCc, 7000);
   setTimeout(presStart, 2500);
   setTimeout(guestPing, 4000);
   addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(); });
@@ -545,7 +560,7 @@
     try { days = (JSON.parse(o.pst_hist || "[]") || []).length; } catch (e) {}
     var wp = 0; try { for (var k in o) if (/^pst_w_stats/.test(k)) wp += +(JSON.parse(o[k]) || {}).played || 0; } catch (e) {}
     try { wp += +JSON.parse(o.pst_nu_games || "0") || 0; } catch (e) {}
-    try { wp += (+JSON.parse(o.pst_s10_games || "0") || 0) + (+JSON.parse(o.pst_pz_games || "0") || 0); } catch (e) {}
+    try { wp += (+JSON.parse(o.pst_s10_games || "0") || 0) + (+JSON.parse(o.pst_pz_games || "0") || 0) + (+JSON.parse(o.pst_pc_games || "0") || 0); } catch (e) {}
     return mins >= 15 || games + wp >= 6 || days >= 2;
   }
   var nudgeEl = null;

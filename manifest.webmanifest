@@ -23,6 +23,7 @@
     { "name": "Blocuri", "short_name": "Blocuri", "url": "/blocuri/?src=app", "icons": [{ "src": "/logo/pastelo-icon-192.png?v=3", "sizes": "192x192" }] },
     { "name": "Nuanțe", "short_name": "Nuanțe", "url": "/nuante/?src=app", "icons": [{ "src": "/logo/pastelo-icon-192.png?v=3", "sizes": "192x192" }] },
     { "name": "Puzzle", "short_name": "Puzzle", "url": "/puzzle/?src=app", "icons": [{ "src": "/logo/pastelo-icon-192.png?v=3", "sizes": "192x192" }] },
+    { "name": "Picături", "short_name": "Picături", "url": "/picaturi/?src=app", "icons": [{ "src": "/logo/pastelo-icon-192.png?v=3", "sizes": "192x192" }] },
     { "name": "Suma 10", "short_name": "Suma 10", "url": "/suma10/?src=app", "icons": [{ "src": "/logo/pastelo-icon-192.png?v=3", "sizes": "192x192" }] }
   ]
 }

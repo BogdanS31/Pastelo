@@ -1,0 +1,6 @@
+-- v262: Picături în clasamentul zilei (migrarea day_scores_picaturi)
+-- day_board: 'picaturi' adăugat în lista de jocuri permise. guest_plays: 'd_games' numărat la jocurile invitaților.
+-- day_submit:
+--   elsif g = 'picaturi' then   -- a = puncte, b = picături sparte; contează cel mai mare scor al zilei
+--     if vv <> '' or a < 5 or a > 100000 or b > 200 or a > 2500 + b * 260 then return '{}'; end if; kk := a;
+--   on conflict … where (g in ('blocuri','picaturi') or g = 'suma10' and vv = 'p') and excluded.k > s.k
