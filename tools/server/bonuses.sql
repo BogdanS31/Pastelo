@@ -1,5 +1,5 @@
--- Cadourile din panoul admin (v281). Migrări: bonuses_from_admin, bonus_claims_user_fk, bonus_for_one_player.
--- Tabele: bonuses (h indicii + hg jocul, r rotiri Blocuri, s salvări Picături, m mutări Trio, until, who all/acc/one, target 'u:<cont>' / 'g:<invitat>', msg),
+-- Cadourile din panoul admin (v281). Migrări: bonuses_from_admin, bonus_claims_user_fk, bonus_for_one_player, bonuses_up_to_99_and_nuante_views.
+-- Tabele: bonuses (h indicii + hg jocul, r rotiri Blocuri, s salvări Picături, m mutări Trio, e „Vezi grila” Nuanțe – fiecare 0–99, until, who all/acc/one, target 'u:<cont>' / 'g:<invitat>', msg),
 --         bonus_claims (bonus, pid, user_id) – cine l-a luat; se șterge odată cu contul. RLS pornit, fără drepturi directe.
 -- Funcții: bonus_take(gd) – jucătorul își ia cadourile active, o singură dată fiecare (anon + authenticated);
 --          admin_bonuses(), admin_bonus_send(...), admin_bonus_stop(id), admin_find_player(q) – doar administratorul (is_admin()).

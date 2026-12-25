@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v287: admin, cadouri: numărul se scrie până la 99, „Din toate, la fel” și „Vezi grila” la Nuanțe
 - v286: admin: fără zoom la dublă apăsare pe telefon
 - v285: aplicația de pe iPhone: partea de sus a paginii nu mai e estompată de sistem (iOS 26+)
 - v284: ferestrele de final refăcute în toate jocurile (desenul partidei, cifre, primele locuri din clasament), și la duel; pe lat, pe două coloane

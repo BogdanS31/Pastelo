@@ -580,3 +580,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 ## v285 – partea de sus neclară în aplicația de pe iPhone
 
 - De la iOS 26, sistemul estompează primii ~40 px ai unei aplicații web puse pe ecran. Efectul lipsește dacă sus există un element fix, lat cât ecranul, de peste 10 px, cu fundal plin: `#pstTop` din `shared/update.js` (doar când `navigator.standalone`), care nu desenează nimic. Să nu se pună `black-translucent` la bara de stare: atunci efectul rămâne orice ar fi în pagină.
+
+## v287 – cadourile din admin
+
+- Numărul se scrie (0–99) sau se schimbă cu − și +; „Din toate, la fel” îl pune la indicii (în toate cele 5 jocuri), „Vezi grila” (Nuanțe, `pst_bk_nu_e`), rotiri, mutări și salvări. Serverul: coloana `bonuses.e`, limitele 0–99, `admin_bonus_send(..., p_e)`.
