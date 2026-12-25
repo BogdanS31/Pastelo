@@ -537,3 +537,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Meniul Blocuri** are aceleași carduri ca celelalte jocuri: Provocarea zilei (cu Clasamentul zilei și Arhiva), Misiunile de azi, Aventură, Clasic, apoi Tablouri și Zen pe jumătate de rând, Duel live și „Cum se joacă” (`#hlp`, nou). Id-urile butoanelor au rămas (`bDay`, `bAdv`, `bCls`, `bZen`, `bGal`); `#mlb` e ascuns, doar pentru codul vechi. Textele și desenele cardurilor: scriptul „textele și desenele cardurilor din meniu”; `__menuT()` schimbă „Joacă” în „Continuă”.
 - **Calendarul** se deschide din cardul zilei de pe pagina principală (`PLX.calendar`): alegi ziua, apoi jocul. Azi: toate jocurile (`?m=day`); zilele trecute: Blocuri, Cuvinte, Nuanțe, Suma 10 (`?arh=<zi>`, cu aceleași reguli ca Arhiva: ieri liber, restul în Plus).
 - **Picături**: sub misiuni scrie la ce ajută salvarea, iar când se umple borcanul se vede câte mai ai (`PCH.left()`).
+
+## Puzzle: viteză la piese multe (v279)
+- Umbrele pieselor se desenează o singură dată (`shade`), nu la fiecare cadru; doar piesa trasă are umbră calculată pe loc.
+- Tot ce stă pe loc (fundal, piesele de pe masă, tava) e o singură imagine (`lay`), refăcută doar când se schimbă `sig()`.
+- O piesă pusă la loc se adaugă peste fundal (`addBg`), fără redesenarea întregii table. Piesele care nu se văd încă se pregătesc în pauze (`warm`).
+- Măsurat (96 de piese, 22 pe masă, fără placă grafică): plimbarea unei piese 17 → 3 ms pe cadru; test: `sec/t/pzperf.py`.
