@@ -65,6 +65,7 @@
     return { ep: j.endpoint, k: j.keys.p256dh, a: j.keys.auth, tzn: z, hr: hourFor(z), lg: (window.PL && PL.code) || "en", g: gid(), dday: st.dday, stk: st.stk, sd: st.sd };
   }
   // trimite starea doar dacă s-a schimbat (sau o dată pe zi)
+  var going = "";   // ce e pe drum: la ieșirea din pagină vin două semne (ascuns + pagehide), dar trimitem o dată
   function sync(keepalive) {
     if (!SUPPORTED || lsGet(OFF) || Notification.permission !== "granted") return;
     var s = lsGet(KEY) || {}, had = !!s.ep;
@@ -74,7 +75,8 @@
         if (!sub) { if (!had || keepalive) return; return enable().then(render); }
         var b = body(sub), sig = JSON.stringify([b.ep, b.k, b.tzn, b.lg, b.dday, b.stk, b.sd, dayKey(0)]);
         if (sig === s.sig && sub.endpoint === s.ep) return;
-        return rpc("push_save", b, keepalive).then(function (ok) { if (ok) { lsSet(KEY, { ep: sub.endpoint, sig: sig }); if (!had) render(); } });
+        if (sig === going) return; going = sig;
+        return rpc("push_save", b, keepalive).then(function (ok) { going = ""; if (ok) { lsSet(KEY, { ep: sub.endpoint, sig: sig }); if (!had) render(); } }, function () { going = ""; });
       });
     }).catch(function () {});
   }
@@ -142,10 +144,11 @@
     var a = lsGet("pastelo_sb_auth"); if (!SUPPORTED || isOn() || !a || !a.access_token) { other = false; return; }
     rpc("push_other", {}).then(function (v) { other = v === true; render(); }, function () {});
   }
+  var offing = false;
   function onToggle() {
-    var x = L();
+    var x = L(); if (offing) return;   // oprirea e în curs: a doua apăsare nu deschide fereastra de pornire
     if (IOS && !STANDALONE) { if (window.PPWA) PPWA.show(); return; }
-    if (isOn()) { disable().then(function () { render(); toast(x.off); }); return; }
+    if (isOn()) { offing = true; disable().then(function () { offing = false; render(); toast(x.off); }); return; }
     if (Notification.permission === "denied") { render(); return; }
     var m = modal(BELL + "<h3>" + x.t + "</h3><p>" + x.p + '</p><p style="font-weight:800">' + x.at.replace("{h}", hh(hourFor(tz()))) + '</p><button class="big" id="pushGo">' + x.on + '</button><button class="big ghost" data-close>' + x.no + "</button>");
     document.getElementById("pushGo").onclick = function () {

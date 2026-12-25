@@ -42,7 +42,9 @@
   function b64(blob) { return new Promise(function (res) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { res(""); }; r.readAsDataURL(blob); }); }
   var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && "ontouchend" in document);
 
+  var sentAt = 0;
   function send(o) {
+    if (Date.now() - sentAt < 1500) return; sentAt = Date.now();   // apăsare dublă: pe telefon a doua dădea eroare și descărca poza degeaba
     var t = tx(), name = o.name || "pastelo.png", text = o.text || "";
     var blobP = Promise.resolve(o.blob);
     if (mobile && navigator.share) {

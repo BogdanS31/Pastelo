@@ -108,9 +108,13 @@
       DATA = d || {}; badge((DATA.incoming || []).length + (DATA.invites || []).length); listen(); return DATA;
     });
   }
-  function render() {
+  // starea „online” a prietenilor, așa cum e desenată acum: lista se reface doar când se schimbă
+  var onNow = "";
+  function onSig() { return DATA ? (DATA.friends || []).concat(DATA.incoming || []).map(status).join("") : ""; }
+  function render(why) {
     var b = document.getElementById("frBody"); if (!b || !DATA) return;
-    var t = x(), h = "";
+    var i0 = document.getElementById("frIn"), m0 = document.getElementById("frMsg"), code0 = i0 ? i0.value : "", msg0 = why === "online" && m0 ? m0.textContent : "";
+    var t = x(), h = ""; onNow = onSig();
     h += "<h4>" + esc(t.myCode) + '</h4><div class="frCode"><b>' + esc(DATA.code || "") + '</b><button class="frMini go" data-a="share">' + esc(t.share) + "</button></div>";
     h += '<div class="frAdd"><input id="frIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + esc(t.addPh) + '"><button class="frMini" data-a="add">' + esc(t.add) + '</button></div><p class="frMsg" id="frMsg"></p>';
     var inv = DATA.invites || [];
@@ -125,7 +129,13 @@
     if (out.length) { h += "<h4>" + esc(t.out) + "</h4>"; out.forEach(function (p) { h += '<div class="frRow">' + figSvg(p) + '<div class="nm"><b>' + esc(p.n) + "</b><small>" + esc(t.wait) + "</small></div></div>"; }); }
     b.innerHTML = h;
     b.onclick = onClick;
-    var inp = document.getElementById("frIn"); if (inp) inp.onkeydown = function (e) { if (e.key === "Enter") doAdd(); };
+    var inp = document.getElementById("frIn"); if (inp) { inp.onkeydown = function (e) { if (e.key === "Enter") doAdd(); }; inp.value = code0; }   // codul început rămâne scris
+    if (msg0) msg(msg0);
+  }
+  // o cerere odată: până vine răspunsul, butoanele din rândul apăsat nu mai trimit nimic (o apăsare dublă trimitea de două ori)
+  function hold(el, p) {
+    var bs = [].slice.call((el.closest(".frRow") || el.parentNode).querySelectorAll("button")), free = function () { bs.forEach(function (q) { q.disabled = false; }); };
+    bs.forEach(function (q) { q.disabled = true; }); p.then(free, free);
   }
   function msg(s) { var m = document.getElementById("frMsg"); if (m) m.textContent = s; else UI().toast(s); }
   function byId(id) { var all = [].concat(DATA.friends || [], DATA.incoming || [], DATA.outgoing || []); for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i]; return null; }
@@ -134,23 +144,27 @@
     var a = el.getAttribute("data-a"), u = el.getAttribute("data-u"), t = x();
     if (a === "share") UI().share(f(t.shTxt, { c: DATA.code }), new URL((GAME === "hub" ? "" : "../") + "?friend=" + DATA.code, location.href).href);
     else if (a === "add") doAdd();
-    else if (a === "acc" || a === "dec") rpc("friend_respond", { other: u, ok: a === "acc" }).then(function () { if (a === "acc") UI().toast(f(t.ok, { n: (byId(u) || {}).n || "" })); return load(); }).then(render, function () { msg(t.err); });
-    else if (a === "rm") { if (el.getAttribute("data-c") !== "1") { el.setAttribute("data-c", "1"); el.textContent = t.remove + "?"; el.style.color = "#e8687e"; return; } rpc("friend_remove", { other: u }).then(load).then(render, function () { msg(t.err); }); }
+    else if (a === "acc" || a === "dec") hold(el, rpc("friend_respond", { other: u, ok: a === "acc" }).then(function () { if (a === "acc") UI().toast(f(t.ok, { n: (byId(u) || {}).n || "" })); return load(); }).then(render, function () { msg(t.err); }));
+    else if (a === "rm") { if (el.getAttribute("data-c") !== "1") { el.setAttribute("data-c", "1"); el.textContent = t.remove + "?"; el.style.color = "#e8687e"; return; } hold(el, rpc("friend_remove", { other: u }).then(load).then(render, function () { msg(t.err); })); }
     else if (a === "ch") challenge(byId(u));
     else if (a === "inv" || a === "invno") {
       var iv = (DATA.invites || []).filter(function (q) { return String(q.id) === el.getAttribute("data-i"); })[0];
       if (!iv) return;
-      if (a === "inv") { answerInvite(iv, true); return; }
+      if (a === "inv") { hold(el, answerInvite(iv, true)); return; }
       // refuz: dispare din listă pe loc, iar cel care a provocat vede „… a refuzat provocarea”
       DATA.invites = DATA.invites.filter(function (q) { return q !== iv; }); render();
       badge((DATA.incoming || []).length + DATA.invites.length);
       answerInvite(iv, false);
     }
   }
+  var adding = false;
   function doAdd() {
     var t = x(), inp = document.getElementById("frIn"), c = (inp && inp.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (adding) return;
     if (c.length !== 6) { msg(t.notfound); return; }
-    addCode(c).then(function () { if (inp) inp.value = ""; });
+    var bt = function () { return document.querySelector("#frBody [data-a=add]"); }, b = bt(); adding = true; if (b) b.disabled = true;
+    var done = function () { adding = false; var i = document.getElementById("frIn"), q = bt(); if (i) i.value = ""; if (q) q.disabled = false; };
+    addCode(c).then(done, done);
   }
   function addCode(c) {
     var t = x();
@@ -175,8 +189,9 @@
   }
   function myName() { return String(get("lbName", "") || "").trim().slice(0, 18) || "Pastelo"; }
   function code4() { var A = "ABCDEFGHJKLMNPQRSTUVWXYZ", s = ""; for (var i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+  var calling = false;   // o singură provocare odată: apăsat de două ori, prietenul primea două invitații
   function challenge(p, g) {
-    if (!p) return;
+    if (!p || calling) return;
     var t = x();
     if (GAME === "hub" || !window.__live) {
       // pagina principală: alegi jocul, apoi mergi în joc ca gazdă a camerei
@@ -186,20 +201,20 @@
         [].forEach.call(document.querySelectorAll("#duelMod .frG"), function (el) { el.onclick = function () { el.disabled = true; challenge(p, el.getAttribute("data-g")); }; });
         return;
       }
-      var c = code4();
+      var c = code4(); calling = true;
       rpc("invite_send", { other: p.id, g: g, c: c }).then(function (iid) {
         return ping(p.id, { k: "inv", id: iid, game: g, code: c }).then(function () { return iid; });
       }).then(function (iid) {
-        go(new URL(g + "/index.html?live=" + c + "&host=1&inv=" + iid + "&fu=" + p.id + "&fw=" + encodeURIComponent(p.n), document.baseURI).href);
-      }, function () { UI().toast(t.err); });
+        calling = false; go(new URL(g + "/index.html?live=" + c + "&host=1&inv=" + iid + "&fu=" + p.id + "&fw=" + encodeURIComponent(p.n), document.baseURI).href);
+      }, function () { calling = false; [].forEach.call(document.querySelectorAll("#duelMod .frG"), function (q) { q.disabled = false; }); UI().toast(t.err); });
       return;
     }
-    var code = window.__live.code();
+    var code = window.__live.code(); calling = true;
     rpc("invite_send", { other: p.id, g: GAME, c: code }).then(function (iid) {
-      UI().hide();
+      calling = false; UI().hide();
       hostFriend(code, p.n, iid, p.id);
       ping(p.id, { k: "inv", id: iid, game: GAME, code: code });
-    }, function () { msg(t.err); });
+    }, function () { calling = false; msg(t.err); });
   }
   // provocarea trimisă: aflăm dacă prietenul a refuzat (pe loc prin canal, altfel verificăm la câteva secunde)
   var W = null;
@@ -294,7 +309,7 @@
     lockModal();
   }
   function answerInvite(iv, ok) {
-    rpc("invite_answer", { iid: +iv.id, ok: ok }).then(function (r) {
+    return rpc("invite_answer", { iid: +iv.id, ok: ok }).then(function (r) {
       var from = iv.p ? iv.p.id : iv.from;
       if (!ok) { ping(from, { k: "dec", inv: +iv.id }); load().then(function () { if (document.getElementById("frBody")) render(); }, function () {}); return; }
       if (!r || !r.fresh) { load().catch(function () {}); return; }
@@ -335,7 +350,14 @@
     if (!askedOther) { askedOther = true; setTimeout(function () { if (!(window.__live && window.__live.busy())) askOtherDuel(); }, 1100); addEventListener("pageshow", function (e) { if (e.persisted) askOtherDuel(); }); }
     if (!(window.__duelUI || window.PDUELUI) || (GAME !== "hub" && !window.__live)) return setTimeout(init, 250);
     css(); addButton();
-    addEventListener("pastelo-online", function () { var m = document.getElementById("duelMod"); if (m && m.classList.contains("on") && document.getElementById("frBody") && DATA) render(); });
+    // cineva a intrat sau a ieșit de pe site: lista se redesenează doar dacă e vorba de un prieten de-al tău și nu cât scrii un cod
+    var onT = null, onPaint = function () {
+      onT = null; var m = document.getElementById("duelMod"), i = document.getElementById("frIn");
+      if (!(m && m.classList.contains("on") && document.getElementById("frBody") && DATA) || onSig() === onNow) return;
+      if (i && document.activeElement === i) { onT = setTimeout(onPaint, 1500); return; }
+      render("online");
+    };
+    addEventListener("pastelo-online", function () { if (!onT) onT = setTimeout(onPaint, 200); });
     // linkul ?friend=COD: adaugă prietenul (după conectare)
     var mm = /[?&]friend=([A-Za-z0-9]{6})/.exec(location.search);
     if (mm) { try { history.replaceState(null, "", location.pathname); localStorage.setItem("pastelo_friend_add", mm[1].toUpperCase()); } catch (e) {} }

@@ -362,8 +362,11 @@
     $("bmX").onclick = function () { $("bm").classList.remove("on"); };
     $("bmOk").onclick = function () { setBan(u.id, true, $("bmR").value.trim(), $("bmE")); };
   }
+  var banning = false;
   function setBan(id, ban, why, errEl) {
+    if (banning) return; banning = true;
     sb.rpc("admin_set_ban", { target: id, ban: ban, why: why || null }).then(function (r) {
+      banning = false;
       if (r.error) { errEl.textContent = /cannot_ban_admin/.test(r.error.message) ? "Contul de administrator nu poate fi suspendat." : r.error.message; return; }
       $("bm").classList.remove("on"); load(); profile(id);
     });
@@ -375,12 +378,14 @@
   function onStart() {
     if (onCh) return;
     onCh = sb.channel("pastelo-online", { config: { presence: { key: "admin-" + Math.random().toString(36).slice(2, 8) } } });
-    onCh.on("presence", { event: "sync" }, function () {
-      var st = onCh.presenceState(), seen = {}; ON = [];
+    var onT = null;
+    onCh.on("presence", { event: "sync" }, function () { if (!onT) onT = setTimeout(onSync, 400); });   // mulți intră și ies deodată: redesenăm o dată
+    var onSync = function () {
+      onT = null; var st = onCh.presenceState(), seen = {}; ON = [];
       Object.keys(st).forEach(function (k) { st[k].forEach(function (m) { if (!m.id) return; var key = m.id + "|" + m.p; if (seen[key]) { seen[key].tabs++; return; } m.tabs = 1; seen[key] = m; ON.push(m); }); });
       ON.sort(function (a, b) { return (a.t || 0) - (b.t || 0); });
-      drawOnline(); if (D) { drawDuels(); drawPush(); drawFb(); drawNews(); }
-    });
+      drawOnline(); if (D) { drawDuels(); drawPush(); }   // mesajele nu: se ștergea răspunsul scris pe jumătate când intra cineva pe site
+    };
     onCh.subscribe();
   }
   function since(t) { if (!t) return "–"; var m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 1 ? "acum" : m < 60 ? m + " min" : Math.floor(m / 60) + " h " + (m % 60) + " min"; }
@@ -486,6 +491,7 @@
     var K = { bug: "Problemă", idea: "Idee", other: "Altceva" };
     function ok(f, k) { return k === "all" ? true : k === "new" || k === "done" ? f.status === k : f.kind === k; }
     var rows = L.filter(function (f) { return ok(f, FBF); });
+    var half = {}; $("fbL").querySelectorAll(".fbRp").forEach(function (i) { if (i.value) half[i.dataset.r] = i.value; });   // răspunsurile începute rămân scrise
     document.querySelectorAll("#fbF button").forEach(function (b) { var n = L.filter(function (f) { return ok(f, b.dataset.f); }).length; b.querySelector("em").textContent = n ? fmt(n) : ""; });
     $("fbL").innerHTML = rows.length ? rows.map(function (f) {
       var who = f.uname ? esc(f.uname) + (f.uemail ? " · " + esc(f.uemail) : "") : "invitat";
@@ -493,11 +499,12 @@
         '<div class="fbM">' + esc(f.msg) + '</div>' +
         '<div class="fbD">' + esc(f.page || "") + (f.ua ? " · " + esc(f.ua) : "") + '</div>' +
         (f.reply ? '<div class="fbRe"><b>Răspunsul tău:</b> ' + esc(f.reply) + '</div>' : "") +
-        (f.status === "done" ? '<div class="fbD">' + (f.notified ? "Jucătorul a văzut că e rezolvat." : "Jucătorul va vedea mesajul „rezolvat” la următoarea intrare în joc.") + '</div>' : '<input class="fbRp" maxlength="600" placeholder="Răspuns pentru jucător (opțional) – îl vede în joc când apeși Rezolvat">') +
+        (f.status === "done" ? '<div class="fbD">' + (f.notified ? "Jucătorul a văzut că e rezolvat." : "Jucătorul va vedea mesajul „rezolvat” la următoarea intrare în joc.") + '</div>' : '<input class="fbRp" data-r="' + f.id + '" maxlength="600" placeholder="Răspuns pentru jucător (opțional) – îl vede în joc când apeși Rezolvat">') +
         '<div class="fbA">' + (f.email ? '<a class="mini" href="mailto:' + esc(f.email) + '?subject=' + encodeURIComponent("Pastelo – răspuns la mesajul tău") + '">Răspunde: ' + esc(f.email) + '</a>' : "") +
         (f.user_id ? '<button class="mini" data-u="' + esc(f.user_id) + '">Profil</button>' : "") +
         '<button class="mini" data-fb="' + f.id + '" data-st="' + (f.status === "done" ? "new" : "done") + '">' + (f.status === "done" ? "Redeschide" : "Rezolvat") + '</button></div></div>';
     }).join("") : '<p class="mut">' + (FBF === "done" ? "Niciun mesaj rezolvat încă." : FBF === "new" ? "Niciun mesaj nou. Totul e rezolvat." : "Niciun mesaj aici.") + '</p>';
+    $("fbL").querySelectorAll(".fbRp").forEach(function (i) { if (half[i.dataset.r]) i.value = half[i.dataset.r]; });
     $("fbL").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
     $("fbL").querySelectorAll("[data-fb]").forEach(function (b) { b.onclick = function () {
       b.disabled = true;

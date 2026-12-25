@@ -114,20 +114,29 @@
     q(".pdX").onclick = close; addEventListener("keydown", esc);
     var dn = false; m.addEventListener("pointerdown", function (e) { dn = e.target === m; }); m.addEventListener("click", function (e) { if (e.target === m && dn) close(); });
     function bt(tx, on, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = tx; b.className = on ? "on" : ""; b.onclick = fn; seg.appendChild(b); }
-    var req = 0;
+    var req = 0, seen = {}, askT = null, first = true;
     function load() {
       seg.innerHTML = ""; bt(t.today, !off, function () { off = 0; keep(); load(); }); bt(t.yest, off === 1, function () { off = 1; keep(); load(); });
       (o.vars || []).forEach(function (x) { bt(x[1], x[0] === v, function () { v = x[0]; keep(); load(); }); });
-      L.innerHTML = '<div class="pdE"></div>'; L.firstChild.textContent = t.load; q(".sub").textContent = o.g === "nuante" ? f(t.lvl, { v: v }) : ""; var my = ++req;
+      L.innerHTML = '<div class="pdE"></div>'; L.firstChild.textContent = t.load; q(".sub").textContent = o.g === "nuante" ? f(t.lvl, { v: v }) : ""; var my = ++req, k = v + "|" + day(off), c = seen[k];
+      clearTimeout(askT);
+      // fila deja văzută (în ultimul minut) se arată pe loc; la apăsări repezi pe mai multe file cerem doar una, cea la care s-a oprit jucătorul
+      if (c && Date.now() - c.t < 60000) { show(c.r); return; }
+      askT = setTimeout(function () { ask(my, k); }, first ? 0 : 220); first = false;
+    }
+    function ask(my, k) {
       rpc("day_board", { g: o.g, v: v, d: day(off) }).then(function (r) {
-        if (my !== req) return; var top = (r && r.top) || [];
-        q(".sub").textContent = [o.g === "nuante" ? f(t.lvl, { v: v }) : "", r.n ? f(r.n === 1 ? t.n1 : t.nn, { n: nf(r.n) }) : ""].filter(Boolean).join(" · ");
-        if (!top.length) { L.firstChild.textContent = t.none; return; }
-        L.innerHTML = ""; top.forEach(function (x) {
-          var e = document.createElement("div"); e.className = "pdR" + (x.r < 4 ? " r" + x.r : "") + (x.me ? " me" : ""); e.innerHTML = "<b></b><span></span><em></em>";
-          e.children[0].textContent = x.r; e.children[1].textContent = (x.n || t.pl) + (x.me ? " (" + t.you + ")" : ""); e.children[2].textContent = val(o, x); L.appendChild(e);
-        });
+        seen[k] = { r: r, t: Date.now() }; if (my === req) show(r);
       }, function () { if (my === req) L.firstChild.textContent = t.err; });
+    }
+    function show(r) {
+      var top = (r && r.top) || [];
+      q(".sub").textContent = [o.g === "nuante" ? f(t.lvl, { v: v }) : "", r.n ? f(r.n === 1 ? t.n1 : t.nn, { n: nf(r.n) }) : ""].filter(Boolean).join(" · ");
+      if (!top.length) { L.firstChild.textContent = t.none; return; }
+      L.innerHTML = ""; top.forEach(function (x) {
+        var e = document.createElement("div"); e.className = "pdR" + (x.r < 4 ? " r" + x.r : "") + (x.me ? " me" : ""); e.innerHTML = "<b></b><span></span><em></em>";
+        e.children[0].textContent = x.r; e.children[1].textContent = (x.n || t.pl) + (x.me ? " (" + t.you + ")" : ""); e.children[2].textContent = val(o, x); L.appendChild(e);
+      });
     }
     document.body.appendChild(m); load(); q(".pdX").focus({ preventScroll: true });
   }

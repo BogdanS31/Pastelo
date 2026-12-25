@@ -221,7 +221,7 @@
   setInterval(autosave, 30000);
 
   // ---------- interfață (doar pe pagina principală) ----------
-  var css = ".accM{position:fixed;inset:0;background:rgba(40,30,55,.35);display:none;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));z-index:30;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.accM.on{display:flex}.accM .card{width:min(92vw,370px);margin:auto;padding:22px;text-align:center;animation:pop .25s var(--ease-out,ease)}.accM h3{margin:0 0 6px;font-size:22px;font-weight:900}.accM p{color:var(--mut);margin:6px 0;font-size:14px}.accM .accIc{width:64px;height:64px;margin:0 auto 8px;display:block}.accM input{width:100%;font:inherit;font-weight:800;text-align:center;padding:12px;border-radius:var(--r-sm,14px);border:2px solid var(--cell);background:var(--bg);color:var(--ink);user-select:text;margin-top:6px}.accM .big{margin-top:10px;width:100%}.accM .ghost{background:var(--cell);color:var(--ink)}.accM .prov{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--bg);color:var(--ink);border:2px solid var(--cell)}.accM .prov svg{width:20px;height:20px}.accM .or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--mut);font-size:13px;font-weight:800}.accM .or:before,.accM .or:after{content:'';flex:1;height:2px;background:var(--cell);border-radius:2px}.accM .msg{min-height:20px;font-weight:800}.accM .msg.ok{color:var(--ink)}.accM .tiny{font-size:12.5px;line-height:1.4}.accM .tiny a{color:inherit}.accM .lnk{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;font-weight:800;text-decoration:underline;margin-top:12px;cursor:pointer}.accM .own{display:inline-flex;align-items:center;gap:10px;text-align:left;margin:8px auto 4px;padding:8px 16px 8px 10px;border-radius:16px;background:var(--bg);color:var(--ink)}.accM .own[hidden]{display:none}.accM .own .ownI svg{width:26px;height:26px;display:block}.accM .own b{display:block;font-weight:900;font-size:15px}.accM .own small{display:block;font-weight:700;font-size:12px;color:var(--mut)}.accM .who{font-weight:900;word-break:break-all;color:var(--ink)}.accM .pasteRow{display:flex;gap:8px;align-items:stretch}.accM .pasteRow input{flex:1;min-width:0;font-size:15px}.accM .pasteRow .big{width:auto;margin:6px 0 0;padding:0 14px;font-size:14px}.accM .two{display:grid;gap:8px;margin-top:10px}.accM .two .big{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}.accM .two small{font-size:12px;opacity:.75;font-weight:800}";
+  var css = ".accM{position:fixed;inset:0;background:rgba(40,30,55,.35);display:none;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));z-index:30;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.accM.on{display:flex}.accM .card{width:min(92vw,370px);margin:auto;padding:22px;text-align:center;animation:pop .25s var(--ease-out,ease)}.accM h3{margin:0 0 6px;font-size:22px;font-weight:900}.accM p{color:var(--mut);margin:6px 0;font-size:14px}.accM .accIc{width:64px;height:64px;margin:0 auto 8px;display:block}.accM input{width:100%;font:inherit;font-weight:800;text-align:center;padding:12px;border-radius:var(--r-sm,14px);border:2px solid var(--cell);background:var(--bg);color:var(--ink);user-select:text;margin-top:6px}.accM .big{margin-top:10px;width:100%}.accM .ghost{background:var(--cell);color:var(--ink)}.accM .prov{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--bg);color:var(--ink);border:2px solid var(--cell)}.accM .prov svg{width:20px;height:20px}.accM .or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--mut);font-size:13px;font-weight:800}.accM .or:before,.accM .or:after{content:'';flex:1;height:2px;background:var(--cell);border-radius:2px}.accM .msg{min-height:20px;font-weight:800}.accM .msg.ok{color:var(--ink)}.accM .tiny{font-size:12.5px;line-height:1.4}.accM .tiny a{color:inherit}.accM .lnk{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;font-weight:800;text-decoration:underline;margin-top:12px;cursor:pointer;font-variant-numeric:tabular-nums}.accM .big:disabled,.accM .lnk:disabled{opacity:.6;cursor:default}.accM .lnk:disabled{text-decoration:none}.accM .own{display:inline-flex;align-items:center;gap:10px;text-align:left;margin:8px auto 4px;padding:8px 16px 8px 10px;border-radius:16px;background:var(--bg);color:var(--ink)}.accM .own[hidden]{display:none}.accM .own .ownI svg{width:26px;height:26px;display:block}.accM .own b{display:block;font-weight:900;font-size:15px}.accM .own small{display:block;font-weight:700;font-size:12px;color:var(--mut)}.accM .who{font-weight:900;word-break:break-all;color:var(--ink)}.accM .pasteRow{display:flex;gap:8px;align-items:stretch}.accM .pasteRow input{flex:1;min-width:0;font-size:15px}.accM .pasteRow .big{width:auto;margin:6px 0 0;padding:0 14px;font-size:14px}.accM .two{display:grid;gap:8px;margin-top:10px}.accM .two .big{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}.accM .two small{font-size:12px;opacity:.75;font-weight:800}";
   // pictograme desenate (fără emoji)
   var IC_CLOUD = '<svg class="accIc" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 46h28a10 10 0 0 0 1-19.9A14 14 0 0 0 20 24a11 11 0 0 0-2 22z" fill="var(--p0,#7ec8e3)"/><circle cx="27" cy="35" r="2.6" fill="var(--ink,#3a3047)"/><circle cx="39" cy="35" r="2.6" fill="var(--ink,#3a3047)"/><path d="M29 40q4 3 8 0" stroke="var(--ink,#3a3047)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M48 14l1.6 3.4L53 19l-3.4 1.6L48 24l-1.6-3.4L43 19l3.4-1.6z" fill="var(--p4,#ffe28a)"/></svg>';
   var IC_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
@@ -361,10 +361,10 @@
     try { if (window.PNEWS) PNEWS.mount(c, !!user); } catch (e) {}
     // ce are contul: Pastelo Plus / fără reclame, cumpărat sau primit cadou (shared/pay.js)
     try { if (user && window.PPAY) PPAY.mount(); } catch (e) {}
-    var $ = function (id) { return document.getElementById(id); }, say = function (s) { $("accMsg").textContent = s; };
+    var $ = function (id) { return document.getElementById(id); }, say = function (s) { var m = $("accMsg"); if (m) m.textContent = s; };
     $("accClose").onclick = close;
     if (user) {
-      $("accSave").onclick = function () { say(x.busy); push(true).then(function () { say(ago(meta().at)); }, function () { say(navigator.onLine === false ? x.offline : x.err); }); };
+      $("accSave").onclick = function () { var b = this; b.disabled = true; say(x.busy); push(true).then(function () { say(ago(meta().at)); }, function () { say(navigator.onLine === false ? x.offline : x.err); }).then(function () { b.disabled = false; }); };
       // deconectare: întâi salvăm în cont; apoi dispozitivul revine la un jucător nou (rămân doar setările dispozitivului)
       $("accOut").onclick = function () {
         $("accOut").disabled = true; say(x.busy);
@@ -389,39 +389,52 @@
     } else if (pending()) {
       var pe = pending().e;
       // se acceptă linkul din e-mail (lipit) sau codul din cifre
+      // Enter, butonul și lipirea linkului pot porni toate odată, iar codul e bun o singură dată: verificăm o dată
       var ver = function () {
+        var bt = $("accVer"); if (!bt || bt.disabled) return;
         var raw = $("accCode").value.trim(), str = raw, req = null;
         for (var i = 0; i < 3 && /%3D|%26/i.test(str); i++) { try { str = decodeURIComponent(str); } catch (e) { break; } }
         var tk = str.match(/[?&#]token=([A-Za-z0-9_\-]+)/), ty = str.match(/[?&#]type=([a-z_]+)/);
         if (tk) req = { token_hash: tk[1], type: ty && ty[1] === "signup" ? "signup" : "magiclink" };
         else { var code = raw.replace(/\D/g, ""); if (code.length >= 6) req = { email: pe, token: code, type: "email" }; }
         if (!req) { say(x.badCode); return; }
-        $("accVer").disabled = true; say(x.busy);
+        bt.disabled = true; say(x.busy);
         sb.auth.verifyOtp(req).then(function (r) {
-          $("accVer").disabled = false;
+          bt.disabled = false;
           if (r.error) { if (/banned/i.test((r.error.code || "") + " " + (r.error.message || ""))) { close && close(); showBan(""); return; } say(navigator.onLine === false ? x.offline : x.badCode); return; }
           setPending(null);
           user = r.data && r.data.user || user; render();
-        });
+        }, function () { bt.disabled = false; say(navigator.onLine === false ? x.offline : x.err); });
       };
       $("accVer").onclick = ver;
       $("accCode").onkeydown = function (ev) { if (ev.key === "Enter") ver(); };
       $("accCode").oninput = function () { if (/token=|token%3D/i.test(this.value)) ver(); };
       if ($("accPaste")) $("accPaste").onclick = function () { navigator.clipboard.readText().then(function (t) { $("accCode").value = (t || "").trim(); if ($("accCode").value) ver(); }, function () { $("accCode").focus(); }); };
       tsMount($("accTs"));
-      $("accRe").onclick = function () { say(x.busy); sendCode(pe).then(function (ok) { say(ok === true ? x.resent : ok === "limit" ? LIM() : x.err); }); };
+      // „Trimite din nou” merge la un minut după ultimul e-mail (serverul îl refuză mai repede); cât mai e de așteptat se vede lângă text
+      var re = $("accRe"), cool = function () {
+        if (!document.body.contains(re)) return;
+        var p = pending(), d = p ? Date.now() - p.t : -1, s = d < 0 ? 0 : Math.ceil(60 - d / 1000);
+        re.disabled = s > 0; re.textContent = x.resend + (s > 0 ? " (" + s + ")" : ""); if (s > 0) setTimeout(cool, 1000);
+      };
+      cool();
+      re.onclick = function () {
+        re.disabled = true; say(x.busy);
+        sendCode(pe).then(function (ok) { if (ok === true) setPending(pe); say(ok === true ? x.resent : ok === "limit" ? LIM() : x.err); cool(); }, function () { say(x.err); cool(); });
+      };
       $("accOther").onclick = function () { setPending(null); render(); };
       setTimeout(function () { try { $("accCode").focus(); } catch (e) {} }, 50);
     } else {
       var send = function () {
+        var b = $("accSend"); if (!b || b.disabled) return;   // Enter și butonul, sau o apăsare dublă: un singur e-mail
         var e = $("accMail").value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { say(x.bad); return; }
-        $("accSend").disabled = true; say(x.busy);
+        b.disabled = true; say(x.busy);
         sendCode(e).then(function (ok) {
-          $("accSend").disabled = false;
+          b.disabled = false;
           if (ok !== true) { say(ok === "limit" ? LIM() : navigator.onLine === false ? x.offline : x.err); return; }
           setPending(e); render();
-        });
+        }, function () { b.disabled = false; say(x.err); });
       };
       $("accSend").onclick = send;
       tsMount($("accTs"));
@@ -519,7 +532,7 @@
     if (!user || !CC || !sb) return; var k = user.id.slice(0, 8) + CC + dayS(); try { if (localStorage.getItem("pastelo_ccs") === k) return; } catch (e) {}
     sb.rpc("set_cc", { c: CC }).then(function (r) { if (!r.error) try { localStorage.setItem("pastelo_ccs", k); } catch (e) {} });
   }
-  var pres = null, presT = Date.now();
+  var pres = null, presT = Date.now(), presOn = false, presW = null, presS = "";
   function presPayload() {
     var nm = ""; try { nm = String(JSON.parse(localStorage.getItem("pst_lbName") || '""') || "").slice(0, 24); } catch (e) {}
     var pg = IS_HUB ? "hub" : (location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "hub");
@@ -532,10 +545,16 @@
     lib().then(function () {
       if (pres) return;
       pres = sb.channel("pastelo-online", { config: { presence: { key: Math.random().toString(36).slice(2, 10) } } });
-      pres.subscribe(function (st) { if (st === "SUBSCRIBED") { try { pres.track(presPayload()); } catch (e) {} } });
+      pres.subscribe(function (st) { presOn = st === "SUBSCRIBED"; presS = ""; if (presOn) presSend(); });
     }).catch(function () {});
   }
-  function presUpdate() { if (pres) setTimeout(function () { try { pres.track(presPayload()); } catch (e) {} }, 0); }
+  function presSend() {
+    clearTimeout(presW); presW = null; if (!presOn) return;
+    var p = presPayload(), s = JSON.stringify(p); if (s === presS) return; presS = s;
+    try { Promise.resolve(pres.track(p)).then(function (r) { if (r !== "ok" && presS === s) presS = ""; }, function () { presS = ""; }); } catch (e) { presS = ""; }
+  }
+  // schimbările venite una după alta (conectare, nume, scor în duel) pleacă împreună, iar dacă nu s-a schimbat nimic nu pleacă nimic
+  function presUpdate() { if (presOn && !presW) presW = setTimeout(presSend, 300); }
   window.__presUpdate = presUpdate;
   setTimeout(country, 1200); setTimeout(sendCc, 7000);
   setTimeout(presStart, 2500);

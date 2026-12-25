@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v270: apăsări duble și cereri repetate: un singur indiciu, e-mail, invitație sau cerere la o apăsare dublă; noutățile pe e-mail rămân cum arată butonul; codul de prieten și răspunsul din admin nu se mai șterg când intră cineva pe site; mult mai puține mesaje „online”
 - v269: pagini legale: acord la conectare (8 limbi), Confidențialitate completată (prieteni și dueluri, memento, protecție la abuzuri), Termeni: ce se vinde acum și cum vin notificările; textul memento-ului spune exact ce notificări vin
 - v268: Trio: piesele speciale pornesc oriunde le muți sau la două atingeri, patru la fel în pătrat lasă o săgeată; Suma 10: cifrele ies clar pe întunecat; Trio, Picături și Puzzle se schimbă și ele când telefonul trece pe întunecat
 - v267: termeni, prețuri, licențe și Plus: jocurile noi (Suma 10, Puzzle, Picături, Trio), avantajele Plus pentru ele și precizarea că Pastelo e un proiect independent, în 8 limbi

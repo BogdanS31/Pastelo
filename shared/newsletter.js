@@ -23,6 +23,7 @@
 
   var all = true;   // false = acordul vechi, doar pentru jocuri noi
   var state = null;   // null = încă necunoscut
+  var srv = null, want = 0, busyN = 0, line = Promise.resolve();   // srv = ultima stare confirmată de server; alegerile pleacă pe rând
   // ultima stare știută, pe cont: butonul apare corect de la început, fără să aștepte serverul (serverul rămâne sursa adevărată)
   var CK = "pastelo_news", seq = 0;
   function uid() { try { return PACC.user().id; } catch (e) {} try { return (localStorage.getItem("pastelo_sb_auth") && JSON.parse(localStorage.getItem("pastelo_acc")).uid) || ""; } catch (e) { return ""; } }
@@ -33,16 +34,22 @@
     if (!signed()) { state = null; paint(); return Promise.resolve(false); }
     var my = ++seq, u = uid();
     return rpc("newsletter_info").then(function (v) {
-      if (my !== seq || u !== uid()) return state;   // între timp jucătorul a apăsat sau a schimbat contul: răspunsul e vechi
-      state = !!(v && v.on); all = !state || !!v.all; remember(); paint(); return state;
+      if (my !== seq || busyN || u !== uid()) return state;   // între timp jucătorul a apăsat sau a schimbat contul: răspunsul e vechi
+      state = !!(v && v.on); all = !state || !!v.all; srv = [state, all]; remember(); paint(); return state;
     }, function () { if (!again) setTimeout(function () { if (my === seq) load(true); }, 4000); return state; });
   }
   function setOn(v) {
-    var t = x(), my = ++seq, was = state, wasAll = all; state = !!v; paint();
+    var t = x(), my = ++want, was = [state, all]; seq++; busyN++; state = !!v; paint();
     var send = function () { return rpc("newsletter_set", { v: !!v, lg: code(), sc: "all" }); };
-    return send().catch(function () { return new Promise(function (r) { setTimeout(r, 1200); }).then(send); }).then(function (r) {
-      if (my !== seq) return; state = !!r; all = true; remember(); paint(); toast(state ? t.on : t.off);
-    }, function () { if (my !== seq) return; state = was; all = wasAll; paint(); toast(t.err); });   // nesalvat: butonul se întoarce, nu arată fals
+    // din mai multe apăsări la rând pleacă doar ultima, după ce s-a terminat cea dinainte: trimise deodată, „pornit” putea ajunge pe server după „oprit”
+    line = line.then(function () {
+      if (my !== want) return;
+      return send().catch(function () { return new Promise(function (r) { setTimeout(r, 1200); }).then(function () { return my === want ? send() : null; }); }).then(function (r) {
+        if (r !== null) srv = [!!r, true];
+        if (my !== want) return; state = !!r; all = true; remember(); paint(); toast(state ? t.on : t.off);
+      }, function () { if (my !== want) return; var b = srv || was; state = b[0]; all = b[1]; paint(); toast(t.err); });   // nesalvat: butonul se întoarce, nu arată fals
+    }).then(function () { busyN--; });
+    return line;
   }
 
   function css() {
@@ -121,7 +128,7 @@
   function afterSign() {
     if (!signed()) { if (uid()) { recall(); return; } state = null; seen = ""; paint(); return; }
     var pend = false; try { pend = localStorage.getItem(PEND) === "1"; } catch (e) {}
-    if (seen !== uid()) { seen = uid(); state = null; recall(); if (!pend) load(); }
+    if (seen !== uid()) { seen = uid(); state = srv = null; recall(); if (!pend) load(); }
     if (pend) { try { localStorage.removeItem(PEND); } catch (e) {} setOn(true); }
   }
 

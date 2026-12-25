@@ -155,7 +155,9 @@
   function esc(t) { var d = document.createElement("i"); d.textContent = t; return d.innerHTML; }
   function toast(t) { var el = document.getElementById("toast"); if (!el) return; el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.remove("on"); }, 2600); }
 
+  var sentAt = 0;
   function share(text, url) {
+    if (Date.now() - sentAt < 1500) return; sentAt = Date.now();   // apăsare dublă: o singură fereastră de trimis
     live();
     var full = text + "\n" + url;
     if (navigator.share) { navigator.share({ text: full }).catch(function (e) { if (!e || e.name !== "AbortError") copy(full); }); return; }

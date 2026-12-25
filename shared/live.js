@@ -126,13 +126,15 @@
       });
       lw.subscribe();
       var ow = wsb.channel("pastelo-online", { config: { presence: { key: "w" + myId } } });
-      ow.on("presence", { event: "sync" }, function () {
-        var st = ow.presenceState(), ids = {};
+      var owT = null;
+      ow.on("presence", { event: "sync" }, function () { if (!owT) owT = setTimeout(owSync, 350); });   // mulți intră și ies deodată: numărăm o dată, nu la fiecare
+      var owSync = function () {
+        owT = null; var st = ow.presenceState(), ids = {};
         W.online = Object.keys(st).filter(function (k) { return !(st[k] || []).some(function (m) { return m && m.id === rawId(); }); }).length; paintOnline();
         // cine e online acum (conturi): pentru lista de prieteni (shared/friends.js)
         Object.keys(st).forEach(function (k) { (st[k] || []).forEach(function (m) { if (m && m.k === "acc" && m.id) ids[m.id] = { p: m.p, d: m.d || null }; }); });
         window.__pOnline = ids; try { dispatchEvent(new Event("pastelo-online")); } catch (e) {}
-      });
+      };
       ow.subscribe();
     }, function () {});
   }

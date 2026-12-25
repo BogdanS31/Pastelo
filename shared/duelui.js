@@ -51,7 +51,9 @@
     try { if (/[?&]live=/.test(location.search)) history.replaceState(null, "", location.pathname); } catch (e) {}
   }
   var COPIED = { ro: "Linkul a fost copiat. Lipește-l în conversație!", en: "Link copied. Paste it into your chat!", ru: "Ссылка скопирована. Вставьте её в чат!", es: "Enlace copiado. ¡Pégalo en el chat!", pt: "Link copiado. Cole-o na conversa!", fr: "Lien copié. Colle-le dans la discussion !", de: "Link kopiert. Füge ihn im Chat ein!", it: "Link copiato. Incollalo nella chat!" };
+  var sentAt = 0;
   function share(text, url) {
+    if (Date.now() - sentAt < 1500) return; sentAt = Date.now();   // apăsare dublă: o singură fereastră de trimis
     live();
     var full = text + "\n" + url, c = (window.PL && PL.code) || "ro";
     function copy() { (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject()).then(function () { toast(COPIED[c] || COPIED.en); }, function () { window.prompt("", full); }); }
