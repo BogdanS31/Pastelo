@@ -91,7 +91,9 @@
     var st = document.createElement("style"); st.id = "liveCss";
     st.textContent =
       "#bLive .dot,#duelMod .ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5cc98a;margin-right:6px;vertical-align:1px;box-shadow:0 0 0 0 rgba(92,201,138,.6);animation:lpulse 1.8s infinite}@keyframes lpulse{70%{box-shadow:0 0 0 7px rgba(92,201,138,0)}100%{box-shadow:0 0 0 0 rgba(92,201,138,0)}}#duelMod .lon{font-size:13px;font-weight:800;color:var(--ink,#3d3550);margin:-2px 0 8px}" +
-      "#bLive{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550;display:flex;flex-direction:column;align-items:center}#bLive .lt{display:flex;align-items:center;gap:8px}#bLive .duelIc{width:24px;height:24px}" +
+// intrarea în duel, din meniul jocului: un card ca celelalte, cu două table mici în culorile temei
+      "#menu #bLive{display:block;width:100%;max-width:none;margin:0;padding:18px;border:0;border-radius:26px;background:var(--card);color:var(--ink);box-shadow:0 2px 12px var(--sh);font:inherit;text-align:left;cursor:pointer;animation:none}#menu #bLive:active{transform:scale(.985)}#bLive .dR{display:flex;gap:14px;align-items:center}#bLive .dX{flex:1;min-width:0}#bLive .dX b{display:block;font-size:21px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}#bLive small{display:block;margin-top:4px;font-size:14px;font-weight:600;line-height:1.35;color:var(--mut)}#bLive small::first-letter{text-transform:uppercase}#bLive .dG{display:block;margin-top:12px;padding:12px;border-radius:99px;background:var(--p4);color:#3d3550;font-weight:800;font-size:17px;text-align:center}" +
+      "#bLive .dT{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;width:92px;height:92px;border-radius:16px;background:color-mix(in srgb,var(--p4) 34%,var(--card))}#bLive .dT span{display:grid;grid-template-columns:repeat(3,9px);gap:2px;padding:3px;border-radius:7px;background:color-mix(in srgb,var(--card) 62%,transparent)}#bLive .dT span:first-child{transform:rotate(-5deg)}#bLive .dT span:last-child{transform:rotate(5deg)}#bLive .dT i{width:9px;height:9px;border-radius:3px}" +
       "#liveHud{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94vw,420px);display:none;align-items:center;gap:10px;background:var(--card,#fff);border-radius:20px;box-shadow:0 8px 24px rgba(40,30,55,.18);padding:8px 12px;z-index:25;font-weight:800;color:var(--ink,#3d3550)}" +
       "#liveHud.on{display:flex}#liveHud .tm{font-size:22px;font-weight:900;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}#liveHud .tm.lo{color:#e8687e}" +
       "#liveHud .op{flex:1;min-width:0}#liveHud .op small{display:block;font-size:12px;color:var(--mut,#8a8398);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#liveHud .op b{font-size:20px;font-weight:900}#liveHud .op b.ahead{color:#e8687e}" +
@@ -159,6 +161,14 @@
     var b = document.getElementById("bLive"), txt = onlineText();
     if (b) { var sm = b.querySelector("small"); if (txt) { sm.innerHTML = '<span class="dot"></span>'; sm.appendChild(document.createTextNode(txt)); } else sm.textContent = x().sub; }
     var l = document.getElementById("liveOn"); if (l) { if (txt) { l.innerHTML = '<span class="ldot"></span>'; l.appendChild(document.createTextNode(txt)); l.hidden = false; } else l.hidden = true; }
+  }
+
+  var PLAY = { ro: "Joacă", en: "Play", ru: "Играть", es: "Jugar", pt: "Jogar", fr: "Jouer", de: "Spielen", it: "Gioca" };
+  // cele două table mici: la Blocuri linii aproape gata, la Nuanțe câte un degrade; fiecare jucător cu culorile lui
+  function thumb(k) {
+    var o = "", i, c, P = [["...a..aa.aabbab", 0, 1], ["..a.aa.abaabbab", 2, 3]][k];
+    for (i = 0; i < 15; i++) { c = A.race ? "color-mix(in srgb,var(--p" + (k ? 2 : 0) + ") " + (100 - Math.floor(i / 3) * 20 - i % 3 * 8) + "%,var(--p" + (k ? 4 : 1) + "))" : { a: "var(--p" + P[1] + ")", b: "var(--p" + P[2] + ")" }[P[0].charAt(i)]; o += "<i" + (c ? ' style="background:' + c + '"' : "") + "></i>"; }
+    return "<span>" + o + "</span>";
   }
 
   // ---------- meniul ----------
@@ -603,9 +613,9 @@
     css(); hookEnd();
     var t = x();
     if (!document.getElementById("bLive")) {
-      var b = document.createElement("button"); b.className = "big sm"; b.id = "bLive";
-      b.innerHTML = '<span class="lt">' + U().icon + "<span></span></span><small></small>";
-      b.querySelector(".lt span").textContent = t.btn; b.querySelector("small").textContent = t.sub;
+      var b = document.createElement("button"); b.type = "button"; b.id = "bLive";
+      b.innerHTML = '<span class="dR"><span class="dT" aria-hidden="true">' + thumb(0) + thumb(1) + '</span><span class="dX"><b></b><small></small></span></span><span class="dG"></span>';
+      b.querySelector("b").textContent = t.btn; b.querySelector("small").textContent = t.sub; b.querySelector(".dG").textContent = PLAY[(window.PL && PL.code) || "ro"] || PLAY.en;
       b.onclick = function () { if (A.beforeOpen) A.beforeOpen(); openMenu(); };
       A.addButton(b);
     }

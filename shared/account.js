@@ -72,7 +72,7 @@
   }
 
   // ---------- Supabase (încărcat la nevoie) ----------
-  var sb = null, loading = null, user = null, listeners = [];
+  var sb = null, loading = null, user = null, listeners = [], synced = false;
   function lib() {
     if (sb) return Promise.resolve(sb);
     if (loading) return loading;
@@ -217,7 +217,7 @@
         user = session ? session.user : null;
         emit();
         if (user && user.id !== was && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION")) {
-          reconcile().catch(function () {});
+          reconcile().catch(function () {}).then(function () { synced = true; });
           // linkul de conectare lasă #access_token=... în adresă; îl curățăm
           if (/access_token=|error_description=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
         }
@@ -450,7 +450,8 @@
       $("accSend").onclick = send;
       tsMount($("accTs"));
       $("accMail").onkeydown = function (ev) { if (ev.key === "Enter") send(); };
-      if ($("accG")) $("accG").onclick = function () { started(); sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HUB } }); };
+      // „select_account”: Google arată mereu lista de conturi; altfel intră singur cu ultimul folosit și nu poți alege altul
+      if ($("accG")) $("accG").onclick = function () { started(); sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HUB, queryParams: { prompt: "select_account" } } }); };
       if ($("accA")) $("accA").onclick = function () { started(); sb.auth.signInWithOAuth({ provider: "apple", options: { redirectTo: HUB } }); };
     }
   }
@@ -665,6 +666,7 @@
     client: function () { return lib().then(function () { return sb; }); },
     open: open,
     user: function () { return user; },
+    synced: function () { return synced; },   // progresul contului a fost potrivit cu cel de aici (shared/cadou.js așteaptă asta)
     // eticheta butonului de cont (fără să încarce biblioteca dacă nu e cazul)
     label: function () { var x = L(), m = meta(), u = user || (signedBefore && m.email ? { email: m.email } : null); return u ? x.btnIn.replace("{e}", u.email || "") : x.btnOut; },
     onChange: function (f) { listeners.push(f); }

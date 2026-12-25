@@ -22,7 +22,7 @@
     "#duelMod .pl b{display:block;font-size:26px;font-weight:900}#duelMod .pl i{font-style:normal;display:block;height:24px}#duelMod .pl i svg{width:22px;height:22px}" +
     "#duelMod .vsT{align-self:center;font-weight:900;color:var(--mut,#8a8398)}" +
     "#duelMod .big{margin-top:8px;width:100%;display:block}#duelMod .big.ghost{background:var(--cell)!important;color:var(--ink)}#duelMod .dGo{background:linear-gradient(90deg,var(--p4),var(--p0))!important;color:#3d3550}" +
-    "#bLive{width:100%;margin-top:12px}";
+    "";
   function ensure() {
     if (document.getElementById("duelMod")) return;
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);

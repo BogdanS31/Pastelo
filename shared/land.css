@@ -49,7 +49,7 @@
   /* meniurile Nuanțe și Cuvinte: cartonașele unul lângă altul */
   .pgN #menu, .pgC #menu, .pgB #menu { padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
   .pgN #menu .in, .pgC #menu .in, .pgB #menu .in { max-width: 860px; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 10px 14px; padding: 8px 14px 20px; }
-  .pgN #menu .mTop, .pgC #menu .mTop, .pgN #menu .hero, .pgC #menu .hero, .pgN #menu .mHelp, .pgC #menu .mHelp, .pgB #menu .mTop, .pgB #menu .hero, .pgB #menu .mHelp, .pgB #menu #bLive { grid-column: 1 / -1; }
+  .pgN #menu .mTop, .pgC #menu .mTop, .pgN #menu .hero, .pgC #menu .hero, .pgN #menu .mHelp, .pgC #menu .mHelp, .pgB #menu .mTop, .pgB #menu .hero, .pgB #menu .mHelp { grid-column: 1 / -1; }
   .pgN #menu .hero, .pgC #menu .hero, .pgB #menu .hero { margin-top: -52px; pointer-events: none; }
   .pgN #menu .hgrid, .pgC #menu .jel, .pgB #menu #tiles { display: none; } .pgB #menu .hero h1 { font-size: 28px; }
   .pgN #menu .hero h2, .pgC #menu .hero h2 { font-size: 28px; line-height: 34px; margin: 0; }

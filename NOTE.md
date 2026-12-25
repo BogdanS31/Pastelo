@@ -550,3 +550,11 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Misiunile din meniu: se văd 3 (`SHOW` în shared/daily.js), restul la „Mai multe”; cele neterminate sunt primele.
 - Pagina principală: la întoarcerea dintr-un joc rămâne în față cartonașul lui (`sessionStorage pst_lastg`, scris de shared/daily.js; `backCard()`).
 - Profil: o figurină cu lacăt apăsată își arată numele și cum se obține (`PFIG.howText`, `#figHow`). Butonul „Plus” apare doar când plata e pornită.
+
+## v281 – misiuni pe trei trepte, cadouri din admin
+
+- Misiuni: 7 pe zi în fiecare joc (`TIER`: 3 ușoare, 2 medii, 2 super grele); premii 2 / 4 / 8 (Picături 1 / 2 / 4). La Nuanțe, misiunile de pe locurile 2, 4, 6 dau priviri la grilă (`m.u = "e"`, rezerva `pst_bk_nu_e`, `PCH.eyes/takeEye`). În română „de” se pune singur după numere (20+, sute rotunde).
+- Cadouri: panoul admin → „Cadouri” (tuturor, doar conturilor sau unui singur jucător căutat după nume, e-mail, cod de prieten ori cod de invitat). Serverul: `tools/server/bonuses.sql`. În joc: `shared/cadou.js` (întreabă cel mult o dată la 10 minute; cu cont, doar pe pagina principală, după sincronizare – `PACC.synced()`). Mutările de la Trio: `pst_bm_trio`, cel mult 5 pe partidă, nu la provocarea zilei.
+- Antetul paginii principale: figurina într-un inel (`--xp`), nivelul pe inel, insignele sub nume; prietenii și setările în `.duo2`.
+- „Duel live” din meniuri e un card (`#bLive`, shared/live.js), cu două table mici în culorile temei.
+- Google: `prompt: select_account`, ca să se poată alege alt cont.

@@ -11,19 +11,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=280"></script>
-<script src="shared/icons.js?v=280"></script>
-<script src="shared/pwa.js?v=280" defer></script>
-<script src="shared/push.js?v=280" defer></script>
-<script src="shared/account.js?v=280" data-hub></script>
-<script src="shared/pay.js?v=280"></script>
-<script src="shared/names.js?v=280" defer></script>
-<script src="shared/plusx.js?v=280"></script>
-<script src="shared/mytheme.js?v=280"></script>
-<script src="shared/feedback.js?v=280" defer></script>
-<script src="shared/newsletter.js?v=280" defer></script>
-<script src="shared/nozoom.js?v=280"></script>
-<script src="shared/update.js?v=280" data-v="280"></script>
+<script src="shared/lang.js?v=281"></script>
+<script src="shared/icons.js?v=281"></script>
+<script src="shared/pwa.js?v=281" defer></script>
+<script src="shared/push.js?v=281" defer></script>
+<script src="shared/account.js?v=281" data-hub></script>
+<script src="shared/cadou.js?v=281" defer></script>
+<script src="shared/pay.js?v=281"></script>
+<script src="shared/names.js?v=281" defer></script>
+<script src="shared/plusx.js?v=281"></script>
+<script src="shared/mytheme.js?v=281"></script>
+<script src="shared/feedback.js?v=281" defer></script>
+<script src="shared/newsletter.js?v=281" defer></script>
+<script src="shared/nozoom.js?v=281"></script>
+<script src="shared/update.js?v=281" data-v="281"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -38,15 +39,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=3">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri, aranjează culorile la Nuanțe și golește tabla la Suma 10.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=280">
-<script src="shared/figurine.js?v=280"></script>
-<script src="shared/plus.js?v=280"></script>
-<script src="shared/shop.js?v=280"></script>
-<script src="shared/duelui.js?v=280"></script>
-<script src="shared/homeart.js?v=280"></script>
-<script src="shared/daily.js?v=280"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=281">
+<script src="shared/figurine.js?v=281"></script>
+<script src="shared/plus.js?v=281"></script>
+<script src="shared/shop.js?v=281"></script>
+<script src="shared/duelui.js?v=281"></script>
+<script src="shared/homeart.js?v=281"></script>
+<script src="shared/daily.js?v=281"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=280"></script>
+<script src="shared/friends.js?v=281"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -54,19 +55,19 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   /* ---------- bara de sus: profil + limbă ---------- */
   .top { display: flex; align-items: center; gap: 10px; }
-  .me { flex: 1; display: flex; align-items: center; gap: 10px; padding: 7px 12px 9px 8px; border-radius: var(--r-pill); text-align: left; min-width: 0; }
-  .me .av { width: 40px; height: 40px; flex: none; }
-  .me .who { min-width: 0; flex: 1; }
-  .me .who b { display: block; font-size: 15px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .xpbar { display: block; height: 6px; border-radius: 6px; background: var(--cell); overflow: hidden; margin: 5px 16px 0 0; max-width: 240px; }   /* se oprește înainte de colțul rotunjit */
-  .me:has(.mini:not(:empty)) .xpbar { margin-right: 0; }
-  @media (max-width: 430px) { .me:has(.mini:not(:empty)) { gap: 8px; padding-right: 10px; } .me:has(.mini:not(:empty)) .lvl { font-size: 11px; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; } .me .mini { padding-left: 0; } .me .mini i { width: 27px; height: 27px; } .me .mini > * + * { margin-left: -15px; } .me:has(.mini:not(:empty)) .who b { font-size: 14px; } }
-  .xpbar i { display: block; height: 100%; width: 0; background: var(--rb); background-size: 200% 100%; border-radius: 6px; transition: width .8s var(--ease-out); }
-  /* insignele câștigate, în dreapta profilului */
-  .mini { display: flex; align-items: center; flex: none; padding-left: 4px; }
+  /* v281: figurina într-un inel care se umple cu experiența, nivelul pe inel, sub nume insignele alese; în dreapta, prietenii și setările într-un singur buton lat */
+  .me { flex: 1; display: flex; align-items: center; gap: 12px; padding: 2px; text-align: left; min-width: 0; border-radius: 30px; background: none; }
+  .me .rg { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(transparent calc(var(--xp, 0) * 360deg), var(--cell) 0), conic-gradient(#f59bb4, #f9bb7f 90deg, #fbe08a 180deg, #8fdcb4 270deg, #8cc4f0 360deg); box-shadow: 0 2px 12px var(--sh); }
+  .me .rg::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--card); }
+  .me .ln { position: absolute; right: -3px; bottom: -3px; min-width: 23px; height: 23px; padding: 0 6px; border-radius: 12px; background: var(--ink); color: var(--card); font-weight: 900; font-size: 12.5px; line-height: 23px; text-align: center; box-shadow: 0 0 0 3px var(--bg); }
+  .me .who { min-width: 0; flex: 1; } .me .who > b { display: block; font-size: 18px; font-weight: 900; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .me .sb { display: flex; align-items: center; gap: 8px; margin-top: 3px; min-height: 26px; min-width: 0; } .me .lvl { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
+  .duo2 { display: flex; flex: none; background: var(--card); border-radius: 22px; box-shadow: 0 2px 12px var(--sh); padding: 0 2px; } .duo2 .ico { background: none; box-shadow: none; margin: 0 !important; } .duo2 .ico + .ico { position: relative; } .duo2 .ico + .ico::before { content: ""; position: absolute; left: 0; top: 13px; bottom: 13px; width: 2px; border-radius: 2px; background: var(--cell); }
+  @media (max-width: 350px) { .me:has(.mini:not(:empty)) .lvl { display: none; } }
+  /* insignele alese, sub nume */
+  .mini { display: flex; align-items: center; flex: none; gap: 5px; }
   .mini:empty { display: none; }
-  .mini i { width: 32px; height: 32px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-style: normal; font-size: 17px; margin-left: -8px; box-shadow: 0 0 0 2.5px var(--card); animation: pop .4s var(--ease-out) both; }
-  .mini i:first-child { margin-left: 0; }
+  .mini i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 15px; animation: pop .4s var(--ease-out) both; }
   /* alegerea insignelor fixate, în fereastra profilului */
   .pinT { margin: 14px 0 8px; font-size: 14px; font-weight: 800; color: var(--ink); }
   .pins { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -86,7 +87,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .pinNote { font-size: 13px; }
   .av { display: block; }
   .av svg { width: 100%; height: 100%; overflow: visible; }
-  .me .av { width: 40px; height: 46px; margin-top: -6px; }
+  .me .av { position: relative; width: 36px; height: 41px; margin-top: -5px; }
   /* figurinele: un singur rând care se derulează lateral, ca meniul de profil să rămână scurt */
   .pins.figs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; padding: 6px 14px 10px; margin: 0 -10px; scroll-snap-type: x proximity; scroll-padding: 0 14px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
   .pins.figs button { flex: 0 0 auto; width: 46px; height: 52px; border-radius: 14px; padding: 3px; scroll-snap-align: start; }
@@ -179,7 +180,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   /* telefonul întors pe lat: bara și titlul pe un rând, mai multe jocuri unul lângă altul (se trag lateral), iar jos ziua și insignele alături */
   @media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
     .wrap { --sx: max(18px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); max-width: 980px; padding: 8px var(--sx) 26px; }
-    .top { position: relative; z-index: 2; } .top .me { flex: 0 1 clamp(186px, 29vw, 270px); padding: 4px 12px 6px 7px; } .top .me + * { margin-left: auto; } .hero { margin: -46px 0 10px !important; pointer-events: none; position: relative; z-index: 3; } .hero h1 { font-size: 30px !important; } .hero h1 > * { pointer-events: auto; }
+    .top { position: relative; z-index: 2; } .top .me { flex: 0 1 clamp(186px, 29vw, 270px); padding: 0; } .top .me + * { margin-left: auto; } .hero { margin: -46px 0 10px !important; pointer-events: none; position: relative; z-index: 3; } .hero h1 { font-size: 30px !important; } .hero h1 > * { pointer-events: auto; }
     .nxt { --ah: clamp(96px, 30vh, 128px); margin: 0 calc(50% - 50vw); } .games { padding: 4px max(var(--sx), calc(50vw - 490px + var(--sx))) 12px; scroll-padding: 0 var(--sx); scroll-snap-type: x proximity; }
     .game { flex: 0 0 238px; scroll-snap-align: start; border-radius: 22px; } .game .icon, .ndots, .shelf, .col1 h3.sec, .nar { display: none !important; }
     .game .gb { padding: 10px 14px 0; align-items: flex-start; } .game .info b { font-size: 17.5px; } .game .state { font-size: 12.5px; } .game .cta { height: 40px; font-size: 15px; border-radius: 13px; margin: 9px 12px 12px; } .game .lab { left: 10px; top: 10px; font-size: 12px; padding: 4px 10px; }
@@ -340,7 +341,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=280">
+<link rel="stylesheet" href="shared/btn.css?v=281">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
 </head>
 <body>
@@ -360,13 +361,12 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
 <div class="wrap">
   <div class="top">
-    <button class="me card" id="meBtn">
-      <span class="av" id="meAv"></span>
-      <span class="who"><b><span id="meName"></span> <span class="plusTag" id="plusTag" hidden>Plus</span></b><span class="lvl" id="meLvl"></span><span class="xpbar"><i id="meXp"></i></span></span>
-      <span class="mini" id="meBd" aria-hidden="true"></span>
+    <button class="me" id="meBtn">
+      <span class="rg" id="meRg"><span class="av" id="meAv"></span><span class="ln" id="meLn">1</span></span>
+      <span class="who"><b><span id="meName"></span> <span class="plusTag" id="plusTag" hidden>Plus</span></b><span class="sb"><span class="mini" id="meBd" aria-hidden="true"></span><span class="lvl" id="meLvl"></span></span></span>
     </button>
-    <button class="ico" id="frBtn" type="button" aria-label="Prieteni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 19.5v-2.2c0-2.6 2.1-4.6 4.7-4.6h1.6c2.6 0 4.7 2 4.7 4.6v2.2"/><circle cx="9" cy="8" r="3.3"/><path d="M15.6 12.9h.6c2.4 0 4.3 1.9 4.3 4.3v2.3"/><path d="M15 4.9a3.1 3.1 0 0 1 0 6"/></svg><span class="frN"></span></button>
-    <button class="ico" id="setBtn"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <div class="duo2"><button class="ico" id="frBtn" type="button" aria-label="Prieteni"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 19.5v-2.2c0-2.6 2.1-4.6 4.7-4.6h1.6c2.6 0 4.7 2 4.7 4.6v2.2"/><circle cx="9" cy="8" r="3.3"/><path d="M15.6 12.9h.6c2.4 0 4.3 1.9 4.3 4.3v2.3"/><path d="M15 4.9a3.1 3.1 0 0 1 0 6"/></svg><span class="frN"></span></button>
+    <button class="ico" id="setBtn"><svg class="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   </div>
 
   <header class="hero">
@@ -936,11 +936,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var color = COLORS[get("avatar", 0)] || COLORS[0];
     drawAvatars(color, null);
     $("meName").textContent = get("lbName", "") || x.guest;
-    $("meLvl").textContent = x.lvl.replace("{n}", D.level) + " · " + nf(D.xpIn) + "/" + nf(D.xpNeed) + " " + (x.xp || "XP");
+    $("meLn").textContent = D.level; $("meBtn").title = x.lvl.replace("{n}", D.level); $("meLvl").textContent = nf(D.xpIn) + "/" + nf(D.xpNeed) + " " + (x.xp || "XP");
     var plus = get("plus", false) === true || get("free", false) === true;
     $("meBtn").classList.toggle("plus", plus);
     $("plusTag").hidden = !plus; if (window.PIC && !$("plusTag").querySelector("svg")) $("plusTag").insertAdjacentHTML("afterbegin", PIC("sparkle"));
-    requestAnimationFrame(function () { $("meXp").style.width = Math.round(D.xpIn / D.xpNeed * 100) + "%"; });
+    $("meRg").style.setProperty("--xp", Math.min(1, D.xpIn / D.xpNeed).toFixed(3));
     $("pLvl").textContent = D.level; $("pXp").textContent = nf(D.xp); $("pGames").textContent = nf(D.gamesTotal);
     $("pNext").textContent = x.toNext.replace("{x}", nf(D.xpNeed - D.xpIn)).replace("{n}", D.level + 1);
 
