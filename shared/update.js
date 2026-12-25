@@ -20,6 +20,13 @@
       document.body.appendChild(d);
     }
     d.style.background = bg();
+    // Aplicația de pe ecranul iPhone (iOS 26 și mai nou): sistemul estompează primii ~40 px ai paginii, dacă nu găsește sus un element fix, pe toată lățimea,
+    // înalt de peste 10 px și cu fundal plin. Fâșia asta îi dă fundalul, dar nu desenează nimic (background-clip: text), deci pagina arată la fel.
+    if (navigator.standalone === true) {
+      var u = document.getElementById("pstTop");
+      if (!u) { u = document.createElement("div"); u.id = "pstTop"; u.setAttribute("aria-hidden", "true"); u.style.cssText = "position:fixed;left:0;right:0;top:0;height:12px;pointer-events:none;z-index:2147483000;-webkit-background-clip:text;background-clip:text"; document.body.appendChild(u); }
+      u.style.backgroundColor = bg();
+    }
     var m = document.querySelector('meta[name="theme-color"]');
     if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
     m.content = d.style.background;

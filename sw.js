@@ -2,28 +2,28 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "284", CACHE = "pastelo-" + V;
+var V = "285", CACHE = "pastelo-" + V;
 var PRE = {
-"/": "11993cc960c8519f",
-"/blocuri/": "e6dc53e1383763e6",
+"/": "ff1fe3d1f69c7ac5",
+"/blocuri/": "522054137a8fba4c",
 "/blocuri/aventuri.js": "b292c60fa1d10935",
 "/blocuri/duel.js": "600cfbab87821f17",
 "/blocuri/goal.js": "081cb0b796575698",
 "/blocuri/live.js": "185c53e086e6675b",
 "/blocuri/tablouri.js": "1974d19f50494b63",
-"/cuvinte/": "7ce31078bd9e2d80",
+"/cuvinte/": "9a57c915a86b1b88",
 "/cuvinte/limbi.js": "a7cabf2128884141",
 "/logo/pastelo-badge-96.png": "59363bfd5a5fc238",
 "/logo/pastelo-icon-192.png": "4690aeeef75dcac1",
 "/logo/pastelo-icon.svg": "55dce424aec741ac",
 "/logo/pastelo-mark.svg": "55dce424aec741ac",
 "/manifest.webmanifest": "b21e8928128eb987",
-"/nuante/": "323c290f1fb6ab1e",
+"/nuante/": "6320655a526eb07f",
 "/nuante/live.js": "186bc5e2b95dd8c6",
-"/picaturi/": "95bacb3f52a8f2d6",
+"/picaturi/": "555f258e00843e5c",
 "/picaturi/motor.js": "f8805b51d24c4e8b",
 "/picaturi/texte.js": "db1873e107b73c83",
-"/puzzle/": "8d4b790cdd6fd887",
+"/puzzle/": "a7b4d96279ba71df",
 "/puzzle/desene.js": "ad20fee808ba6521",
 "/puzzle/motor.js": "66120245e3ac8041",
 "/puzzle/texte.js": "3f4ec6dc8da74e67",
@@ -70,12 +70,12 @@ var PRE = {
 "/shared/share.js": "49010389edff0889",
 "/shared/shop.js": "471abff3d2d753df",
 "/shared/tur.js": "2ccf5a36ff6f7031",
-"/shared/update.js": "4e1bfe382fab4cce",
+"/shared/update.js": "06cfef3b34fb57ff",
 "/shared/vendor/supabase.js": "cd6b2c20154d569a",
-"/suma10/": "5d9085991378a0fa",
+"/suma10/": "de7fc3dfb93e6723",
 "/suma10/motor.js": "f446597b9e3f6de8",
 "/suma10/texte.js": "8d85f9899c1c1935",
-"/trio/": "4e0cf2bce6ff06f9",
+"/trio/": "d3a4919293081940",
 "/trio/motor.js": "7195763b05c3e7c3",
 "/trio/texte.js": "08e5631c5ba69df0"
 };

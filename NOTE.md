@@ -576,3 +576,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - `PDAY.result()` arată primele 3 locuri (sau 2 + locul tău), nu bara cu punct de dinainte. La Cuvinte, graficul încercărilor e în clasamentul întreg.
 - `PEND.grid()` desenează tabla mică; Blocuri: `window.__endS` din goal.js. Un joc nou: `.eArt`, `h3`, `.stats`, `#pdRes`, `.eaP.eaN`, `.eaS`, `.eaR` cu `.eaC`, clasa lui în end.css și `end.js` cu `defer` după cadou.js.
 - În Duel live, explicația „Culoarea-bonus” nu se mai deschide peste partidă (`Vi`).
+
+## v285 – partea de sus neclară în aplicația de pe iPhone
+
+- De la iOS 26, sistemul estompează primii ~40 px ai unei aplicații web puse pe ecran. Efectul lipsește dacă sus există un element fix, lat cât ecranul, de peste 10 px, cu fundal plin: `#pstTop` din `shared/update.js` (doar când `navigator.standalone`), care nu desenează nimic. Să nu se pună `black-translucent` la bara de stare: atunci efectul rămâne orice ar fi în pagină.
