@@ -111,6 +111,10 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
     - Rămas: confirmarea Fiscului (dacă e „nu”: alt vânzător în secț. 1, 26 și confidențialitate), verificare de avocat, contul Paddle real.
     - Am promis că evidența plăților fără cont se șterge la cel mult 5 ani: de pus ștergerea automată în Supabase.
 - [ ] **Aplicații pe telefon** (App Store / Google Play), dacă vrem: atunci intră și Apple obligatoriu.
+  - **Ce ne trebuie (verificat 25 dec 2026).** Android întâi: cont Google Play personal (25 $ o dată), telefon Android pentru verificarea contului, 12 oameni înscriși la probă 14 zile la rând. iPhone mai târziu: cont Apple (99 $/an), căsuță poștală (în UE se afișează adresa vânzătorului sau o căsuță poștală).
+  - Prima versiune Android: fără cumpărături (altfel Google afișează adresa întreagă). Plus luat de pe site merge după conectare; în aplicație fără link spre plata de pe site. Pe iPhone, Plus trebuie să se poată cumpăra și prin Apple.
+  - **Termeni la lansarea aplicației:** secțiune nouă, scurtă, „Aplicația din magazine”: acordul e cu noi, nu cu Apple sau Google; noi răspundem de aplicație și de ajutor; ce cumperi în aplicație plătești și ceri înapoi la magazin, ce cumperi pe site rămâne la Paddle. Licența standard Apple se aplică singură dacă nu punem una proprie, deci nu ne trebuie altă licență. De adăugat aplicația și în secț. 1 (ce acoperă termenii) și în Confidențialitate.
+- [ ] **Ștergerea automată a datelor vechi** (promisă în Confidențialitate): mesajele „Scrie-ne” și rezultatele duelurilor după 12 luni, plățile fără cont după 5 ani, numărătoarea pe IP după câteva zile (acum se șterge la întâmplare, din `guest_ping`). O funcție pornită o dată pe zi din baza de date. Așteaptă acordul lui Bogdan.
 
 ## 5. Idei pentru mai târziu
 
@@ -156,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v269: pagini legale: acord la conectare (8 limbi), Confidențialitate completată (prieteni și dueluri, memento, protecție la abuzuri), Termeni: ce se vinde acum și cum vin notificările; textul memento-ului spune exact ce notificări vin
 - v268: Trio: piesele speciale pornesc oriunde le muți sau la două atingeri, patru la fel în pătrat lasă o săgeată; Suma 10: cifrele ies clar pe întunecat; Trio, Picături și Puzzle se schimbă și ele când telefonul trece pe întunecat
 - v267: termeni, prețuri, licențe și Plus: jocurile noi (Suma 10, Puzzle, Picături, Trio), avantajele Plus pentru ele și precizarea că Pastelo e un proiect independent, în 8 limbi
 - v266: aspect propriu: floare la seria din Blocuri, culori și forme noi la Cuvinte, pătrățele care zâmbesc la Nuanțe, perechi care fac 10 la Suma 10; imagini de distribuire noi
