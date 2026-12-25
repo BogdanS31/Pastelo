@@ -564,3 +564,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - `shared/tur.js`, doar pe pagina principală: 15 pași (bun venit, jocul care urmează, cele 7 jocuri, misiuni, provocări, profil, prieteni și duel, setări, final), fiecare luminează locul adevărat din pagină. Textele sunt acolo, în 8 limbi.
 - Pornește singur doar la un om nou (fără progres și fără cont); oricând din Setări → „Tutorial” sau cu `?tur`. „Sari peste” întreabă întâi. `pst_tur`: 1 = terminat, 2 = sărit. Un joc nou: numele în `G` și o propoziție în `g7`, la toate limbile.
 - Cât e deschis (`window.__tur`), cadourile și invitația la cont așteaptă.
+
+## v283 – misiuni altfel în fiecare zi
+
+- Rândul misiunilor (`turn` în shared/daily.js, de pe 26 decembrie 2026): felurile de ieri și de alaltăieri sunt evitate; e același la toată lumea și nu cere nimic serverului. Înainte, 2–3 din 7 erau la fel ca în ziua dinainte; acum, în medie sub una. Feluri noi: `NEW1` (Cuvinte, Nuanțe, Puzzle). Un fel nou se adaugă în `POOL`, la treapta lui; din ziua aceea lista se poate schimba, deci mai bine publicat aproape de miezul nopții.
+- Inelul de experiență din antet: SVG (`xpRing`), linie cu capete rotunde.

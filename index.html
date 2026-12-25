@@ -11,21 +11,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=282"></script>
-<script src="shared/icons.js?v=282"></script>
-<script src="shared/pwa.js?v=282" defer></script>
-<script src="shared/push.js?v=282" defer></script>
-<script src="shared/account.js?v=282" data-hub></script>
-<script src="shared/cadou.js?v=282" defer></script>
-<script src="shared/tur.js?v=282" defer></script>
-<script src="shared/pay.js?v=282"></script>
-<script src="shared/names.js?v=282" defer></script>
-<script src="shared/plusx.js?v=282"></script>
-<script src="shared/mytheme.js?v=282"></script>
-<script src="shared/feedback.js?v=282" defer></script>
-<script src="shared/newsletter.js?v=282" defer></script>
-<script src="shared/nozoom.js?v=282"></script>
-<script src="shared/update.js?v=282" data-v="282"></script>
+<script src="shared/lang.js?v=283"></script>
+<script src="shared/icons.js?v=283"></script>
+<script src="shared/pwa.js?v=283" defer></script>
+<script src="shared/push.js?v=283" defer></script>
+<script src="shared/account.js?v=283" data-hub></script>
+<script src="shared/cadou.js?v=283" defer></script>
+<script src="shared/tur.js?v=283" defer></script>
+<script src="shared/pay.js?v=283"></script>
+<script src="shared/names.js?v=283" defer></script>
+<script src="shared/plusx.js?v=283"></script>
+<script src="shared/mytheme.js?v=283"></script>
+<script src="shared/feedback.js?v=283" defer></script>
+<script src="shared/newsletter.js?v=283" defer></script>
+<script src="shared/nozoom.js?v=283"></script>
+<script src="shared/update.js?v=283" data-v="283"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -40,15 +40,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=3">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri, aranjează culorile la Nuanțe și golește tabla la Suma 10.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=282">
-<script src="shared/figurine.js?v=282"></script>
-<script src="shared/plus.js?v=282"></script>
-<script src="shared/shop.js?v=282"></script>
-<script src="shared/duelui.js?v=282"></script>
-<script src="shared/homeart.js?v=282"></script>
-<script src="shared/daily.js?v=282"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=283">
+<script src="shared/figurine.js?v=283"></script>
+<script src="shared/plus.js?v=283"></script>
+<script src="shared/shop.js?v=283"></script>
+<script src="shared/duelui.js?v=283"></script>
+<script src="shared/homeart.js?v=283"></script>
+<script src="shared/daily.js?v=283"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=282"></script>
+<script src="shared/friends.js?v=283"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -58,8 +58,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .top { display: flex; align-items: center; gap: 10px; }
   /* v281: figurina într-un inel care se umple cu experiența, nivelul pe inel, sub nume insignele alese; în dreapta, prietenii și setările într-un singur buton lat */
   .me { flex: 1; display: flex; align-items: center; gap: 12px; padding: 2px; text-align: left; min-width: 0; border-radius: 30px; background: none; }
-  .me .rg { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(transparent calc(var(--xp, 0) * 360deg), var(--cell) 0), conic-gradient(#f59bb4, #f9bb7f 90deg, #fbe08a 180deg, #8fdcb4 270deg, #8cc4f0 360deg); box-shadow: 0 2px 12px var(--sh); }
-  .me .rg::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--card); }
+  .me .rg { position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 2px 12px var(--sh); }
+  .me .rg::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--card); } .me .rgS { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
   .me .ln { position: absolute; right: -3px; bottom: -3px; min-width: 23px; height: 23px; padding: 0 6px; border-radius: 12px; background: var(--ink); color: var(--card); font-weight: 900; font-size: 12.5px; line-height: 23px; text-align: center; box-shadow: 0 0 0 3px var(--bg); }
   .me .who { min-width: 0; flex: 1; } .me .who > b { display: block; font-size: 18px; font-weight: 900; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .me .sb { display: flex; align-items: center; gap: 8px; margin-top: 3px; min-height: 26px; min-width: 0; } .me .lvl { font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; }
@@ -88,7 +88,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .pinNote { font-size: 13px; }
   .av { display: block; }
   .av svg { width: 100%; height: 100%; overflow: visible; }
-  .me .av { position: relative; width: 36px; height: 41px; margin-top: -5px; }
+  .me .av { position: relative; width: 36px; height: 41px; transform: translateY(-4px); }
   /* figurinele: un singur rând care se derulează lateral, ca meniul de profil să rămână scurt */
   .pins.figs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; padding: 6px 14px 10px; margin: 0 -10px; scroll-snap-type: x proximity; scroll-padding: 0 14px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
   .pins.figs button { flex: 0 0 auto; width: 46px; height: 52px; border-radius: 14px; padding: 3px; scroll-snap-align: start; }
@@ -342,7 +342,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=282">
+<link rel="stylesheet" href="shared/btn.css?v=283">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
 </head>
 <body>
@@ -941,7 +941,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var plus = get("plus", false) === true || get("free", false) === true;
     $("meBtn").classList.toggle("plus", plus);
     $("plusTag").hidden = !plus; if (window.PIC && !$("plusTag").querySelector("svg")) $("plusTag").insertAdjacentHTML("afterbegin", PIC("sparkle"));
-    $("meRg").style.setProperty("--xp", Math.min(1, D.xpIn / D.xpNeed).toFixed(3));
+    xpRing(D.xpIn / D.xpNeed);
     $("pLvl").textContent = D.level; $("pXp").textContent = nf(D.xp); $("pGames").textContent = nf(D.gamesTotal);
     $("pNext").textContent = x.toNext.replace("{x}", nf(D.xpNeed - D.xpIn)).replace("{n}", D.level + 1);
 
@@ -1001,6 +1001,16 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     window.__allDone = D.allDone;
     if (window.PCH && window.paintMis) paintMis();
     tick();
+  }
+
+  // inelul de experiență din jurul figurinei: linie cu capete rotunde, care își schimbă culoarea pe măsură ce se umple (SVG, ca marginile să fie curate)
+  function xpRing(p) {
+    p = Math.max(0, Math.min(1, p || 0)); var C = [[245, 155, 180], [249, 187, 127], [251, 224, 138], [143, 220, 180], [140, 196, 240]], R = 26.5, N = Math.max(1, Math.round(p * 72)), h = "", i, old = $("meRg").querySelector(".rgS");
+    function xy(t) { var a = t * 2 * Math.PI; return (29 + R * Math.sin(a)).toFixed(2) + " " + (29 - R * Math.cos(a)).toFixed(2); }
+    function col(t) { var q = Math.min(3.999, t * 4), k = Math.floor(q); return "rgb(" + C[k].map(function (v, j) { return Math.round(v + (C[k + 1][j] - v) * (q - k)); }).join() + ")"; }
+    if (p > 0) for (i = 0; i < N; i++) { var t0 = p * i / N, t1 = p * (i + 1) / N; h += '<path d="M' + xy(t0) + "A" + R + " " + R + " 0 0 1 " + xy(t1) + '" stroke="' + col(t0) + '"/>'; }
+    if (old) old.remove();
+    $("meRg").insertAdjacentHTML("afterbegin", '<svg class="rgS" viewBox="0 0 58 58" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="29" cy="29" r="' + R + '" style="stroke:var(--cell)"/>' + h + "</svg>");
   }
 
   // ---------- jocul care urmează + raftul cu toate jocurile ----------
