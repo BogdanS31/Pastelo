@@ -11,19 +11,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=279"></script>
-<script src="shared/icons.js?v=279"></script>
-<script src="shared/pwa.js?v=279" defer></script>
-<script src="shared/push.js?v=279" defer></script>
-<script src="shared/account.js?v=279" data-hub></script>
-<script src="shared/pay.js?v=279"></script>
-<script src="shared/names.js?v=279" defer></script>
-<script src="shared/plusx.js?v=279"></script>
-<script src="shared/mytheme.js?v=279"></script>
-<script src="shared/feedback.js?v=279" defer></script>
-<script src="shared/newsletter.js?v=279" defer></script>
-<script src="shared/nozoom.js?v=279"></script>
-<script src="shared/update.js?v=279" data-v="279"></script>
+<script src="shared/lang.js?v=280"></script>
+<script src="shared/icons.js?v=280"></script>
+<script src="shared/pwa.js?v=280" defer></script>
+<script src="shared/push.js?v=280" defer></script>
+<script src="shared/account.js?v=280" data-hub></script>
+<script src="shared/pay.js?v=280"></script>
+<script src="shared/names.js?v=280" defer></script>
+<script src="shared/plusx.js?v=280"></script>
+<script src="shared/mytheme.js?v=280"></script>
+<script src="shared/feedback.js?v=280" defer></script>
+<script src="shared/newsletter.js?v=280" defer></script>
+<script src="shared/nozoom.js?v=280"></script>
+<script src="shared/update.js?v=280" data-v="280"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -38,15 +38,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=3">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri, aranjează culorile la Nuanțe și golește tabla la Suma 10.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=279">
-<script src="shared/figurine.js?v=279"></script>
-<script src="shared/plus.js?v=279"></script>
-<script src="shared/shop.js?v=279"></script>
-<script src="shared/duelui.js?v=279"></script>
-<script src="shared/homeart.js?v=279"></script>
-<script src="shared/daily.js?v=279"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=280">
+<script src="shared/figurine.js?v=280"></script>
+<script src="shared/plus.js?v=280"></script>
+<script src="shared/shop.js?v=280"></script>
+<script src="shared/duelui.js?v=280"></script>
+<script src="shared/homeart.js?v=280"></script>
+<script src="shared/daily.js?v=280"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=279"></script>
+<script src="shared/friends.js?v=280"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -92,6 +92,9 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .pins.figs button { flex: 0 0 auto; width: 46px; height: 52px; border-radius: 14px; padding: 3px; scroll-snap-align: start; }
   .pins.figs button svg { width: 100%; height: 100%; }
   .pins.figs button.on::after { content: "✓"; }
+  .pins.figs button.look { box-shadow: 0 0 0 3px var(--mut); } .pins.figs button.look > svg:first-child { opacity: 1 !important; filter: none !important; }
+  .figHow { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--bg); border-radius: 18px; padding: 10px 14px; margin: 4px 0 14px; } .figHow[hidden] { display: none; } .figHow > span { flex: none; width: 44px; height: 50px; } .figHow > span svg { width: 100%; height: 100%; }
+  .figHow > div { flex: 1; min-width: 0; } .figHow b { display: block; font-size: 15px; } .figHow small { display: block; font-size: 13px; line-height: 1.4; color: var(--mut); font-weight: 700; } .figHow .mini { flex: none; padding: 9px 14px; border-radius: 99px; background: linear-gradient(90deg, var(--p5), var(--p1)); color: #3d3550; font-weight: 800; font-size: 13px; } .figHow .mini[hidden] { display: none; }
   .pins.figs button.lk > svg:first-child { opacity: .38; filter: grayscale(.7); }
   .pins.figs button .lock { position: absolute; right: 2px; bottom: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--card); display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
   .pins.figs button .lock .pic { width: 13px; height: 13px; vertical-align: 0; }
@@ -337,7 +340,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=279">
+<link rel="stylesheet" href="shared/btn.css?v=280">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
 </head>
 <body>
@@ -497,7 +500,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   <p class="pinNote" id="pinNote"></p>
   <div class="pinT" data-t="figT"></div>
   <div class="pins figs" id="figPick"></div>
-  <p class="pinNote" data-t="figNote"></p>
+  <p class="pinNote" id="figNote" data-t="figNote"></p>
+  <div class="figHow" id="figHow" role="status" hidden><span></span><div><b></b><small></small></div><button type="button" class="mini">Plus</button></div>
   <div class="pstats">
     <div class="st"><small data-t="level"></small><b id="pLvl">1</b></div>
     <div class="st"><small data-t="xpL"></small><b id="pXp">0</b></div>
@@ -556,7 +560,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       profile: "Profilul tău", level: "Nivel", gamesN: "Jocuri", save: "Salvează", close: "Închide",
       guest: "Jucător", lvl: "Nivel {n}", toNext: "Încă {x} puncte de experiență până la nivelul {n}",
       unlocked: "Insignă nouă: {b}!", locked: "Încă blocată", got: "Deblocată ✓", tierN: ["Bronz", "Argint", "Aur"], nextT: "Următoarea treaptă: {t} · {p}", maxT: "Treapta maximă atinsă ✓", hidT: "Insignă ascunsă", hidS: "Ascunsă", hidP: "Continuă să joci ca s-o descoperi.", allDay: "Ai terminat toate provocările de azi!",
-      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], figT: "Figurina ta", figNote: "Mai multe figurine găsești în setările oricărui joc, la Figurină.", pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Automat", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo.", shades: "Nuanțe", shadesDesc: "Aranjează culorile într-un degradeu perfect.", newTag: "Nou", shadesDone: "✓ Rezolvat azi · {m} mutări", xp: "exp.", xpL: "Experiență"
+      days: ["L", "Ma", "Mi", "J", "V", "S", "D"], figT: "Figurina ta", figNote: "Apasă pe o figurină cu lacăt ca să vezi cum o obții.", pinT: "Insigne fixate lângă profil", pinHelp: "Alege până la 3. Ai ales {k}/3.", pinNone: "Câștigă insigne ca să le poți fixa aici.", pinMax: "Poți fixa cel mult 3 insigne", settings: "Setări", sLang: "Limba", sTheme: "Temă", thAuto: "Automat", thLight: "Luminos", thDark: "Întunecat", sSfx: "Sunete", sMus: "Muzică", vol: "Volum", sVib: "Vibrații", sLite: "Animații reduse", sNote: "Setările se aplică în toate jocurile Pastelo.", shades: "Nuanțe", shadesDesc: "Aranjează culorile într-un degradeu perfect.", newTag: "Nou", shadesDone: "✓ Rezolvat azi · {m} mutări", xp: "exp.", xpL: "Experiență"
     },
     en: {
       sub: "Small games, every day.", todayT: "Today's challenges",
@@ -568,7 +572,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       profile: "Your profile", level: "Level", gamesN: "Games", save: "Save", close: "Close",
       guest: "Player", lvl: "Level {n}", toNext: "{x} XP to level {n}",
       unlocked: "New badge: {b}!", locked: "Still locked", got: "Unlocked ✓", tierN: ["Bronze", "Silver", "Gold"], nextT: "Next tier: {t} · {p}", maxT: "Top tier reached ✓", hidT: "Hidden badge", hidS: "Hidden", hidP: "Keep playing to discover it.", allDay: "You finished all of today's challenges!",
-      days: ["M", "T", "W", "T", "F", "S", "S"], figT: "Your figurine", figNote: "Find more figurines in any game's settings, under Figurine.", pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games.", shades: "Shades", shadesDesc: "Sort the colors into a perfect gradient.", newTag: "New", shadesDone: "✓ Solved today · {m} moves", xp: "XP", xpL: "XP"
+      days: ["M", "T", "W", "T", "F", "S", "S"], figT: "Your figurine", figNote: "Tap a locked figurine to see how to get it.", pinT: "Badges pinned to your profile", pinHelp: "Pick up to 3. You picked {k}/3.", pinNone: "Earn badges to pin them here.", pinMax: "You can pin at most 3 badges", settings: "Settings", sLang: "Language", sTheme: "Theme", thAuto: "Auto", thLight: "Light", thDark: "Dark", sSfx: "Sounds", sMus: "Music", vol: "Volume", sVib: "Vibration", sLite: "Reduced motion", sNote: "Settings apply to all Pastelo games.", shades: "Shades", shadesDesc: "Sort the colors into a perfect gradient.", newTag: "New", shadesDone: "✓ Solved today · {m} moves", xp: "XP", xpL: "XP"
     }
   };
 
@@ -1008,7 +1012,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     st.sort(function (a, b) { return a.d - b.d || (a.d ? 0 : b.nw - a.nw) || a.i - b.i; });
     full.hidden = !D.allDone; $("fullS").textContent = x.fullP;
     st.forEach(function (q, i) { var l = q.c.querySelector(".lab"); l.textContent = q.d ? x.doneT : i === 0 ? x.upT : ""; l.classList.toggle("ok", q.d); q.c.classList.toggle("lead", !i && !D.allDone); }); full.classList.toggle("lead", D.allDone);
-    var key = st.map(function (q) { return q.c.dataset.k + q.d; }).join(); if (key !== nxtKey) { nxtKey = key; st.forEach(function (q) { box.appendChild(q.c); }); box.scrollLeft = 0; }
+    var key = st.map(function (q) { return q.c.dataset.k + q.d; }).join(); if (key !== nxtKey) { var cur = nxtKey ? cardsOn()[nearest()] : null; nxtKey = key; st.forEach(function (q) { box.appendChild(q.c); }); box.scrollLeft = 0; if (cur) showCard(cur); else backCard(); }
     // raftul: aceeași ordine mereu, ca degetul să știe unde e fiecare joc
     sh.textContent = ""; st.slice().sort(function (a, b) { return a.i - b.i; }).forEach(function (q) {
       var a = document.createElement("a"), ib = document.createElement("span"), b = document.createElement("b"); a.className = "sg"; a.href = q.c.getAttribute("href"); ib.className = "ib"; ib.appendChild(q.c.querySelector(".icon").cloneNode(true)); b.textContent = q.c.querySelector(".info b > span").textContent;
@@ -1020,6 +1024,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   function cardsOn() { return [].filter.call($("games").children, function (c) { return !c.hidden; }); }
   function nearest() { var b = $("games"), m = b.scrollLeft + b.clientWidth / 2, k = 0, d = 1e9, cs = cardsOn(); if (b.scrollLeft < 4) return 0; if (b.scrollLeft > b.scrollWidth - b.clientWidth - 4) return cs.length - 1; cs.forEach(function (c, i) { var q = Math.abs(c.offsetLeft + c.offsetWidth / 2 - m); if (q < d) { d = q; k = i; } }); return k; }
   function dotsAt() { var k = nearest(), ds = $("ndots").children; for (var i = 0; i < ds.length; i++) ds[i].className = i === k ? "on" : ""; $("nPrev").classList.toggle("on", k > 0); $("nNext").classList.toggle("on", k < ds.length - 1); }
+  // la întoarcerea dintr-un joc, cartonașul lui rămâne în față (jocul își scrie numele în shared/daily.js); la o deschidere nouă, primul e jocul care urmează
+  function showCard(c) { var b = $("games"); if (!c) return; b.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - b.clientWidth / 2, behavior: "instant" }); dotsAt(); }
+  function backCard() { var g = null; try { g = sessionStorage.getItem("pst_lastg"); } catch (e) {} if (g) showCard($("games").querySelector('a.game[href^="' + g + '/"]')); }
+  addEventListener("pageshow", function (e) { if (e.persisted) backCard(); });
   function goCard(k) { var c = cardsOn()[k], b = $("games"); if (c) b.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - b.clientWidth / 2, behavior: RM ? "auto" : "smooth" }); }
   $("games").addEventListener("scroll", function () { requestAnimationFrame(dotsAt); }, { passive: true }); $("nPrev").onclick = function () { goCard(nearest() - 1); }; $("nNext").onclick = function () { goCard(nearest() + 1); }; addEventListener("resize", function () { dotsAt(); });
   // desenul de la Puzzle e chiar poza zilei: fișierul cu poze se încarcă abia după restul paginii
@@ -1197,7 +1205,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     });
   }
   // figurina (accesoriul jeleului), aceeași ca în Blocuri
-  var pickFig = "none";
+  var pickFig = "none", howFig = "";
   function curFig() { return window.PFIG ? PFIG.selected().id : "none"; }
   function drawAvatars(color, figId, modalOnly) {
     if (!window.PFIG) return;
@@ -1216,10 +1224,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       b.title = PFIG.name(f, lang); b.setAttribute("aria-label", PFIG.name(f, lang));
       b.className = !own ? "lk" : f.id === pickFig ? "on" : "";
       var rc = PFIG.rareClass && PFIG.rareClass(f); if (rc) b.classList.add(rc);
-      b.onclick = own ? function () { pickFig = f.id; drawAvatars(color, f.id, true); buildFigs(true); } : function () { toast(f.type === "duel" ? PFIG.lockText(f) : t().figNote); };
+      b.onclick = own ? function () { pickFig = f.id; howFig = ""; drawAvatars(color, f.id, true); buildFigs(true); } : function () { howFig = howFig === f.id ? "" : f.id; buildFigs(true); };
+      if (!own && howFig === f.id) b.classList.add("look");
       if (own && f.id === pickFig) sel = b;
       box.appendChild(b);
     });
+    // figurina blocată pe care ai apăsat: numele ei și cum se obține, sub rând
+    if (arguments[0] !== true || (howFig && PFIG.owned(howFig))) { howFig = ""; var lk = box.querySelector(".look"); if (lk) lk.classList.remove("look"); }
+    var hw = $("figHow"), hf = howFig && PFIG.byId(howFig); hw.hidden = !hf; $("figNote").hidden = !!hf;
+    if (hf) { hw.firstChild.innerHTML = PFIG.svg(hf.id, color); hw.querySelector("b").textContent = PFIG.name(hf, lang); hw.querySelector("small").textContent = PFIG.howText(hf); hw.lastChild.hidden = hf.type === "duel" || !(window.PPAY && PPAY.real()); }
     // la clic păstrăm poziția; la deschidere aducem figurina aleasă la vedere
     if (arguments[0] === true) box.scrollLeft = keep;
     else if (sel) requestAnimationFrame(function () { box.scrollLeft = Math.max(0, sel.offsetLeft - box.clientWidth / 2 + sel.offsetWidth / 2); });
@@ -1259,6 +1272,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     $("hpRow").hidden = !(window.PPAY && PPAY.real()) || get("plus", false) === true;
   }
   paintPlus(); addEventListener("pastelo-own", paintPlus);
+  $("figHow").lastChild.addEventListener("click", function () { $("hpRow").click(); });
   $("hpRow").addEventListener("click", function () { PSHOP.openPlus(); var h = document.querySelector("#psShop h3, #psShop h2"); if (h) h.textContent = "Pastelo Plus"; });
   $("thPill").addEventListener("click", function () { PSHOP.openThemes(); });
   // statisticile detaliate (shared/plusx.js)

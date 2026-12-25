@@ -1,0 +1,19 @@
+/* Pastelo – meniul jocurilor, același peste tot (v280), după modelul din Blocuri: sus desenul jocului, titlul în degrade și o propoziție,
+   apoi carduri cu desen mic în stânga, titlu, text, eticheta și un buton lat. Desenele și mutarea etichetelor: shared/meniu.js.
+   „html” în față câștigă în fața stilurilor din fiecare joc. */
+html #menu .mCard { border-radius: 26px; box-shadow: 0 2px 12px var(--sh); }
+html #menu .mCard h3 { font-size: 21px; font-weight: 900; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; }
+html #menu .mCard h3 .pic { display: none; }
+html #menu .hero .jel { display: none; }
+html #menu .hero h2 { width: max-content; max-width: 100%; margin: 2px auto 0; font-size: 34px; line-height: 1.2; }
+html .pgC #menu .hero h2 { background: linear-gradient(90deg, #57b98a, #6aa9e6 55%, #9a86e8); -webkit-background-clip: text; background-clip: text; color: transparent; } html .pgC #menu .hero h2 i { display: inline; animation: none; }
+html #menu .hero p { margin: 2px 0 0; }
+html #menu .hgrid { margin: 0 auto 8px; } html .pgN:not(.pgS) #menu .hgrid { grid-template-columns: repeat(5, 24px); } html .pgN:not(.pgS) #menu .hgrid i { width: 24px; height: 24px; border-radius: 7px; }
+#menu .mArt { display: block; margin: 0 auto 6px; max-width: 100%; } #menu .mWord { display: grid; gap: 5px; justify-content: center; margin: 0 auto 8px; } #menu .mWord div { display: flex; gap: 5px; justify-content: center; } #menu .mWord i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 18px; color: #3d3550; }
+#menu .pzH { display: flex; gap: 14px; align-items: flex-start; } #menu .pzH > div { flex: 1; min-width: 0; } #menu .mCard .pzH p { margin: 4px 0 8px; }
+#menu .thB { flex: none; width: 92px; height: 92px; border-radius: 16px; display: grid; gap: 4px; padding: 9px; align-content: center; justify-content: center; } #menu .thB i { border-radius: 6px; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 13px; line-height: 1; color: #3d3550; }
+html #menu .pzH .badge { position: static; display: inline-block; font-size: 13px; padding: 4px 10px; border-radius: 99px; } html #menu .pzH .badge:empty, html #menu .pzH .badge[hidden] { display: none; }
+html #menu .pzH ~ * { margin-top: 12px; } html #menu .pzH ~ .plRow { margin-top: 10px; } html #menu .pzH ~ .big ~ .mNew { margin-top: 8px; } html #menu .pzH ~ .lvls, html #menu .pzH ~ .mStats, html #menu .pzH ~ .dots { margin-bottom: 0; } html #menu .pzH ~ .lvMeta { margin-top: 6px; margin-bottom: 0; } html #menu .pzH ~ [hidden] { display: none; }
+html #menu #bLive { width: 100%; max-width: none; margin: 0; }
+/* telefonul pe lat (shared/land.css așază cardurile pe două coloane): fără desenul mare, titlul în mijloc, butonul cu loc deasupra */
+@media (orientation: landscape) and (max-height: 520px) { html #menu .mArt, html #menu .mWord { display: none; } html #menu .hero h2 { margin: 0 auto !important; font-size: 28px; line-height: 34px; } html #menu .pzH ~ .big { margin-top: 12px !important; } html #menu #bLive { align-self: start; } }

@@ -163,6 +163,18 @@
   // la apăsarea pe o figurină de duel blocată: „Doar în Duel live · 300 puncte de duel (120/300)”
   var ONLY = { ro: "Doar în Duel live", en: "Live duel only", ru: "Только в живой дуэли", es: "Solo en el duelo en vivo", pt: "Só no duelo ao vivo", fr: "Seulement en duel en direct", de: "Nur im Live-Duell", it: "Solo nel duello dal vivo" };
   function lockText(f) { var c = (window.PL && PL.code) || "ro"; return (ONLY[c] || ONLY.en) + " · " + needText(f); }
+  // cum se obține o figurină blocată, în propoziții întregi (profilul de pe pagina principală)
+  var HOW = {
+    plus: { ro: "Vine cu Pastelo Plus.", en: "Comes with Pastelo Plus.", ru: "Входит в Pastelo Plus.", es: "Viene con Pastelo Plus.", pt: "Vem com o Pastelo Plus.", fr: "Comprise dans Pastelo Plus.", de: "Ist in Pastelo Plus enthalten.", it: "È inclusa in Pastelo Plus." },
+    pts: { ro: "Se câștigă în Duel live, când strângi {n} de puncte de duel. Acum ai {h}.", en: "Earned in Live duel, once you collect {n} duel points. You have {h}.", ru: "Даётся в живой дуэли, когда наберёшь {n} очков дуэли. У тебя {h}.", es: "Se gana en el duelo en vivo al juntar {n} puntos de duelo. Tienes {h}.", pt: "Você ganha no duelo ao vivo ao juntar {n} pontos de duelo. Você tem {h}.", fr: "Se gagne en duel en direct, avec {n} points de duel. Tu en as {h}.", de: "Gibt es im Live-Duell, sobald du {n} Duellpunkte hast. Du hast {h}.", it: "Si ottiene nel duello dal vivo con {n} punti duello. Ne hai {h}." },
+    bs: { ro: "Se câștigă în Duel live, cu {n} victorii la rând. Cea mai lungă serie a ta: {h}.", en: "Earned in Live duel, with {n} wins in a row. Your longest streak: {h}.", ru: "Даётся в живой дуэли за {n} побед подряд. Твоя лучшая серия: {h}.", es: "Se gana en el duelo en vivo con {n} victorias seguidas. Tu mejor racha: {h}.", pt: "Você ganha no duelo ao vivo com {n} vitórias seguidas. Sua maior sequência: {h}.", fr: "Se gagne en duel en direct, avec {n} victoires d'affilée. Ta plus longue série : {h}.", de: "Gibt es im Live-Duell für {n} Siege in Folge. Deine längste Serie: {h}.", it: "Si ottiene nel duello dal vivo con {n} vittorie di fila. La tua serie più lunga: {h}." },
+    cb: { ro: "Se câștigă în Duel live, când învingi după ce ai fost mult în urmă.", en: "Earned in Live duel, when you win after trailing far behind.", ru: "Даётся в живой дуэли за победу после большого отставания.", es: "Se gana en el duelo en vivo si vences tras ir muy por detrás.", pt: "Você ganha no duelo ao vivo ao vencer depois de ficar bem para trás.", fr: "Se gagne en duel en direct, si tu gagnes après avoir été largement mené.", de: "Gibt es im Live-Duell, wenn du nach großem Rückstand gewinnst.", it: "Si ottiene nel duello dal vivo se vinci dopo essere stato molto indietro." }
+  };
+  function howText(f) {
+    if (!f || f.type === "free") return "";
+    var c = (window.PL && PL.code) || "ro", l = (window.PL && PL.loc) || "ro-RO", T = HOW[f.type === "duel" ? f.need.k : "plus"], o = T[c] || T.en;
+    return f.type === "duel" ? o.replace("{n}", f.need.n.toLocaleString(l)).replace("{h}", Math.min(+live()[f.need.k] || 0, f.need.n).toLocaleString(l)) : o;
+  }
   // ---------- atingi figurina → reacționează ----------
   // Sare, se învârte, se turtește sau clatină (pe rând), cu mici forme desenate în jur și un sunet scurt.
   // Figurinele rare au efectul lor: aur (stele și scântei), diamant (fulgere și cristale). 5 atingeri repezi → explozie mare.
@@ -226,7 +238,7 @@
   });
 
   window.PFIG = {
-    list: FIGS, byId: byId, owned: owned, needText: needText, lockText: lockText, live: live, rareClass: rareClass, glow: glow, poke: poke, selected: selected, svg: svg, applyGame: applyGame,
+    list: FIGS, byId: byId, owned: owned, needText: needText, lockText: lockText, howText: howText, live: live, rareClass: rareClass, glow: glow, poke: poke, selected: selected, svg: svg, applyGame: applyGame,
     choose: function (id) { if (owned(id)) set("fig", id); },
     buy: function (id) { var L = get("figs", []) || []; if (L.indexOf(id) < 0) L.push(id); set("figs", L); set("fig", id); },
     forTheme: function (themeId) { for (var i = 0; i < FIGS.length; i++) if (FIGS[i].theme === themeId) return FIGS[i]; return null; },

@@ -46,51 +46,14 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.style.transform = "translate(-50%,0)"; }); });
     clearTimeout(showTheme.h); showTheme.h = setTimeout(function () { el.style.transform = "translate(-50%,-140%)"; }, 4200);
   }
-  var CARD = {
-    ro: { h: "Duel live", p: "Aceeași grilă pentru amândoi. Câștigă cine o aranjează primul.", btn: "Intră în duel" },
-    en: { h: "Live duel", p: "The same grid for both of you. Whoever sorts it first wins.", btn: "Start a duel" },
-    ru: { h: "Живая дуэль", p: "Одна сетка на двоих. Побеждает тот, кто соберёт её первым.", btn: "Начать дуэль" },
-    es: { h: "Duelo en vivo", p: "La misma cuadrícula para los dos. Gana quien la ordene primero.", btn: "Empezar un duelo" },
-    pt: { h: "Duelo ao vivo", p: "A mesma grade para os dois. Vence quem organizar primeiro.", btn: "Começar um duelo" },
-    fr: { h: "Duel en direct", p: "La même grille pour vous deux. Le premier qui la range gagne.", btn: "Lancer un duel" },
-    de: { h: "Live-Duell", p: "Dasselbe Gitter für beide. Wer es zuerst ordnet, gewinnt.", btn: "Duell starten" },
-    it: { h: "Duello dal vivo", p: "La stessa griglia per tutti e due. Vince chi la ordina per primo.", btn: "Inizia un duello" }
-  };
   window.__liveGame = {
     game: "nuante", lobby: "pastelo-nuduel-lobby", room: "pastelo-nuduel-", rsKey: "pastelo_live_rs_nu", race: true, tx: TX,
     ready: function () { return !!(window.__nuApi && window.PDUELUI); },
     // experiența în Nuanțe: treapta de dificultate atinsă + grile rezolvate
     skill: function () { var k = null, g = 0; try { k = JSON.parse(localStorage.getItem("pst_nu_skill") || "null"); g = +JSON.parse(localStorage.getItem("pst_nu_games") || "0") || 0; } catch (e) {} return Math.round(((k && k.x) || 0) * 90) + Math.min(300, g * 3); },
     get ui() { return window.PDUELUI; },
-    // în meniul Nuanțe: un card propriu, ca „Provocarea zilei” și „Joc liber”, în culorile temei
-    addButton: function (b) {
-      var f = document.getElementById("mFree"); if (!f) return;
-      var c = (window.PL && PL.code) || "ro", t = CARD[c] || CARD.en;
-      if (!document.getElementById("mLiveCss")) {
-        var st = document.createElement("style"); st.id = "mLiveCss";
-        st.textContent =
-          "#mLive .badge{background:linear-gradient(90deg,var(--p0),var(--p2));color:#3d3550}" +
-          "#mLive .lvs{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 14px}" +
-          "#mLive .lvs .g{display:grid;grid-template-columns:repeat(3,14px);gap:3px;padding:6px;border-radius:12px;background:var(--bg)}" +
-          "#mLive .lvs .g i{width:14px;height:14px;border-radius:4px}" +
-          "#mLive .lvs .g.b i{animation:lvShuf 3.2s ease-in-out infinite}" +
-          "@keyframes lvShuf{0%,60%,100%{transform:none}70%{transform:translateY(-3px)}}" +
-          "#mLive .lvs b{font-weight:900;color:var(--mut);font-size:15px}" +
-          "#mLive #bLive{margin:0;width:100%;background:linear-gradient(100deg,var(--p0),var(--p1),var(--p2),var(--p3),var(--p4),var(--p5),var(--p0))!important;background-size:240% 100%!important;color:#3d3550;animation:lvFlow 7s linear infinite;box-shadow:0 4px 0 rgba(61,53,80,.12)}" +
-          "#mLive #bLive .duelIc{width:22px;height:22px}#mLive #bLive small{font-weight:800;opacity:.85}" +
-          "@keyframes lvFlow{to{background-position:240% 0}}@media (prefers-reduced-motion:reduce){#mLive #bLive,#mLive .lvs .g.b i{animation:none}}";
-        document.head.appendChild(st);
-      }
-      var card = document.createElement("div"); card.className = "card mCard"; card.id = "mLive";
-      card.innerHTML = '<span class="badge">1 vs 1</span><h3></h3><p></p><div class="lvs"><div class="g a"></div><b>vs</b><div class="g b"></div></div>';
-      card.querySelector("h3").textContent = t.h; card.querySelector("p").textContent = t.p;
-      // două grile mici: a ta, în ordine; a adversarului, care se mai amestecă (culorile temei)
-      var A = ["--p0", "--p1", "--p2", "--p3", "--p4", "--p5"], ga = card.querySelector(".g.a"), gb = card.querySelector(".g.b"), mix = [3, 0, 5, 1, 4, 2];
-      for (var i = 0; i < 6; i++) { var x = document.createElement("i"); x.style.background = "var(" + A[i] + ")"; ga.appendChild(x); var y = document.createElement("i"); y.style.background = "var(" + A[mix[i]] + ")"; y.style.animationDelay = (i * 0.12) + "s"; gb.appendChild(y); }
-      b.querySelector(".lt span").textContent = t.btn;
-      card.appendChild(b);
-      f.parentNode.insertBefore(card, f.nextSibling);
-    },
+    // în meniul Nuanțe: un buton lat sub carduri, ca la Blocuri
+    addButton: function (b) { var f = document.getElementById("mFree"); if (f) f.parentNode.insertBefore(b, f.nextSibling); },
     start: function (sd) { var th = pickTheme(sd); api().startDuel(sd); showTheme(th); },
     lock: function (on) { api().lock(on); },
     state: function () {

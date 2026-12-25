@@ -363,7 +363,7 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Pe 24 ale fiecărei luni, o sarcină programată îi propune lui Bogdan aventura lunii următoare; se publică DOAR după ce el o aprobă în acea conversație.
 - Numărul aventurii: ianuarie 2027 = 3, februarie 2027 = 4, … (a = 3 + luni trecute din ianuarie 2027). Numele lunii sunt în `TX` din `blocuri/aventuri.js`.
 - Unde se scrie: `HAND[a]` în `blocuri/aventuri.js` (exact 15 niveluri, format explicat acolo; desene noi în `PAT`). Fără `HAND[a]` apare aventura automată din `gen(a)`.
-- **Niveluri care pornesc cu forme (v275):** `wp(lv([...]), "casa")` pune pe tablă forma din `PRE` (litere a–f = culorile 0–5; nicio linie plină, loc liber măcar de 3 × 3). Cam 4–7 din 15 niveluri; nu pe cele cu pietre. `gen()` le pune singur.
+- **Toate nivelurile pornesc cu o formă (v280, cerut de Bogdan):** fără pietre: `wp(lv([...]), "casa")` pune forma din `PRE` (litere a–f = culorile 0–5); cu pietre: `lv([S(8)], "noapte")` pune desenul din `PAT` (# = piatră, a–f = culori). Nicio linie plină la început, nicio formă de două ori în aceeași aventură. `gen()` le pune singur.
 - Verificare: `tools/advsim.py`. Publicare: `bash tools/bump.sh <versiunea din version.json + 1>`, un rând nou în PLAN.md (`- vN: …`, deasupra ultimei versiuni), commit și push pe main.
 
 ## E-mailuri cu noutăți (v205)
@@ -543,3 +543,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Tot ce stă pe loc (fundal, piesele de pe masă, tava) e o singură imagine (`lay`), refăcută doar când se schimbă `sig()`.
 - O piesă pusă la loc se adaugă peste fundal (`addBg`), fără redesenarea întregii table. Piesele care nu se văd încă se pregătesc în pauze (`warm`).
 - Măsurat (96 de piese, 22 pe masă, fără placă grafică): plimbarea unei piese 17 → 3 ms pe cadru; test: `sec/t/pzperf.py`.
+
+## v280 – același meniu în toate jocurile, forme la toate nivelurile
+
+- Meniul jocurilor: `shared/meniu.css` (stilul comun: raze, umbre, titlu în degrade, `.pzH` = desen 92 px + titlu + text + etichetă, butonul lat) și `shared/meniu.js` (desenele din Cuvinte, Nuanțe, Suma 10; Trio, Picături și Puzzle desenează pe `#mArt` în `thumbs()`). Blocuri are cardurile lui, scrise direct. Un joc nou: carduri `.card.mCard` + aceste două fișiere, după conținutul paginii.
+- Misiunile din meniu: se văd 3 (`SHOW` în shared/daily.js), restul la „Mai multe”; cele neterminate sunt primele.
+- Pagina principală: la întoarcerea dintr-un joc rămâne în față cartonașul lui (`sessionStorage pst_lastg`, scris de shared/daily.js; `backCard()`).
+- Profil: o figurină cu lacăt apăsată își arată numele și cum se obține (`PFIG.howText`, `#figHow`). Butonul „Plus” apare doar când plata e pornită.

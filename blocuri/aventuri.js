@@ -13,52 +13,67 @@
 
   var L = function (n) { return { t: "lines", n: n }; }, C = function (c, n) { return { t: "color", c: c, n: n }; }, S = function (n) { return { t: "stones", n: n }; },
     K = function (n) { return { t: "streak", n: n }; }, M = function (n) { return { t: "multi", n: n }; }, X = function (n) { return { t: "mix", n: n }; };
-  // desene din pietre, 8 rânduri × 8 coloane
+  // desene cu pietre, 8 rânduri × 8 coloane: # = piatră, a–f = blocuri colorate (culorile 0–5) care întregesc desenul
   var PAT = {
-    fulg: "........|........|...#....|..#.#...|...#....|........|........|........",
-    colt: "#......#|........|........|........|........|........|........|#......#",
-    om: "........|...##...|...##...|........|..#..#..|..#..#..|...##...|........",
-    inima: "........|.##.##..|#..#..#.|#.....#.|.#...#..|..#.#...|...#....|........",
-    diag: "#.......|.#......|..#.....|...#....|....#...|.....#..|......#.|........",
-    scari: "........|........|......##|........|...##...|........|##......|........",
-    ochi: "........|.##..##.|........|........|........|.#....#.|..####..|........",
-    cruce: "........|...#....|...#....|.##.##..|...#....|...#....|........|........",
-    rama: "........|.##..##.|........|........|........|........|.##..##.|........",
-    val: "........|........|.#...#..|#.#.#.#.|...#...#|........|........|........",
-    stea: "...#....|........|.#...#..|........|...#....|........|.#...#..|........",
-    puncte: "........|.#..#..#|........|........|#..#..#.|........|........|.#..#..#",
-    // Luna plină (ianuarie 2027)
-    luna: "........|...##...|..#..#..|.#....#.|.#....#.|..#..#..|...##...|........",
-    secera: "...##...|..#.....|.#......|.#......|.#......|.#......|..#.....|...##...",
-    noapte: "........|..##....|.#....#.|.#......|.#......|..##....|........|........",
-    lac: "...##...|...##...|........|........|.##..##.|........|#..##..#|........"
+    fulg: "...e....|.e.e.e..|..e#e...|ee#e#ee.|..e#e...|.e.e.e..|...e....|........",
+    colt: "#cc..cc#|c......c|........|...aa...|...aa...|........|c......c|#cc..cc#",
+    om: "..ffff..|...##...|...##...|...bb...|..#bb#..|..#bb#..|...##...|........",
+    inima: "........|.##.##..|#..#..#.|#.aaa.#.|.#.a.#..|..#.#...|...#....|........",
+    diag: "#b......|d#b.....|.d#b....|..d#b...|...d#b..|....d#b.|.....d#.|........",
+    scari: "........|........|......##|......ff|...##.ff|...ee.ff|##.ee.ff|cc.ee.ff",
+    ochi: "........|.##..##.|.bb..bb.|........|........|a#....#a|..####..|........",
+    cruce: "........|...#....|..a#a...|.##c##..|..a#a...|...#....|........|........",
+    rama: "........|.##ff##.|.f....f.|........|........|.f....f.|.##ff##.|........",
+    val: "........|........|.#...#..|#.#.#.#.|.ee#ee.#|eeee.eee|ee.eeee.|........",
+    stea: "..#.....|..c.....|#ccc#...|.ccc....|.c#c....|cc.cc...|#...#...|........",
+    luna: "...##...|..#cc#..|.#cccc#.|.#cccc#.|..#cc#..|...##...|........|........",
+    secera: "...##...|..#cc...|.#cc....|.#c.....|.#c.....|.#cc....|..#cc...|...##...",
+    noapte: "........|..##..f.|.#cc.f#f|.#c...f.|.#cc....|..##....|........|........",
+    somn: "...##...|...cc#..|.f..cc#.|f#f..c#.|.f...c#.|....cc#.|...cc#..|...##...",
+    lac: "...##...|...##...|...cc...|........|.##bb##.|..bbbb..|#b.##.b#|.bbbbbb.",
+    cirese: "....dd..|..dd.d..|.d...d..|.##..##.|#aa#.##.|#aa#....|.##.....|........",
+    mar: "..f.....|.df.....|aa.aa...|aaaaa...|a#a#a...|aa#aa...|.a.a....|........",
+    gargarita: "........|..fff...|.a#a#a..|.aa#aa..|.a#a#a..|..aaa...|........|........",
+    zar: ".eeeee..|.e#e#e..|.eeeee..|.e#e#e..|.eeeee..|........|........|........",
+    strugure: "...d....|..dd....|.f#f#f..|..#f#...|..f#f...|...#....|........|........",
+    coroana: "#..#..#.|c..c..c.|cc.c.cc.|ccccccc.|c#c#c#c.|........|........|........"
   };
   // forme din blocuri colorate, puse pe tablă la începutul nivelului (a–f = culorile 0–5). Nicio linie nu e plină, dar multe sunt aproape gata
   var PRE = {
     inima: ".aa.aa..|aaaaaaa.|aaaaaaa.|.aaaaa..|..aaa...|...a....|........|........",
     trepte: "........|........|........|........|d.......|cd......|bcd.....|abcd....",
     coloane: ".c....e.|.c....e.|.c....e.|.c....e.|.c....e.|.c....e.|........|........",
-    casa: "...a....|..aaa...|.aaaaa..|.eeeee..|.e.e.e..|.eee.e..|........|........",
+    casa: "..a.....|.aaa....|aaaaa...|eeeee...|e.e.e...|eee.e...|........|........",
     pisica: ".f...f..|.ff.ff..|.fffff..|.fbfbf..|.ffaff..|..fff...|........|........",
-    curcubeu: "........|..aaaa..|.abbbba.|.abccba.|.ab..ba.|.ab..ba.|........|........",
+    curcubeu: "..aaaa..|.abbbba.|.abccba.|.ab..ba.|.ab..ba.|........|........|........",
     barca: "........|...e....|...ee...|...eee..|...e....|bbbbbbb.|.bbbbb..|........",
     copac: "...d....|..ddd...|.ddddd..|..ddd...|.ddddd..|...f....|...f....|........",
     ciuperca: "........|..aaaa..|.aaeaaa.|aaaaaea.|...ee...|...ee...|........|........",
     cadru: ".ffffff.|.f....f.|........|........|........|........|.f....f.|.ffffff.",
     poduri: "........|eeeeeee.|........|........|........|.bbbbbbb|........|........",
     fluture: "........|.bb..bb.|.bbffbb.|..bffb..|.bb..bb.|.b....b.|........|........",
-    peste: "........|........|..eeee..|c.eeaee.|cceeeee.|c.eeeee.|..eeee..|........",
-    racheta: "...c....|..ccc...|..cec...|..ccc...|..ccc...|.accca..|.a...a..|........"
+    peste: "........|........|...eeee.|.c.eeaee|.cceeeee|.c.eeeee|...eeee.|........",
+    racheta: "...c....|..ccc...|..cec...|..ccc...|..ccc...|.accca..|.a...a..|........",
+    floare: "..a.a...|.aacaa..|..ccc...|.aacaa..|..ada...|...d....|..dd....|........",
+    steluta: "..c.....|..c.....|ccccc...|.ccc....|.ccc....|cc.cc...|c...c...|........",
+    cana: ".e.e....|..e.e...|bbbbbb..|bbbbb.b.|bbbbbb..|bbbbb...|........|........",
+    umbrela: "...f....|.fafaf..|fafafaf.|...e....|...e....|...e....|.e.e....|..e.....",
+    balon: "..aaa...|.acaca..|.acaca..|..aca...|...a....|..fff...|..fff...|........",
+    inghetata: "..aaa...|.aaaaa..|.ccccc..|..fff...|..fff...|...f....|...f....|........",
+    cheie: "........|........|.ccc....|.c.ccccc|.ccc.c.c|........|........|........",
+    nota: "...eeee.|...e..e.|...e..e.|...e..e.|..ee.ee.|..ee.ee.|........|........",
+    rata: "........|...cc...|.aacc...|...cc..c|..ccccc.|..cccc..|...cc...|........"
   };
-  function pre(k) { var o = []; PRE[k].split("|").join("").split("").forEach(function (c, i) { if (c !== ".") o.push([i, c.charCodeAt(0) - 97]); }); return o; }
+  function pre(k) { var o = []; (PRE[k] || PAT[k]).split("|").join("").split("").forEach(function (c, i) { if (c !== "." && c !== "#") o.push([i, c.charCodeAt(0) - 97]); }); return o; }
   function wp(l, k) { l.pre = pre(k); return l; }   // nivelul l pornește cu forma k
   function pat(k) { var o = []; PAT[k].split("|").join("").split("").forEach(function (c, i) { if (c === "#") o.push(i); }); return o; }
-  function lv(g, p) { var o = { g: g }; if (p) { o.pat = pat(p); g.forEach(function (x) { if (x.t === "stones") x.n = Math.min(x.n, o.pat.length); }); } return o; }
+  function lv(g, p) { var o = { g: g }; if (p) { o.pat = pat(p); o.pre = pre(p); g.forEach(function (x) { if (x.t === "stones") x.n = Math.min(x.n, o.pat.length); }); } return o; }
 
-  var A1 = [{ g: [L(4)] }, { g: [L(7)] }, wp({ g: [C(0, 20)] }, "inima"), { g: [S(3)], st: 3 }, wp({ g: [L(10), C(4, 8)] }, "barca"), { g: [S(5)], st: 5 }, wp({ g: [C(2, 14)] }, "coloane"), { g: [L(15), S(4)], st: 4 },
-    wp({ g: [C(3, 12), L(8)] }, "copac"), { g: [S(6), C(5, 10)], st: 6 }, wp({ g: [L(22)] }, "casa"), { g: [L(20), S(6), C(0, 15)], st: 6 }];
-  var A2 = [lv([L(8)]), wp(lv([X(8)]), "curcubeu"), lv([S(4)], "fulg"), lv([K(3)]), wp(lv([L(10), C(2, 10)]), "racheta"), lv([S(4), L(8)], "colt"), wp(lv([M(2)]), "poduri"), wp(lv([X(14), L(10)]), "fluture"), lv([S(10)], "om"),
-    lv([K(4), L(12)]), wp(lv([C(0, 14), C(4, 14)]), "ciuperca"), lv([S(12), X(8)], "rama"), wp(lv([M(3), L(16)]), "cadru"), lv([K(4), C(3, 16)]), lv([S(12), L(16), M(2)], "inima")];
+  // toate nivelurile pornesc cu o formă pe tablă (v280); țintele au rămas aceleași
+  var A1 = [wp(lv([L(4)]), "floare"), wp(lv([L(7)]), "trepte"), wp(lv([C(0, 20)]), "inima"), lv([S(3)], "mar"), wp(lv([L(10), C(4, 8)]), "barca"), lv([S(5)], "gargarita"), wp(lv([C(2, 14)]), "coloane"), lv([L(15), S(4)], "zar"),
+    wp(lv([C(3, 12), L(8)]), "copac"), lv([S(6), C(5, 10)], "strugure"), wp(lv([L(22)]), "casa"), lv([L(20), S(6), C(0, 15)], "coroana")];
+  var A2 = [wp(lv([L(8)]), "cheie"), wp(lv([X(8)]), "curcubeu"), lv([S(4)], "fulg"), wp(lv([K(3)]), "steluta"), wp(lv([L(10), C(2, 10)]), "racheta"), lv([S(4), L(8)], "colt"), wp(lv([M(2)]), "poduri"), wp(lv([X(14), L(10)]), "fluture"), lv([S(10)], "om"),
+    wp(lv([K(4), L(12)]), "trepte"), wp(lv([C(0, 14), C(4, 14)]), "ciuperca"), lv([S(12), X(8)], "rama"), wp(lv([M(3), L(16)]), "cadru"), wp(lv([K(4), C(3, 16)]), "nota"), lv([S(12), L(16), M(2)], "inima")];
 
   // aventurile lunare: aceeași rețetă de greutate, altă ordine, alte culori și alte desene
   function rnd(seed) { var t = seed | 0; return function () { t = t + 1831565813 | 0; var n = Math.imul(t ^ t >>> 15, 1 | t); n = n + Math.imul(n ^ n >>> 7, 61 | n) ^ n; return ((n ^ n >>> 14) >>> 0) / 4294967296; }; }
@@ -82,17 +97,17 @@
       else if (i >= 7) { var k2 = kinds[(i + 1) % 5]; if (k2 !== k && !(st && k2 === "stones")) { g.push(goal(k2, d * .8)); st = st || k2 === "stones"; } }
       if (i === N - 1) { g = [S(12), L(16), goal(kinds[a % 5] === "stones" ? "mix" : kinds[a % 5], .4)]; st = true; }
       out.push(lv(g, st ? pk[pi++ % pk.length] : null));
-      if (!st && i && fk.length && r2() < .62) wp(out[i], fk.pop());   // cam jumătate din nivelurile fără pietre pornesc cu o formă
+      if (!st) wp(out[i], fk.pop());   // nivelurile fără pietre pornesc cu o formă (cele cu pietre o au în desenul din PAT)
     }
     return out;
   }
   // Aventuri lucrate de mână și aprobate de Bogdan: HAND[numărul aventurii] = 15 niveluri (exact 15), scrise ca A2, de exemplu
-  //   HAND[4] = [lv([L(8)]), lv([S(8)], "inima"), wp(lv([K(3)]), "casa"), …];   (wp = nivelul pornește cu o formă colorată din PRE; 4–7 din 15)
+  //   HAND[4] = [lv([L(8)]), lv([S(8)], "inima"), wp(lv([K(3)]), "casa"), …];   (fiecare nivel are o formă: la cele cu pietre e desenul din PAT, la celelalte wp(…, forma din PRE))
   // Dacă lipsește o lună, apare aventura construită automat de gen(). Nu se schimbă o aventură deja apărută (jucătorii sunt la mijlocul ei).
   // 3 = ianuarie 2027, 4 = februarie 2027, … Desenele noi se adaugă în PAT. Greutatea se verifică cu tools/advsim.py.
   var HAND = {
-    3: [wp(lv([C(5, 16)]), "pisica"), lv([S(8)], "noapte"), lv([L(9)]), wp(lv([X(9)]), "fluture"), lv([K(3), L(8)]), lv([S(10), C(1, 10)], "secera"), lv([M(2), L(10)]), wp(lv([C(3, 14), X(10)]), "curcubeu"),
-      lv([S(12), K(3)], "lac"), wp(lv([L(18)]), "casa"), lv([X(13), M(2)]), lv([S(10), L(14)], "secera"), lv([K(4), C(0, 14)]), wp(lv([M(3), C(5, 16)]), "cadru"), lv([S(12), X(12), K(4)], "luna")]
+    3: [wp(lv([C(5, 16)]), "pisica"), lv([S(8)], "noapte"), wp(lv([L(9)]), "inghetata"), wp(lv([X(9)]), "fluture"), wp(lv([K(3), L(8)]), "cheie"), lv([S(10), C(1, 10)], "secera"), wp(lv([M(2), L(10)]), "nota"), wp(lv([C(3, 14), X(10)]), "curcubeu"),
+      lv([S(12), K(3)], "lac"), wp(lv([L(18)]), "casa"), wp(lv([X(13), M(2)]), "rata"), lv([S(10), L(14)], "somn"), wp(lv([K(4), C(0, 14)]), "trepte"), wp(lv([M(3), C(5, 16)]), "cadru"), lv([S(12), X(12), K(4)], "luna")]
   };
   function relDate(a) { return new Date(FIRST.y, FIRST.m + a - 3, 1); }   // a ≥ 3
   var now = new Date(), count = 2; while (relDate(count + 1) <= now) count++;
