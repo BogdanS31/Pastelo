@@ -558,3 +558,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Antetul paginii principale: figurina într-un inel (`--xp`), nivelul pe inel, insignele sub nume; prietenii și setările în `.duo2`.
 - „Duel live” din meniuri e un card (`#bLive`, shared/live.js), cu două table mici în culorile temei.
 - Google: `prompt: select_account`, ca să se poată alege alt cont.
+
+## v282 – tutorialul întregii platforme
+
+- `shared/tur.js`, doar pe pagina principală: 15 pași (bun venit, jocul care urmează, cele 7 jocuri, misiuni, provocări, profil, prieteni și duel, setări, final), fiecare luminează locul adevărat din pagină. Textele sunt acolo, în 8 limbi.
+- Pornește singur doar la un om nou (fără progres și fără cont); oricând din Setări → „Tutorial” sau cu `?tur`. „Sari peste” întreabă întâi. `pst_tur`: 1 = terminat, 2 = sărit. Un joc nou: numele în `G` și o propoziție în `g7`, la toate limbile.
+- Cât e deschis (`window.__tur`), cadourile și invitația la cont așteaptă.

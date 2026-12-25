@@ -57,7 +57,7 @@
     return false;
   }
   // după deconectare: ștergem progresul de pe dispozitiv, păstrăm doar setările dispozitivului
-  var KEEP = { pst_lang: 1, pst_langFix: 1, pst_sfx: 1, pst_mus: 1, pst_sfxVol: 1, pst_musVol: 1, pst_vib: 1, pst_uitheme: 1, pst_lite: 1, pst_cb: 1, pst_ts: 1, pst_tex: 1 };
+  var KEEP = { pst_lang: 1, pst_langFix: 1, pst_sfx: 1, pst_mus: 1, pst_sfxVol: 1, pst_musVol: 1, pst_vib: 1, pst_uitheme: 1, pst_lite: 1, pst_cb: 1, pst_ts: 1, pst_tex: 1, pst_tur: 1 };
   function clearDevice() {
     var rm = [];
     for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("pst_") === 0 && !KEEP[k]) rm.push(k); }
@@ -624,7 +624,7 @@
   }
   var nudgeEl = null;
   function nudgeShow() {
-    if (nudgeEl || !nudgeDue()) return;
+    if (nudgeEl || window.__tur || !nudgeDue()) return;
     if (document.querySelector(".accM.on")) return;
     var x = NTX[(window.PL && PL.code) || "en"] || NTX.en, st = nst();
     st.n++; st.t = Date.now(); try { localStorage.setItem(NK, JSON.stringify(st)); } catch (e) {}

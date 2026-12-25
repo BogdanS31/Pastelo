@@ -45,7 +45,7 @@
     var on = false; try { on = !!localStorage.getItem("pastelo_sb_auth"); } catch (e) {}
     // cu cont: doar pe pagina principală și după ce progresul din cont s-a potrivit cu cel de aici, altfel cadoul s-ar putea pierde la sincronizare
     if (on && window.PACC && PACC.synced) { if (!document.getElementById("games")) return; if (!PACC.synced()) { if (tries++ < 15) setTimeout(ask, 2000); return; } }
-    if (!window.PACC || !PACC.gid || !window.PCH || !PCH.give || !idle() || navigator.onLine === false) return; var now = Date.now(); if (now - (+get(KT, 0) || 0) < EVERY) return; set(KT, now);
+    if (!window.PACC || !PACC.gid || !window.PCH || !PCH.give || !idle() || window.__tur || navigator.onLine === false) return; var now = Date.now(); if (now - (+get(KT, 0) || 0) < EVERY) return; set(KT, now);
     var body = { gd: PACC.gid() }, plain = function () { return fetch(PACC.api.url + "/rest/v1/rpc/bonus_take", { method: "POST", headers: { "Content-Type": "application/json", apikey: PACC.api.key }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }, signed = false, p;
     try { signed = !!localStorage.getItem("pastelo_sb_auth"); } catch (e) {}
     p = signed ? PACC.client().then(function (sb) { return sb.auth.getSession().then(function (q) { return q.data && q.data.session ? sb.rpc("bonus_take", body).then(function (r) { if (r.error) throw r.error; return r.data; }) : plain(); }); }) : plain();
