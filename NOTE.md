@@ -569,3 +569,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - Rândul misiunilor (`turn` în shared/daily.js, de pe 26 decembrie 2026): felurile de ieri și de alaltăieri sunt evitate; e același la toată lumea și nu cere nimic serverului. Înainte, 2–3 din 7 erau la fel ca în ziua dinainte; acum, în medie sub una. Feluri noi: `NEW1` (Cuvinte, Nuanțe, Puzzle). Un fel nou se adaugă în `POOL`, la treapta lui; din ziua aceea lista se poate schimba, deci mai bine publicat aproape de miezul nopții.
 - Inelul de experiență din antet: SVG (`xpRing`), linie cu capete rotunde.
+
+## v284 – ferestrele de final
+
+- Toate cele 7 jocuri au aceeași fereastră: desenul partidei, titlul în degrade, cifrele, clasamentul zilei, un buton lat în culoarea jocului, apoi rândul Trimite / reia / acasă. Stilul: `shared/end.css` (culorile pe `pgB`…`pgZ`: `--ac` butonul, `--eg` titlul); așezarea: `shared/end.js` (clasa `eC` pe `.card`, `.eR` = clasamentul și butoanele, coloana din dreapta când telefonul e pe lat). Sfârșitul de duel are același stil, tot din end.css.
+- `PDAY.result()` arată primele 3 locuri (sau 2 + locul tău), nu bara cu punct de dinainte. La Cuvinte, graficul încercărilor e în clasamentul întreg.
+- `PEND.grid()` desenează tabla mică; Blocuri: `window.__endS` din goal.js. Un joc nou: `.eArt`, `h3`, `.stats`, `#pdRes`, `.eaP.eaN`, `.eaS`, `.eaR` cu `.eaC`, clasa lui în end.css și `end.js` cu `defer` după cadou.js.
+- În Duel live, explicația „Culoarea-bonus” nu se mai deschide peste partidă (`Vi`).

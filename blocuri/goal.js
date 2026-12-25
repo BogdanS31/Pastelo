@@ -31,8 +31,8 @@
     ".dgItem{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:800;color:var(--mut);transition:transform .3s}" +
     ".dgItem.on{color:var(--ink)}.dgItem.pop{animation:dgPop .5s ease}" +
     "@keyframes dgPop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}" +
-    ".dgOver{display:flex;justify-content:center;gap:6px;margin:4px 0 2px}.dgOver svg{animation:dgPop .5s ease both}" +
-    ".dgMsg{font-size:14px;font-weight:700;color:var(--mut);margin:0 0 6px}" +
+    ".dgOver.eArt{display:flex!important;justify-content:center;align-items:flex-end;gap:4px}.eMsg{margin-top:4px}.dgOver svg{animation:dgPop .5s ease both}" +
+    ".dgMsg{font-size:14px;font-weight:700;color:var(--mut);margin:0}" +
     ".dgMenu{display:inline-flex;gap:1px;vertical-align:-2px;margin-left:5px}";
   document.head.appendChild(css);
 
@@ -88,17 +88,27 @@
     var n = starsFor(c.score, s), dk = dayKey();
     if (!c.arc && n > todayStars()) set("dayStars", { d: dk, n: n });
     var oS = document.getElementById("oS"); if (!oS) return;
-    var old = document.getElementById("dgOver"); if (old) old.remove();
+    ["dgOver", "dgTop", "dgSt"].forEach(function (i) { var old = document.getElementById(i); if (old) old.remove(); });
     var w = document.createElement("div"); w.id = "dgOver";
-    w.innerHTML = '<div class="dgOver">' + [0, 1, 2].map(function (i) { return star(n > i, 34).replace("<svg", '<svg style="animation-delay:' + (i * .15) + 's"'); }).join("") + '</div><p class="dgMsg"></p>';
+    w.innerHTML = '<p class="dgMsg"></p>'; w.className = "eMsg";
+    // stelele sunt desenul de sus, în locul tablei
+    var sd = document.createElement("div"), art = document.getElementById("oArt"); sd.id = "dgSt"; sd.className = "dgOver eArt"; sd.innerHTML = [0, 1, 2].map(function (i) { return star(n > i, i === 1 ? 64 : 48).replace("<svg", '<svg style="animation-delay:' + (i * .15) + 's"'); }).join(""); oS.parentNode.insertBefore(sd, oS); if (art) art.hidden = true;
     // 0 stele: prima țintă; 1 stea: pragul pentru a doua; 2 stele: pragul pentru a treia
     w.lastChild.textContent = T["s" + n].replace("{b}", nf(n === 0 ? s[0] : s[1])).replace("{c}", nf(s[2]));
     if (c.arc && window.PLX) w.lastChild.textContent = PLX.text().arc + " · " + PLX.short(c.arc);
     oS.insertAdjacentElement("afterend", w);
-    if (window.PDAY && !c.arc && c.score > 0) { var pb = document.createElement("div"); w.appendChild(pb); PDAY.result(pb, { g: "blocuri", v: "", a: Math.max(c.score, (get("day", {}) || {}).best || 0), b: Math.max(c.moves || 0, Math.ceil(Math.max(c.score, (get("day", {}) || {}).best || 0) / 50000)) }); }
+    if (window.PDAY && !c.arc && c.score > 0) { var pb = document.createElement("div"); pb.id = "dgTop"; (document.querySelector("#over .eR") || document.getElementById("oSt").parentNode).insertAdjacentElement("afterbegin", pb); PDAY.result(pb, { g: "blocuri", v: "", a: Math.max(c.score, (get("day", {}) || {}).best || 0), b: Math.max(c.moves || 0, Math.ceil(Math.max(c.score, (get("day", {}) || {}).best || 0) / 50000)) }); }
+  };
+  // fereastra de final: tabla așa cum a rămas, scorul și recordul ca cifre (stilul: shared/end.css). c = partida, p = recordurile, v = textele jocului
+  window.__endS = function (c, p, v) {
+    var q = function (i) { return document.getElementById(i); }, st = q("oSt"), clean = function (x) { return x.replace(/[·]/g, "").trim(); }; if (!st || !window.PEND) return;
+    q("oArt").hidden = false; PEND.grid(q("oArt"), 8, 11, [].slice.call(c.grid).map(function (x) { return x < 0 ? null : "var(--p" + x + ")"; }));
+    var L = [[v("game.score"), c.score]]; if (c.mode === "day" && p.day) L.push([clean(v("over.today", { b: "" })), Math.max(c.score, p.day.best || 0)]); L.push([v("stat.record"), Math.max(c.score, p.best || 0)]);
+    st.textContent = ""; L.forEach(function (x) { var d = document.createElement("div"), a = document.createElement("small"), b = document.createElement("b"); a.textContent = x[0]; b.textContent = nf(x[1]); d.appendChild(a); d.appendChild(b); st.appendChild(d); });
+    q("oS").style.display = "none"; q("oPf").hidden = !(c.score > 0 && c.score >= p.best); q("oPf").textContent = clean(v("over.newRec"));
   };
   // curăță rândul de stele când jocul nu e provocarea zilei
-  setInterval(function () { var G = window.__pG && window.__pG(), o = document.getElementById("dgOver"); if (o && G && G.mode !== "day" && G.mode !== "arc") o.remove(); }, 1000);
+  setInterval(function () { var G = window.__pG && window.__pG(), L = ["dgOver", "dgTop", "dgSt"]; if (G && G.mode !== "day" && G.mode !== "arc") L.forEach(function (i) { var o = document.getElementById(i); if (o) o.remove(); }); }, 1000);
 
   // în meniu, lângă „Azi: …”: stelele câștigate azi
   window.__dayMenu = function (el) {
