@@ -599,3 +599,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Chei: vezi capul fișierului `joc.js`. Misiuni noi în `daily.js`: noe, noen, digs, boxes, mini, hardn. Insigne: sdFirst, sdClean, sdExp, sdAlb. Ziua plină are 10 provocări din 27 decembrie (`D.tot`, `shared/push.js`).
 - Pictograma „Setări” din toate jocurile e desenată de noi (două glisoare); cea veche, o rotiță, semăna cu una dintr-un set de pe internet.
 - La un joc nou, pe lângă lista din „Joc nou, lista completă”: `shared/cadou.js`, `shared/daily.js` (POOL), `shared/tur.js`, `shared/meniu.js`, `shared/end.css`, `daytop.js` (`val`, `lt`), `/home/claude/bump.sh` și `tools/bump.sh`.
+
+## v291 – telefonul întors pe lat și înapoi
+
+- În aplicația de pe ecranul iPhone, după lat → înalt, iOS reașază pagina sub bara de stare, dar o lasă trasă în sus cu înălțimea barei (`scrollY` sau `visualViewport.offsetTop` ≈ 59–62). Butoanele de sus dispăreau, iar atingerile cădeau alături. `shared/update.js` (toate jocurile și prima pagină) verifică după fiecare întoarcere, revenire în aplicație sau închidere a tastaturii și așază pagina la loc; prima pagină își păstrează locul derulat. Dacă mărimile se schimbă după ultimul `resize`, jocul primește încă unul (`ev.pstSiguranta`).
+- Un joc nou e acoperit singur, cât timp `html, body` au `height: 100%; overflow: hidden` și pagina încarcă `shared/update.js`. Proba: `rot.py`.

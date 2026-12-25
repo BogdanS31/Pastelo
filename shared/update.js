@@ -41,6 +41,32 @@
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 
+/* Telefonul întors pe lat și înapoi pe înalt (aplicația de pe ecranul iPhone): sistemul reașază pagina sub bara de stare, dar o lasă trasă în sus
+   cu exact înălțimea barei (scrollY sau visualViewport.offsetTop ≈ 59–62). Butoanele de sus dispar sub bară, iar atingerile cad alături.
+   După fiecare întoarcere verificăm câteva momente și așezăm pagina la loc. Paginile care se derulează (prima pagină) își păstrează locul. */
+(function () {
+  var vv = window.visualViewport, H = document.documentElement, till = 0, raf = 0, sem = "";
+  function scrie() { var a = document.activeElement; return !!a && (/^(TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable || (a.tagName === "INPUT" && !/^(checkbox|radio|button|submit|range)$/.test(a.type))); }   // tastatura deschisă mută pagina pe drept
+  function fix() {
+    if (!document.body || scrie() || (vv && Math.abs(vv.scale - 1) > .01)) return;
+    var B = document.body, scurta = H.scrollHeight - window.innerHeight <= 140 && [H, B].some(function (e) { return getComputedStyle(e).overflowY === "hidden"; }), y = window.scrollY || H.scrollTop || 0, off = vv ? vv.offsetTop : 0;
+    if (scurta) {
+      if (B.scrollTop) B.scrollTop = 0; if (H.scrollTop) H.scrollTop = 0;
+      if (y > .5 || off > 1 || B.getBoundingClientRect().top < -1) { window.scrollTo(0, 0); if (vv && vv.offsetTop > 1) impinge(0); }
+    } else if (off > 1) impinge(y);
+  }
+  // iOS ține uneori minte „0” și nu mai mișcă nimic: îi cerem întâi un pixel mai jos, apoi locul bun
+  function impinge(y) { var o = H.style.overflow, m = H.style.minHeight; H.style.overflow = "visible"; H.style.minHeight = "calc(100% + 2px)"; window.scrollTo(0, y + 1); window.scrollTo(0, y); H.style.overflow = o; H.style.minHeight = m; }
+  function tick() { raf = 0; fix(); if (Date.now() < till) raf = requestAnimationFrame(tick); }
+  // mărimile se așază în câteva cadre; dacă s-au schimbat după ultimul „resize”, jocul își recalculează tabla
+  function semn() { return window.innerWidth + "x" + window.innerHeight + "x" + (document.body ? document.body.clientHeight + "x" + getComputedStyle(document.body).paddingTop : ""); }
+  function porneste(e) { if (e && e.pstSiguranta) return; till = Date.now() + 900; if (!raf) raf = requestAnimationFrame(tick); sem = semn(); [350, 1000, 2000].forEach(function (t) { setTimeout(function () { fix(); var s = semn(); if (s !== sem) { sem = s; var ev = new Event("resize"); ev.pstSiguranta = true; window.dispatchEvent(ev); } }, t); }); }
+  addEventListener("resize", porneste); addEventListener("orientationchange", porneste); addEventListener("pageshow", porneste);
+  if (vv) vv.addEventListener("resize", porneste);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") porneste(); });
+  document.addEventListener("focusout", function () { setTimeout(porneste, 60); });
+})();
+
 (function () {
   var me = document.currentScript, cur = me && me.getAttribute("data-v");
   if (!cur || !window.fetch) return;
