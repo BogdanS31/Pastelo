@@ -604,3 +604,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - În aplicația de pe ecranul iPhone, după lat → înalt, iOS reașază pagina sub bara de stare, dar o lasă trasă în sus cu înălțimea barei (`scrollY` sau `visualViewport.offsetTop` ≈ 59–62). Butoanele de sus dispăreau, iar atingerile cădeau alături. `shared/update.js` (toate jocurile și prima pagină) verifică după fiecare întoarcere, revenire în aplicație sau închidere a tastaturii și așază pagina la loc; prima pagină își păstrează locul derulat. Dacă mărimile se schimbă după ultimul `resize`, jocul primește încă unul (`ev.pstSiguranta`).
 - Un joc nou e acoperit singur, cât timp `html, body` au `height: 100%; overflow: hidden` și pagina încarcă `shared/update.js`. Proba: `rot.py`.
+
+## v292 – muzica nouă, aceeași în toate jocurile
+
+- `shared/calm.js` e o piesă a noastră, scrisă notă cu notă și cântată din cod: pian moale cu pâslă (clapele se fac la pornire, `clapa()`), corzi (`coardaS()`), clopoțel rar, ecou de sală. Re major, 52 de bătăi pe minut. Trei melodii (`PARTI.A`, `A2`, `B`) și două interludii (`C`, `D`), în ordinea `DRUM`, cu mici abateri, deci nu se repetă la fel. Fără fișiere audio, fără generator de muzică din afară, deci fără licențe.
+- Modelul cerut de Bogdan a fost doar ca stare (pian liniștit de relaxare); din piesa aceea nu s-a luat nicio notă și nu se pomenește nicăieri pe site.
+- `PCALM.create(ac, dest, { vol, cutoff, offline })`; `offline: secunde` pune tot dinainte, pentru probe (`muz.py`, apoi `an.py`: pocnituri, benzi, LUFS). Ținta: circa −28 LUFS la volum plin.
+- Cuvinte folosește acum și el `shared/calm.js`; sunetele lui au urcat un ton (do → re major), ca să se potrivească. Sunetele noi ale jocurilor: din `PCALM.PENTA`.
