@@ -363,6 +363,7 @@ Codul jocului e minificat; schimbările noastre sunt puse separat, ușor de găs
 - Pe 24 ale fiecărei luni, o sarcină programată îi propune lui Bogdan aventura lunii următoare; se publică DOAR după ce el o aprobă în acea conversație.
 - Numărul aventurii: ianuarie 2027 = 3, februarie 2027 = 4, … (a = 3 + luni trecute din ianuarie 2027). Numele lunii sunt în `TX` din `blocuri/aventuri.js`.
 - Unde se scrie: `HAND[a]` în `blocuri/aventuri.js` (exact 15 niveluri, format explicat acolo; desene noi în `PAT`). Fără `HAND[a]` apare aventura automată din `gen(a)`.
+- **Niveluri care pornesc cu forme (v275):** `wp(lv([...]), "casa")` pune pe tablă forma din `PRE` (litere a–f = culorile 0–5; nicio linie plină, loc liber măcar de 3 × 3). Cam 4–7 din 15 niveluri; nu pe cele cu pietre. `gen()` le pune singur.
 - Verificare: `tools/advsim.py`. Publicare: `bash tools/bump.sh <versiunea din version.json + 1>`, un rând nou în PLAN.md (`- vN: …`, deasupra ultimei versiuni), commit și push pe main.
 
 ## E-mailuri cu noutăți (v205)
@@ -510,3 +511,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Pe telefon piesa prinde degetul în 90 ms (era 150) și urcă puțin înaintea lui (`__ly`: 15% din drum, cel mult 48 px), deci drumul degetului e mai scurt. Cu mouse-ul e neschimbat.
 - Mod ușor automat: dacă două trageri la rând au media sub ~43 de cadre pe secundă (`__sm`), se pornește „lite”. Modul ușor taie acum și conturul neclar, vinieta, umbra soarelui și desenează tabla la 1,5x.
 - Măsurare: `cazuri.py` (procesor de 4 ori mai lent): în tensiune, întârzierea a scăzut de la 56 la 45 ms, iar cadrele de la 52 la 57 pe secundă.
+
+## Puzzle: tablouri și provocări (25 dec, v275)
+- `puzzle/desene.js` are acum 24 de locuri. Pozele zilei de până la 25 dec. 2026 și cheile „f…” se aleg tot din primele 12 (`OLD`), ca să rămână la fel în colecții; de la 26 dec. și cheile „g…” (poze libere noi) din toate 24. La un loc nou se face la fel: prag nou de dată, fără să se schimbe zilele trecute.
+- **Tablouri:** albumul cu cheile `t1`–`t24` (`PZD.album`), același desen pentru toți. Ce e terminat se vede din `pst_pz_col`; partida începută e în `pst_pz_T`. Folosește aceeași pagină ca și colecția (`#col`, `openAlb`).
+- **Provocările de azi:** trei pe zi, aceleași pentru toți (`dayCh`): o poză din 24 de piese sub 1:30–2:00, un nivel pe timp la Fire sau Umple forma (`lvS`, după mărimea nivelului) și încă una (fără indicii / 48 de piese / tablou nou / 3 niveluri). Fiecare dă +2 indicii în `pst_pz_bk`, folosite după cele gratuite, la orice puzzle. Starea: `pst_pz_ch`. Pozele pornite din listă au locul lor (`pst_pz_C`), nu ating poza liberă începută.
+- Timpi reali la 24 de piese (25 dec.): 51–115 s, la mijloc 80 s.

@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v275: Blocuri: unele niveluri pornesc cu forme pe tablă; Puzzle: 24 de tablouri de completat, 12 desene noi și trei provocări pe zi care dau indicii
 - v274: Blocuri: piesele se trag mai ușor, fără întârziere când tabla e aproape plină; mod ușor automat pe telefoane slabe
 - v273: Cuvinte: cuvântul se trimite singur la ultima literă, fără Enter; Blocuri: tabla e curată pe tema întunecată, fără pete gri
 - v272: Suma 10: culori la întâmplare la Mediu, Greu, provocarea zilei și arhivă (nu mai arată perechile); la Ușor perechile rămân de aceeași culoare
