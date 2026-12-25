@@ -500,3 +500,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Funcție nouă în baza de date: `security definer` cu `set search_path`, `revoke all … from public, anon, authenticated`, apoi drepturi doar cui are nevoie; dacă e pentru admin, prima linie verifică `is_admin()`. Tabel nou: RLS pornit, fără drepturi pentru jucători.
 - Funcțiile de pe server care folosesc biblioteca Supabase au versiunea fixată (2.120.1), ca să nu intre pe neașteptate alta la următoarea publicare.
 - Adresa de rezervă `…workers.dev` e oprită (`workers_dev: false`), pentru că pe ea nu se aplică limitele domeniului.
+
+## v273
+- Cuvinte: cuvântul se trimite singur la ultima literă, după 0,26 s (`auto` în press). Cuvânt necunoscut = rândul tremură, fără încercare pierdută. Tasta Enter a rămas.
+- Blocuri, tema întunecată: poza din spatele tablei (`#art`) nu se mai arată în joc, ieșea ca pete gri. Se descoperă în continuare și se vede în Galerie; pe luminos e neschimbată.
