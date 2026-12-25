@@ -504,3 +504,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 ## v273
 - Cuvinte: cuvântul se trimite singur la ultima literă, după 0,26 s (`auto` în press). Cuvânt necunoscut = rândul tremură, fără încercare pierdută. Tasta Enter a rămas.
 - Blocuri, tema întunecată: poza din spatele tablei (`#art`) nu se mai arată în joc, ieșea ca pete gri. Se descoperă în continuare și se vede în Galerie; pe luminos e neschimbată.
+
+## v274: Blocuri se mișcă ușor
+- Cât tragi o piesă (`body.drg`), tabla și scorul nu mai „bat” în tensiune: luau din cadre și mutau tabla de sub piesă. Animația butonului din anunțul de temă (`#thnB`) rulează doar când se vede.
+- Pe telefon piesa prinde degetul în 90 ms (era 150) și urcă puțin înaintea lui (`__ly`: 15% din drum, cel mult 48 px), deci drumul degetului e mai scurt. Cu mouse-ul e neschimbat.
+- Mod ușor automat: dacă două trageri la rând au media sub ~43 de cadre pe secundă (`__sm`), se pornește „lite”. Modul ușor taie acum și conturul neclar, vinieta, umbra soarelui și desenează tabla la 1,5x.
+- Măsurare: `cazuri.py` (procesor de 4 ori mai lent): în tensiune, întârzierea a scăzut de la 56 la 45 ms, iar cadrele de la 52 la 57 pe secundă.
