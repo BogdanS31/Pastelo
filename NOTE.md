@@ -517,3 +517,11 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Tablouri:** albumul cu cheile `t1`–`t24` (`PZD.album`), același desen pentru toți. Ce e terminat se vede din `pst_pz_col`; partida începută e în `pst_pz_T`. Folosește aceeași pagină ca și colecția (`#col`, `openAlb`).
 - **Provocările de azi:** trei pe zi, aceleași pentru toți (`dayCh`): o poză din 24 de piese sub 1:30–2:00, un nivel pe timp la Fire sau Umple forma (`lvS`, după mărimea nivelului) și încă una (fără indicii / 48 de piese / tablou nou / 3 niveluri). Fiecare dă +2 indicii în `pst_pz_bk`, folosite după cele gratuite, la orice puzzle. Starea: `pst_pz_ch`. Pozele pornite din listă au locul lor (`pst_pz_C`), nu ating poza liberă începută.
 - Timpi reali la 24 de piese (25 dec.): 51–115 s, la mijloc 80 s.
+
+## Misiunile de azi și reclamele oprite (v276)
+- **`shared/daily.js` (`window.PCH`)**: trei misiuni pe zi în Blocuri, Cuvinte, Nuanțe, Suma 10, Trio și Picături, aceleași pentru toți (alese din dată). Puzzle are varianta lui, cu același nume.
+- Jocul cheamă `PCH.init({ g, unit, list, go, day, after })` la pornire, `PCH.ev({...})` când se întâmplă ceva și `PCH.paint()` la deschiderea meniului. Nu se trimit evenimente din duel.
+- Premii: +2 indicii (`h`), +2 rotiri (`r`, Blocuri), +1 salvare (`s`, Picături). Se strâng în `pst_bk_<joc>` și se folosesc abia după ce se termină cele gratuite. Nu merg în duel; la Blocuri și Picături nici în provocarea zilei.
+- La Blocuri banca intră și în verificarea „mai există mutări?” (`__fr`), altfel jocul s-ar încheia deși mai ai rotiri.
+- **Reclamele de probă sunt oprite**: `CFG.demo: false` în `shared/ads.js`. `PADS.offer()` spune jocurilor dacă au voie să arate butonul de reclamă; când e fals, butoanele arată „0”, iar a doua șansă e gratuită o dată pe joc.
+- Când AdSense e aprobat: `CFG.on: true`, lărgit CSP, schimbat textul de confidențialitate, pornit pachetul de 2,99 €.
