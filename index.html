@@ -11,19 +11,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=277"></script>
-<script src="shared/icons.js?v=277"></script>
-<script src="shared/pwa.js?v=277" defer></script>
-<script src="shared/push.js?v=277" defer></script>
-<script src="shared/account.js?v=277" data-hub></script>
-<script src="shared/pay.js?v=277"></script>
-<script src="shared/names.js?v=277" defer></script>
-<script src="shared/plusx.js?v=277"></script>
-<script src="shared/mytheme.js?v=277"></script>
-<script src="shared/feedback.js?v=277" defer></script>
-<script src="shared/newsletter.js?v=277" defer></script>
-<script src="shared/nozoom.js?v=277"></script>
-<script src="shared/update.js?v=277" data-v="277"></script>
+<script src="shared/lang.js?v=278"></script>
+<script src="shared/icons.js?v=278"></script>
+<script src="shared/pwa.js?v=278" defer></script>
+<script src="shared/push.js?v=278" defer></script>
+<script src="shared/account.js?v=278" data-hub></script>
+<script src="shared/pay.js?v=278"></script>
+<script src="shared/names.js?v=278" defer></script>
+<script src="shared/plusx.js?v=278"></script>
+<script src="shared/mytheme.js?v=278"></script>
+<script src="shared/feedback.js?v=278" defer></script>
+<script src="shared/newsletter.js?v=278" defer></script>
+<script src="shared/nozoom.js?v=278"></script>
+<script src="shared/update.js?v=278" data-v="278"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -38,15 +38,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=3">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri, aranjează culorile la Nuanțe și golește tabla la Suma 10.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=277">
-<script src="shared/figurine.js?v=277"></script>
-<script src="shared/plus.js?v=277"></script>
-<script src="shared/shop.js?v=277"></script>
-<script src="shared/duelui.js?v=277"></script>
-<script src="shared/homeart.js?v=277"></script>
-<script src="shared/daily.js?v=277"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=278">
+<script src="shared/figurine.js?v=278"></script>
+<script src="shared/plus.js?v=278"></script>
+<script src="shared/shop.js?v=278"></script>
+<script src="shared/duelui.js?v=278"></script>
+<script src="shared/homeart.js?v=278"></script>
+<script src="shared/daily.js?v=278"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=277"></script>
+<script src="shared/friends.js?v=278"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -113,7 +113,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .sub { display: none; }   /* textul rămâne pentru titlul paginii */
 
   /* ---------- azi ---------- */
-  .today { padding: 11px 14px; display: grid; grid-template-columns: 50px 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .today .hpA { width: 18px; height: 18px; fill: none; stroke: var(--mut); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .today:active { transform: scale(.985); }
+  .today { cursor: pointer; padding: 11px 12px 11px 14px; display: grid; grid-template-columns: 50px 1fr 18px; gap: 12px; align-items: center; margin-bottom: 14px; }
   .ring { width: 50px; height: 50px; position: relative; }
   .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .ring circle { fill: none; stroke-width: 10; }
@@ -336,7 +337,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=277">
+<link rel="stylesheet" href="shared/btn.css?v=278">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
 </head>
 <body>
@@ -433,7 +434,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   </div><div class="col2">
   <!-- „Misiunile de azi” din toate jocurile (shared/daily.js) -->
   <section class="card misC"><button type="button" class="misH" id="misRow"><span class="misI" id="misI"></span><span class="hpX"><b id="misT"></b><small id="misS"></small></span><span class="misP" aria-hidden="true"><i id="misB"></i></span><svg class="hpA" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pchL" id="misL"></div></section>
-  <section class="today card">
+  <section class="today card" id="todayC" role="button" tabindex="0">
     <div class="ring">
       <svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="37"/><circle class="fg" id="ringFg" cx="43" cy="43" r="37"/></svg>
       <div class="num" id="ringNum">0/6</div>
@@ -442,6 +443,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       <div class="tH"><h2 data-t="todayT"></h2><div class="cd" id="cd"></div></div>
       <div class="week" id="week"></div>
     </div>
+    <svg class="hpA" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
   </section>
 
   <!-- Pastelo Plus: apare doar când plata e pornită (PPAY.real) și jucătorul nu are deja Plus -->
@@ -1243,6 +1245,12 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   function paintMis() { var m = PCH.sum(); $("misT").textContent = m.t; $("misS").textContent = m.s; $("misB").style.width = 100 * m.a / m.b + "%"; if (!$("misI").firstChild) $("misI").innerHTML = PCH.star(); PCH.next($("misL"), misG(), 3); }
   $("misRow").addEventListener("click", function () { paintMis(); PCH.hub(misG()); });
   paintMis(); addEventListener("pageshow", paintMis); addEventListener("pastelo-own", paintMis); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") paintMis(); });
+  // calendarul provocărilor zilei (shared/plusx.js): azi toate jocurile, din zilele trecute cele cu arhivă
+  function openCal() {
+    var D = collect(), G = { blocuri: ["b", D.blocksToday], cuvinte: ["w", D.wDone >= 3], nuante: ["n", D.nuToday], suma10: ["s", D.sToday], puzzle: ["", D.pToday], picaturi: ["", D.cToday], trio: ["", D.tToday] };
+    PLX.calendar({ count: function (k) { return [Math.min(D.tot(k), Math.max(D.dayN[k] || 0, D.hist.indexOf(k) >= 0 ? 1 : 0)), D.tot(k)]; }, games: misG().map(function (q) { var z = G[q.g] || ["", false]; return { g: z[0], arc: !!z[0], done: !!z[1], name: q.name, href: q.href, icon: function () { return q.icon.cloneNode(true); } }; }) });
+  }
+  $("todayC").addEventListener("click", openCal); $("todayC").addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCal(); } });
   // rândul Pastelo Plus de sub jocuri
   function paintPlus() {
     var T = { ro: "Toate temele și figurinele, fără reclame", en: "All themes and figurines, no ads", ru: "Все темы и фигурки, без рекламы", es: "Todos los temas y figuras, sin anuncios", pt: "Todos os temas e figuras, sem anúncios", fr: "Tous les thèmes et figurines, sans publicité", de: "Alle Themen und Figuren, ohne Werbung", it: "Tutti i temi e le figurine, senza pubblicità" };

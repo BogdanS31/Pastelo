@@ -14,6 +14,8 @@
     de: { arc: "Archiv", arcT: "Aufgabenarchiv", arcP: "Spiele die Aufgabe eines beliebigen vergangenen Tages. Deine Serie und die heutige Rangliste ändern sich nicht.", free: "Gestern ist für alle frei. Die anderen Tage gibt es mit Pastelo Plus.", get: "Pastelo Plus ansehen", close: "Schließen", prev: "Voriger Monat", next: "Nächster Monat", locked: "Diesen Tag gibt es mit Pastelo Plus", wd: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], st: "Statistik", stT: "Deine Statistik", bRec: "Rekord in Blöcke", games: "Spiele", words: "Erratene Wörter", streak: "Längste Serie", duels: "Gewonnene Duelle", lines: "Gelöschte Reihen", act: "Gespielte Tage", actP: "Dunkler = mehr Aufgaben an dem Tag geschafft.", dist: "Wörter: Anzahl der Versuche", avg: "Im Schnitt {a} Versuche", prog: "Blöcke: Tagesaufgabe", progP: "Bester Tag: {d} mit {s} Punkten", nu: "Farbtöne: Züge pro Tag", nuP: "Bestes Ergebnis: {s} Züge", cmp: "Im Vergleich zu anderen", cmpP: "Im Schnitt besser als {p} % der Spieler des Tages", wait: "Das Diagramm erscheint, sobald du ein paar Tagesaufgaben geschafft hast.", lock: "Ausführliche Diagramme gibt es mit Pastelo Plus", rCp: "6 Farben deiner Wahl, in allen Spielen", ex: "Dazu das Archiv aller vergangenen Aufgaben, eine ausführliche Statistik und ein zusätzlicher Tipp in Wörter, Farbtöne, Summe 10, Puzzle und Trio. Deine Tagesserie ist einmal pro Woche geschützt, und in Blöcke kannst du pro Partie einen Zug zurücknehmen. Du kannst auch dein eigenes Farbthema erstellen.", rP: "Geschützte Serie", rPp: "einen Tag verpasst? Die Serie bleibt (einmal alle 7 Tage)", rU: "Zug zurücknehmen", rUp: "einmal pro Partie in Blöcke: Klassisch und Abenteuer", shT: "Du hast einen Tag verpasst, aber deine Serie von {n} Tagen ist gerettet!", shD: "Geschützter Tag", unT: "Zug zurückgenommen.", rA: "Aufgabenarchiv", rAp: "jeden vergangenen Tag spielen, in allen Spielen", rS: "Ausführliche Statistik", rSp: "dein Fortschritt, dein bester Tag, der Vergleich mit anderen", rH: "+1 Tipp", rHp: "in jedem Spiel von Wörter und Farbtöne" },
     it: { arc: "Archivio", arcT: "Archivio delle sfide", arcP: "Gioca la sfida di qualsiasi giorno passato. Non cambia la tua serie né la classifica di oggi.", free: "Ieri è gratis per tutti. Gli altri giorni sono in Pastelo Plus.", get: "Scopri Pastelo Plus", close: "Chiudi", prev: "Mese precedente", next: "Mese successivo", locked: "Questo giorno è in Pastelo Plus", wd: ["L", "M", "M", "G", "V", "S", "D"], st: "Statistiche", stT: "Le tue statistiche", bRec: "Record a Blocchi", games: "Partite", words: "Parole indovinate", streak: "Serie più lunga", duels: "Duelli vinti", lines: "Linee eliminate", act: "Giorni giocati", actP: "Più scuro = più sfide finite quel giorno.", dist: "Parole: numero di tentativi", avg: "In media {a} tentativi", prog: "Blocchi: sfida del giorno", progP: "Giorno migliore: {d}, con {s} punti", nu: "Sfumature: mosse al giorno", nuP: "Miglior risultato: {s} mosse", cmp: "Rispetto agli altri", cmpP: "In media, meglio del {p}% dei giocatori del giorno", wait: "Il grafico appare dopo qualche sfida del giorno completata.", lock: "I grafici dettagliati sono in Pastelo Plus", rCp: "6 colori scelti da te, in tutti i giochi", ex: "In più l'archivio di tutte le sfide passate, statistiche dettagliate e un indizio in più in Parole, Sfumature, Somma 10, Puzzle e Trio. La tua serie di giorni è protetta una volta a settimana e in Blocchi puoi annullare una mossa per partita. Puoi anche creare il tuo tema di colori.", rP: "Serie protetta", rPp: "se salti un giorno, la serie resta (una volta ogni 7 giorni)", rU: "Annulla mossa", rUp: "una volta per partita in Blocchi: Classico e Avventura", shT: "Hai saltato un giorno, ma la tua serie di {n} giorni è salva!", shD: "Giorno protetto", unT: "Mossa annullata.", rA: "Archivio delle sfide", rAp: "gioca qualsiasi giorno passato, in tutti i giochi", rS: "Statistiche dettagliate", rSp: "i tuoi progressi, il giorno migliore, il confronto con gli altri", rH: "+1 indizio", rHp: "in ogni partita di Parole e Sfumature" }
   };
+  var CX = {"ro": {"t": "Calendarul provocărilor", "p": "Alege o zi, apoi jocul.", "play": "Joacă", "ok": "Gata", "td": "Azi", "n": "Din zilele trecute poți juca Blocuri, Cuvinte, Nuanțe și Suma 10."}, "en": {"t": "Challenge calendar", "p": "Pick a day, then a game.", "play": "Play", "ok": "Done", "td": "Today", "n": "From past days you can play Blocks, Words, Shades and Sum 10."}, "ru": {"t": "Календарь заданий", "p": "Выберите день, потом игру.", "play": "Играть", "ok": "Готово", "td": "Сегодня", "n": "За прошлые дни можно сыграть в Блоки, Слова, Оттенки и Сумму 10."}, "es": {"t": "Calendario de retos", "p": "Elige un día y luego el juego.", "play": "Jugar", "ok": "Hecho", "td": "Hoy", "n": "De los días pasados puedes jugar a Bloques, Palabras, Matices y Suma 10."}, "pt": {"t": "Calendário de desafios", "p": "Escolha um dia e depois o jogo.", "play": "Jogar", "ok": "Feito", "td": "Hoje", "n": "Dos dias passados você pode jogar Blocos, Palavras, Matizes e Soma 10."}, "fr": {"t": "Calendrier des défis", "p": "Choisis un jour, puis un jeu.", "play": "Jouer", "ok": "Fait", "td": "Aujourd'hui", "n": "Pour les jours passés, tu peux jouer à Blocs, Mots, Nuances et Somme 10."}, "de": {"t": "Kalender der Tagesaufgaben", "p": "Wähle einen Tag, dann ein Spiel.", "play": "Spielen", "ok": "Fertig", "td": "Heute", "n": "Von vergangenen Tagen kannst du Blöcke, Wörter, Farbtöne und Summe 10 spielen."}, "it": {"t": "Calendario delle sfide", "p": "Scegli un giorno, poi un gioco.", "play": "Gioca", "ok": "Fatto", "td": "Oggi", "n": "Dei giorni passati puoi giocare a Blocchi, Parole, Sfumature e Somma 10."}};
+  function cx() { return CX[(window.PL && PL.code) || "ro"] || CX.en; }
   var START = "2026-12-01", LANGS = ["ro", "en", "ru", "es", "pt", "fr", "de", "it"];
   function T() { return TX[(window.PL && PL.code) || "ro"] || TX.en; }
   function loc() { return (window.PL && PL.loc) || "ro-RO"; }
@@ -67,10 +69,12 @@
     ".plM{position:fixed;inset:0;z-index:940;background:rgba(40,30,55,.42);display:flex;align-items:center;justify-content:center;padding:14px;animation:plIn .2s}@keyframes plIn{from{opacity:0}}" +
     ".plC{width:min(95vw,410px);max-height:min(92dvh,720px);overflow:auto;background:var(--card,#fff);color:var(--ink);border-radius:26px;padding:20px 16px 16px;box-shadow:0 20px 60px rgba(40,30,60,.3);text-align:center}" +
     ".plC h3{margin:0 0 4px;font-size:21px;font-weight:900}.plC p{margin:0 0 10px;color:var(--mut);font-weight:700;font-size:13.5px;line-height:1.35}" +
-    ".plMh{display:flex;align-items:center;gap:8px;margin:6px 0 8px}.plMh b{flex:1;font-size:16px;font-weight:900;text-transform:capitalize}.plMh button{width:38px;height:38px;border:0;border-radius:13px;background:var(--cell);color:var(--ink);display:grid;place-items:center}.plMh button:disabled{opacity:.3}" +
+    ".plMh{display:flex;align-items:center;gap:8px;margin:6px 0 8px}.plMh b{flex:1;font-size:16px;font-weight:900}.plMh b::first-letter{text-transform:uppercase}.plMh button{width:38px;height:38px;border:0;border-radius:13px;background:var(--cell);color:var(--ink);display:grid;place-items:center}.plMh button:disabled{opacity:.3}" +
     ".plG{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}.plG small{font-size:11px;font-weight:800;color:var(--mut);padding:2px 0}" +
     ".plG button{position:relative;aspect-ratio:1;border:0;border-radius:12px;background:var(--p2,#c3d9ff);color:#3d3550;font:inherit;font-weight:900;font-size:14.5px;padding:0}.plG button:active{transform:scale(.94)}.plG button.ok{background:var(--p1,#9de5c8)}.plG button.lk{background:var(--cell);color:var(--mut)}.plG button.no{background:none;color:var(--mut);opacity:.45;box-shadow:inset 0 0 0 1.5px var(--cell)}" +
     ".plG button svg{position:absolute;right:-3px;top:-3px;width:16px;height:16px}.plG button.lk svg{width:15px;height:15px;color:var(--mut)}" +
+    ".plG2 button{background:var(--cell);color:var(--ink);aspect-ratio:auto;height:42px;display:grid;place-content:center;justify-items:center;line-height:1.05}.plG2 button u{display:block;text-decoration:none;font-size:9.5px;font-weight:900;opacity:.75}.plG2 button.some{background:#ffe9b0;color:#5d4a1e}.plG2 button.full{background:linear-gradient(160deg,#ffc4dd,#c9b1f2);color:#4a3470}.plG2 button.now{box-shadow:inset 0 0 0 2px var(--p4)}.plG2 button.sel{box-shadow:0 0 0 2.5px var(--card),0 0 0 5px var(--p4)}" +
+    ".plDy{background:var(--bg);border-radius:18px;padding:12px 10px 10px;text-align:left}.plDy>b{display:block;margin:0 4px 8px;font-size:15.5px;font-weight:900}.plDy>b::first-letter{text-transform:uppercase}.plDy>div{display:grid;gap:6px}.plDy p{margin:4px 4px 0;font-size:12.5px}.plGm{display:flex;align-items:center;gap:11px;width:100%;padding:5px 10px 5px 6px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.plGm:active{transform:scale(.985)}.plGm b{flex:1;min-width:0;font-size:15px;font-weight:900}.plGm>span:last-child{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:900;padding:6px 12px;border-radius:99px}.plGm .go{background:var(--p1,#9de5c8);color:#3d3550}.plGm .dn{color:var(--mut)}.plGm .dn svg{width:17px;height:17px}.plGm .ic{flex:none;position:relative;width:36px;height:36px}.plGm .ic>*{position:absolute;left:-14px;top:-14px;width:64px!important;height:64px!important;padding:9px!important;background:none!important;box-shadow:none!important;transform:scale(.58)}.plGm .ic *{animation:none!important}.plGm .words i:not([style*=background]){background:var(--cell)}" +
     ".plB{display:block;width:100%;margin-top:9px;padding:13px;border:0;border-radius:18px;background:var(--cell);color:var(--ink);font:inherit;font-weight:900;font-size:15.5px}.plB.go{background:linear-gradient(90deg,#ffcf6b,#ff9db8);color:#3d3550}" +
     ".plS{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 12px}.plS div{background:var(--bg);border-radius:15px;padding:9px 4px}.plS small{display:block;font-size:11px;font-weight:800;color:var(--mut);line-height:1.2;min-height:26px;display:grid;place-items:center}.plS b{font-size:18px;font-weight:900}" +
     ".plK{background:var(--bg);border-radius:18px;padding:12px 12px 10px;margin-top:9px;text-align:left}.plK h4{margin:0 0 8px;font-size:14.5px;font-weight:900}.plK p{margin:7px 0 0;font-size:12.5px}" +
@@ -102,15 +106,19 @@
 
   // ---------- arhiva ----------
   // o.g: "b" | "n" | "w" | "s"; o.play(zi)
+  var auto = (location.search.match(/[?&]arh=(\d{4}-\d\d-\d\d)(?:&|$)/) || [])[1], autoFn = null;   // venit din calendarul de pe pagina principală: ?arh=<zi> pornește direct ziua aceea
+  if (auto) { try { history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])arh=[^&]*(&|$)/, function (a, b, c) { return c ? b : ""; }) + location.hash); } catch (e) {} addEventListener("load", function () { setTimeout(function () { if (autoFn) autoFn(); auto = null; }, 150); }); }
+  function open(k) { return k >= START && k <= today(1) && (plus() || k === today(1)); }
+  function played(g, k) {
+    var a = (get("arc", {}) || {})[k], b = (get("dlog", {}) || {})[k]; if (g !== "w") return !!((a && a[g]) || (b && b[g]));
+    var L = (window.PL && PL.code) || "ro", q = Object.assign({}, a && a.w, b && b.w); return [5, 6, 7].every(function (n) { return (L + n) in q; });
+  }
   function archive(o) {
+    if (auto) { var ak = auto; auto = null; if (open(ak)) { o.play(ak); return; } }
     var t = T(), m = modal(t.arcT), c = m.firstChild, last = today(1), P = plus(), cur = new Date(last + "T12:00"); cur.setDate(1);
     var sl = window.PSEL && PSEL.get("arc_" + o.g); if (sl && sl.d === last) cur = new Date(sl.m + "-01T12:00");   // luna la care rămăsese
     function go(d) { cur = d; if (window.PSEL) PSEL.set("arc_" + o.g, { d: last, m: key(d).slice(0, 7) }); draw(); }
-    function done(k) {
-      var a = (get("arc", {}) || {})[k], b = (get("dlog", {}) || {})[k];
-      if (o.g !== "w") return !!((a && a[o.g]) || (b && b[o.g]));
-      var L = (window.PL && PL.code) || "ro", q = Object.assign({}, a && a.w, b && b.w); return [5, 6, 7].every(function (n) { return (L + n) in q; });
-    }
+    function done(k) { return played(o.g, k); }
     function draw() {
       var y = cur.getFullYear(), mo = cur.getMonth(), n = new Date(y, mo + 1, 0).getDate(), off = (new Date(y, mo, 1).getDay() + 6) % 7;
       c.innerHTML = '<h3></h3><p></p><div class="plMh"><button></button><b></b><button></button></div><div class="plG"></div><p class="fr"></p>';
@@ -130,6 +138,35 @@
       })(i);
       var fr = c.querySelector(".fr"); if (P) fr.remove(); else { fr.textContent = t.free; var q = document.createElement("button"); q.type = "button"; q.className = "plB go"; q.textContent = t.get; q.onclick = function () { goPlus(m); }; c.appendChild(q); }
       var x = document.createElement("button"); x.type = "button"; x.className = "plB"; x.textContent = t.close; x.onclick = m.close; c.appendChild(x);
+    }
+    draw();
+  }
+
+  // ---------- calendarul de pe pagina principală: ziua, apoi jocul ----------
+  // o.games = [{ g, name, icon: fn() → element, href, arc, done }]; done = provocarea de azi e gata; o.count(zi) → [câte, din câte]
+  function calendar(o) {
+    var t = T(), x = cx(), m = modal(x.t), c = m.firstChild, now = today(0), last = today(1), sel = now, cur = new Date(now + "T12:00"); cur.setDate(1);
+    function draw() {
+      var y = cur.getFullYear(), mo = cur.getMonth(), n = new Date(y, mo + 1, 0).getDate(), off = (new Date(y, mo, 1).getDay() + 6) % 7, ok = sel === now || open(sel);
+      c.innerHTML = '<h3></h3><p></p><div class="plMh"><button></button><b></b><button></button></div><div class="plG plG2"></div><div class="plDy"><b></b><div></div></div><button type="button" class="plB"></button>';
+      c.querySelector("h3").textContent = x.t; c.querySelector("p").textContent = x.p; var b = c.querySelectorAll(".plMh button"); b[0].innerHTML = arrow(-1); b[1].innerHTML = arrow(1); b[0].setAttribute("aria-label", t.prev); b[1].setAttribute("aria-label", t.next);
+      b[0].disabled = key(new Date(y, mo, 1)) <= START; b[1].disabled = key(new Date(y, mo + 1, 1)) > now; b[0].onclick = function () { cur = new Date(y, mo - 1, 1); draw(); }; b[1].onclick = function () { cur = new Date(y, mo + 1, 1); draw(); };
+      c.querySelector(".plMh b").textContent = cur.toLocaleDateString(loc(), { month: "long", year: "numeric" });
+      var g = c.querySelector(".plG"), i; t.wd.forEach(function (w) { var s = document.createElement("small"); s.textContent = w; g.appendChild(s); }); for (i = 0; i < off; i++) g.appendChild(document.createElement("span"));
+      for (i = 1; i <= n; i++) (function (d) {
+        var k = key(new Date(y, mo, d)), e = document.createElement("button"), q = o.count(k); e.type = "button"; e.textContent = d;
+        if (k < START || k > now) { e.className = "no"; e.disabled = true; } else { e.className = (q[0] >= q[1] ? "full" : q[0] ? "some" : "zero") + (k === now ? " now" : "") + (k === sel ? " sel" : ""); if (q[0]) e.insertAdjacentHTML("beforeend", "<u>" + q[0] + "/" + q[1] + "</u>"); e.onclick = function () { sel = k; draw(); }; if (k === sel) e.setAttribute("aria-current", "date"); }
+        g.appendChild(e);
+      })(i);
+      var D = c.querySelector(".plDy"), box = D.lastChild; D.firstChild.textContent = sel === now ? x.td : new Date(sel + "T12:00").toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
+      if (ok) {
+        o.games.forEach(function (q) {
+          if (sel !== now && !q.arc) return; var e = document.createElement("button"), dn = sel === now ? q.done : played(q.g, sel); e.type = "button"; e.className = "plGm"; e.innerHTML = '<span class="ic" aria-hidden="true"></span><b></b><span></span>'; e.firstChild.appendChild(q.icon()); e.children[1].textContent = q.name;
+          if (dn) { e.lastChild.innerHTML = OK; e.lastChild.appendChild(document.createTextNode(" " + x.ok)); } else e.lastChild.textContent = x.play; e.lastChild.className = dn ? "dn" : "go"; e.onclick = function () { location.href = q.href + (sel === now ? "?m=day" : "?arh=" + sel); }; box.appendChild(e);
+        });
+        if (sel !== now) box.insertAdjacentHTML("beforeend", "<p></p>"), box.lastChild.textContent = x.n;
+      } else { box.innerHTML = '<p></p><button type="button" class="plB go"></button>'; box.firstChild.textContent = t.free; box.lastChild.textContent = t.get; box.lastChild.onclick = function () { goPlus(m); }; }
+      var z = c.lastChild; z.textContent = t.close; z.onclick = m.close;
     }
     draw();
   }
@@ -169,8 +206,8 @@
   }
   // butonul „Arhivă”, lângă „Clasamentul zilei”
   function pill(near, fn) {
-    if (!near) return; var b = document.createElement("button"); b.type = "button"; b.className = "plPill"; b.innerHTML = CAL + "<span></span>"; b.lastChild.textContent = T().arc; b.onclick = fn;
+    if (!near) return; var b = document.createElement("button"); b.type = "button"; b.className = "plPill"; b.innerHTML = CAL + "<span></span>"; b.lastChild.textContent = T().arc; b.onclick = fn; autoFn = fn;
     var r = document.createElement("div"); r.className = "plRow"; near.parentNode.insertBefore(r, near); r.appendChild(near); r.appendChild(b); return b;
   }
-  window.PLX = { plus: plus, archive: archive, stats: stats, pill: pill, text: T, short: short, cal: CAL, chart: CH, log: function (t, d, v) { put("dlog", t, d, v); }, arc: function (t, d, v) { put("arc", t, d, v); } };
+  window.PLX = { plus: plus, archive: archive, calendar: calendar, stats: stats, pill: pill, text: T, short: short, cal: CAL, chart: CH, log: function (t, d, v) { put("dlog", t, d, v); }, arc: function (t, d, v) { put("arc", t, d, v); } };
 })();

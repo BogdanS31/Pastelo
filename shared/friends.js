@@ -69,11 +69,8 @@
       if (GAME === "hub") {
         var sb2 = document.getElementById("setBtn"); if (!sb2) return;
         sb2.parentNode.insertBefore(b, sb2);
-      } else if (GAME === "blocuri") {
-        var lb = document.getElementById("mlb"); if (!lb) return;
-        b.style.cssText = "position:absolute;top:14px;right:126px"; lb.parentNode.insertBefore(b, lb);
       } else {
-        var st = document.getElementById("mSet"); if (!st) return;
+        var st = document.getElementById(GAME === "blocuri" ? "mset" : "mSet"); if (!st) return;
         var w = document.createElement("div"); w.style.cssText = "display:flex;gap:8px;align-items:center";
         st.parentNode.insertBefore(w, st); w.appendChild(b); w.appendChild(st);
       }

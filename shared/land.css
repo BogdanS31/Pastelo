@@ -26,14 +26,6 @@
   .pgB #bw { grid-column: 2; grid-row: 1 / -1; }
   .pgB #tray { grid-column: 3; grid-row: 1 / -1; flex-direction: column; width: 100%; max-width: 200px; height: 100%; margin: 0; justify-self: center; }
   .pgB #tray .slot { width: 100%; min-height: 0; }
-  /* meniul: butoanele câte două pe rând */
-  .pgB #menu.on { flex-flow: row wrap; justify-content: center; align-content: flex-start; padding-top: 14px; gap: 10px; }
-  .pgB #menu > #tiles { display: none; }
-  .pgB #menu > h1 { width: 100%; text-align: center; font-size: 36px; line-height: 44px; }
-  .pgB #menu > .sub { width: 100%; text-align: center; margin: -8px 0 0; }
-  .pgB #menu > .stats { flex: 0 0 100%; max-width: 100%; } .pgB #menu .st { padding: 6px; }
-  .pgB #menu > .big { flex: 0 0 calc(50% - 5px); max-width: none; padding: 12px; align-self: stretch; }
-  .pgB #menu > .mini { flex: 0 0 100%; max-width: 100%; margin: 0; }
 
   /* ---------- Nuanțe: informațiile în stânga, grila în dreapta ---------- */
   body.pgN, body.pgC { padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
@@ -55,13 +47,13 @@
   .pgC .toast { white-space: normal; width: max-content; max-width: 100%; text-align: center; }
 
   /* meniurile Nuanțe și Cuvinte: cartonașele unul lângă altul */
-  .pgN #menu, .pgC #menu { padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
-  .pgN #menu .in, .pgC #menu .in { max-width: 860px; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 10px 14px; padding: 8px 14px 20px; }
-  .pgN #menu .mTop, .pgC #menu .mTop, .pgN #menu .hero, .pgC #menu .hero, .pgN #menu .mHelp, .pgC #menu .mHelp { grid-column: 1 / -1; }
-  .pgN #menu .hero, .pgC #menu .hero { margin-top: -52px; pointer-events: none; }
-  .pgN #menu .hgrid, .pgC #menu .jel { display: none; }
+  .pgN #menu, .pgC #menu, .pgB #menu { padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
+  .pgN #menu .in, .pgC #menu .in, .pgB #menu .in { max-width: 860px; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 10px 14px; padding: 8px 14px 20px; }
+  .pgN #menu .mTop, .pgC #menu .mTop, .pgN #menu .hero, .pgC #menu .hero, .pgN #menu .mHelp, .pgC #menu .mHelp, .pgB #menu .mTop, .pgB #menu .hero, .pgB #menu .mHelp, .pgB #menu #bLive { grid-column: 1 / -1; }
+  .pgN #menu .hero, .pgC #menu .hero, .pgB #menu .hero { margin-top: -52px; pointer-events: none; }
+  .pgN #menu .hgrid, .pgC #menu .jel, .pgB #menu #tiles { display: none; } .pgB #menu .hero h1 { font-size: 28px; }
   .pgN #menu .hero h2, .pgC #menu .hero h2 { font-size: 28px; line-height: 34px; margin: 0; }
-  .pgN #menu .mCard, .pgC #menu .mCard { padding: 14px; display: flex; flex-direction: column; } .pgN #menu .mCard .big, .pgC #menu .mCard .big { margin-top: auto; }
+  .pgN #menu .mCard, .pgC #menu .mCard { padding: 14px; display: flex; flex-direction: column; } .pgN #menu .mCard .big, .pgC #menu .mCard .big { margin-top: auto; } .pgB #menu .duo { align-self: start; }
   .pgN #menu .mHelp, .pgC #menu .mHelp { justify-self: center; }
 
   /* bara duelului live: jos, în coloana din stânga, ca să nu acopere tabla */

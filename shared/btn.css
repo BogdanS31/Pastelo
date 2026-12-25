@@ -7,10 +7,8 @@ html .big:active { transform: scale(.975); box-shadow: none; }
 @media (hover: hover) { html .big:hover { filter: brightness(1.035); } }
 html .big small { margin-top: 0; font-size: 11.5px; line-height: 1.2; }
 html a.big { display: flex; align-items: center; justify-content: center; }
-/* butoanele cu un rând mic dedesubt (meniul Blocuri) */
+/* butoanele cu un rând mic dedesubt (duelul) */
 html #menu .big:has(small:not(:empty)) { padding-top: 6px; padding-bottom: 7px; min-height: 50px; }
-html .mini .big { font-size: 14.5px; padding: 6px 10px; }
-html .dayRow .arcB { padding: 0; width: 52px; }
 /* cardurile mici din magazine */
 html .ti .big, html .fi .big, html .psCard .big { padding: 7px 6px; font-size: 12.5px; }
 html .tg2 .ti .big, html .fi .big { font-size: 12px; padding: 6px 4px; }

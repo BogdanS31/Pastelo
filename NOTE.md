@@ -532,3 +532,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Insignele stau doar în profil** (`#badges` în `#meMod`), cele câștigate întâi. Primele 3 câștigate se pun singure lângă nume (`autoPin`); după prima schimbare făcută de jucător (`pst_pinMan`) alege doar el. A patra insignă pusă o înlocuiește pe cea mai veche.
 - **Cuvinte, tastatura**: tasta merge la atingere (`pointerdown`), nu la ridicarea degetului; atingerea între taste merge la cea mai apropiată; cât se întorc literele poți scrie deja cuvântul următor (înainte erau 1,5 s în care apăsările se pierdeau). Tasta „Trimite” a dispărut; Enter merge în continuare pe tastatura calculatorului.
 - **Trio, „Cum se joacă”**: punctul 4 spune cum se câștigă mutări la Joc liber.
+
+## Meniul Blocuri și calendarul provocărilor (v278)
+- **Meniul Blocuri** are aceleași carduri ca celelalte jocuri: Provocarea zilei (cu Clasamentul zilei și Arhiva), Misiunile de azi, Aventură, Clasic, apoi Tablouri și Zen pe jumătate de rând, Duel live și „Cum se joacă” (`#hlp`, nou). Id-urile butoanelor au rămas (`bDay`, `bAdv`, `bCls`, `bZen`, `bGal`); `#mlb` e ascuns, doar pentru codul vechi. Textele și desenele cardurilor: scriptul „textele și desenele cardurilor din meniu”; `__menuT()` schimbă „Joacă” în „Continuă”.
+- **Calendarul** se deschide din cardul zilei de pe pagina principală (`PLX.calendar`): alegi ziua, apoi jocul. Azi: toate jocurile (`?m=day`); zilele trecute: Blocuri, Cuvinte, Nuanțe, Suma 10 (`?arh=<zi>`, cu aceleași reguli ca Arhiva: ieri liber, restul în Plus).
+- **Picături**: sub misiuni scrie la ce ajută salvarea, iar când se umple borcanul se vede câte mai ai (`PCH.left()`).
