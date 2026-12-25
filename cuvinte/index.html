@@ -8,24 +8,24 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=276"></script>
+<script src="../shared/leave.js?v=277"></script>
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="../shared/lang.js?v=276"></script>
-<script src="../shared/icons.js?v=276"></script>
-<script src="../shared/push.js?v=276" defer></script>
-<script src="../shared/account.js?v=276"></script>
-<script src="../shared/pay.js?v=276"></script>
-<script src="../shared/ads.js?v=276"></script>
-<script src="../shared/daily.js?v=276"></script>
-<script src="../shared/names.js?v=276" defer></script>
-<script src="../shared/plusx.js?v=276"></script>
-<script src="../shared/mytheme.js?v=276"></script>
-<script src="../shared/daytop.js?v=276" defer></script>
-<script src="../shared/feedback.js?v=276" defer></script>
-<script src="../shared/newsletter.js?v=276" defer></script>
-<script src="../shared/nozoom.js?v=276"></script>
-<script src="../shared/update.js?v=276" data-v="276"></script>
+<script src="../shared/lang.js?v=277"></script>
+<script src="../shared/icons.js?v=277"></script>
+<script src="../shared/push.js?v=277" defer></script>
+<script src="../shared/account.js?v=277"></script>
+<script src="../shared/pay.js?v=277"></script>
+<script src="../shared/ads.js?v=277"></script>
+<script src="../shared/daily.js?v=277"></script>
+<script src="../shared/names.js?v=277" defer></script>
+<script src="../shared/plusx.js?v=277"></script>
+<script src="../shared/mytheme.js?v=277"></script>
+<script src="../shared/daytop.js?v=277" defer></script>
+<script src="../shared/feedback.js?v=277" defer></script>
+<script src="../shared/newsletter.js?v=277" defer></script>
+<script src="../shared/nozoom.js?v=277"></script>
+<script src="../shared/update.js?v=277" data-v="277"></script>
 <title>Cuvântul zilei – joc de cuvinte în română | Pastelo Cuvinte</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -40,11 +40,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/cuvinte.jpg?v=3">
 <meta name="description" content="Ghicește cuvântul zilei în română, cu 5, 6 și 7 litere. Gratuit, fără instalare, cu indicii și niveluri fără sfârșit. Joacă acum pe Pastelo.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=276">
-<script src="../shared/figurine.js?v=276"></script>
-<script src="../shared/plus.js?v=276"></script>
-<script src="../shared/shop.js?v=276"></script>
-<script src="../shared/share.js?v=276"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=277">
+<script src="../shared/figurine.js?v=277"></script>
+<script src="../shared/plus.js?v=277"></script>
+<script src="../shared/shop.js?v=277"></script>
+<script src="../shared/share.js?v=277"></script>
 <style>
   :root { --ok: #b9aef5; --near: #ffc9a6; --no: #d6d2dc; --tile-ink: #3d3550; }
   :root[data-theme="dark"] { --no: #4a4558; }
@@ -133,7 +133,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .key { flex: 1; max-width: 44px; height: 54px; border-radius: 10px; background: var(--cell); font-weight: 800; font-size: 17px; text-transform: uppercase; box-shadow: 0 2px 0 rgba(0,0,0,.06); }
   .key.wide { max-width: 68px; flex: 1.5; font-size: 13px; }
   .wideKb .kr { gap: 3px; } .wideKb .key { font-size: 15px; border-radius: 8px; padding: 0; } .wideKb .key.wide { font-size: 11px; }
-  .key:active { transform: translateY(2px); }
+  .key.dn { transform: translateY(2px); filter: brightness(.93); } .kb { touch-action: manipulation; } .key.nudge { animation: nudge .4s; } @keyframes nudge { 30% { transform: scale(1.12); background: var(--p4); } }
   .key.ok { background: var(--ok); color: var(--tile-ink); } .key.near { background: var(--near); color: var(--tile-ink); border-radius: 22px; } .key.no { background: var(--no); opacity: .7; }
 
   /* ferestre */
@@ -200,10 +200,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 </style>
 <link rel="canonical" href="https://playpastelo.com/cuvinte/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Cuvinte", "url": "https://playpastelo.com/cuvinte/", "description": "Joc zilnic de cuvinte în limba română: ghicește cuvântul zilei de 5, 6 și 7 litere.", "genre": ["Word game", "Puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/cuvinte.jpg?v=3"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=276">
-<link rel="stylesheet" href="../shared/btn.css?v=276">
+<link rel="stylesheet" href="../shared/land.css?v=277">
+<link rel="stylesheet" href="../shared/btn.css?v=277">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
-<link rel="stylesheet" href="../shared/end.css?v=276">
+<link rel="stylesheet" href="../shared/end.css?v=277">
 </head>
 <body class="pgC">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -299,7 +299,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   <button class="big" id="helpClose"></button>
 </div></div>
 
-<script src="limbi.js?v=276"></script>
+<script src="limbi.js?v=277"></script>
 <script>
 (function () {
   var ROWS = 6;
@@ -445,7 +445,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     fitBoard();
   }
 
-  var KB = ({ ru: ["йцукенгшщзхъ", "фывапролджэ", "<ячсмитьбю>"], es: ["qwertyuiop", "asdfghjklñ", "<zxcvbnm>"], de: ["qwertzuiopü", "asdfghjklöä", "<yxcvbnmß>"], fr: ["azertyuiop", "qsdfghjklm", "<wxcvbn>"] })[lang] || ["qwertyuiop", "asdfghjkl", "<zxcvbnm>"];
+  var KB = ({ ru: ["йцукенгшщзхъ", "фывапролджэ", "ячсмитьбю>"], es: ["qwertyuiop", "asdfghjklñ", "zxcvbnm>"], de: ["qwertzuiopü", "asdfghjklöä", "yxcvbnmß>"], fr: ["azertyuiop", "qsdfghjklm", "wxcvbn>"] })[lang] || ["qwertyuiop", "asdfghjkl", "zxcvbnm>"];
   var LETTER = lang === "ru" ? /^[а-я]$/ : lang === "es" ? /^[a-zñ]$/ : lang === "de" ? /^[a-zäöüß]$/ : /^[a-z]$/;
   // tastatura calculatorului: literele cu accent devin litera de bază (é → e), ё → е
   function plain(k) { if (LETTER.test(k)) return k; if (k === "ё") return "е"; var b = k.normalize ? k.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : k; return LETTER.test(b) ? b : k; }
@@ -455,8 +455,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       var r = document.createElement("div"); r.className = "kr";
       line.split("").forEach(function (ch) {
         var k = document.createElement("button"); k.className = "key";
-        if (ch === "<") { k.className += " wide"; k.textContent = t().enter; k.dataset.k = "Enter"; }
-        else if (ch === ">") { k.className += " wide"; k.textContent = "⌫"; k.dataset.k = "Backspace"; k.setAttribute("aria-label", "Backspace"); }
+        if (ch === ">") { k.className += " wide"; k.textContent = "⌫"; k.dataset.k = "Backspace"; k.setAttribute("aria-label", "Backspace"); }
         else { k.textContent = ch; k.dataset.k = ch; if (ch === "ß") k.style.textTransform = "none"; }
         r.appendChild(k);
       });
@@ -550,7 +549,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   }
   var hintAt = 0;
   function useHint() {
-    if (busy || !S || S.done || review || Date.now() - hintAt < 700) return;
+    if (busy || !S || S.done || review || Date.now() - hintAt < 700 || Date.now() < shown) return;
     if (hintsLeft() <= 0) { if (PADS.offer() && S.hint && (S.hint.rv || []).length && unknownPos().length === 1) return openLast(); return showAd(); }
     var x = t(), H = S.hint = S.hint || { u: 0, b: 0, ex: [], rv: [] }; H.w = answer;
     H.ex = H.ex || []; H.rv = H.rv || [];
@@ -670,7 +669,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       cur = !S.done && typeof S.cur === "string" ? S.cur.slice(0, n) : "";
       fixHint();
       buildKb(); renderAll(); renderTexts();
-      busy = false;
+      busy = false; if (valid.has(cur)) auto();   // pagina reîncărcată chiar după ultima literă
       paintReview();
       if (S.done && !review) setTimeout(showEnd, 300);
     }).catch(noList);
@@ -750,7 +749,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       cur = !S.done && typeof S.cur === "string" ? S.cur.slice(0, n) : "";
       fixHint();
       buildKb(); renderAll(); renderTexts();
-      busy = false;
+      busy = false; if (valid.has(cur)) auto();
       if (fresh && st.lv > 1 && lenFor(st.lv) !== lenFor(st.lv - 1) && seenAt(st.lv, n) === 1) toast(t().newLen.replace("{n}", n), 2400);
       else if (fresh && ROWS === 7 && st.lv > 1) toast(t().help7, 1800);
       if (S.done) setTimeout(showEnd, 300);
@@ -804,8 +803,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   // ---------- „Misiunile de azi” (shared/daily.js) ----------
   function dayDone(len) { var s = get("w_" + lang + len, null); return !!(s && s.d === dayKey(0) && s.done); }
   function missions() {
-    PCH.init({ g: "cuvinte", unit: "h", after: $("mDay"), day: function () { return [5, 6, 7].some(dayDone); }, won: function () { hintUI(); },
-      list: function (o) { var l = o.pick([6, 7]), v = o.pick([2, 3]); return [{ k: "tries", p: { n: 4 }, ok: function (e) { return e.won && e.k <= 4; } }, { k: "noh", ok: function (e) { return e.won && !e.h; } }, { k: "time", p: { t: o.pick([90, 120, 150]) }, ok: function (e) { return e.won && e.t < this.p.t; } }, { k: "len", p: { n: l }, ok: function (e) { return e.won && e.n === l; } }, { k: "lvl", p: { n: v }, n: v, add: function (e) { return e.lv && e.won ? 1 : 0; } }, { k: "day" }]; },
+    PCH.init({ g: "cuvinte", after: $("mDay"), won: function () { hintUI(); },
       go: function (m) { var l = m.k === "len" ? m.p.n : 0; if (m.k === "day" || l && !dayDone(l)) { if (l && window.PSEL) PSEL.set("cuv", { d: dayKey(0), n: l }); play("day"); } else play("lv"); } });
   }
   function play(m) {
@@ -818,7 +816,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   // ---------- jocul ----------
   // Cuvântul se trimite singur când e completă ultima literă, după o clipă (cât să se vadă litera). Dacă nu e în listă, rândul tremură, literele rămân și nu se pierde nicio încercare.
-  var autoH = null, autoAt = 0;
+  var autoH = null, autoAt = 0, shown = 0;
   function auto() {
     clearTimeout(autoH); if (cur.length < n || cur.indexOf(" ") >= 0) return;
     var w = cur, s0 = S; autoH = setTimeout(function () { if (cur !== w || S !== s0 || busy || S.done || $("menu").classList.contains("on")) return; autoAt = Date.now(); submit(); }, 260);
@@ -832,13 +830,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     else if (LETTER.test(k) && S.hint && (S.hint.ex || []).indexOf(k) >= 0) { toast(t().hDead.replace("{c}", up(k))); return; }   // literă scoasă de indiciu: nu se mai poate pune
     else if (LETTER.test(k) && cur.indexOf(" ") >= 0) { cur = cur.replace(" ", k); SND.key(); }   // întâi se umple primul loc gol
     else if (LETTER.test(k) && cur.length < n) { cur += k; SND.key(); }
-    else return;
+    else { if (LETTER.test(k)) fullRow(); return; }
     if (!S.t0 && !S.guesses.length && cur.trim().length === 1) S.t0 = Date.now();   // de când a început cuvântul (pentru misiunea pe timp)
     S.cur = cur; set(stateKey(), S);
     paintRow(S.guesses.length, cur, null, false);
     if (k !== "Backspace") auto();
   }
 
+  function fullRow() { var b = document.querySelector('.key[data-k="Backspace"]'); if (!b) return; b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); }   // rândul e plin: tasta de șters arată ce urmează
   function shakeRow(msg) {
     var row = $("board").children[S.guesses.length];
     row.classList.remove("shake"); void row.offsetWidth; row.classList.add("shake");
@@ -860,7 +859,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     }
     set(stateKey(), S);
     if (S.done) PCH.ev({ won: won, k: S.guesses.length, n: n, h: S.hint && S.hint.u || 0, t: S.t0 ? (Date.now() - S.t0) / 1000 : 1e6, lv: mode === "lv" });
-    busy = true;
+    busy = S.done; shown = Date.now() + n * 220 + 450;   // cât se întorc literele poți scrie deja cuvântul următor
     paintRow(r, S.guesses[r], res, true);
     setTimeout(function () {
       paintKeys(); busy = false; renderTexts();
@@ -997,7 +996,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   missions();
 
   // ---------- evenimente ----------
-  $("kb").addEventListener("click", function (e) { var k = e.target.closest(".key"); if (k) press(k.dataset.k); });
+  // Tasta merge din clipa în care o atingi (nu la ridicarea degetului), chiar dacă degetul alunecă puțin sau scrii cu două degete deodată. O atingere între taste merge la cea mai apropiată.
+  var kbAt = 0;
+  function keyAt(e) {
+    var k = e.target.closest(".key"), d = 1e9; if (k) return k;
+    $("kb").querySelectorAll(".key").forEach(function (q) { var r = q.getBoundingClientRect(), x = Math.max(r.left - e.clientX, 0, e.clientX - r.right), y = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom), m = x * x + y * y; if (m < d) { d = m; k = q; } }); return d < 900 ? k : null;
+  }
+  $("kb").addEventListener("pointerdown", function (e) { if (e.button) return; var k = keyAt(e); if (!k) return; kbAt = Date.now(); k.classList.add("dn"); setTimeout(function () { k.classList.remove("dn"); }, 120); press(k.dataset.k); });
+  $("kb").addEventListener("click", function (e) { var k = e.target.closest(".key"); if (k && Date.now() - kbAt > 700) press(k.dataset.k); });   // cititoare de ecran și tastatura calculatorului
 
   // atingi o literă din rândul curent: litera dispare, iar celelalte rămân la locul lor (locul gol se umple la următoarea literă)
   $("board").addEventListener("click", function (e) {
@@ -1005,13 +1011,9 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     if (!tl || busy || !S || S.done || !row.classList.contains("cur")) return;
     var i = [].indexOf.call(row.children, tl);
     if (i >= cur.length || cur[i] === " ") return;
-    busy = true;
-    tl.classList.add("out"); SND.del();
-    setTimeout(function () {
-      cur = (cur.slice(0, i) + " " + cur.slice(i + 1)).replace(/ +$/, "");
-      busy = false; S.cur = cur; set(stateKey(), S);
-      paintRow(S.guesses.length, cur, null, false);
-    }, 140);
+    clearTimeout(autoH); tl.classList.add("out"); SND.del();
+    cur = (cur.slice(0, i) + " " + cur.slice(i + 1)).replace(/ +$/, ""); S.cur = cur; set(stateKey(), S);
+    var c0 = cur, r0 = S.guesses.length; setTimeout(function () { if (cur === c0 && S.guesses.length === r0) paintRow(r0, cur, null, false); }, 140);
   });
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;

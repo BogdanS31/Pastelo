@@ -2,28 +2,28 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "276", CACHE = "pastelo-" + V;
+var V = "277", CACHE = "pastelo-" + V;
 var PRE = {
-"/": "5f3a3c9706aa968c",
-"/blocuri/": "339c516904adc01f",
+"/": "8685b0e2437a3f7e",
+"/blocuri/": "fd8dfafbcd835aff",
 "/blocuri/aventuri.js": "fd14714c15b5de65",
 "/blocuri/duel.js": "600cfbab87821f17",
 "/blocuri/goal.js": "d4aba677a338408e",
 "/blocuri/live.js": "185c53e086e6675b",
 "/blocuri/tablouri.js": "1974d19f50494b63",
-"/cuvinte/": "d014456212bb306a",
+"/cuvinte/": "5d35ae8809504a80",
 "/cuvinte/limbi.js": "a7cabf2128884141",
 "/logo/pastelo-badge-96.png": "59363bfd5a5fc238",
 "/logo/pastelo-icon-192.png": "4690aeeef75dcac1",
 "/logo/pastelo-icon.svg": "55dce424aec741ac",
 "/logo/pastelo-mark.svg": "55dce424aec741ac",
 "/manifest.webmanifest": "b21e8928128eb987",
-"/nuante/": "5359263ed23811ed",
+"/nuante/": "5c558f33cc42b883",
 "/nuante/live.js": "efe72679fe420232",
-"/picaturi/": "2ed5611150f79743",
+"/picaturi/": "f602c0b4fcf1f224",
 "/picaturi/motor.js": "f8805b51d24c4e8b",
 "/picaturi/texte.js": "db1873e107b73c83",
-"/puzzle/": "4795cc2b73935366",
+"/puzzle/": "f188e025a9f8a2db",
 "/puzzle/desene.js": "ad20fee808ba6521",
 "/puzzle/motor.js": "66120245e3ac8041",
 "/puzzle/texte.js": "3f4ec6dc8da74e67",
@@ -31,7 +31,7 @@ var PRE = {
 "/shared/ads.js": "0b80293532caeacc",
 "/shared/btn.css": "3d56ec4cd5224f61",
 "/shared/calm.js": "8e7a7c58e029c30d",
-"/shared/daily.js": "eea2a81da526e77e",
+"/shared/daily.js": "e6c2a5d1f19fc4a5",
 "/shared/daytop.js": "f54c7724741b8acf",
 "/shared/duelui.js": "81766c1278742a8f",
 "/shared/end.css": "7ac86ef55479aaf8",
@@ -67,12 +67,12 @@ var PRE = {
 "/shared/shop.js": "471abff3d2d753df",
 "/shared/update.js": "4e1bfe382fab4cce",
 "/shared/vendor/supabase.js": "cd6b2c20154d569a",
-"/suma10/": "b574b2413fab8aa1",
+"/suma10/": "6ddc9e8224eaac6d",
 "/suma10/motor.js": "f446597b9e3f6de8",
 "/suma10/texte.js": "8d85f9899c1c1935",
-"/trio/": "ab837d6ab93f58d9",
+"/trio/": "4d934aa484a8dcac",
 "/trio/motor.js": "7195763b05c3e7c3",
-"/trio/texte.js": "24c86e2d124534d4"
+"/trio/texte.js": "08e5631c5ba69df0"
 };
 
 // Instalarea cere de pe site cât mai puține fișiere (Cloudflare blochează 10 secunde o adresă care cere prea multe deodată, eroarea 1015):

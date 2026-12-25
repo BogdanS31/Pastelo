@@ -11,19 +11,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=276"></script>
-<script src="shared/icons.js?v=276"></script>
-<script src="shared/pwa.js?v=276" defer></script>
-<script src="shared/push.js?v=276" defer></script>
-<script src="shared/account.js?v=276" data-hub></script>
-<script src="shared/pay.js?v=276"></script>
-<script src="shared/names.js?v=276" defer></script>
-<script src="shared/plusx.js?v=276"></script>
-<script src="shared/mytheme.js?v=276"></script>
-<script src="shared/feedback.js?v=276" defer></script>
-<script src="shared/newsletter.js?v=276" defer></script>
-<script src="shared/nozoom.js?v=276"></script>
-<script src="shared/update.js?v=276" data-v="276"></script>
+<script src="shared/lang.js?v=277"></script>
+<script src="shared/icons.js?v=277"></script>
+<script src="shared/pwa.js?v=277" defer></script>
+<script src="shared/push.js?v=277" defer></script>
+<script src="shared/account.js?v=277" data-hub></script>
+<script src="shared/pay.js?v=277"></script>
+<script src="shared/names.js?v=277" defer></script>
+<script src="shared/plusx.js?v=277"></script>
+<script src="shared/mytheme.js?v=277"></script>
+<script src="shared/feedback.js?v=277" defer></script>
+<script src="shared/newsletter.js?v=277" defer></script>
+<script src="shared/nozoom.js?v=277"></script>
+<script src="shared/update.js?v=277" data-v="277"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -38,14 +38,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=3">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri, aranjează culorile la Nuanțe și golește tabla la Suma 10.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=276">
-<script src="shared/figurine.js?v=276"></script>
-<script src="shared/plus.js?v=276"></script>
-<script src="shared/shop.js?v=276"></script>
-<script src="shared/duelui.js?v=276"></script>
-<script src="shared/homeart.js?v=276"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=277">
+<script src="shared/figurine.js?v=277"></script>
+<script src="shared/plus.js?v=277"></script>
+<script src="shared/shop.js?v=277"></script>
+<script src="shared/duelui.js?v=277"></script>
+<script src="shared/homeart.js?v=277"></script>
+<script src="shared/daily.js?v=277"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=276"></script>
+<script src="shared/friends.js?v=277"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -112,19 +113,17 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .sub { display: none; }   /* textul rămâne pentru titlul paginii */
 
   /* ---------- azi ---------- */
-  .today { padding: 16px; display: grid; grid-template-columns: 86px 1fr; gap: 14px; align-items: center; margin-bottom: 22px; }
-  .ring { width: 86px; height: 86px; position: relative; }
+  .today { padding: 11px 14px; display: grid; grid-template-columns: 50px 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .ring { width: 50px; height: 50px; position: relative; }
   .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-  .ring circle { fill: none; stroke-width: 9; }
+  .ring circle { fill: none; stroke-width: 10; }
   .ring .bgc { stroke: var(--cell); }
   .ring .fg { stroke: url(#rg); stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease-out); }
-  .ring .num { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 22px; }
-  .today h2 { margin: 0; font-size: 17px; }
-  .today .cd { color: var(--mut); font-size: 13px; margin: 2px 0 10px; }
-  .week { display: flex; gap: 5px; }
-  .week div { flex: 1; text-align: center; font-size: 11px; color: var(--mut); }
-  .week i { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 36px; border-radius: 10px; background: var(--cell); margin-bottom: 3px; font-style: normal; font-size: 14px; }
-  .week i small { font-size: 9px; font-weight: 900; line-height: 1; color: #6b5a3a; opacity: .8; }
+  .ring .num { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: 14px; }
+  .today h2 { margin: 0; font-size: 15px; }
+  .today .tH { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; margin-bottom: 6px; } .today .cd { color: var(--mut); font-size: 12px; margin: 0; }
+  .week { display: flex; gap: 4px; }
+  .week div { flex: 1; } .week i .pic { width: 15px; height: 15px; margin: 0; vertical-align: 0; } .week i { display: grid; place-items: center; height: 22px; border-radius: 8px; background: var(--cell); font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--mut); }
   .week i.on { background: #ffe28a; animation: pop .4s var(--ease-out) both; }
   .week i.one { background: #dff5e6; } .week i.one small { color: #3f7d55; }
   .week i.some { background: #ffe9b0; }
@@ -171,7 +170,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     .game.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 56% 1fr; grid-template-rows: 1fr auto; border-radius: 30px; }
     .game.lead .art { grid-row: 1 / 3; height: 292px; } .game.lead .icon { display: grid; } .game.lead .gb { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 14px; padding: 24px 26px 0; } .game.lead .info { flex: none; width: 100%; } .game.lead .info b { font-size: 30px; } .game.lead .newTag { font-size: 12.5px; vertical-align: 5px; } .game.lead .state { font-size: 15.5px; margin-top: 5px; } .game.lead .cta { height: 56px; font-size: 18.5px; border-radius: 19px; margin: 20px 26px 26px; } .game.lead .lab { left: 16px; top: 16px; font-size: 14px; padding: 6px 15px; }
     .game.full.lead { grid-column: span 2; grid-template-columns: 52% 1fr; } .game.full.lead .art { height: 100%; min-height: 230px; } .game.full.lead .gb { grid-row: 1 / 3; justify-content: center; text-align: left; padding: 20px 22px; }   /* cu 7 jocuri: trofeul + un joc, apoi două rânduri pline */
-    .col2 .today { margin-bottom: 18px; } .wrap > #about, .wrap > .tmN, .wrap > .ft { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .wrap > #about, .wrap > .tmN, .wrap > .ft { max-width: 640px; margin-left: auto; margin-right: auto; }
   }
   /* telefonul întors pe lat: bara și titlul pe un rând, mai multe jocuri unul lângă altul (se trag lateral), iar jos ziua și insignele alături */
   @media (orientation: landscape) and (max-height: 520px) and (min-width: 560px) {
@@ -181,7 +180,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     .game { flex: 0 0 238px; scroll-snap-align: start; border-radius: 22px; } .game .icon, .ndots, .shelf, .col1 h3.sec, .nar { display: none !important; }
     .game .gb { padding: 10px 14px 0; align-items: flex-start; } .game .info b { font-size: 17.5px; } .game .state { font-size: 12.5px; } .game .cta { height: 40px; font-size: 15px; border-radius: 13px; margin: 9px 12px 12px; } .game .lab { left: 10px; top: 10px; font-size: 12px; padding: 4px 10px; }
     .game.lead { flex-basis: 300px; }
-    .col2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 0 16px; align-items: start; margin-top: 6px; } .col2 .today { grid-row: 1 / 3; margin-bottom: 12px; } .col2 .hpRow { grid-row: 3; margin: 0; } .col2 h3.sec { grid-column: 2; grid-row: 1; } .col2 .badgesWrap { grid-column: 2; grid-row: 2 / 5; }
+    .col2 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 0 16px; align-items: start; margin-top: 6px; } .col2 .misC { grid-column: 2; grid-row: 1 / 3; margin: 0; } .col2 .today { grid-column: 1; grid-row: 1; margin-bottom: 12px; } .col2 .hpRow { grid-column: 1; grid-row: 2; margin: 0; }
   }
   /* raftul cu toate jocurile */
   .shelf { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 18px; padding: 4px 10px 6px; overscroll-behavior-x: contain; } .shelf::-webkit-scrollbar { display: none; }
@@ -222,7 +221,6 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   /* ---------- insigne ---------- */
   /* insignele: pagini de câte 8 (2 rânduri × 4), care se derulează lateral */
-  .badgesWrap { padding: 12px 0 10px; }
   .badges { display: flex; overflow-x: auto; will-change: scroll-position; transform: translateZ(0); contain: layout paint; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
   .badges::-webkit-scrollbar { display: none; }
   .bdPage { flex: 0 0 100%; scroll-snap-align: start; contain: layout paint; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, auto); gap: 8px 6px; padding: 0 10px; align-content: start; }
@@ -242,11 +240,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .bd { position: relative; }
   .bd .pg { display: block; width: 34px; height: 4px; border-radius: 2px; background: var(--line, rgba(120,110,140,.18)); overflow: hidden; margin-top: -1px; }
   .bd .pg b { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--p3, #9de5c8), var(--p4, #a9c8ff)); }
-  /* pe telefon: un singur rând care se trage lateral, cu insignele câștigate primele */
-  @media (max-width: 559px) {
-    .badgesWrap { padding: 11px 0 9px; } #bdDots { display: none; } #badges { scroll-snap-type: x proximity; padding: 0 8px; scroll-padding: 0 8px; } #badges .bdPage { display: contents; }
-    #badges .bd { flex: 0 0 66px; scroll-snap-align: start; padding: 0 3px; } #badges .bd.on { order: -1; } #badges .bd .md { width: 44px; height: 44px; }
-  }
+  #meMod .badges { margin: 0 -8px; } .bd.pin .md { box-shadow: 0 0 0 2.5px var(--card), 0 0 0 5px var(--p4); } .bd.pin .md::after { content: "✓"; position: absolute; right: 50%; margin-right: -27px; top: -4px; width: 17px; height: 17px; border-radius: 50%; background: var(--p4); color: #fff; font-size: 10.5px; font-weight: 900; display: grid; place-items: center; } .bdPage { padding-top: 6px !important; }
   @keyframes shine { 50% { transform: scale(1.18) rotate(8deg); box-shadow: 0 0 0 8px rgba(255, 226, 138, .6); } }
 
   footer { text-align: center; color: var(--mut); font-size: 13px; margin-top: 30px; }
@@ -319,6 +313,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .tmN { display:flex; align-items:center; gap:8px; margin:18px 0 0; padding:10px 8px 10px 16px; border-radius:18px; background:var(--card); box-shadow:0 1px 6px var(--sh, rgba(61,53,80,.08)); } .tmN[hidden] { display:none; }
   .tmN a { flex:1; min-width:0; color:var(--ink); text-decoration:none; text-align:left; } .tmN b { display:block; font-weight:900; font-size:14px; } .tmN small { display:block; font-weight:700; font-size:12.5px; line-height:1.3; color:var(--mut); text-decoration:underline; }
   .tmN button { flex:none; width:44px; height:44px; border:0; background:none; display:grid; place-items:center; cursor:pointer; } .tmN svg { width:16px; height:16px; fill:none; stroke:var(--mut); stroke-width:2.6; stroke-linecap:round; margin:0; }
+  .misC { padding:6px 10px 10px; margin-bottom:14px; } .misC:has(#misL:empty) { padding-bottom:6px; } .misH { display:flex; align-items:center; gap:12px; width:100%; padding:7px 6px 9px; border:0; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; } .misH .hpX { flex:1; min-width:0; } .misH b { display:block; font-weight:900; font-size:17px; } .misH small { display:block; font-weight:700; font-size:13px; color:var(--mut); } .misH .hpA { flex:none; width:18px; height:18px; fill:none; stroke:var(--mut); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .misI { flex:none; width:38px; height:38px; border-radius:13px; display:grid; place-items:center; background:#fff0c9; color:#a87412; } .misI svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linejoin:round; } .misP { flex:none; width:64px; height:8px; border-radius:4px; background:var(--cell); overflow:hidden; } .misP i { display:block; height:100%; width:0; border-radius:4px; background:#57b98a; transition:width .5s; }
   .hpRow[hidden] { display:none; } .hpRow:active { transform:scale(.985); }
   .hpRow .hpI { flex:none; width:40px; height:40px; border-radius:14px; display:grid; place-items:center; background:var(--cell); } .hpRow .hpI svg { width:24px; height:24px; margin:0; display:block; vertical-align:0; }
   .hpRow .hpX { flex:1; min-width:0; } .hpRow b { display:block; font-weight:900; font-size:16px; } .hpRow small { display:block; font-weight:700; font-size:13px; line-height:1.3; color:var(--mut); }
@@ -340,7 +336,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=276">
+<link rel="stylesheet" href="shared/btn.css?v=277">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
 </head>
 <body>
@@ -435,14 +431,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   <div class="shelf" id="shelf"></div>
 
   </div><div class="col2">
+  <!-- „Misiunile de azi” din toate jocurile (shared/daily.js) -->
+  <section class="card misC"><button type="button" class="misH" id="misRow"><span class="misI" id="misI"></span><span class="hpX"><b id="misT"></b><small id="misS"></small></span><span class="misP" aria-hidden="true"><i id="misB"></i></span><svg class="hpA" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="pchL" id="misL"></div></section>
   <section class="today card">
     <div class="ring">
       <svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="37"/><circle class="fg" id="ringFg" cx="43" cy="43" r="37"/></svg>
       <div class="num" id="ringNum">0/6</div>
     </div>
     <div>
-      <h2 data-t="todayT"></h2>
-      <div class="cd" id="cd"></div>
+      <div class="tH"><h2 data-t="todayT"></h2><div class="cd" id="cd"></div></div>
       <div class="week" id="week"></div>
     </div>
   </section>
@@ -450,8 +447,6 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   <!-- Pastelo Plus: apare doar când plata e pornită (PPAY.real) și jucătorul nu are deja Plus -->
   <button type="button" class="hpRow" id="hpRow" hidden><span class="hpI"></span><span class="hpX"><b>Pastelo Plus</b><small id="hpS"></small></span><svg class="hpA" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 
-  <h3 class="sec"><span data-t="badgesT"></span><span id="bdCount"></span></h3>
-  <div class="badgesWrap card"><div class="badges" id="badges"></div><div class="bdDots" id="bdDots"></div></div>
   </div></div>
 
   <details id="about" class="about">
@@ -495,12 +490,12 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   <div class="swatches" id="sw"></div>
   <button class="thPill" id="thPill" type="button"></button>
   <button class="thPill" id="stPill" type="button"></button>
+  <div class="pinT"><span data-t="badgesT"></span> · <span id="bdCount"></span></div>
+  <div class="badges" id="badges"></div><div class="bdDots" id="bdDots"></div>
+  <p class="pinNote" id="pinNote"></p>
   <div class="pinT" data-t="figT"></div>
   <div class="pins figs" id="figPick"></div>
   <p class="pinNote" data-t="figNote"></p>
-  <div class="pinT" data-t="pinT"></div>
-  <div class="pinPages" id="pins"></div><div class="bdDots" id="pinDots"></div>
-  <p class="pinNote" id="pinNote"></p>
   <div class="pstats">
     <div class="st"><small data-t="level"></small><b id="pLvl">1</b></div>
     <div class="st"><small data-t="xpL"></small><b id="pXp">0</b></div>
@@ -517,6 +512,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   <h3 id="bdT"></h3>
   <p id="bdP"></p>
   <p id="bdS" style="font-weight:800"></p>
+  <button class="big" id="bdPin" hidden></button>
   <button class="big ghost" data-close data-t="close"></button>
 </div></div>
 
@@ -811,17 +807,29 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     return got;
   }
   function pinned(got) { return (get("pinned", []) || []).filter(function (id) { var b = byId(id); return b && b.id === id && has(b, got); }).slice(0, 3); }
-  function shownBadges(got) {
-    var p = pinned(got);
-    if (p.length) return p.map(byId);
-    var out = [];
-    got.slice().reverse().forEach(function (id) { var b = byId(id); if (b && has(b, got) && out.indexOf(b) < 0) out.push(b); });
-    return out.slice(0, 3);
+  // primele 3 insigne câștigate apar singure lângă nume; după ce jucătorul schimbă ceva (pinMan), alege doar el
+  function autoPin(got) {
+    if (get("pinMan", false)) return; var p = pinned(got), n = p.length; if (n >= 3) return;
+    got.forEach(function (id) { var b = byId(id); if (p.length < 3 && b && has(b, got) && p.indexOf(b.id) < 0) p.push(b.id); }); if (p.length !== n) set("pinned", p);
+  }
+  function shownBadges(got) { return pinned(got).map(byId); }
+  var PTX = {
+    ro: { n: "Primele 3 apar singure lângă numele tău. Apasă pe o insignă câștigată ca să schimbi.", on: "Pune lângă nume", off: "Scoate de lângă nume", sw: "Pusă în locul insignei „{b}”" },
+    en: { n: "Your first 3 show next to your name. Tap an earned badge to change them.", on: "Show next to my name", off: "Remove from my name", sw: "Replaced “{b}”" },
+    ru: { n: "Первые 3 сами появляются рядом с именем. Нажмите на полученный значок, чтобы поменять.", on: "Показать рядом с именем", off: "Убрать от имени", sw: "Вместо значка «{b}»" },
+    es: { n: "Las 3 primeras aparecen solas junto a tu nombre. Toca una insignia ganada para cambiarlas.", on: "Mostrar junto a mi nombre", off: "Quitar de mi nombre", sw: "En lugar de «{b}»" },
+    pt: { n: "As 3 primeiras aparecem sozinhas ao lado do seu nome. Toque numa insígnia ganha para trocar.", on: "Mostrar ao lado do nome", off: "Tirar do lado do nome", sw: "No lugar de “{b}”" },
+    fr: { n: "Les 3 premiers apparaissent tout seuls près de ton nom. Touche un badge gagné pour changer.", on: "Afficher près de mon nom", off: "Retirer de mon nom", sw: "À la place de « {b} »" },
+    de: { n: "Die ersten 3 erscheinen von selbst neben deinem Namen. Tippe auf ein verdientes Abzeichen, um zu tauschen.", on: "Neben dem Namen zeigen", off: "Vom Namen entfernen", sw: "Statt „{b}“" },
+    it: { n: "I primi 3 appaiono da soli accanto al tuo nome. Tocca un distintivo ottenuto per cambiarli.", on: "Mostra accanto al nome", off: "Togli dal nome", sw: "Al posto di «{b}»" }
+  };
+  function px() { return PTX[(window.PL && PL.code) || lang] || PTX.en; }
+  function togglePin(b) {
+    var got = get("badges", []), p = pinned(got), i = p.indexOf(b.id), old = null; if (i >= 0) p.splice(i, 1); else { if (p.length >= 3) old = p.shift(); p.push(b.id); }
+    set("pinned", p); set("pinMan", true); if (old) toast(px().sw.replace("{b}", bn(byId(old))[0])); renderBadges(collect(), false);
   }
 
 
-  // alegerea insignelor fixate, în fereastra profilului
-  var pickPins = [];
   // tragere cu mouse-ul pentru rândurile care se derulează lateral (pe telefon merge deja cu degetul)
   function mouseDrag(box, snap) {
     if (!box || box.dragOk) return; box.dragOk = 1; var dr = null;
@@ -835,37 +843,6 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     box.addEventListener("click", function (e) { if (box.noClick) { e.stopPropagation(); e.preventDefault(); } }, true);
     box.addEventListener("dragstart", function (e) { e.preventDefault(); });
   }
-  function renderPins() {
-    var got = get("badges", []), box = $("pins"), x = t(), dots = $("pinDots");
-    var keep = box.clientWidth ? Math.round(box.scrollLeft / box.clientWidth) : 0, PER = 8, page = null, k = 0;
-    box.innerHTML = ""; dots.innerHTML = "";
-    BADGES.forEach(function (b) {
-      if (!has(b, got)) return;
-      if (k++ % PER === 0) { page = document.createElement("div"); page.className = "pinPage"; box.appendChild(page); }
-      var el = document.createElement("button");
-      el.innerHTML = bArt(b, true, got); el.title = bn(b)[0]; el.setAttribute("aria-label", bn(b)[0]);
-      var on = pickPins.indexOf(b.id) >= 0;
-      el.className = on ? "on" : ""; el.setAttribute("aria-pressed", on ? "true" : "false");
-      el.onclick = function () {
-        var i = pickPins.indexOf(b.id);
-        if (i >= 0) pickPins.splice(i, 1);
-        else if (pickPins.length >= 3) { toast(x.pinMax); return; }
-        else pickPins.push(b.id);
-        renderPins();
-      };
-      page.appendChild(el);
-    });
-    // puncte sub pagini, dacă sunt mai multe
-    var n = box.children.length;
-    if (n > 1) for (var di = 0; di < n; di++) (function (i) { var d = document.createElement("button"); d.setAttribute("aria-label", (i + 1) + "/" + n); d.onclick = function () { box.scrollTo({ left: i * box.clientWidth, behavior: "smooth" }); }; dots.appendChild(d); })(di);
-    function dotsOn() { var i = box.clientWidth ? Math.round(box.scrollLeft / box.clientWidth) : 0; [].forEach.call(dots.children, function (d, j) { d.classList.toggle("on", j === i); }); }
-    box.onscroll = function () { requestAnimationFrame(dotsOn); };
-    if (keep) box.scrollLeft = keep * box.clientWidth; dotsOn();
-    mouseDrag(box, true); mouseDrag(document.querySelector(".pins.figs"), false);
-    $("pinNote").textContent = earned(got) ? x.pinHelp.replace("{k}", pickPins.length) : x.pinNone;
-  }
-
-
   function renderBadges(D, announce) {
     var got = migrate(get("badges", [])), fresh = [], x = t();
     BADGES.forEach(function (b) {
@@ -874,13 +851,13 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
         b.tiers.forEach(function (n, i) { var id = b.id + "@" + (i + 1); if (v >= n && got.indexOf(id) < 0) { got.push(id); if (fresh.indexOf(b) < 0) fresh.push(b); } });
       } else if (got.indexOf(b.id) < 0 && b.ok(D)) { got.push(b.id); fresh.push(b); }
     });
-    if (fresh.length) set("badges", got);
+    if (fresh.length) set("badges", got); autoPin(got); var mine = shownBadges(got), all = BADGES.slice().sort(function (a, b) { return has(b, got) - has(a, got); });   // câștigate întâi
     var box = $("badges"), keep = box.clientWidth ? Math.round(box.scrollLeft / box.clientWidth) : 0, PER = 8, page = null, dots = $("bdDots");
     box.innerHTML = ""; dots.innerHTML = "";
-    BADGES.forEach(function (b, bi) {
+    all.forEach(function (b, bi) {
       if (bi % PER === 0) { page = document.createElement("div"); page.className = "bdPage"; box.appendChild(page); }
       var on = has(b, got), k = tierOf(b, got), el = document.createElement("button"), pr = progOf(b, D, got), hid = b.hidden && !on;
-      el.className = "bd" + (on ? " on" : "") + (fresh.indexOf(b) >= 0 ? " new" : "") + (k ? " t" + k : "");
+      el.className = "bd" + (on ? " on" : "") + (fresh.indexOf(b) >= 0 ? " new" : "") + (k ? " t" + k : "") + (mine.indexOf(b) >= 0 ? " pin" : "");
       el.innerHTML = '<span class="md">' + bArt(b, on, got) + "</span><span></span>" + (pr && pr[0] > 0 ? '<i class="pg"><b style="width:' + Math.round(100 * pr[0] / pr[1]) + '%"></b></i>' : "");
       var txt = bText(b, got);
       el.children[1].textContent = hid ? x.hidS : (b.tiers ? (B_NAME(b)) : txt[0]);
@@ -892,6 +869,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
         if (b.tiers) st = !k ? x.locked + (pr ? " · " + nf(pr[0]) + "/" + nf(pr[1]) : "") : pr ? x.nextT.replace("{t}", x.tierN[k]).replace("{p}", nf(pr[0]) + "/" + nf(pr[1])) : x.maxT;
         else st = on ? x.got : x.locked + (pr && !hid ? " · " + nf(pr[0]) + "/" + nf(pr[1]) : "");
         $("bdS").textContent = st;
+        var pb = $("bdPin"); pb.hidden = !on; pb.textContent = mine.indexOf(b) >= 0 ? px().off : px().on; pb.onclick = function () { $("bdMod").classList.remove("on"); togglePin(b); };
         $("bdMod").classList.add("on");
       };
       page.appendChild(el);
@@ -914,8 +892,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     }
     $("bdCount").textContent = earned(got) + "/" + units();
 
-    // lângă profil: insignele fixate de jucător (max 3); dacă n-a fixat nimic, ultimele 3 câștigate
-    var mini = $("meBd"), mine = shownBadges(got);
+    // lângă profil: cele cel mult 3 insigne alese
+    $("pinNote").textContent = px().n; var mini = $("meBd");
     mini.innerHTML = "";
     mine.forEach(function (b, i) {
       var el = document.createElement("i"); el.innerHTML = bArt(b, true, got); el.title = bText(b, got)[0];
@@ -970,10 +948,11 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var wk = $("week"); wk.innerHTML = "";
     for (var i = 6; i >= 0; i--) {
       var k = dayKey(i), dt = new Date(Date.now() - i * 864e5), n = D.dayN[k] || 0, on = n > 0 || D.hist.indexOf(k) >= 0;
-      // mugure: o provocare · flacără: mai multe · coroană: toate; dedesubt, câte ai făcut din câte
+      // mugure: o provocare · flacără: mai multe · coroană: toate; ziua fără nimic își arată litera
       var ic = !on ? "" : n >= D.tot(k) ? "crown" : n === 1 ? "sprout" : "fire", lv = !on ? "" : n >= D.tot(k) ? " full" : n === 1 ? " one" : " some";
       var c = document.createElement("div"); if (i === 0) c.className = "now";
-      c.innerHTML = '<i class="' + (on ? "on" + lv : "") + '" style="animation-delay:' + ((6 - i) * 0.07) + 's">' + (window.PIC ? on ? PIC(ic) : D.prot.indexOf(k) >= 0 ? PIC("shield") : "" : "") + (n ? "<small>" + n + "/" + D.tot(k) + "</small>" : "") + "</i>" + x.days[(dt.getDay() + 6) % 7];
+      var dl = x.days[(dt.getDay() + 6) % 7], sh = !on && D.prot.indexOf(k) >= 0, pic = window.PIC ? on ? PIC(ic) : sh ? PIC("shield") : "" : "";
+      c.innerHTML = '<i class="' + (on ? "on" + lv : "") + '" style="animation-delay:' + ((6 - i) * 0.07) + 's">' + (pic || dl) + "</i>"; c.title = dl + (n ? " · " + n + "/" + D.tot(k) : "");
       if (!on && D.prot.indexOf(k) >= 0) { c.title = window.PLX ? PLX.text().shD : ""; c.setAttribute("aria-label", c.title); }
       wk.appendChild(c);
     }
@@ -1013,6 +992,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
       setTimeout(function () { confetti(innerWidth / 2, 160, 120); toast(x.allDay); }, 600);
     }
     window.__allDone = D.allDone;
+    if (window.PCH && window.paintMis) paintMis();
     tick();
   }
 
@@ -1257,6 +1237,12 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     } });
   // Plus primit / retras cât pagina e deschisă (shared/pay.js): insigna de pe profil se actualizează pe loc
   addEventListener("pastelo-own", function () { buildFigs(); render(false); });
+  // „Misiunile de azi”: rândul cu totalul și fereastra cu toate jocurile
+  window.paintMis = paintMis;
+  function misG() { return [].map.call(document.querySelectorAll("#shelf .sg"), function (a) { return { g: a.getAttribute("href").split("/")[0], name: a.querySelector("b").textContent, icon: a.querySelector(".icon").cloneNode(true), href: a.getAttribute("href") }; }); }
+  function paintMis() { var m = PCH.sum(); $("misT").textContent = m.t; $("misS").textContent = m.s; $("misB").style.width = 100 * m.a / m.b + "%"; if (!$("misI").firstChild) $("misI").innerHTML = PCH.star(); PCH.next($("misL"), misG(), 3); }
+  $("misRow").addEventListener("click", function () { paintMis(); PCH.hub(misG()); });
+  paintMis(); addEventListener("pageshow", paintMis); addEventListener("pastelo-own", paintMis); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") paintMis(); });
   // rândul Pastelo Plus de sub jocuri
   function paintPlus() {
     var T = { ro: "Toate temele și figurinele, fără reclame", en: "All themes and figurines, no ads", ru: "Все темы и фигурки, без рекламы", es: "Todos los temas y figuras, sin anuncios", pt: "Todos os temas e figuras, sem anúncios", fr: "Tous les thèmes et figurines, sans publicité", de: "Alle Themen und Figuren, ohne Werbung", it: "Tutti i temi e le figurine, senza pubblicità" };
@@ -1273,11 +1259,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     paintThPill();
     pick = get("avatar", 0); buildSwatches();
     pickFig = curFig(); drawAvatars(COLORS[pick] || COLORS[0], pickFig, true); buildFigs();
-    pickPins = pinned(get("badges", [])); renderPins();
     $("nameMsg").textContent = "";
     $("nameIn").value = get("lbName", ""); $("nameIn").placeholder = t().guest;
     var pen = document.querySelector(".nameBox .pen"); if (pen && !pen.firstChild && window.PIC) pen.innerHTML = PIC("pencil");
-    $("meMod").classList.add("on");
+    $("meMod").classList.add("on"); $("badges").scrollLeft = 0; renderBadges(collect(), false); mouseDrag(document.querySelector(".pins.figs"), false);
   });
   addEventListener("pastelo-name", function () { render(false); if (!$("meMod").classList.contains("on")) $("nameIn").value = get("lbName", ""); });
   $("nameIn").addEventListener("input", function () { $("nameMsg").textContent = ""; });
@@ -1287,7 +1272,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     if (window.PNAMES) PNAMES.check($("nameIn"), $("nameMsg"), nm, saveMe); else saveMe(nm);
   });
   function saveMe(nm) {
-    set("lbName", nm); set("avatar", pick); set("pinned", pickPins.slice(0, 3));
+    set("lbName", nm); set("avatar", pick);
     if (window.PFIG) PFIG.choose(pickFig);
     $("meMod").classList.remove("on"); render(false);
   }

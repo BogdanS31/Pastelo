@@ -519,9 +519,16 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Timpi reali la 24 de piese (25 dec.): 51–115 s, la mijloc 80 s.
 
 ## Misiunile de azi și reclamele oprite (v276)
-- **`shared/daily.js` (`window.PCH`)**: trei misiuni pe zi în Blocuri, Cuvinte, Nuanțe, Suma 10, Trio și Picături, aceleași pentru toți (alese din dată). Puzzle are varianta lui, cu același nume.
-- Jocul cheamă `PCH.init({ g, unit, list, go, day, after })` la pornire, `PCH.ev({...})` când se întâmplă ceva și `PCH.paint()` la deschiderea meniului. Nu se trimit evenimente din duel.
-- Premii: +2 indicii (`h`), +2 rotiri (`r`, Blocuri), +1 salvare (`s`, Picături). Se strâng în `pst_bk_<joc>` și se folosesc abia după ce se termină cele gratuite. Nu merg în duel; la Blocuri și Picături nici în provocarea zilei.
+- **`shared/daily.js` (`window.PCH`)**: cinci misiuni pe zi în fiecare din cele 7 jocuri (din v277; în v276 erau trei), aceleași pentru toți, alese din dată. Felurile de misiuni ale tuturor jocurilor stau în `POOL`, ca să le poată arăta și pagina principală.
+- Jocul cheamă `PCH.init({ g, go, after })` la pornire, `PCH.ev({...})` când se întâmplă ceva și `PCH.paint()` la deschiderea meniului. Nu se trimit evenimente din duel.
+- Premii: +2 indicii (`h`), +2 rotiri (`r`, Blocuri), +1 salvare (`s`, Picături). Starea zilei e în `pst_mis_<joc>`, premiile se strâng în `pst_bk_<joc>` (la Puzzle `pst_pz_bk`) și se folosesc abia după ce se termină cele gratuite. Nu merg în duel; la Blocuri și Picături nici în provocarea zilei.
 - La Blocuri banca intră și în verificarea „mai există mutări?” (`__fr`), altfel jocul s-ar încheia deși mai ai rotiri.
 - **Reclamele de probă sunt oprite**: `CFG.demo: false` în `shared/ads.js`. `PADS.offer()` spune jocurilor dacă au voie să arate butonul de reclamă; când e fals, butoanele arată „0”, iar a doua șansă e gratuită o dată pe joc.
 - Când AdSense e aprobat: `CFG.on: true`, lărgit CSP, schimbat textul de confidențialitate, pornit pachetul de 2,99 €.
+
+## Ecranul principal, insignele și tastatura (v277)
+- **Cardul „Misiunile de azi”** pe pagina principală: totalul (din 35), trei misiuni nefăcute din jocuri diferite (`PCH.next`) și, la apăsare pe titlu, fereastra cu toate jocurile (`PCH.hub`). O misiune apăsată deschide jocul cu `?mis=<0–4>` și o pornește direct.
+- **Cardul zilei e mai mic**: inel de 50 px, zilele arată litera sau pictograma, fără cifre dedesubt.
+- **Insignele stau doar în profil** (`#badges` în `#meMod`), cele câștigate întâi. Primele 3 câștigate se pun singure lângă nume (`autoPin`); după prima schimbare făcută de jucător (`pst_pinMan`) alege doar el. A patra insignă pusă o înlocuiește pe cea mai veche.
+- **Cuvinte, tastatura**: tasta merge la atingere (`pointerdown`), nu la ridicarea degetului; atingerea între taste merge la cea mai apropiată; cât se întorc literele poți scrie deja cuvântul următor (înainte erau 1,5 s în care apăsările se pierdeau). Tasta „Trimite” a dispărut; Enter merge în continuare pe tastatura calculatorului.
+- **Trio, „Cum se joacă”**: punctul 4 spune cum se câștigă mutări la Joc liber.
