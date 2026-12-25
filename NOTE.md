@@ -589,3 +589,13 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 ## v289 – invitații noi în admin
 
 - Admin → Invitați: „Toți / Noi / Azi / 7 zile”. „Numără de acum” pune un reper (nu șterge nimic); „Noi” și numărul de pe filă arată doar invitații cu `first_seen` după reper. Reperul stă în contul adminului (`user_metadata.adm_from`), cu o copie în `pastelo_adm_from`, deci e același pe telefon și pe calculator.
+
+## v290 – Nouă (sudoku cu un desen ascuns)
+
+- Folderul `noua/`: `motor.js` (NOUA: verificare, amestecare, rezolvare ca un om și indicii explicate; determinist), `grile.js` (300 de grile de bază, făcute de noi: 60 pe nivel, fiecare cu o singură soluție, rezolvabilă fără ghicit; la fiecare joc sunt amestecate din nou), `texte.js` (SDTX, 8 limbi), `joc.js`, `stil.css`. Desenele vin din `puzzle/desene.js` (cele 24 de locuri, tăiate pătrat: `CUT`).
+- Numele: „Nouă” în meniuri și magazine; „sudoku” doar ca nume al genului, în propoziții.
+- Provocarea zilei: grila și desenul depind doar de zi (`build("zi", …)`), greutatea de ziua săptămânii (`WEEK`). Fiecare greșeală sau indiciu adaugă 30 s la ceas; în clasament merg secundele (g = `noua`, a = secunde, b = greșeli + indicii; contează primul rezultat – `tools/server/day_noua.sql`).
+- Indicii: 3 la fiecare grilă, apoi rezerva `pst_bk_noua` (misiuni, cadouri). Dacă pe tablă e o cifră greșită, butonul o arată întâi, gratuit. Pastelo Plus nu dă aici un indiciu în plus (Termenii numesc jocurile unde dă).
+- Chei: vezi capul fișierului `joc.js`. Misiuni noi în `daily.js`: noe, noen, digs, boxes, mini, hardn. Insigne: sdFirst, sdClean, sdExp, sdAlb. Ziua plină are 10 provocări din 27 decembrie (`D.tot`, `shared/push.js`).
+- Pictograma „Setări” din toate jocurile e desenată de noi (două glisoare); cea veche, o rotiță, semăna cu una dintr-un set de pe internet.
+- La un joc nou, pe lângă lista din „Joc nou, lista completă”: `shared/cadou.js`, `shared/daily.js` (POOL), `shared/tur.js`, `shared/meniu.js`, `shared/end.css`, `daytop.js` (`val`, `lt`), `/home/claude/bump.sh` și `tools/bump.sh`.

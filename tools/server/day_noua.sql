@@ -1,0 +1,5 @@
+-- v290: Nouă în clasamentul zilei (migrarea day_scores_noua)
+-- day_board: 'noua' adăugat în lista de jocuri permise. guest_plays: 'u_games' numărat la jocurile invitaților. bonuses.hg: 'noua' permis.
+-- day_submit:
+--   elsif g = 'noua' then   -- a = secunde (fiecare greșeală sau indiciu a adăugat deja 30), b = greșeli + indicii; contează primul rezultat
+--     if vv <> '' or a > 86400 or coalesce(b,0) > 400 or a < 40 + coalesce(b,0) * 30 then return '{}'; end if; kk := -(a * 1000 + least(coalesce(b,0), 999));

@@ -2,7 +2,7 @@
    cifrele, clasamentul zilei, un buton lat în culoarea jocului și un rând cu Trimite / reia / acasă. Se încarcă după stilurile jocului.
    Așezarea în pagină și „Mai încearcă” le pune shared/end.js (clasa eC pe .card). Pictogramele sunt desenate de noi și puse prin mask. */
 .pgB { --ac: var(--p1); --eg: #5f9fe8, #57b9a3 50%, #9a86e8; } .pgC { --ac: var(--p5); --eg: #57b98a, #6aa9e6 55%, #9a86e8; } .pgN { --ac: var(--p5); --eg: #f2a7c3, #f7c99b, #a9d58a, #86cde2, #b3a9ea; }
-.pgS { --ac: #ffd3b8; --eg: #f0956a, #f2b04f, #6bbf95, #7a9fe6, #9d8fe8; } .pgT { --ac: #cfc6f7; --eg: #ec7a98, #9a86e8, #5f9fe8; } .pgD { --ac: #c3d9ff; --eg: #5b9fe6, #7f8fe6, #ec7a98; } .pgZ { --ac: #ffd3b8; --eg: #ee7f9b, #f2a65a, #5fb98f, #6d9ae6; }
+.pgS { --ac: #ffd3b8; --eg: #f0956a, #f2b04f, #6bbf95, #7a9fe6, #9d8fe8; } .pgT { --ac: #cfc6f7; --eg: #ec7a98, #9a86e8, #5f9fe8; } .pgD { --ac: #c3d9ff; --eg: #5b9fe6, #7f8fe6, #ec7a98; } .pgU { --ac: #ffe08f; --eg: #f0a04b, #ec7a98, #9a86e8, #5f9fe8; } .pgZ { --ac: #ffd3b8; --eg: #ee7f9b, #f2a65a, #5fb98f, #6d9ae6; }
 #over .card, #endMod .card, #winMod .card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; border-radius: 28px; padding: 22px 20px 20px; text-align: center; }
 .eC > *, .eR > * { flex: none; max-width: 100%; } .eR { display: contents; }
 #over .card > h3, #endMod .card > h3, #winMod .card > h3 { order: -2; width: max-content; margin: 0 auto; font-size: 27px; font-weight: 900; line-height: 1.2; overflow-wrap: anywhere; background: linear-gradient(90deg, var(--eg)); -webkit-background-clip: text; background-clip: text; color: transparent; }
