@@ -114,6 +114,7 @@
   .gsR summary { display:flex; align-items:baseline; gap:8px; padding:7px 2px; cursor:pointer; list-style:none; font-size:13.5px; } .gsR summary::-webkit-details-marker { display:none; }
   .gsR summary b { flex:0 1 auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; } .gsR summary > span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mut); font-size:12px; font-weight:700; } .gsR time { color:var(--mut); font-size:12px; font-weight:700; white-space:nowrap; }
   .gsR > div { display:flex; flex-wrap:wrap; gap:4px 14px; padding:0 2px 9px; font-size:12px; font-weight:700; color:var(--mut); } .gsR > div b { color:var(--ink); }
+  .gsT em { font-style:normal; opacity:.75; } .gsT { flex-wrap:wrap; margin:10px 0 8px; } .gsB { display:flex; align-items:center; gap:10px; margin-bottom:10px; padding:9px 12px; border-radius:12px; background:var(--soft); } .gsB p { flex:1; min-width:0; margin:0; font-size:13px; font-weight:700; line-height:1.45; color:var(--mut); } .gsB p b { color:var(--ink); font-weight:900; } .gsB .mini { flex:none; background:var(--card); }
   .gsM { display:block; margin:8px auto 0; }
   .gf2 { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); align-items:start; }
   .gfS { padding:12px 0; border-top:1px solid var(--soft); } .gfS:first-of-type { border-top:0; padding-top:4px; } .gfS > b { display:block; margin-bottom:8px; font-size:14px; font-weight:900; }
@@ -252,6 +253,8 @@
     <section class="pane" data-p="gst">
       <div class="card gsC"><p class="gsS" id="gkpi"></p>
         <details class="gsR" id="gSrc"><summary><b>De unde vin (30 de zile)</b><span></span></summary><div class="scroll"><table id="gSrcT"></table></div></details>
+        <div class="tabs gsT" id="gF"><button data-v="all">Toți <em></em></button><button data-v="new">Noi <em></em></button><button data-v="d1">Azi <em></em></button><button data-v="d7">7 zile <em></em></button></div>
+        <div class="gsB"><p id="gInf"></p><button class="mini" id="gNow">Numără de acum</button></div>
         <div class="gsF"><input type="search" id="gq" placeholder="Caută după nume"><select id="gSort" aria-label="Ordonează"><option value="last_seen">Ultima vizită</option><option value="first_seen">Cei mai noi</option><option value="visits">Vizite</option><option value="b_games">Partide</option><option value="b_best">Record Blocuri</option><option value="w_level">Nivel Cuvinte</option><option value="nm">Nume</option></select></div>
         <div id="guests"></div></div>
     </section>
@@ -360,18 +363,35 @@
     $("users").querySelectorAll("th").forEach(function (th) { th.onclick = function () { var k = th.dataset.k; SORT = { k: k, d: SORT.k === k ? -SORT.d : (k === "nm" ? 1 : -1) }; drawUsers(); }; });
   }
 
-  var gMax = 25;
+  // „Noi” = veniți după reperul pus cu „Numără de acum”. Reperul stă în contul de admin (user_metadata.adm_from), ca să fie același pe telefon și pe calculator;
+  // nu se șterge niciun invitat. Copia din browser ajută doar când serverul nu răspunde.
+  var gMax = 25, GB = 0, GB0 = null, GV = "all";
+  try { GB = +localStorage.getItem("pastelo_adm_from") || 0; GV = localStorage.getItem("pastelo_adm_gv") || (GB ? "new" : "all"); } catch (e) {}
+  function gBase(t, save) { GB = +t || 0; try { localStorage.setItem("pastelo_adm_from", GB); } catch (e) {} if (save && sb.auth.updateUser) sb.auth.updateUser({ data: { adm_from: GB } }).then(function (r) { if (r && r.error) $("gInf").textContent = "Reperul e pus doar pe acest dispozitiv: " + r.error.message; }, function () {}); }
+  function gView(v) { GV = v; try { localStorage.setItem("pastelo_adm_gv", v); } catch (e) {} $("gSort").value = GS.k = v === "all" ? "last_seen" : "first_seen"; GS.d = -1; gMax = 25; drawGuests(); }
+  function gIn(first, v) { var t = Date.parse(first) || 0; if (v === "all") return true; if (v === "new") return GB > 0 && t > GB; if (v === "d1") { var z = new Date(); z.setHours(0, 0, 0, 0); return t >= +z; } return t > Date.now() - 6048e5; }
+  function gPlayed(d) { return +d.b_games > 0 || +d.w_played > 0 || +d.n_games > 0; }
+  function drawGuestTabs() {
+    var L = G.list || [], n = function (v) { return v === "all" ? +G.total || L.length : L.filter(function (x) { return gIn(x.first_seen, v); }).length; };
+    $("gF").querySelectorAll("button").forEach(function (b) { var v = b.dataset.v; b.classList.toggle("on", v === GV); b.lastChild.textContent = v === "new" && !GB ? "" : fmt(n(v)); });
+    $("gN").textContent = fmt(GB ? n("new") : +G.total || 0);
+    var R = L.filter(function (x) { return gIn(x.first_seen, GV); }), src = {}, pl = 0; R.forEach(function (x) { var d = x.data || {}, k = String(d.src || "direct").slice(0, 20); src[k] = (src[k] || 0) + 1; if (gPlayed(d)) pl++; });
+    var at = GB && new Date(GB).toLocaleString("ro-RO", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }), S = Object.keys(src).sort(function (a, b) { return src[b] - src[a]; }).slice(0, 5).map(function (k) { return esc(k === "youtube" ? "YouTube" : k === "tiktok" ? "TikTok" : k) + " <b>" + src[k] + "</b>"; }).join(", ");
+    $("gInf").innerHTML = GV === "new" && !GB ? "Apasă „Numără de acum”. De atunci încolo, la „Noi” apar doar cei veniți după." :
+      (GV === "new" ? "Veniți după " + at + ". " : GB && GV === "all" ? "Reperul pentru „Noi”: " + at + ". " : "") + (GV === "all" ? (GB ? "" : "„Numără de acum” pornește de la zero la „Noi”. Nu șterge pe nimeni.") : R.length ? "<b>" + fmt(pl) + "</b> din " + fmt(R.length) + (pl === 1 ? " a" : " au") + " jucat. De unde: " + S + "." : "Încă nimeni.");
+    $("gNow").textContent = GB0 != null ? "Înapoi la reperul vechi" : "Numără de acum";
+  }
   function drawGuests() {
+    drawGuestTabs();
     var q = $("gq").value.trim().toLowerCase();
     var rows = (G.list || []).map(function (x) { var d = x.data || {}, o = {}; for (var k in d) o[k] = d[k]; o.id = x.id; o.first_seen = x.first_seen; o.last_seen = x.last_seen; o.visits = x.visits; o.nm = String(d.nm || (d.bot ? BOTN : "")); o.lang = String(d.lang || ""); o.cc = String(d.cc || ""); return o; })
-      .filter(function (r) { return !q || r.nm.toLowerCase().indexOf(q) >= 0 || cn(r.cc).toLowerCase().indexOf(q) >= 0 || String(r.id).indexOf(q) === 0; });
+      .filter(function (r) { return gIn(r.first_seen, GV); }).filter(function (r) { return !q || r.nm.toLowerCase().indexOf(q) >= 0 || cn(r.cc).toLowerCase().indexOf(q) >= 0 || String(r.id).indexOf(q) === 0; });
     rows.sort(function (a, b) { var x = a[GS.k], y = b[GS.k]; if (x == null) x = ""; if (y == null) y = ""; return (x > y ? 1 : x < y ? -1 : 0) * GS.d; });
-    $("gN").textContent = fmt(G.total || 0);
-    if (!rows.length) { $("guests").innerHTML = '<div class="empty">' + (q ? "Niciun invitat cu numele ăsta." : "Niciun invitat încă. Apar aici după ce cineva joacă fără cont.") + '</div>'; return; }
+    if (!rows.length) { $("guests").innerHTML = '<div class="empty">' + (q ? "Niciun invitat cu numele ăsta." : GV === "all" ? "Niciun invitat încă. Apar aici după ce cineva joacă fără cont." : GV === "new" && !GB ? "Încă nu ai pus un reper." : "Niciun invitat nou în intervalul ăsta.") + '</div>'; return; }
     var open = {}; $("guests").querySelectorAll("details[open]").forEach(function (e) { open[e.dataset.g] = 1; });
     $("guests").innerHTML = rows.slice(0, gMax).map(function (r) {
       var st = []; if (+r.b_games) st.push(fmt(r.b_games) + (+r.b_games === 1 ? " partidă" : " partide")); if (+r.b_best) st.push("record " + fmt(r.b_best)); if (+r.w_level > 1) st.push("Cuvinte niv. " + fmt(r.w_level)); if (+r.n_games) st.push("Nuanțe " + fmt(r.n_games));
-      var dl = [["Prima vizită", when(r.first_seen)], ["Vizite", fmt(r.visits)], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Țara", esc(cn(r.cc)) || "–"], ["Cod", esc(String(r.id).slice(0, 8))]];
+      var dl = [["Prima vizită", when(r.first_seen)], ["Vizite", fmt(r.visits)], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["De unde", esc(String(r.src || "direct").slice(0, 20))], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Țara", esc(cn(r.cc)) || "–"], ["Cod", esc(String(r.id).slice(0, 8))]];
       return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b><span>' + (r.cc ? esc(cn(r.cc)) + " · " : "") + (st.join(" · ") || "doar a vizitat") + '</span><time>' + when(r.last_seen) + '</time></summary><div>' +
         dl.map(function (x) { return '<span>' + x[0] + ' <b>' + x[1] + '</b></span>'; }).join("") + '</div></details>';
     }).join("") + (rows.length > gMax ? '<button class="mini gsM" id="gMore">Arată încă ' + Math.min(25, rows.length - gMax) + ' din ' + (rows.length - gMax) + '</button>' : "");
@@ -665,7 +685,7 @@
     var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; }, w = function (r) { return r > .85 ? "#ff9eae" : r > .6 ? "#ffd2a8" : "#a8e0c4"; };
     var onl = ON.length;
     $("svK").innerHTML = K(SV.conn + " / " + SV.maxconn, "Conexiuni la baza de date", w(SV.conn / SV.maxconn)) + K(onl + " / 200", "Conexiuni live (plan gratuit)", w(onl / 200)) + K(fmt(SV.mau) + " / 50.000", "Conturi active în 30 zile", w(SV.mau / 50000)) +
-      K(pc(SV.hit), "Citiri din memorie (bine peste 95%)", SV.hit >= 95 ? "#a8e0c4" : "#ffd2a8") + K(fmt(SV.commits), "Operații reușite", "#aed4ef") + K(fmt(SV.rollbacks), "Operații anulate", "#d9d3e6") + K(fmt(SV.deadlocks), "Blocaje", SV.deadlocks ? "#ffd2a8" : "#a8e0c4") + K(esc(SV.ver), "Versiunea PostgreSQL", "#c8b6ec");
+      K(pc(SV.hit), "Citiri din memorie (bine peste 95%)", SV.hit >= 95 ? "#a8e0c4" : "#ffd2a8") + K(fmt(SV.commits), "Operații reușite de la început (fără limită)", "#aed4ef") + K(fmt(SV.rollbacks), "Operații anulate", "#d9d3e6") + K(fmt(SV.deadlocks), "Blocaje", SV.deadlocks ? "#ffd2a8" : "#a8e0c4") + K(esc(SV.ver), "Versiunea PostgreSQL", "#c8b6ec");
     var lim = 500 * 1048576, pcD = SV.size / lim;
     $("svDisk").innerHTML = "<b>" + mb(SV.size) + '</b> <span class="mut">din 500 MB (plan gratuit) · ' + (pcD * 100).toFixed(1).replace(".", ",") + '%</span><div class="svBar"><i style="width:' + Math.max(1, Math.min(100, pcD * 100)) + "%;background:" + w(pcD) + '"></i></div>';
     $("svT").innerHTML = "<tr><th>Tabel</th><th>Rânduri</th><th>Mărime</th></tr>" + (SV.tables || []).slice(0, 12).map(function (t) { return "<tr><td>" + esc(t.n) + "</td><td>" + fmt(t.r) + "</td><td>" + mb(t.b) + "</td></tr>"; }).join("");
@@ -782,6 +802,7 @@
       var s = r.data && r.data.session;
       if (!s) { $("who").textContent = "Pastelo"; return state("Nu ești conectat", "Conectează-te pe pagina principală cu contul de administrator, apoi revino aici.", true); }
       $("who").textContent = s.user.email;
+      if (sb.auth.getUser) sb.auth.getUser().then(function (u) { var m = u && u.data && u.data.user && u.data.user.user_metadata; if (m && m.adm_from != null && GB0 == null && +m.adm_from !== GB) { var had = GB; gBase(m.adm_from); if (!had && GV === "all") GV = "new"; if (D) gView(GV); } }, function () {});
       return Promise.all([sb.rpc("admin_stats"), sb.rpc("admin_guests").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_flags", { show_resolved: !!$("susAll").checked }).then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_duels").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_push").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_feedback").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_newsletter").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_cc").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_logins").then(function (g) { return g; }, function () { return { data: null }; }), sb.rpc("admin_bonuses").then(function (g) { return g; }, function () { return { data: null }; })]).then(function (rr) {
         var res = rr[0]; G = (rr[1] && rr[1].data) || { list: [] }; F = (rr[2] && rr[2].data) || { list: [], open: 0 }; DU = (rr[3] && rr[3].data) || null; PU = (rr[4] && rr[4].data) || null; FB = (rr[5] && rr[5].data) || null; NL = (rr[6] && rr[6].data) || null; UCC = (rr[7] && rr[7].data) || {}; LG = (rr[8] && rr[8].data) || null; GF = (rr[9] && rr[9].data) || null;
         if (res.error) {
@@ -794,13 +815,16 @@
   }
   document.querySelectorAll("#cats button").forEach(function (b) { b.onclick = function () {
     document.querySelectorAll("#cats button").forEach(function (x) { x.classList.toggle("on", x === b); });
-    document.querySelectorAll(".pane").forEach(function (x) { x.classList.toggle("on", x.dataset.p === b.dataset.p); });
+    document.querySelectorAll(".pane").forEach(function (x) { x.classList.toggle("on", x.dataset.p === b.dataset.p); }); b.scrollIntoView({ inline: "center", block: "nearest" });
     try { sessionStorage.setItem("pst_admTab", b.dataset.p); } catch (e) {}
     scrollTo(0, 0);
   }; });
   try { var tb = (/[?&]tab=(\w+)/.exec(location.search) || [])[1] || sessionStorage.getItem("pst_admTab"); if (tb) { var bb = document.querySelector('#cats button[data-p="' + tb + '"]'); bb && bb.click(); } } catch (e) {}
   $("q").addEventListener("input", function () { if (D) drawUsers(); });
   $("gq").addEventListener("input", function () { gMax = 25; if (D) drawGuests(); });
+  $("gF").querySelectorAll("button").forEach(function (b) { b.onclick = function () { gView(b.dataset.v); }; });
+  $("gNow").onclick = function () { if (GB0 != null) { gBase(GB0, true); GB0 = null; gView(GB ? "new" : "all"); return; } GB0 = GB; gBase(Date.now(), true); gView("new"); clearTimeout(gBase.t); gBase.t = setTimeout(function () { GB0 = null; if (D) drawGuestTabs(); }, 12000); };   // 12 secunde în care te poți răzgândi
+  $("gSort").value = GS.k = GV === "all" ? "last_seen" : "first_seen";
   $("gSort").addEventListener("change", function () { GS = { k: this.value, d: this.value === "nm" ? 1 : -1 }; gMax = 25; if (D) drawGuests(); });
   $("reload").onclick = function () { var b = $("reload"); b.disabled = true; b.classList.add("busy"); load(); setTimeout(function () { b.disabled = false; b.classList.remove("busy"); }, 900); };
   load();

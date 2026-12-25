@@ -2,28 +2,28 @@
    - Paginile: întâi de pe internet (mereu cea mai nouă versiune); fără internet, din memorie.
    - Fișierele cu ?v=N în adresă nu se schimbă niciodată: din memorie dacă le avem, altfel de pe internet.
    - version.json și cererile spre alte site-uri (Supabase, Cloudflare) nu trec deloc prin memorie. */
-var V = "288", CACHE = "pastelo-" + V;
+var V = "289", CACHE = "pastelo-" + V;
 var PRE = {
-"/": "2293559a87a8b1aa",
-"/blocuri/": "c3ab05686b7cebe9",
+"/": "48339f4d2d7dce6e",
+"/blocuri/": "ed907b93c3fc0719",
 "/blocuri/aventuri.js": "b292c60fa1d10935",
 "/blocuri/duel.js": "600cfbab87821f17",
 "/blocuri/goal.js": "081cb0b796575698",
 "/blocuri/live.js": "185c53e086e6675b",
 "/blocuri/tablouri.js": "1974d19f50494b63",
-"/cuvinte/": "58bf740be6873391",
+"/cuvinte/": "3e4f2baada2da207",
 "/cuvinte/limbi.js": "a7cabf2128884141",
 "/logo/pastelo-badge-96.png": "59363bfd5a5fc238",
 "/logo/pastelo-icon-192.png": "4690aeeef75dcac1",
 "/logo/pastelo-icon.svg": "55dce424aec741ac",
 "/logo/pastelo-mark.svg": "55dce424aec741ac",
 "/manifest.webmanifest": "b21e8928128eb987",
-"/nuante/": "eb684dd24ec9af45",
+"/nuante/": "dc886e1b90588e34",
 "/nuante/live.js": "186bc5e2b95dd8c6",
-"/picaturi/": "5adb26b2625128a8",
+"/picaturi/": "cfc53fd201cddf79",
 "/picaturi/motor.js": "f8805b51d24c4e8b",
 "/picaturi/texte.js": "db1873e107b73c83",
-"/puzzle/": "ba5853e792352802",
+"/puzzle/": "80166f0ce78ecc2b",
 "/puzzle/desene.js": "ad20fee808ba6521",
 "/puzzle/motor.js": "66120245e3ac8041",
 "/puzzle/texte.js": "3f4ec6dc8da74e67",
@@ -72,10 +72,10 @@ var PRE = {
 "/shared/tur.js": "2ccf5a36ff6f7031",
 "/shared/update.js": "06cfef3b34fb57ff",
 "/shared/vendor/supabase.js": "cd6b2c20154d569a",
-"/suma10/": "78117471be3aaef3",
+"/suma10/": "4e690b04bf27cb0a",
 "/suma10/motor.js": "f446597b9e3f6de8",
 "/suma10/texte.js": "8d85f9899c1c1935",
-"/trio/": "add41616f60faba3",
+"/trio/": "27003bc4dfd122f4",
 "/trio/motor.js": "7195763b05c3e7c3",
 "/trio/texte.js": "08e5631c5ba69df0"
 };
