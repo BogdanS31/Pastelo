@@ -90,15 +90,26 @@
     });
     return loading;
   }
-  // Butonul „Panou admin” (#admBtn) apare doar dacă serverul confirmă că acest cont e administrator (is_admin, verificat în Supabase).
-  // Doar afișarea butonului se decide aici, după e-mailul contului conectat; datele din panou le dă serverul
-  // numai dacă is_admin() e adevărat în Supabase, deci un buton afișat greșit n-ar deschide nimic.
-  var ADMIN_MAILS = ["topworldd333@gmail.com"];
+  // amprentă scurtă a unui număr de cont: aceeași mereu, dar din ea nu se poate afla numărul (pentru „online acum”)
+  function tag(s) { var a = 5381, b = 52711, i; if (!s) return ""; for (i = 0; i < s.length; i++) { a = (a * 33 ^ s.charCodeAt(i)) >>> 0; b = (b * 31 ^ s.charCodeAt(i)) >>> 0; } return a.toString(36) + b.toString(36); }
+  // Butonul „Panou admin” (#admBtn): serverul spune dacă acest cont e administrator (is_admin), întrebat cel mult o dată pe zi.
+  // Aici se decide doar dacă desenăm butonul; datele din panou le dă serverul numai administratorului, deci un buton afișat greșit n-ar deschide nimic.
+  var ADM = "pastelo_adm", admAsk = "";
   function admCheck() {
-    var b = document.getElementById("admBtn");
-    if (!b) return;
-    var m = meta(), e = (user && user.email) || (!user && signedBefore && m.email) || "";
-    b.hidden = ADMIN_MAILS.indexOf(String(e).toLowerCase()) < 0;
+    var b = document.getElementById("admBtn"); if (!b) return;
+    var id = user ? user.id : signedBefore ? meta().uid || "" : "", c = null;
+    try { c = JSON.parse(localStorage.getItem(ADM) || "null"); } catch (e) {}
+    var mine = !!(c && id && c.u === tag(id)); b.hidden = !(mine && c.a === 1);
+    if (!user || !sb || admAsk === id || (mine && Date.now() - c.t < 864e5)) return;
+    admAsk = id;
+    // în afara apelului de autentificare, altfel biblioteca Supabase se blochează
+    setTimeout(function () {
+      sb.rpc("is_admin").then(function (r) {
+        if (!r || r.error) return;
+        try { localStorage.setItem(ADM, JSON.stringify({ u: tag(id), a: r.data === true ? 1 : 0, t: Date.now() })); } catch (e) {}
+        admCheck();
+      }, function () {});
+    }, 0);
   }
   // ultimul e-mail folosit pe acest dispozitiv: rămâne și după ieșirea din cont, ca să fie gata completat la reconectare
   var LAST = "pastelo_last_email";
@@ -371,7 +382,7 @@
         push(true).then(function () {
           return sb.auth.signOut({ scope: "local" }).catch(function () {});
         }).then(function () {
-          try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+          try { localStorage.removeItem(AUTH_KEY); localStorage.removeItem(ADM); } catch (e) {}
           setMeta({}); clearDevice(); user = null;
           try { sessionStorage.setItem("pastelo_acc_msg", "outOk"); } catch (e) {}
           location.reload();
@@ -439,8 +450,8 @@
       $("accSend").onclick = send;
       tsMount($("accTs"));
       $("accMail").onkeydown = function (ev) { if (ev.key === "Enter") send(); };
-      if ($("accG")) $("accG").onclick = function () { sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HUB } }); };
-      if ($("accA")) $("accA").onclick = function () { sb.auth.signInWithOAuth({ provider: "apple", options: { redirectTo: HUB } }); };
+      if ($("accG")) $("accG").onclick = function () { started(); sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: HUB } }); };
+      if ($("accA")) $("accA").onclick = function () { started(); sb.auth.signInWithOAuth({ provider: "apple", options: { redirectTo: HUB } }); };
     }
   }
   function open() {
@@ -461,7 +472,27 @@
   // ---------- pornire ----------
   var signedBefore = false;
   try { signedBefore = !!localStorage.getItem(AUTH_KEY); } catch (e) {}
+  // Un link pus de altcineva (…#access_token=…) te-ar putea conecta pe ascuns în contul lui. Dacă aici nu ai pornit tu o conectare în ultima oră, întrebăm întâi.
+  var OA = "pastelo_oauth", begun = 0;
+  function started() { try { localStorage.setItem(OA, String(Date.now())); } catch (e) {} }
+  try { begun = +localStorage.getItem(OA) || 0; if (begun) localStorage.removeItem(OA); } catch (e) {}
+  var LNK = {
+    ro: ["Linkul acesta te conectează ca {e}. Continui?", "Da, conectează-mă", "Nu"], en: ["This link signs you in as {e}. Continue?", "Yes, sign me in", "No"],
+    ru: ["Эта ссылка выполнит вход как {e}. Продолжить?", "Да, войти", "Нет"], es: ["Este enlace inicia tu sesión como {e}. ¿Continuar?", "Sí, entrar", "No"],
+    pt: ["Este link conecta você como {e}. Continuar?", "Sim, entrar", "Não"], fr: ["Ce lien te connecte en tant que {e}. Continuer ?", "Oui, me connecter", "Non"],
+    de: ["Dieser Link meldet dich als {e} an. Fortfahren?", "Ja, anmelden", "Nein"], it: ["Questo link ti fa accedere come {e}. Continuare?", "Sì, accedi", "No"]
+  };
+  function linkMail(h) { try { var p = /access_token=([^&]+)/.exec(h)[1].split(".")[1].replace(/-/g, "+").replace(/_/g, "/"); return String(JSON.parse(decodeURIComponent(escape(atob(p)))).email || "").slice(0, 80) || "?"; } catch (e) { return "?"; } }
   var fromLink = /access_token=|error_description=/.test(location.hash);
+  if (/access_token=/.test(location.hash) && !(Date.now() - begun < 36e5) && !pending()) {
+    var lh = location.hash, base = location.pathname + location.search; fromLink = false;
+    try { history.replaceState(null, "", base); } catch (e) {}   // biblioteca de conectare nu vede cheia din adresă până nu răspunzi
+    var askLink = function () {
+      var t = LNK[curLang()] || LNK.en;
+      ask(t[0].replace("{e}", linkMail(lh)), t[1], t[2], true).then(function (y) { if (!y) return; started(); try { history.replaceState(null, "", base + lh); } catch (e) {} location.reload(); });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", askLink); else askLink();
+  }
   if (signedBefore || fromLink) start().catch(function () {});
   if (IS_HUB) {
     try {
@@ -509,7 +540,7 @@
   }
 
   // „Online acum” pentru panoul de admin: fiecare pagină deschisă se anunță pe canalul Realtime „pastelo-online”
-  // (fără e-mail: tip cont/invitat, id, numele ales în joc, pagina, limba, codul țării).
+  // (tip cont/invitat, o amprentă, pagina, dacă e aplicația instalată și starea duelului).
   function getGid() {
     var gid = localStorage.getItem("pastelo_gid");
     if (!gid || !/^[0-9a-f-]{36}$/.test(gid)) {
@@ -525,7 +556,7 @@
     try { var o = JSON.parse(localStorage.getItem("pastelo_cc") || "null"); if (o && o.d === dayS() && /^[A-Z][A-Z0-9]$/.test(o.c)) CC = o.c; } catch (e) {}
     if (CC) { sendCc(); return; }
     fetch("/cdn-cgi/trace", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
-      var m = /^loc=([A-Z][A-Z0-9])\s*$/m.exec(t); if (!m) return; CC = m[1]; try { localStorage.setItem("pastelo_cc", JSON.stringify({ c: CC, d: dayS() })); } catch (e) {} presUpdate(); sendCc();
+      var m = /^loc=([A-Z][A-Z0-9])\s*$/m.exec(t); if (!m) return; CC = m[1]; try { localStorage.setItem("pastelo_cc", JSON.stringify({ c: CC, d: dayS() })); } catch (e) {} sendCc();
     }).catch(function () {});
   }
   function sendCc() {   // la cont: o dată pe zi sau când se schimbă
@@ -533,12 +564,15 @@
     sb.rpc("set_cc", { c: CC }).then(function (r) { if (!r.error) try { localStorage.setItem("pastelo_ccs", k); } catch (e) {} });
   }
   var pres = null, presT = Date.now(), presOn = false, presW = null, presS = "";
+  // Canalul e văzut de toate paginile deschise, așa că pe el nu pleacă nimic personal: nici numele, nici țara, nici numărul contului sau al
+  // dispozitivului (cu numărul dispozitivului cineva ar putea juca în locul tău). Doar o amprentă; restul îl știe panoul de admin de la server.
+  function presId() { return user ? tag(user.id) : getGid().slice(0, 8); }
+  window.__presId = presId;
   function presPayload() {
-    var nm = ""; try { nm = String(JSON.parse(localStorage.getItem("pst_lbName") || '""') || "").slice(0, 24); } catch (e) {}
     var pg = IS_HUB ? "hub" : (location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "hub");
     var app = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     // d = starea duelului live (pusă de blocuri/live.js), a = jocul e deschis ca aplicație instalată
-    return { k: user ? "acc" : "gst", id: user ? user.id : getGid(), n: nm, p: pg, l: curLang(), t: presT, a: app ? 1 : 0, c: CC, b: BOT ? 1 : 0, d: window.__presDuel || null };
+    return { k: user ? "acc" : "gst", id: presId(), p: pg, t: presT, a: app ? 1 : 0, b: BOT ? 1 : 0, d: window.__presDuel || null };
   }
   function presStart() {
     if (pres || !window.WebSocket) return;
@@ -625,7 +659,7 @@
     if (IS_HUB) setTimeout(function () { if (document.visibilityState === "visible") nudgeShow(); }, 3500);
   })();
   window.__nudge = nudgeShow;
-  window.PACC = { ask: ask,
+  window.PACC = { ask: ask, tag: tag,
     gid: function () { return getGid(); }, api: { url: SB_URL, key: SB_KEY },   // pentru shared/names.js
     // clientul Supabase cu sesiunea contului (pentru prieteni: shared/friends.js)
     client: function () { return lib().then(function () { return sb; }); },

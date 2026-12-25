@@ -28,15 +28,24 @@
   function f(s, o) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return o[k] == null ? "" : o[k]; }); }
   function U() { return A.ui; }
   function esc(t) { return U().esc(String(t)); }
-  function fmt(n) { return (n || 0).toLocaleString((window.PL && PL.loc) || "ro-RO"); }
-  function fmtS(n) { return A && A.fmtScore ? A.fmtScore(n) : fmt(n); }
+  function fmt(n) { return (+n || 0).toLocaleString((window.PL && PL.loc) || "ro-RO"); }
+  function fmtS(n) { return A && A.fmtScore ? A.fmtScore(+n || 0) : fmt(n); }
+  // Mesajele adversarului vin direct din browserul lui, nu de la serverul nostru, deci pot fi scrise de oricine.
+  // Trec prin sita asta: numere adevărate, nume scurt fără semne de cod, sămânță / cod / tablă de forma știută; restul se ignoră.
+  function num(v) { return typeof v === "number" && v > 0 && v <= 5e6 ? Math.round(v) : 0; }
+  function time(v) { return typeof v === "number" && isFinite(v) ? v : 0; }
+  function nick(v) { return typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, 18) : ""; }
+  function okSeed(v) { return typeof v === "string" && /^[a-z0-9]{4,16}$/.test(v); }
+  function okCode(v) { return typeof v === "string" && /^[A-Z]{4}$/.test(v); }
+  function okView(v) { return typeof v === "string" && v.length <= 600 && /^[0-9.,]*$/.test(v); }
   function myName() { return String(get("lbName", "") || "").trim().slice(0, 18) || x().player; }
   // cine sunt, indiferent de dispozitiv: contul sau, fără cont, browserul. Folosit ca să nu poți juca împotriva ta.
   function rawId() {
     try { var a = JSON.parse(localStorage.getItem("pastelo_sb_auth") || "null"); if (a && a.user && a.user.id) return a.user.id; } catch (e) {}
     try { return localStorage.getItem("pastelo_gid") || ""; } catch (e) { return ""; }
   }
-  function who() { var s = rawId(), a = 5381, b = 52711, i; if (!s) return ""; for (i = 0; i < s.length; i++) { a = (a * 33 ^ s.charCodeAt(i)) >>> 0; b = (b * 31 ^ s.charCodeAt(i)) >>> 0; } return a.toString(36) + b.toString(36); }
+  function tag(s) { var a = 5381, b = 52711, i; if (!s) return ""; for (i = 0; i < s.length; i++) { a = (a * 33 ^ s.charCodeAt(i)) >>> 0; b = (b * 31 ^ s.charCodeAt(i)) >>> 0; } return a.toString(36) + b.toString(36); }
+  function who() { return tag(rawId()); }
   function mine(p) { var w = who(); return !!(w && p && p.u === w); }
   var myId = (function () { var v = ""; for (var i = 0; i < 12; i++) v += "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)]; return v; })();
 
@@ -58,7 +67,8 @@
   function pres(force) {
     var d = null;
     if (lobby) d = { s: "seek", gm: A.game };
-    else if (S) d = { s: S.phase, c: S.bot ? "BOT" : S.code, k: S.bot ? "bot" : S.kind, o: S.opp ? String(S.opp.n).slice(0, 18) : "", my: S.myS || (A.state() || {}).score || 0, os: S.oppS || 0, e: S.end || 0, gm: A.game };
+    // c = o etichetă a partidei, scoasă din sămânța ei (aceeași la amândoi); codul camerei nu se anunță, altfel ar putea intra oricine peste voi
+    else if (S) d = { s: S.phase, c: S.bot ? "BOT" : S.seed ? tag(S.seed).slice(0, 5).toUpperCase() : "", k: S.bot ? "bot" : S.kind, my: S.myS || (A.state() || {}).score || 0, os: S.oppS || 0, e: S.end || 0, gm: A.game };
     window.__presDuel = d;
     var now = Date.now();
     if (!force && now - presLast < 4000) { clearTimeout(presT); presT = setTimeout(function () { pres(true); }, 4000 - (now - presLast)); return; }
@@ -129,10 +139,11 @@
       var owT = null;
       ow.on("presence", { event: "sync" }, function () { if (!owT) owT = setTimeout(owSync, 350); });   // mulți intră și ies deodată: numărăm o dată, nu la fiecare
       var owSync = function () {
-        owT = null; var st = ow.presenceState(), ids = {};
-        W.online = Object.keys(st).filter(function (k) { return !(st[k] || []).some(function (m) { return m && m.id === rawId(); }); }).length; paintOnline();
+        owT = null; var st = ow.presenceState(), ids = Object.create(null);
+        var me0 = window.__presId ? __presId() : rawId();
+        W.online = Object.keys(st).filter(function (k) { return !(st[k] || []).some(function (m) { return m && (m.id === me0 || m.id === rawId()); }); }).length; paintOnline();
         // cine e online acum (conturi): pentru lista de prieteni (shared/friends.js)
-        Object.keys(st).forEach(function (k) { (st[k] || []).forEach(function (m) { if (m && m.k === "acc" && m.id) ids[m.id] = { p: m.p, d: m.d || null }; }); });
+        Object.keys(st).forEach(function (k) { (st[k] || []).forEach(function (m) { if (m && m.k === "acc" && typeof m.id === "string") ids[m.id] = { p: m.p, d: m.d && typeof m.d === "object" ? m.d : null }; }); });
         window.__pOnline = ids; try { dispatchEvent(new Event("pastelo-online")); } catch (e) {}
       };
       ow.subscribe();
@@ -215,14 +226,14 @@
       var since = Date.now();
       lobby = sb.channel(A.lobby, { config: { broadcast: { self: false }, presence: { key: myId } } });
       lobby.on("broadcast", { event: "match" }, function (m) {
-        var d = m.payload || {}; if (d.b !== myId || !lobby) return;
+        var d = m.payload || {}; if (d.b !== myId || !lobby || !okCode(d.code)) return;
         leaveLobby(); enterRoom(d.code, false);
       });
       var matched = false;
       function tryMatch() {
         if (!lobby || matched) return;
         var st = lobby.presenceState(), all = [];
-        Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (p && p.w) all.push({ id: k, t: p.t, r: p.r || 0, u: p.u }); });
+        Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (p && p.w) all.push({ id: k, t: time(p.t), r: num(p.r), u: typeof p.u === "string" ? p.u : "" }); });
         all.sort(function (a, b) { return a.t - b.t || (a.id < b.id ? -1 : 1); });
         // cel care a intrat primul din pereche creează camera și îl cheamă pe celălalt
         var pr = pairs(all, Math.floor(Date.now() / STEP) * STEP).filter(function (q) { return q[0] === myId; })[0];
@@ -269,7 +280,7 @@
   function roomLink(c) { return new URL("index.html?live=" + c, location.href).href; }
   function showRoom(c) {
     var t = x();
-    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.roomT) + '</h3><div class="lcode">' + c + "</div><p>" + esc(t.roomP) + '</p><div class="spin"></div><p>' + esc(t.waitFr) + "</p>", [
+    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.roomT) + '</h3><div class="lcode">' + esc(c) + "</div><p>" + esc(t.roomP) + '</p><div class="spin"></div><p>' + esc(t.waitFr) + "</p>", [
       { t: t.sendLink, cls: "dGo", keep: true, fn: function () { U().share(f(t.shTxt, { c: c }), roomLink(c)); } },
       { t: t.cancel, cls: "ghost", fn: stopAll }
     ]);
@@ -295,7 +306,7 @@
   }
   function others() {
     var st = S.ch.presenceState(), out = [];
-    Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (k !== myId && p) out.push({ id: k, n: p.n, t: p.t, u: p.u }); });
+    Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (k !== myId && p) out.push({ id: k, n: nick(p.n) || x().player, t: time(p.t), u: typeof p.u === "string" ? p.u : "" }); });
     out.sort(function (a, b) { return a.t - b.t; });
     return out;
   }
@@ -317,7 +328,7 @@
       }
       if (!o.length) return;
       // cine a intrat al treilea pleacă
-      var st = S.ch.presenceState(), all = Object.keys(st).filter(function (k) { return k === myId || !mine(st[k][0]); }).map(function (k) { return { id: k, t: st[k][0].t }; }).sort(function (a, b) { return a.t - b.t; });
+      var st = S.ch.presenceState(), all = Object.keys(st).filter(function (k) { return k === myId || !mine(st[k][0]); }).map(function (k) { return { id: k, t: time(st[k][0].t) }; }).sort(function (a, b) { return a.t - b.t; });
       if (all.length > 2 && all.findIndex(function (p) { return p.id === myId; }) >= 2) { stopRoom(); U().show("<h3>" + esc(t.full) + "</h3>", [{ t: t.close, cls: "ghost", fn: function () {} }]); return; }
       S.opp = o[0];
       // gazda e cine a intrat primul în cameră
@@ -331,8 +342,8 @@
   function seed() { var s = ""; for (var i = 0; i < 10; i++) s += "abcdefghijkmnpqrstuvwxyz23456789"[Math.floor(Math.random() * 32)]; S.lastSeed = s; return s; }
   function send(o) { if (S && S.ch) try { S.ch.send({ type: "broadcast", event: "m", payload: o }); } catch (e) {} }
   function onMsg(d) {
-    var t = x();
-    if (d.k === "go") { if (S.opp && d.n) S.opp.n = d.n; begin(d.seed); }
+    var t = x(); if (!d || typeof d !== "object") return;
+    if (d.k === "go") { if (!okSeed(d.seed)) return; if (S.opp && nick(d.n)) S.opp.n = nick(d.n); begin(d.seed); }
     else if (d.k === "quit") {
       // adversarul a apăsat „Renunță”: victorie pe loc
       if (S.phase === "result" || S.oppDone && S.myDone) return;
@@ -346,12 +357,12 @@
       if (S.myDone) send({ k: "end", s: S.myS || 0, w: S.myW ? 1 : 0 }); else if (g0) send({ k: "st", s: g0.score, g: g0.view });
       drawHud();
     }
-    else if (d.k === "st") { S.oppS = d.s || 0; if (typeof d.g === "string") S.oppG = d.g; drawHud(); }
+    else if (d.k === "st") { S.oppS = num(d.s); if (okView(d.g)) S.oppG = d.g; drawHud(); }
     else if (d.k === "end" && A.race && d.w && !S.myDone) {
       // adversarul a rezolvat primul: duelul se încheie
-      S.oppS = d.s || 0; S.oppDone = true; A.stopGame(); var gw = A.state(); S.myDone = true; S.myS = gw ? gw.score : S.myS; cd(""); finish();
+      S.oppS = num(d.s); S.oppDone = true; A.stopGame(); var gw = A.state(); S.myDone = true; S.myS = gw ? gw.score : S.myS; cd(""); finish();
     }
-    else if (d.k === "end") { S.oppS = d.s || 0; S.oppDone = true; drawHud(); if (S.phase === "doneMe") finish(); }
+    else if (d.k === "end") { S.oppS = num(d.s); S.oppDone = true; drawHud(); if (S.phase === "doneMe") finish(); }
     else if (d.k === "re") {
       S.re.op = true;
       if (S.re.me) { if (S.host) { S.re = {}; send({ k: "go", seed: seed(), n: myName() }); begin(S.lastSeed); } }
@@ -540,9 +551,9 @@
     var nf = liveStats(win, draw);
     var on = S.opp ? S.opp.n : t.botName;
     var html = '<div class="dIc">' + (window.PIC ? PIC(win ? "trophy" : draw ? "draw" : "sweat") : "") + "</div><h3>" + esc(forfeit ? t.forfeit : win ? t.win : draw ? t.draw : t.lose) + "</h3>" +
-      '<div class="vs"><div class="pl' + (a > b || forfeit ? " w" : "") + '"><small>' + esc(myName()) + " (" + esc(t.you) + ")</small><b>" + fmtS(a) + "</b>" + (win && window.PIC ? "<i>" + PIC("crown") + "</i>" : "") + "</div>" +
-      '<span class="vsT">vs</span><div class="pl' + (b > a && !forfeit ? " w" : "") + '"><small>' + esc(on) + "</small><b>" + fmtS(b) + "</b>" + (!win && !draw && window.PIC ? "<i>" + PIC("crown") + "</i>" : "") + "</div></div>";
-    if (S.gain) html += '<p class="lpts">' + esc(f(t.ptsGot, { n: "\u0001", t: fmt(S.ptsTotal) })).replace("\u0001", "<b>" + S.gain + "</b>") + "</p>";
+      '<div class="vs"><div class="pl' + (a > b || forfeit ? " w" : "") + '"><small>' + esc(myName()) + " (" + esc(t.you) + ")</small><b>" + esc(fmtS(a)) + "</b>" + (win && window.PIC ? "<i>" + PIC("crown") + "</i>" : "") + "</div>" +
+      '<span class="vsT">vs</span><div class="pl' + (b > a && !forfeit ? " w" : "") + '"><small>' + esc(on) + "</small><b>" + esc(fmtS(b)) + "</b>" + (!win && !draw && window.PIC ? "<i>" + PIC("crown") + "</i>" : "") + "</div></div>";
+    if (S.gain) html += '<p class="lpts">' + esc(f(t.ptsGot, { n: "\u0001", t: fmt(S.ptsTotal) })).replace("\u0001", "<b>" + (+S.gain || 0) + "</b>") + "</p>";
     nf.forEach(function (fg) { html += '<div class="newFig">' + PFIG.svg(fg.id, "var(--p1,#9de5c8)") + "<div><b>" + esc(f(t.newFig, { f: PFIG.name(fg) })) + "</b><small>" + esc(t.newFigP) + "</small></div></div>"; });
     var btns = [];
     if (S.bot) btns.push({ t: t.rematch, cls: "dGo", fn: function () { startBot(); } });
@@ -602,7 +613,7 @@
     if (m) {
       var hm = /[?&]host=1/.test(location.search), fw = /[?&]fw=([^&]+)/.exec(location.search), fwN = "";
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
-      try { fwN = fw ? decodeURIComponent(fw[1]).slice(0, 24) : ""; } catch (e) {}
+      try { fwN = fw ? nick(decodeURIComponent(fw[1])) : ""; } catch (e) {}
       setTimeout(function () {
         if (hm && window.PFRIENDS_HOST && fwN) window.PFRIENDS_HOST(m[1].toUpperCase(), fwN);
         else if (hm) window.__live.host(m[1].toUpperCase(), "");

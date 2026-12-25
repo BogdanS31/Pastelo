@@ -88,8 +88,10 @@
 
   // ---------- fereastra ----------
   function figSvg(p) { var col = ["#7ec8e3", "#9de5c8", "#a6a1e8", "#ffb2c8", "#ffe28a", "#ffc49a", "#c3d9ff"][+p.a || 0] || "#9de5c8"; return window.PFIG ? PFIG.svg(p.f || "none", col).replace("<svg ", '<svg class="fg" ') : ""; }
+  // „online”: canalul comun nu spune numărul contului, ci o amprentă a lui (PACC.tag din shared/account.js)
+  function onl(id) { var P = window.__pOnline; return P && (P[id] || (window.PACC && PACC.tag ? P[PACC.tag(id)] : null)) || null; }
   function status(p) {
-    var t = x(), o = window.__pOnline && window.__pOnline[p.id];
+    var t = x(), o = onl(p.id);
     if (o) return '<small class="on">' + esc(o.d && o.d.s && o.d.s !== "seek" ? t.inGame : t.online) + "</small>";
     return "<small>" + esc(f(t.pts, { n: p.pts || 0 })) + "</small>";
   }
@@ -121,7 +123,7 @@
     if (inv.length) { h += "<h4>" + esc(t.invites) + "</h4>"; inv.forEach(function (i) { h += '<div class="frRow">' + figSvg(i.p) + '<div class="nm"><b>' + esc(i.p.n) + "</b><small>" + esc(f(t.invP, { g: t["g_" + i.game] || i.game })) + '</small></div><button class="frMini go" data-a="inv" data-i="' + i.id + '">' + esc(t.accept) + '</button><button class="frX" data-a="invno" data-i="' + i.id + '">' + esc(t.decline) + "</button></div>"; }); }
     var inc = DATA.incoming || [];
     if (inc.length) { h += "<h4>" + esc(t.req) + "</h4>"; inc.forEach(function (p) { h += '<div class="frRow">' + figSvg(p) + '<div class="nm"><b>' + esc(p.n) + "</b>" + status(p) + '</div><button class="frMini go" data-a="acc" data-u="' + p.id + '">' + esc(t.accept) + '</button><button class="frX" data-a="dec" data-u="' + p.id + '">' + esc(t.decline) + "</button></div>"; }); }
-    var fr = (DATA.friends || []).slice().sort(function (a, b2) { var oa = window.__pOnline && window.__pOnline[a.id] ? 1 : 0, ob = window.__pOnline && window.__pOnline[b2.id] ? 1 : 0; return ob - oa || (b2.pts || 0) - (a.pts || 0); });
+    var fr = (DATA.friends || []).slice().sort(function (a, b2) { var oa = onl(a.id) ? 1 : 0, ob = onl(b2.id) ? 1 : 0; return ob - oa || (b2.pts || 0) - (a.pts || 0); });
     h += "<h4>" + esc(t.list) + "</h4>";
     if (!fr.length) h += '<p class="frEmpty">' + esc(t.none) + "</p>";
     fr.forEach(function (p) { h += '<div class="frRow">' + figSvg(p) + '<div class="nm"><b>' + esc(p.n) + "</b>" + status(p) + '</div><button class="frMini go" data-a="ch" data-u="' + p.id + '">' + esc(t.challenge) + '</button><button class="frX" data-a="rm" data-u="' + p.id + '" aria-label="' + esc(t.remove) + '">×</button></div>'; });
@@ -224,12 +226,16 @@
     W = { id: +iid, n: n, t: setInterval(function () {
       if (!W) return;
       if (window.__live && !window.__live.busy()) { stopWatch(); return; }
-      rpc("invite_status", { iid: W.id }).then(function (st) {
-        if (!W) return;
-        if (st === "declined") declined(W.n);
-        else if (st === "accepted" || st === "expired" || !st) stopWatch();
-      }, function () {});
+      checkInvite();
     }, 4000) };
+  }
+  function checkInvite() {
+    if (!W) return; var id = W.id;
+    rpc("invite_status", { iid: id }).then(function (st) {
+      if (!W || W.id !== id) return;
+      if (st === "declined") declined(W.n);
+      else if (st === "accepted" || st === "expired" || !st) stopWatch();
+    }, function () {});
   }
   function stopWatch() { if (W) clearInterval(W.t); W = null; }
   function declined(n) {
@@ -287,8 +293,9 @@
     var t = x(); css();
     window.__live.host(code, f(t.waitFor, { n: n }), gIcon(GAME) + "<h3>" + esc(t.sentT) + "</h3><p>" + esc(f(t.sentP, { n: n, g: t["g_" + GAME] })) + "</p>", function () {
       stopWatch();
-      if (iid) rpc("invite_cancel", { iid: +iid }).catch(function () {});
-      if (uid) ping(uid, { k: "cancel", inv: +iid });
+      // întâi pe server, apoi îi dăm de știre: el verifică pe server înainte să închidă fereastra
+      var tell = function () { if (uid) ping(uid, { k: "cancel", inv: +iid }); };
+      if (iid) rpc("invite_cancel", { iid: +iid }).then(tell, tell); else tell();
     });
     if (iid) watchInvite(iid, n);
   }
@@ -320,19 +327,32 @@
     }, function () { UI().toast(x().err); });
   }
   // canalul meu: provocări și cereri primite pe loc
+  // Mesajul de pe canal e doar un semn „uită-te pe server”: oricine ar ști numele canalului ar putea scrie pe el.
+  // Ce arătăm (cine, ce joc, dacă invitația chiar există) vine mereu din lista dată de server; mesajele prea dese se ignoră.
+  var nextAt = 0;
+  function look(fn) {
+    var w = Math.max(0, nextAt - Date.now()); if (w > 4000) return; nextAt = Date.now() + w + 800;
+    setTimeout(function () {
+      var old = DATA || {};
+      load().then(function () { if (document.getElementById("frBody")) render(); fn(old); }, function () {});
+    }, w);
+  }
+  function byNo(L, no) { return (L || []).filter(function (i) { return +i.id === no; })[0]; }
   function listen() {
     if (chMine || !sb || !me) return;
     chMine = sb.channel("pastelo-u-" + me, { config: { broadcast: { self: false } } });
     chMine.on("broadcast", { event: "m" }, function (m) {
       var d = m.payload || {}, t = x();
-      if (d.k === "inv") { badge(1); askInvite({ id: d.id, game: d.game, code: d.code, n: d.n, from: d.from }); }
-      else if (d.k === "req") { UI().toast(t.req + ": " + (d.n || "")); load().catch(function () {}); }
-      else if (d.k === "cancel") {
-        var m0 = document.getElementById("duelMod");
+      if (d.k === "inv") look(function () { var iv = byNo(DATA.invites, +d.id); if (iv) askInvite(iv); });
+      else if (d.k === "req") look(function (old) {
+        (DATA.incoming || []).forEach(function (p) { if (!(old.incoming || []).some(function (q) { return q.id === p.id; })) UI().toast(t.req + ": " + p.n); });
+      });
+      else if (d.k === "cancel") look(function (old) {
+        var was = byNo(old.invites, +d.inv), m0 = document.getElementById("duelMod"); if (!was || byNo(DATA.invites, +d.inv)) return;
         if (m0 && m0.classList.contains("on") && m0.hasAttribute("data-lock") && !(window.__live && window.__live.busy())) UI().hide();
-        UI().toast(f(t.canc, { n: d.n || "" })); load().then(function () { if (document.getElementById("frBody")) render(); }, function () {});
-      }
-      else if (d.k === "dec") { if (!W || !d.inv || +d.inv === W.id) declined(d.n); }
+        UI().toast(f(t.canc, { n: was.p.n }));
+      });
+      else if (d.k === "dec" && W && +d.inv === W.id) checkInvite();
     });
     chMine.subscribe();
   }
@@ -376,5 +396,5 @@
   window.PFRIENDS_WAIT = function (n) { return f(x().waitFor, { n: n }); };
   // apelate de shared/live.js la deschiderea linkului ?live=COD (venit de pe pagina principală)
   window.PFRIENDS_HOST = function (code, n) { hostFriend(code, n, INV0 && INV0[1], FU0 && FU0[1]); };
-  window.PFRIENDS_JOIN = function (code) { if (!JN0) return false; var n = ""; try { n = decodeURIComponent(JN0[1]); } catch (e) {} joinFriend(code, n, GAME); return true; };
+  window.PFRIENDS_JOIN = function (code) { if (!JN0) return false; var n = ""; try { n = decodeURIComponent(JN0[1]).replace(/[\u0000-\u001f<>]/g, "").slice(0, 18); } catch (e) {} joinFriend(code, n, GAME); return true; };
 })();

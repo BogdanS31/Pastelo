@@ -7,6 +7,7 @@
   "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
   // domeniul: rută peste DNS-ul existent (4 A + www spre GitHub, „Proxied”); ruta ștearsă = site-ul revine pe GitHub Pages
   "routes": [{ "pattern": "playpastelo.com/*", "zone_name": "playpastelo.com" }],
-  "workers_dev": true,
+  // o singură adresă: pe cea de rezervă (…workers.dev) nu se aplică limitele și regulile de securitate ale domeniului
+  "workers_dev": false,
   "preview_urls": false
 }

@@ -1,7 +1,7 @@
 // Pastelo – primește mesajele Paddle despre plăți și rambursări.
 // Secretele stau doar în Supabase: PADDLE_WEBHOOK_SECRET (plăți reale), PADDLE_WEBHOOK_SECRET_TEST (modul de probă).
 // Fără semnătură corectă nu se scrie nimic. Repetarea aceluiași mesaj nu are efect (pay_events.id).
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const KEYS: [string, string | undefined][] = [["live", Deno.env.get("PADDLE_WEBHOOK_SECRET")], ["test", Deno.env.get("PADDLE_WEBHOOK_SECRET_TEST")]];

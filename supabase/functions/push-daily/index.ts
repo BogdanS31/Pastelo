@@ -50,10 +50,17 @@ const FBD: Record<string, { t: string; bug: string; idea: string; other: string 
   it: { t: "Grazie per il messaggio!", bug: "Il problema che ci hai segnalato è stato risolto.", idea: "Abbiamo letto la tua idea. Vedi la risposta nel gioco.", other: "Abbiamo risposto al tuo messaggio. Guardalo nel gioco." },
 };
 
+// comparare în timp constant: durata răspunsului nu spune câte caractere din cheie sunt bune
+const te = new TextEncoder();
+function same(a: string, b: string) { const x = te.encode(a), y = te.encode(b); let d = x.length ^ y.length; for (let i = 0; i < y.length; i++) d |= (x[i] ?? 0) ^ y[i]; return d === 0; }
+
 Deno.serve(async (req) => {
+  // fără cheia internă nu se citește nimic din baza de date
+  const key = req.headers.get("x-cron") || "";
+  if (!key) return new Response("no", { status: 401 });
   try {
     const row = (await rest("push_keys?id=eq.1&select=*"))[0];
-    if (!row || req.headers.get("x-cron") !== row.cron) return new Response("no", { status: 401 });
+    if (!row || !row.cron || !same(key, row.cron)) return new Response("no", { status: 401 });
     let vapid = row.pub ? { pub: row.pub, priv: row.priv } : null;
     if (!vapid) {
       vapid = await newVapid();
@@ -123,6 +130,7 @@ Deno.serve(async (req) => {
     }
     return Response.json({ due: due.length, ok, gone, bad });
   } catch (e) {
-    return Response.json({ error: String(e) }, { status: 500 });
+    console.error("push-daily", String(e));   // detaliile rămân în jurnalul nostru, nu ajung la cel care întreabă
+    return Response.json({ error: "server" }, { status: 500 });
   }
 });

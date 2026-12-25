@@ -1,7 +1,7 @@
 // Pastelo – trimite e-mailurile „a apărut ceva nou” (jocuri, aventuri) către cei care au bifat acordul.
 // Pornit de news_run() (pg_cron, în fiecare oră). Cheia Resend stă doar în secretele Supabase: RESEND_API_KEY.
 // POST {run:1} sau {test:"adresa", lang:"ro"} cu antetul x-cron; POST ?u=TOKEN = dezabonare cu un clic (cerută de Gmail / Yahoo).
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const SITE = "https://playpastelo.com", FROM = "Pastelo <hello@playpastelo.com>", CAP = 60;
@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
   }
   let sent = 0, bad = 0;
   for (let k = 0; k < 3; k++) {
-    const { data: it, error } = await SB.rpc("news_take", { cap: CAP }); if (error) return J({ error: error.message }, 500); if (!it) break;
+    const { data: it, error } = await SB.rpc("news_take", { cap: CAP }); if (error) { console.error("news_take", error.message); return J({ error: "server" }, 500); } if (!it) break;
     const list = it.to.map((p: any) => { const m = mail(it.kind, it.data, A[p.l] ? p.l : "en", p.t); return { from: FROM, to: [p.e], reply_to: "hello@playpastelo.com", subject: m.subject, html: m.html, text: m.text, headers: { "List-Unsubscribe": `<${m.un}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }; });
     const r = await fetch("https://api.resend.com/emails/batch", { method: "POST", headers: { ...H, "Idempotency-Key": `${it.key}-${it.to[0].u}` }, body: JSON.stringify(list) });
     await SB.rpc("news_mark", { i: it.id, us: it.to.map((p: any) => p.u), good: r.ok });

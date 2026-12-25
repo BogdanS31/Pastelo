@@ -77,7 +77,7 @@
     var gid = ""; try { gid = localStorage.getItem("pastelo_gid") || ""; } catch (e) {}
     var dev = (navigator.userAgent || "") + " · " + (screen.width || 0) + "x" + (screen.height || 0) + (matchMedia && matchMedia("(display-mode: standalone)").matches ? " · aplicație" : "");
     PACC.client().then(function (sb) {
-      return sb.rpc("feedback_send", { k: kind, m: txt, e: em, pg: location.pathname + (location.hash || ""), lg: code(), v: ver, ua: dev.slice(0, 300), gd: gid || null });
+      return sb.rpc("feedback_send", { k: kind, m: txt, e: em, pg: location.pathname + (/^#[a-z0-9-]{1,20}$/i.test(location.hash) ? location.hash : ""), lg: code(), v: ver, ua: dev.slice(0, 300), gd: gid || null });
     }).then(function (r) {
       b.disabled = false;
       if (r.error) { msg.textContent = t.err; return; }

@@ -102,7 +102,7 @@
     resume: function (seed) { pickTheme(seed); var g = G(); if (!(g && api().mode() === "duel" && g.duel === seed && !g.done && !api().inMenu())) api().startDuel(seed); api().lock(false); },
     onEnd: function (cb) { window.__nuDuelEnd = function () { var st = window.__liveGame.state(); cb(st ? st.score : 0, null); }; },
     home: function () { api().menu(); },
-    fmtScore: function (n) { var g = G(); return (n || 0) + "/" + (g ? g.mov : "?"); },
+    fmtScore: function (n) { var g = G(); return (+n || 0) + "/" + (g ? g.mov : "?"); },
     // grila adversarului în mic: aceeași grilă, deci o colorăm cu culorile noastre după pozițiile primite
     miniInit: function (mb) { mb.innerHTML = ""; },
     drawMini: function (mb, view) {

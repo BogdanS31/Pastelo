@@ -3,3 +3,6 @@ dist/
 .wrangler/
 node_modules/
 ciorne/
+__pycache__/
+*.pyc
+.env*
