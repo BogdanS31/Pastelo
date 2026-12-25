@@ -19,7 +19,7 @@
   } else if (B.contains("pgS")) {
     var N = function (v, on) { return ["var(--s" + Math.min(v, 10 - v) + ")", v, on ? "box-shadow:0 0 0 2.5px #f0a04b" : ""]; };
     put("mDay", cells(3, 22, "color-mix(in srgb, #ffcfb3 34%, var(--card))", [N(4), N(7), N(1), N(3, 1), N(5), N(9), N(8), N(7, 1), N(2)])); put("mFree", cells(3, 22, "color-mix(in srgb, #9de5c8 34%, var(--card))", [N(6), N(5, 1), N(5, 1), N(2), N(1), N(8), N(9), N(4), N(3)]));
-  } else if (B.contains("pgU")) { /* Nouă: desenele sunt în pagină și în joc.js */
+  } else if (B.contains("pgU") || B.contains("pgK")) { /* Nouă și Schițe: desenele sunt în pagină și în joc.js */
   } else if (!B.contains("pgT") && !B.contains("pgD") && !B.contains("pgZ")) {
     var a = shades([[186, 190, 255], [184, 255, 226], [92, 168, 206], [184, 199, 120]], 4), f = shades([[255, 199, 214], [255, 231, 170], [186, 168, 236], [150, 214, 190]], 4), s = f[5]; f[5] = f[10]; f[10] = s;
     put("mDay", cells(4, 16, "color-mix(in srgb, #a9cdf5 34%, var(--card))", a)); put("mFree", cells(4, 16, "color-mix(in srgb, #ffc7d6 34%, var(--card))", f));

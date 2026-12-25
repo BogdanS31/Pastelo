@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://cdn.paddle.com; frame-src https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com https://sandbox-cdn.paddle.com; img-src 'self' data: blob: https://*.paddle.com; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' https://mauemhmteazflyitiwzg.supabase.co wss://mauemhmteazflyitiwzg.supabase.co https://*.paddle.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location.href}catch(e){document.documentElement.style.display="none"}}</script>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script src="../shared/leave.js?v=293"></script>
+<script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
+addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
+<script src="../shared/lang.js?v=293"></script>
+<script src="../shared/icons.js?v=293"></script>
+<script src="../shared/push.js?v=293" defer></script>
+<script src="../shared/account.js?v=293"></script>
+<script src="../shared/cadou.js?v=293" defer></script>
+<script src="../shared/end.js?v=293" defer></script>
+<script src="../shared/pay.js?v=293"></script>
+<script src="../shared/ads.js?v=293"></script>
+<script src="../shared/daily.js?v=293"></script>
+<script src="../shared/names.js?v=293" defer></script>
+<script src="../shared/plusx.js?v=293"></script>
+<script src="../shared/mytheme.js?v=293"></script>
+<script src="../shared/daytop.js?v=293" defer></script>
+<script src="../shared/feedback.js?v=293" defer></script>
+<script src="../shared/newsletter.js?v=293" defer></script>
+<script src="../shared/nozoom.js?v=293"></script>
+<script src="../shared/update.js?v=293" data-v="293"></script>
+<title>Schițe – nonogram cu desene, provocare zilnică gratuită | Pastelo</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pastelo">
+<meta property="og:title" content="Schițe – nonogram cu desene, provocare zilnică">
+<meta property="og:description" content="Nonogram gratuit: schițezi căsuțele după numere, iar la final ele se transformă într-un desen. Provocare nouă în fiecare zi, cinci mărimi, 74 de desene și indicii explicate. Merge pe telefon, fără descărcare.">
+<meta property="og:url" content="https://playpastelo.com/schite/">
+<meta property="og:image" content="https://playpastelo.com/og/schite.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pastelo – Schițe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://playpastelo.com/og/schite.jpg">
+<meta name="description" content="Nonogram gratuit: schițezi căsuțele după numere, iar la final ele se transformă într-un desen. Provocare nouă în fiecare zi, cinci mărimi, 74 de desene și indicii explicate. Merge pe telefon, fără descărcare.">
+<meta name="theme-color" content="#fbf7f2">
+<link rel="stylesheet" href="../shared/pastelo.css?v=293">
+<script src="../shared/figurine.js?v=293"></script>
+<script src="../shared/plus.js?v=293"></script>
+<script src="../shared/shop.js?v=293"></script>
+<script src="../shared/calm.js?v=293"></script>
+<script src="../shared/share.js?v=293"></script>
+<script src="motor.js?v=293"></script>
+<script src="desene.js?v=293"></script>
+<script src="grile.js?v=293"></script>
+<script src="texte.js?v=293"></script>
+<style>
+  /* Pastelo – Schițe. Regula platformei: fără emoji în interfață (pictogramele sunt desenate aici sau vin din shared/icons.js). */
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  .app { max-width: 520px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: 12px 14px 12px; gap: 10px; }
+
+  .top { display: flex; align-items: center; gap: 10px; }
+  .top h1 { flex: 1; margin: 0; text-align: center; font-size: 26px; font-weight: 900; letter-spacing: .2px; }
+  .top .ico + .ico { margin-left: -4px; }
+  .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .seg { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 4px; gap: 4px; }
+  .seg button { flex: 1; padding: 9px 8px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 14px; color: var(--mut); transition: background var(--dur-2), color var(--dur-2); }
+  .seg button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 6px var(--sh); }
+  .levels { display: flex; gap: 6px; justify-content: center; }
+  .levels[hidden] { display: none; }
+  .levels { align-items: center; justify-content: center; gap: 10px; }
+  .lvls { display: flex; background: var(--cell); border-radius: var(--r-pill); padding: 3px; gap: 2px; }
+  .lvls button { padding: 6px 12px; border-radius: var(--r-pill); background: none; font-weight: 800; font-size: 13px; color: var(--mut); }
+  .lvls button.on { color: #3d3550; background: var(--p5); box-shadow: 0 1px 4px var(--sh); }
+
+  .status { display: flex; justify-content: center; gap: 14px; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; }
+  .status b { color: var(--ink); }
+  .big.adCount[disabled] { opacity: 1; background: var(--cell); color: var(--mut); pointer-events: none; }
+  .peekRow { display: flex; justify-content: center; gap: 8px; }
+  .peekRow[hidden] { display: none; }
+  .peekBtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font-weight: 800; font-size: 13px; box-shadow: 0 2px 6px var(--sh); transition: transform var(--dur-1), opacity var(--dur-2); }
+  .peekBtn:active { transform: translateY(1px); }
+  .peekBtn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .peekBtn b { min-width: 20px; height: 20px; border-radius: 10px; background: var(--p4); color: #fff; font-size: 12px; display: grid; place-items: center; padding: 0 5px; }
+  .peekBtn[disabled] { opacity: .45; pointer-events: none; }
+  .peekBtn.ad { background: linear-gradient(135deg, #ffcf6b, #ff9db3); color: #3d2a2a; }
+  .peekBtn b[hidden] { display: none; }
+  /* reclama demonstrativă */
+  .adScreen { height: 150px; border-radius: 16px; margin: 10px 0; background: linear-gradient(120deg, #ffd1e0, #ffe2b8, #d9f2c4, #c9ecf5, #d8d2fb, #ffd1e0); background-size: 300% 100%; animation: adMove 4s linear infinite; display: grid; place-items: center; }
+  .adScreen svg { width: 54px; height: 54px; fill: rgba(61, 53, 80, .55); }
+  @keyframes adMove { to { background-position: 300% 0; } }
+  .hint { text-align: center; font-weight: 800; color: var(--mut); font-size: 14px; min-height: 20px; transition: opacity var(--dur-3); }
+
+  .mod { position: fixed; inset: 0; background: rgba(40, 30, 55, .35); display: none; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); z-index: 20; overflow-y: auto; overscroll-behavior: contain; }
+  .mod.on { display: flex; }
+  .mod .card { width: min(92vw, 360px); margin: auto; padding: 22px; text-align: center; animation: pop .25s var(--ease-out); }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.04); } }
+  .mod h3 { margin: 0 0 8px; font-size: 22px; font-weight: 900; }
+  .mod p { color: var(--mut); margin: 6px 0; }
+  .mod .big { margin-top: 10px; }
+  .mod .ghost { background: var(--cell); color: var(--ink); }
+  .stats { display: flex; gap: 8px; margin: 12px 0 4px; }
+  .stats div { flex: 1; background: var(--bg); border-radius: 14px; padding: 10px 6px; }
+  .stats small { display: block; color: var(--mut); font-size: 12px; }
+  .stats b { font-size: 22px; font-weight: 900; }
+  .help ol { text-align: left; color: var(--ink); padding-left: 22px; margin: 8px 0; }
+  .help li { margin: 6px 0; }
+
+  /* meniul de intrare (ca la Blocuri / Cuvinte): provocarea zilei sau joc liber */
+  #menu { position: fixed; inset: 0; z-index: 15; background: var(--bg); overflow-y: auto; display: none; }
+  #menu.on { display: block; }
+  #menu .in { max-width: 480px; margin: 0 auto; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 100%; }
+  .mTop { display: flex; justify-content: space-between; align-items: center; }
+  .mCard { padding: 18px; text-align: left; position: relative; overflow: hidden; }
+  .mCard h3 { margin: 0; font-size: 21px; font-weight: 900; }
+  .mCard p { margin: 4px 0 12px; color: var(--mut); font-weight: 600; font-size: 14px; }
+  .mCard .big { margin: 0; }
+  .mCard .badge { position: absolute; top: 16px; right: 16px; font-weight: 900; font-size: 13px; background: var(--bg); padding: 5px 10px; border-radius: 99px; }
+  .mStats { display: flex; gap: 8px; margin: 2px 0 12px; }
+  .mStats span { flex: 1; text-align: center; padding: 7px 0; border-radius: 12px; background: var(--bg); font-weight: 800; font-size: 12px; color: var(--mut); }
+  .mStats span b { display: block; font-size: 17px; color: var(--ink); }
+  #mFree .lvls { margin: 2px 0 12px; justify-content: stretch; } #mFree .lvls button { flex: 1; padding: 8px 6px; }
+  .mNew { display: block; margin: 8px auto 0; padding: 8px 18px; background: none; color: var(--mut); font-weight: 900; font-size: 15px; } .mNew[hidden] { display: none; }
+  .mHelp { align-self: center; background: none; color: var(--mut); font-weight: 800; padding: 8px 14px; }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: var(--r-pill); font-weight: 800; opacity: 0; transition: .3s; z-index: 200; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+</style>
+<link rel="stylesheet" href="stil.css?v=293">
+<link rel="canonical" href="https://playpastelo.com/schite/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Schițe", "url": "https://playpastelo.com/schite/", "description": "Nonogram cu desene: provocare zilnică, cinci mărimi și un album cu 74 de abțibilduri.", "genre": ["Puzzle", "Logic"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/schite.jpg"}</script>
+<link rel="stylesheet" href="../shared/land.css?v=293">
+<link rel="stylesheet" href="../shared/btn.css?v=293">
+<script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
+<link rel="stylesheet" href="../shared/end.css?v=293">
+<link rel="stylesheet" href="../shared/meniu.css?v=293">
+</head>
+<body class="pgN pgK">
+<div class="app" id="app">
+  <div class="top">
+    <a class="ico" href="../index.html" id="home" aria-label="Meniu"><svg viewBox="0 0 24 24"><path d="M19.5 12H5.5"/><path d="M11 6l-6 6 6 6"/></svg></a>
+    <h1><span id="h1t">Schițe</span></h1>
+    <button class="ico" id="helpBtn" aria-label="Cum se joacă"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
+    <button class="ico" id="setBtn" aria-label="Setări"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h7M17 8h3M4 16h3M13 16h7"/><circle cx="14" cy="8" r="2.7"/><circle cx="10" cy="16" r="2.7"/></svg></button>
+  </div>
+  <div class="sdS"><b id="scT">0:00</b><span id="modeT"></span><span class="stl" id="scS" role="img"></span></div>
+  <div class="stage" id="stage"><div class="loc" id="loc"><div class="foaie" id="foaie"></div></div><div class="hint" id="hint" aria-live="polite"></div></div>
+  <div class="man" id="man">
+    <div class="unelte"><button class="rot2" id="undoBtn" type="button"></button><div class="alege" id="alege" role="group"><button type="button" id="fillBtn" aria-pressed="true"></button><button type="button" id="markBtn" aria-pressed="false"></button></div><button class="rot2" id="hintBtn" type="button"></button></div>
+    <div class="panou card" id="panou" role="dialog" hidden><h2 id="pT"></h2><p id="pX"></p><div class="doi"><button class="big" id="pY" type="button"></button><button class="big neu" id="pN" type="button"></button></div></div>
+  </div>
+</div>
+
+<div id="menu"><div class="in">
+  <div class="mTop">
+    <a class="ico" href="../index.html" id="mBack" aria-label="Toate jocurile"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></a>
+    <button class="ico" id="mSet" aria-label="Setări"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h7M17 8h3M4 16h3M13 16h7"/><circle cx="14" cy="8" r="2.7"/><circle cx="10" cy="16" r="2.7"/></svg></button>
+  </div>
+  <div class="hero"><div class="mini" id="mini" aria-hidden="true"></div><h2><span id="mTitle"></span></h2><p id="mSub"></p></div>
+  <div class="card mCard" id="cZ"><div class="pzH"><span class="th" id="thZ" aria-hidden="true"></span><div><h3 id="cZt"></h3><p id="cZp"></p><span class="lv" id="cZl"></span></div></div><button class="big" id="cZgo" type="button"></button></div>
+  <div class="card mCard" id="cF"><div class="pzH"><span class="th" id="thF" aria-hidden="true"></span><div><h3 id="cFt"></h3><p id="cFp"></p><span class="lv" id="cFl"></span></div></div><div class="lvls" id="lvls" role="group"></div><button class="big" id="cFgo" type="button"></button><button class="mNew" id="cFnew" type="button" hidden></button></div>
+  <div class="card mCard" id="cA"><div class="pzH"><span class="th" id="thA" aria-hidden="true"></span><div><h3 id="cAt"></h3><p id="cAp"></p><span class="lv" id="cAl"></span></div></div><button class="big" id="cAgo" type="button"></button></div>
+  <button class="mHelp" id="mHelp" type="button"></button>
+</div></div>
+<script src="../shared/meniu.js?v=293"></script>
+
+<div class="mod" id="winMod"><div class="card">
+  <h3 id="winT"></h3>
+  <button class="eArt tabl" id="winPic" type="button"></button>
+  <p id="winP"></p>
+  <div class="stele" id="winS" role="img"></div>
+  <div class="nout" id="winN"></div>
+  <div class="stats"><div><small id="w1L"></small><b id="w1"></b></div><div><small id="w2L"></small><b id="w2"></b></div><div><small id="w3L"></small><b id="w3"></b></div></div>
+    <div id="pdRes"></div>
+  <button class="big eaP eaN" id="againBtn" type="button"></button>
+  <button class="big eaS" id="shareBtn" type="button"></button>
+  <div class="eaR"><button class="big eaC" id="homeBtn2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 9.8V19.5h11V9.8"/><path d="M10 19.5v-5h4v5"/></svg></button></div>
+</div></div>
+
+<div class="mod" id="giveMod"><div class="card"><h3 id="giveT"></h3><p id="giveP"></p><button class="big" id="giveN"></button><button class="big ghost" id="giveY"></button></div></div>
+<div class="mod" id="helpMod"><div class="card help"><h3 id="helpT"></h3><ol class="aj" id="helpL"></ol><button class="big" data-close id="helpOk"></button></div></div>
+<div class="mod" id="albMod"><div class="card lat"><h3 id="abT"></h3><p id="abP"></p><div id="gal"></div><button class="big ghost" data-close id="abX" type="button"></button></div></div>
+<div class="mod" id="picMod"><div class="card"><div class="tabl" id="pzP"></div><h3 id="pzT"></h3><button class="big ghost" data-close id="pzX" type="button"></button></div></div>
+<div class="mod" id="adMod"><div class="card"><h3 id="adT"></h3><div class="adScreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></div><p id="adP"></p><button class="big adCount" id="adGet" disabled></button><button class="big ghost" id="adX"></button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="joc.js?v=293"></script>
+</body>
+</html>

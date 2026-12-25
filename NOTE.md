@@ -611,3 +611,12 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Modelul cerut de Bogdan a fost doar ca stare (pian liniștit de relaxare); din piesa aceea nu s-a luat nicio notă și nu se pomenește nicăieri pe site.
 - `PCALM.create(ac, dest, { vol, cutoff, offline })`; `offline: secunde` pune tot dinainte, pentru probe (`muz.py`, apoi `an.py`: pocnituri, benzi, LUFS). Ținta: circa −28 LUFS la volum plin.
 - Cuvinte folosește acum și el `shared/calm.js`; sunetele lui au urcat un ton (do → re major), ca să se potrivească. Sunetele noi ale jocurilor: din `PCALM.PENTA`.
+
+## v293 – Schițe (nonogram cu desene)
+
+- Folderul `schite/`: `motor.js` (PAT: numerele, rezolvarea linie cu linie, indicii explicate), `desene.js` (PTD: 74 de desene ale noastre, fără nume scrise; numele se iau din `texte.js`), `grile.js` (GRL: 5, 8, 10, 12, 15; scoase din desene cu `tools/schite/gen.py` + `scrie.py`; toate cu o singură soluție, rezolvabile fără ghicit), `texte.js` (SCTX, 8 limbi), `joc.js`, `stil.css`.
+- Numele: „Schițe” peste tot; „nonogram” doar ca nume al genului. Nu folosim numele altor jocuri de același fel (unele sunt mărci).
+- Provocarea zilei: desenul depinde doar de zi (`dayPic`), mărimea de ziua săptămânii (`WEEK`: duminică 15, luni 8, marți 10, miercuri 12, joi 10, vineri 12, sâmbătă 10). Fiecare greșeală sau indiciu adaugă 30 s; în clasament g = `schite`, a = secunde, b = greșeli + indicii, contează primul rezultat (`tools/server/day_schite.sql`).
+- O linie terminată corect își primește culorile și X-urile singură. Verificarea unei greșeli (X pus unde trebuie umplut) e gratuită. 3 indicii la fiecare desen, apoi rezerva `pst_bk_schite`.
+- Chei: `pst_sc_*` (capul fișierului `joc.js`); `sc_l` = ultima mărime. Misiuni noi: draws, dre, dren, mini5, lns, cells, lvd, lvdn. Insigne: scFirst, scClean, scExp, scAlb. Ziua plină are 11 provocări din 27 decembrie (`D.tot`, `shared/push.js`).
+- Probe: `?test` → `window.__sc`; `sc1.py`, `sc2.py`, `sc4.py`.

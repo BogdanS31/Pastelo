@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v293: Schițe (nonogram cu desene): joc nou, 74 de desene ale noastre, provocarea zilei, cinci mărimi, indicii explicate, album, misiuni, insigne, clasament
 - v292: Muzică nouă, a noastră, aceeași în toate jocurile: pian moale, corzi, clopoțel rar
 - v291: Telefonul întors pe lat și înapoi: pagina revine la loc în toate jocurile (bara de sus nu mai dispare)
 - v290: Nouă (sudoku cu un desen ascuns), al optulea joc: provocare zilnică, 5 niveluri, album, misiuni, insigne, clasament; pictograma Setări desenată de noi
