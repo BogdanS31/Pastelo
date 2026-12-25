@@ -217,7 +217,7 @@
         user = session ? session.user : null;
         emit();
         if (user && user.id !== was && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION")) {
-          reconcile().catch(function () {}).then(function () { synced = true; });
+          synced = false; reconcile().catch(function () {}).then(function () { synced = true; });
           // linkul de conectare lasă #access_token=... în adresă; îl curățăm
           if (/access_token=|error_description=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
         }

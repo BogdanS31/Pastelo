@@ -1,5 +1,5 @@
 /* Pastelo – cadourile trimise tuturor din panoul admin (v281): indicii, „Vezi grila” la Nuanțe, rotiri la Blocuri, salvări la Picături, mutări la Trio.
-   Se încarcă după shared/daily.js și shared/account.js. Întreabă serverul (rpc bonus_take) cel mult o dată la 10 minute, doar pe pagina
+   Se încarcă după shared/daily.js și shared/account.js. Întreabă serverul (rpc bonus_take) cel mult o dată pe minut (la 5 minute dacă pagina stă deschisă degeaba), pentru fiecare cont în parte, doar pe pagina
    principală sau în meniul unui joc, ca să nu oprească o partidă. Serverul dă fiecare cadou o singură dată unui cont sau unui invitat.
    Indiciile, rotirile și salvările intră în aceeași rezervă ca premiile misiunilor (PCH.give); mutările stau în pst_bm_trio. */
 (function () {
@@ -13,7 +13,7 @@
     de: { t: "Ein Geschenk für dich!", h: "Tipps", all: "in jedem Spiel mit Tipps", r: "Drehungen", s: "Rettungen", e: "Gitter ansehen", m: "Züge", mP: "kommen im freien Spiel und in den Leveln von selbst dazu", ok: "Danke!", g: ["Blöcke", "Wörter", "Farbtöne", "Summe 10", "Trio", "Tropfen", "Puzzle"] },
     it: { t: "Un regalo per te!", h: "Indizi", all: "in ogni gioco con indizi", r: "Rotazioni", s: "Salvataggi", e: "Vedi la griglia", m: "Mosse", mP: "si aggiungono da sole nel gioco libero e nei livelli", ok: "Grazie!", g: ["Blocchi", "Parole", "Sfumature", "Somma 10", "Trio", "Gocce", "Puzzle"] }
   };
-  var G = ["blocuri", "cuvinte", "nuante", "suma10", "trio", "picaturi", "puzzle"], HINT = ["cuvinte", "nuante", "suma10", "trio", "puzzle"], EVERY = 6e5, KT = "pastelo_gift_t", KL = "pastelo_gifts";
+  var G = ["blocuri", "cuvinte", "nuante", "suma10", "trio", "picaturi", "puzzle"], HINT = ["cuvinte", "nuante", "suma10", "trio", "puzzle"], EVERY = 6e4, gol = 0, KT = "pastelo_gift_t2", KL = "pastelo_gifts";
   var BOX = '<svg viewBox="0 0 96 96" width="92" height="92" aria-hidden="true"><path d="M48 30C38 8 18 14 25 25c4 6 15 6 23 5zM48 30c10-22 30-16 23-5-4 6-15 6-23 5z" fill="#ffb2c8" stroke="#ee8aa6" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="42" width="64" height="42" rx="10" fill="#bdb3f2"/><path d="M16 66h64v8a10 10 0 0 1-10 10H26a10 10 0 0 1-10-10z" fill="#a69be6"/><rect x="11" y="29" width="74" height="17" rx="8" fill="#cfc7f8"/><rect x="41" y="29" width="14" height="55" fill="#ffd98a"/><rect x="41" y="29" width="14" height="17" fill="#ffe6ae"/><circle cx="30" cy="61" r="2.800" fill="#4a4458"/><circle cx="66" cy="61" r="2.800" fill="#4a4458"/></svg>';
   function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -40,17 +40,20 @@
     function close() { d.remove(); document.removeEventListener("keydown", esc); } function esc(e) { if (e.key === "Escape") close(); }
     d.addEventListener("click", function (e) { if (e.target === d || e.target.tagName === "BUTTON") close(); }); document.addEventListener("keydown", esc); document.body.appendChild(d); c.focus({ preventScroll: true });
   }
-  var tries = 0;
+  // cine întreabă: contul sau „g” (invitat); altfel, după schimbarea contului pe același telefon, cadoul ar aștepta minutul celuilalt
+  function who() { try { var a = JSON.parse(localStorage.getItem("pastelo_sb_auth") || "null"); return a ? String((a.user && a.user.id) || "c") : "g"; } catch (e) { return "g"; } }
   function ask() {
-    var on = false; try { on = !!localStorage.getItem("pastelo_sb_auth"); } catch (e) {}
+    if (document.visibilityState !== "visible" || document.getElementById("cad") || !window.PACC || !PACC.gid || !window.PCH || !PCH.give || !idle() || window.__tur || navigator.onLine === false) return;
+    var on = who() !== "g";
     // cu cont: doar pe pagina principală și după ce progresul din cont s-a potrivit cu cel de aici, altfel cadoul s-ar putea pierde la sincronizare
-    if (on && window.PACC && PACC.synced) { if (!document.getElementById("games")) return; if (!PACC.synced()) { if (tries++ < 15) setTimeout(ask, 2000); return; } }
-    if (!window.PACC || !PACC.gid || !window.PCH || !PCH.give || !idle() || window.__tur || navigator.onLine === false) return; var now = Date.now(); if (now - (+get(KT, 0) || 0) < EVERY) return; set(KT, now);
+    if (on && PACC.synced && (!document.getElementById("games") || !PACC.synced())) return;
+    var now = Date.now(), last = get(KT, null), w = who(); if (last && last.w === w && now - last.t < (gol > 5 ? 3e5 : EVERY) && now >= last.t) return; set(KT, { w: w, t: now });
     var body = { gd: PACC.gid() }, plain = function () { return fetch(PACC.api.url + "/rest/v1/rpc/bonus_take", { method: "POST", headers: { "Content-Type": "application/json", apikey: PACC.api.key }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }, signed = false, p;
     try { signed = !!localStorage.getItem("pastelo_sb_auth"); } catch (e) {}
     p = signed ? PACC.client().then(function (sb) { return sb.auth.getSession().then(function (q) { return q.data && q.data.session ? sb.rpc("bonus_take", body).then(function (r) { if (r.error) throw r.error; return r.data; }) : plain(); }); }) : plain();
-    p.then(function (L) { if (!Array.isArray(L) || !L.length) return; L = take(L); if (L.length) show(L); }, function () {});
+    p.then(function (L) { if (!Array.isArray(L) || !L.length) { gol++; return; } gol = 0; L = take(L); if (L.length) show(L); }, function () {});
   }
-  addEventListener("load", function () { setTimeout(ask, 2500); }); addEventListener("pageshow", function (e) { if (e.persisted) setTimeout(ask, 1200); }); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") setTimeout(ask, 1200); });
+  addEventListener("load", function () { setTimeout(ask, 2500); setInterval(ask, 6000); });   // rămâne pe pagină sau se conectează acum: cadoul vine singur, fără reîncărcare
+  addEventListener("pageshow", function (e) { if (e.persisted) setTimeout(ask, 1200); }); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") setTimeout(ask, 1200); });
   window.PCADOU = { _take: take, _show: show, _ask: ask };
 })();

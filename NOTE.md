@@ -584,3 +584,4 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 ## v287 – cadourile din admin
 
 - Numărul se scrie (0–99) sau se schimbă cu − și +; „Din toate, la fel” îl pune la indicii (în toate cele 5 jocuri), „Vezi grila” (Nuanțe, `pst_bk_nu_e`), rotiri, mutări și salvări. Serverul: coloana `bonuses.e`, limitele 0–99, `admin_bonus_send(..., p_e)`.
+- v288: cadoul ajunge în cel mult un minut și pe pagina deja deschisă (înainte: o dată la 10 minute, doar la deschidere, iar minutul se împărțea între conturile de pe același telefon – `pastelo_gift_t2` ține și contul).
