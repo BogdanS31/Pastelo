@@ -1,4 +1,4 @@
-/* Pastelo – Nouă: motorul: grile, verificare, amestecare și indicii explicate. Scris de noi, fără biblioteci.
+/* Pastelo – Cifre: motorul: grile, verificare, amestecare și indicii explicate. Scris de noi, fără biblioteci.
    n = 9 (careuri 3 × 3) sau 6 (careuri 3 × 2). O grilă = listă de n*n cifre, 0 = gol. */
 (function (g) {
   function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= h >>> 13; h = Math.imul(h, 1540483477); return (h ^ h >>> 15) >>> 0; }

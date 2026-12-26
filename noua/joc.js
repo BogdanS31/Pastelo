@@ -1,4 +1,4 @@
-/* Pastelo – Nouă (sudoku). Regulile de pe hârtie, cu ideea noastră: fiecare careu terminat descoperă o bucată din desenul de sub cifre.
+/* Pastelo – Cifre (sudoku). Regulile de pe hârtie, cu ideea noastră: fiecare careu terminat descoperă o bucată din desenul de sub cifre.
    Chei: pst_sd_Z (provocarea începută), pst_sd_F0…F4 (grilele libere începute, pe nivel), pst_sd_day { d, t, e, h, st }, sd_days, sd_games, sd_alb (desenele descoperite),
    sd_rec { nivel: secunde }, sd_exp (câte la Expert), sd_clean (una de 9 × 9 fără greșeli și indicii), sd_l nivelul ales, sd_gre false = nu arăta greșelile, sd_help, pst_bk_noua (indicii din premii și cadouri). */
 (function () {

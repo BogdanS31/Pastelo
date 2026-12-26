@@ -593,7 +593,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 ## v290 – Nouă (sudoku cu un desen ascuns)
 
 - Folderul `noua/`: `motor.js` (NOUA: verificare, amestecare, rezolvare ca un om și indicii explicate; determinist), `grile.js` (300 de grile de bază, făcute de noi: 60 pe nivel, fiecare cu o singură soluție, rezolvabilă fără ghicit; la fiecare joc sunt amestecate din nou), `texte.js` (SDTX, 8 limbi), `joc.js`, `stil.css`. Desenele vin din `puzzle/desene.js` (cele 24 de locuri, tăiate pătrat: `CUT`).
-- Numele: „Nouă” în meniuri și magazine; „sudoku” doar ca nume al genului, în propoziții.
+- Numele (din v294: „Cifre”): „Nouă” în meniuri și magazine; „sudoku” doar ca nume al genului, în propoziții.
 - Provocarea zilei: grila și desenul depind doar de zi (`build("zi", …)`), greutatea de ziua săptămânii (`WEEK`). Fiecare greșeală sau indiciu adaugă 30 s la ceas; în clasament merg secundele (g = `noua`, a = secunde, b = greșeli + indicii; contează primul rezultat – `tools/server/day_noua.sql`).
 - Indicii: 3 la fiecare grilă, apoi rezerva `pst_bk_noua` (misiuni, cadouri). Dacă pe tablă e o cifră greșită, butonul o arată întâi, gratuit. Pastelo Plus nu dă aici un indiciu în plus (Termenii numesc jocurile unde dă).
 - Chei: vezi capul fișierului `joc.js`. Misiuni noi în `daily.js`: noe, noen, digs, boxes, mini, hardn. Insigne: sdFirst, sdClean, sdExp, sdAlb. Ziua plină are 10 provocări din 27 decembrie (`D.tot`, `shared/push.js`).
@@ -620,3 +620,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - O linie terminată corect își primește culorile și X-urile singură. Verificarea unei greșeli (X pus unde trebuie umplut) e gratuită. 3 indicii la fiecare desen, apoi rezerva `pst_bk_schite`.
 - Chei: `pst_sc_*` (capul fișierului `joc.js`); `sc_l` = ultima mărime. Misiuni noi: draws, dre, dren, mini5, lns, cells, lvd, lvdn. Insigne: scFirst, scClean, scExp, scAlb. Ziua plină are 11 provocări din 27 decembrie (`D.tot`, `shared/push.js`).
 - Probe: `?test` → `window.__sc`; `sc1.py`, `sc2.py`, `sc4.py`.
+
+## v294 – „Nouă” se cheamă „Cifre”
+
+- Ales de Bogdan pe 26 decembrie. RO Cifre, EN Numbers, RU Цифры, ES Cifras, PT Números, FR Chiffres, DE Ziffern, IT Cifre. Doar numele s-a schimbat: folderul, adresa (`/noua/`), cheile (`pst_sd_*`) și numele din baza de date (`noua`) rămân, altfel s-ar pierde progresul, clasamentul și linkurile deja trimise. `playpastelo.com/cifre` duce la joc (`_redirects`).
+- În notele de dinainte de v294, „Nouă” = Cifre.

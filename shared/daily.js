@@ -68,7 +68,7 @@
   function pps(a, t) { return k("pps", { n: a, t: t }, function (e) { return e.poza && e.n === a && e.t < t; }); }
   function pn(a) { return k("p48", { n: a }, function (e) { return e.poza && e.n === a; }); }
   function pnn(a) { return k("pnn", { n: a }, function (e) { return e.poza && e.n === a && !e.h; }); }
-  // Nouă: e = { won, n: 6 / 9, lvl 0–4, t, h, e: greșeli } la o grilă terminată și { dg, bx } pentru fiecare cifră pusă bine și careu terminat
+  // Cifre: e = { won, n: 6 / 9, lvl 0–4, t, h, e: greșeli } la o grilă terminată și { dg, bx } pentru fiecare cifră pusă bine și careu terminat
   function noen(a) { return n("noen", a, function (e) { return e.won && !e.e ? 1 : 0; }); }
   function mini(t) { return k("mini", { t: t }, function (e) { return e.won && e.n === 6 && e.t < t; }); }
   function lvN(key, lv) { return { k: key, lv: lv, ok: function (e) { return !!e.won && e.lvl === lv + 1 && (key === "hard" || key === "lvd" || !e.h); } }; }

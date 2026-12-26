@@ -178,7 +178,7 @@
         <div class="card"><h3>Trimite un cadou</h3>
           <div class="gfS"><b>1. Ce primesc</b>
             <div class="gfI gfA" data-k="all"><i style="background:#ffd9e2"><svg viewBox="0 0 24 24"><path d="M4 11h16v8.500H4zM3 7.500h18V11H3zM12 7.500v12M12 7.500C9 7.500 7 6.500 7 4.800S9.500 3 12 7.500c2.500-4.500 5-4.400 5-2.700s-2 2.700-5 2.700z"/></svg></i><span><b>Din toate, la fel</b><small>pune același număr peste tot, în toate cele 7 jocuri</small></span><em class="gfN"></em></div>
-            <div class="gfI" data-k="h"><i style="background:#fff0c9"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.600 10.800c.6.5 1 1.200 1.100 2v.2h5v-.2c.1-.8.5-1.500 1.100-2A6 6 0 0 0 12 3z"/></svg></i><span><b>Indicii</b><select id="gfHg" aria-label="La ce joc"><option value="all">în toate cele 7 jocuri</option><option value="cuvinte">doar la Cuvinte</option><option value="nuante">doar la Nuanțe</option><option value="suma10">doar la Suma 10</option><option value="trio">doar la Trio</option><option value="puzzle">doar la Puzzle</option><option value="noua">doar la Nouă</option><option value="schite">doar la Schițe</option></select></span><em class="gfN"></em></div>
+            <div class="gfI" data-k="h"><i style="background:#fff0c9"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.600 10.800c.6.5 1 1.200 1.100 2v.2h5v-.2c.1-.8.5-1.500 1.100-2A6 6 0 0 0 12 3z"/></svg></i><span><b>Indicii</b><select id="gfHg" aria-label="La ce joc"><option value="all">în toate cele 7 jocuri</option><option value="cuvinte">doar la Cuvinte</option><option value="nuante">doar la Nuanțe</option><option value="suma10">doar la Suma 10</option><option value="trio">doar la Trio</option><option value="puzzle">doar la Puzzle</option><option value="noua">doar la Cifre</option><option value="schite">doar la Schițe</option></select></span><em class="gfN"></em></div>
             <div class="gfI" data-k="e"><i style="background:#dff3d9"><svg viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/></svg></i><span><b>Vezi grila</b><small>la Nuanțe</small></span><em class="gfN"></em></div>
             <div class="gfI" data-k="r"><i style="background:#d5ecfb"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.100-5"/><path d="M17.400 3.200V7.400h-4.200"/></svg></i><span><b>Rotiri</b><small>la Blocuri</small></span><em class="gfN"></em></div>
             <div class="gfI" data-k="m"><i style="background:#e6defa"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i><span><b>Mutări</b><small>la Trio, joc liber și niveluri, cel mult 5 pe partidă</small></span><em class="gfN"></em></div>
@@ -399,7 +399,7 @@
   }
 
   // ---- Profil și suspendare ----
-  var PG = { hub: "Pagina principală", blocuri: "Blocuri", cuvinte: "Cuvinte", nuante: "Nuanțe", suma10: "Suma 10", puzzle: "Puzzle", picaturi: "Picături", trio: "Trio", noua: "Nouă", schite: "Schițe", admin: "Admin", termeni: "Termeni", confidentialitate: "Confidențialitate", licente: "Licențe" };
+  var PG = { hub: "Pagina principală", blocuri: "Blocuri", cuvinte: "Cuvinte", nuante: "Nuanțe", suma10: "Suma 10", puzzle: "Puzzle", picaturi: "Picături", trio: "Trio", noua: "Cifre", schite: "Schițe", admin: "Admin", termeni: "Termeni", confidentialitate: "Confidențialitate", licente: "Licențe" };
   function J(d, k) { try { var v = d[k]; return v == null ? null : (typeof v === "string" ? JSON.parse(v) : v); } catch (e) { return d[k]; } }
   function profile(id) {
     $("pmC").innerHTML = '<p class="mut">Se încarcă…</p>'; $("pm").classList.add("on");
@@ -700,7 +700,7 @@
   setInterval(function () { if (!document.hidden && D && document.querySelector('.pane.on[data-p="srv"]')) loadSrv(); }, 30000);
 
   // ---------- cadouri pentru toți ----------
-  var GF = null, gf = { h: 0, e: 0, r: 0, m: 0, s: 0 }, gfK = ["h", "e", "r", "m", "s"], gfW = "all", gfD = 7, gfU = null, gfT0 = 0, gfFl = [], HGN = { all: "în fiecare din cele 7 jocuri cu indicii", cuvinte: "la Cuvinte", nuante: "la Nuanțe", suma10: "la Suma 10", trio: "la Trio", puzzle: "la Puzzle", noua: "la Nouă", schite: "la Schițe" };
+  var GF = null, gf = { h: 0, e: 0, r: 0, m: 0, s: 0 }, gfK = ["h", "e", "r", "m", "s"], gfW = "all", gfD = 7, gfU = null, gfT0 = 0, gfFl = [], HGN = { all: "în fiecare din cele 7 jocuri cu indicii", cuvinte: "la Cuvinte", nuante: "la Nuanțe", suma10: "la Suma 10", trio: "la Trio", puzzle: "la Puzzle", noua: "la Cifre", schite: "la Schițe" };
   function cnt(n, one, many) { return n === 1 ? "1 " + one : n + (n % 100 > 0 && n % 100 < 20 ? " " : " de ") + many; }
   function gfTxt(o) { return [o.h && cnt(o.h, "indiciu", "indicii") + " " + HGN[o.hg], o.e && cnt(o.e, "privire la grilă", "priviri la grilă") + " la Nuanțe", o.r && cnt(o.r, "rotire", "rotiri") + " la Blocuri", o.m && cnt(o.m, "mutare", "mutări") + " la Trio", o.s && cnt(o.s, "salvare", "salvări") + " la Picături"].filter(Boolean).join(", "); }
   function gfNow() { return { h: gf.h, hg: $("gfHg").value, e: gf.e, r: gf.r, m: gf.m, s: gf.s }; }

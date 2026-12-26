@@ -4,7 +4,7 @@ import base64, hashlib, json, os, re, shutil, sys
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from mksw import amprenta, fisier
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = os.path.join(root, "dist")
 DIRS = [".well-known", "admin", "blocuri", "confidentialitate", "cuvinte", "dezabonare", "licente", "logo", "noua", "nuante", "og", "picaturi", "preturi", "puzzle", "rambursari", "schite", "shared", "suma10", "termeni", "trio"]
-FILES = ["index.html", "ads.txt", "404.html", "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js", "version.json"]
+FILES = ["index.html", "ads.txt", "404.html", "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js", "version.json", "_redirects"]
 shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
 for d in DIRS: shutil.copytree(os.path.join(root, d), os.path.join(out, d), ignore=shutil.ignore_patterns(".*", "*.md"))
 for f in FILES: shutil.copy2(os.path.join(root, f), out)
