@@ -1,0 +1,76 @@
+/* Pastelo – finisajele comune (v296): apăsarea, ferestrele, trecerea dintre pagini, umbrele. Perechea lui e finisaj.js.
+   Se încarcă ultimul în <head>, după stilurile fiecărui joc. Culorile și așezarea rămân cele din pastelo.css. */
+:root { --ease-out: cubic-bezier(.23, 1, .32, 1); --ease-sheet: cubic-bezier(.32, .72, 0, 1);
+  --lift: 0 0 0 1px rgba(74, 68, 88, .045), 0 1px 2px rgba(74, 68, 88, .06), 0 10px 24px -10px rgba(110, 90, 150, .26); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lift: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px rgba(0, 0, 0, .25), 0 10px 24px -10px rgba(0, 0, 0, .5); } }
+:root[data-theme="dark"] { --lift: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px rgba(0, 0, 0, .25), 0 10px 24px -10px rgba(0, 0, 0, .5); }
+
+/* trecerea dintre pagini: fără clipirea albă */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: eOut .12s ease both; }
+::view-transition-new(root) { animation: eIn .22s cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes eOut { to { opacity: 0; } }
+@keyframes eIn { from { opacity: 0; transform: translateY(8px); } }
+
+/* litere: titlurile mai strânse, cifrele nu mai tremură când se schimbă */
+:root h1 { letter-spacing: -.03em; }
+:root h2, :root h3, :root .big { letter-spacing: -.012em; }
+:root body { font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+:root .card p, :root .mCard p { text-wrap: pretty; }
+
+/* suprafețe: contur fin și umbră în două straturi, în locul unei pete */
+:root body .card, :root body .mCard, :root body #menu #mMis, :root body .ico { box-shadow: var(--lift); }
+
+/* apăsarea: același răspuns, în clipa atingerii, peste tot */
+:root button, :root a.big, :root a.ico, :root [role="button"] { transition: transform .16s var(--ease-out), background-color .15s ease, filter .15s ease, opacity .15s ease; }
+:root body button:not(:disabled):not(.key):not(.k):active, :root body a.big:active, :root body a.ico:active { transform: scale(.97); }
+:root body .big:active { filter: brightness(.97); }
+:root body .key { transition: transform .1s var(--ease-out), background-color .12s ease; }
+:root body .key:active, :root body .k:active { transform: scale(.92); filter: brightness(.94); }
+@media (hover: hover) and (pointer: fine) { :root body .ico:hover { filter: brightness(.98); } }
+
+/* nimic nu mai apare din aproape zero și nimic nu mai pleacă încet la început */
+:root .tile.out { animation-timing-function: var(--ease-out); }
+:root .c.pop b { animation: eSet .2s var(--ease-out); }
+@keyframes eSet { from { transform: scale(.88); opacity: .4; } }
+:root .hgrid i, :root .hero h2 i { animation-timing-function: var(--ease-out); animation-duration: .36s; }
+:root .toast, :root #toast { transition: opacity .25s ease, transform .25s var(--ease-out); }
+
+/* ferestrele: intră și ies pe același drum, se pot întoarce din mers */
+:root .mod, :root .accM { background-color: rgba(40, 30, 55, 0); transition: background-color .22s ease, display .22s allow-discrete; pointer-events: none; }
+:root .mod.on, :root .accM.on { background-color: rgba(40, 30, 55, .42); pointer-events: auto; animation: none; transition-duration: .3s; }
+:root body .mod > .card, :root body .accM > .card { animation: none; opacity: 0; transform: scale(.96); transition: transform .18s var(--ease-out), opacity .18s ease; }
+:root body .mod.on > .card, :root body .accM.on > .card { opacity: 1; transform: none; transition-duration: .26s; }
+@starting-style {
+  :root .mod.on, :root .accM.on { background-color: rgba(40, 30, 55, 0); }
+  :root body .mod.on > .card, :root body .accM.on > .card { opacity: 0; transform: scale(.96); }
+}
+:root .pdMod, :root .plM { animation: eOutR .3s ease both; }
+@keyframes eOutR { from { background-color: rgba(40, 30, 55, 0); } }
+:root .pdMod > *, :root .plM > * { animation: eCard .26s var(--ease-out) both; }
+@keyframes eCard { from { opacity: 0; transform: scale(.96); } }
+
+/* pe telefon, ferestrele de citit și de ales devin foi care urcă de jos, sub degetul mare */
+@media (max-width: 600px) and (orientation: portrait) {
+  :root body .mod.sheet { padding: 0 !important; align-items: flex-end; place-items: end center; overflow: hidden !important; }
+  :root body .mod.sheet > .card { position: relative; width: 100% !important; max-width: none !important; margin: auto 0 0 !important; max-height: 90dvh !important; overflow-y: auto !important; overflow-x: hidden !important; overscroll-behavior: contain; padding: 34px 20px calc(20px + env(safe-area-inset-bottom, 0px)); border-radius: 30px 30px 0 0;
+    opacity: 1; transform: translateY(102%); transition: transform .26s var(--ease-sheet); box-shadow: 0 -12px 40px rgba(60, 45, 90, .2); }
+  :root body .mod.sheet.on > .card { transform: none; transition-duration: .42s; }
+  :root body .mod.sheet > .card::before { content: ""; position: absolute; left: 50%; top: 11px; width: 42px; height: 5px; margin-left: -21px; border-radius: 3px; background: color-mix(in srgb, var(--mut) 38%, transparent); }
+  :root body .mod.sheet.pull > .card { transition: none; }
+  :root .pdMod, :root .plM { align-items: flex-end !important; padding: 0 !important; }
+  :root .pdMod > *, :root .plM > * { width: 100% !important; max-width: none !important; border-radius: 30px 30px 0 0 !important; padding: 26px 18px calc(18px + env(safe-area-inset-bottom, 0px)) !important; animation: eSheet .42s var(--ease-sheet) both; }
+}
+/* mărimea textului din Blocuri mărește și cardul: lățimea se împarte la factor */
+@media (max-width: 600px) and (orientation: portrait) { :root body.ts1 .mod.sheet > .card { width: calc(100% / 1.12) !important; max-height: calc(90dvh / 1.12) !important; } :root body.ts2 .mod.sheet > .card { width: calc(100% / 1.25) !important; max-height: calc(90dvh / 1.25) !important; } }
+@keyframes eSheet { from { transform: translateY(102%); } }
+@media (max-width: 600px) and (orientation: portrait) { @starting-style { :root body .mod.sheet.on > .card { opacity: 1; transform: translateY(102%); } } }
+
+/* mai puțină mișcare: rămân doar stingerile */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .01s; }
+  :root body .mod > .card, :root body .mod.sheet > .card, :root body .accM > .card { transform: none !important; opacity: 0; transition: opacity .2s ease !important; }
+  :root body .mod.on > .card, :root body .accM.on > .card { opacity: 1 !important; }
+}
+/* mesajul scurt nu mai acoperă textul unei ferestre deschise */
+:root body:has(.mod.on) #toast, :root body:has(.mod.on) .toast:not(.on) { opacity: 0 !important; }

@@ -626,3 +626,13 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - Ales de Bogdan pe 26 decembrie. RO Cifre, EN Numbers, RU Цифры, ES Cifras, PT Números, FR Chiffres, DE Ziffern, IT Cifre. Doar numele s-a schimbat: folderul, adresa (`/noua/`), cheile (`pst_sd_*`) și numele din baza de date (`noua`) rămân, altfel s-ar pierde progresul, clasamentul și linkurile deja trimise. `playpastelo.com/cifre` duce la joc (`_redirects`).
 - În notele de dinainte de v294, „Nouă” = Cifre.
+
+## v296 – finisajele comune: ferestre, apăsare, treceri
+
+- Ales de Bogdan pe 27 decembrie, după un demo cu „acum / după”. Principiile vin din `github.com/emilkowalski/skills` (MIT); codul e al nostru. Culorile, desenele și așezarea nu s-au schimbat.
+- `shared/finisaj.css` (ultimul în `<head>`) și `shared/finisaj.js` (ultimul în `<body>`), în pagina principală și în toate jocurile. **Un joc nou le încarcă la fel.**
+- Pe telefon ținut drept (sub 600 px), ferestrele `.mod` primesc clasa `sheet`: urcă de jos și se închid și trase în jos. Tragerea închide ca atingerea fundalului, deci **o fereastră nouă trebuie să se închidă la atingerea fundalului**. Rămân în mijloc cele din lista `NO` (finalul, reclama, partida salvată) și cele cu câmp de scris.
+- Ferestrele apar și dispar prin tranziții CSS (`@starting-style`, `allow-discrete`), pornite tot de clasa `on`. iPhone-urile mai vechi de iOS 17.5 nu le știu: acolo ferestrele apar pe loc, ca înainte.
+- Ferestrele făcute din cod (`.pdMod`, `.plM`) ies cu `PFIN.out(el)`, nu cu `el.remove()`.
+- Blocuri: `__drop` ține eliberarea piesei (întoarcere în tavă cu viteza degetului, alunecare în căsuțe 90 ms, rotire pe drum). Golirea unei linii ține 470 ms (era 720). Vecinii nu mai tresar la o piesă pusă fără linie. În modul ușor eliberarea e cea veche.
+- Probe: toate ferestrele deschise și trase, în ro, ru și de, noaptea, cu text mare, pe lat și pe calculator; 137 de mutări în Blocuri, cu tabla comparată după fiecare.

@@ -95,7 +95,7 @@
     var m = document.createElement("div"); m.className = "plM"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", label);
     m.innerHTML = '<div class="plC"></div>'; var dn = false;
     var under = [].filter.call(document.querySelectorAll(".mod.on"), function (e) { return e.style.visibility !== "hidden"; }); under.forEach(function (e) { e.style.visibility = "hidden"; });   // o singură fereastră pe ecran
-    m.close = function () { m.remove(); under.forEach(function (e) { e.style.visibility = ""; }); removeEventListener("keydown", esc); }; function esc(e) { if (e.key === "Escape") m.close(); }
+    m.close = function () { window.PFIN ? PFIN.out(m) : m.remove(); under.forEach(function (e) { e.style.visibility = ""; }); removeEventListener("keydown", esc); }; function esc(e) { if (e.key === "Escape") m.close(); }
     m.addEventListener("pointerdown", function (e) { dn = e.target === m; }); m.addEventListener("click", function (e) { if (e.target === m && dn) m.close(); });
     addEventListener("keydown", esc); document.body.appendChild(m); return m;
   }

@@ -114,7 +114,7 @@
     // o singură fereastră pe ecran: rezultatul de dedesubt se ascunde și revine la închidere
     var under = [].filter.call(document.querySelectorAll(".mod.on"), function (e) { return e.style.visibility !== "hidden"; });
     under.forEach(function (e) { e.style.visibility = "hidden"; });
-    function close() { m.remove(); under.forEach(function (e) { e.style.visibility = ""; }); removeEventListener("keydown", esc); } function esc(e) { if (e.key === "Escape") close(); }
+    function close() { window.PFIN ? PFIN.out(m) : m.remove(); under.forEach(function (e) { e.style.visibility = ""; }); removeEventListener("keydown", esc); } function esc(e) { if (e.key === "Escape") close(); }
     q(".pdX").onclick = close; addEventListener("keydown", esc);
     var dn = false; m.addEventListener("pointerdown", function (e) { dn = e.target === m; }); m.addEventListener("click", function (e) { if (e.target === m && dn) close(); });
     function bt(tx, on, fn) { var b = document.createElement("button"); b.type = "button"; b.textContent = tx; b.className = on ? "on" : ""; b.onclick = fn; seg.appendChild(b); }
