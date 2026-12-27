@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v300: Suma 10: butonul cu lupă mărește cifrele; tabla se mută cu degetul. Licențe: pagina nu se mai mișcă lateral pe telefoane mici (27 dec)
 - v299: „Despre Pastelo” tradus pentru toate cele 9 jocuri în 8 limbi; desenele Blocuri și Picături au câte o față pe fiecare piesă; poza pentru linkuri arată 9 jocuri (27 dec).
 - v298: desenul Suma 10 de pe pagina principală: linia leagă egal cele două cifre, iar cercul „10” nu mai acoperă altă cifră (27 dec).
 - v297: butoanele Prieteni și Setări de pe pagina principală sunt din nou o singură capsulă (27 dec).

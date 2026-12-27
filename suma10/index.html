@@ -8,26 +8,26 @@
 <link rel="manifest" href="../manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pastelo"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="../logo/pastelo-favicon-96.png?v=3" sizes="96x96" type="image/png"><link rel="icon" href="../logo/pastelo-favicon-192.png?v=3" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../logo/pastelo-apple-180.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<script src="../shared/leave.js?v=299"></script>
+<script src="../shared/leave.js?v=300"></script>
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="../shared/lang.js?v=299"></script>
-<script src="../shared/icons.js?v=299"></script>
-<script src="../shared/push.js?v=299" defer></script>
-<script src="../shared/account.js?v=299"></script>
-<script src="../shared/cadou.js?v=299" defer></script>
-<script src="../shared/end.js?v=299" defer></script>
-<script src="../shared/pay.js?v=299"></script>
-<script src="../shared/ads.js?v=299"></script>
-<script src="../shared/daily.js?v=299"></script>
-<script src="../shared/names.js?v=299" defer></script>
-<script src="../shared/plusx.js?v=299"></script>
-<script src="../shared/mytheme.js?v=299"></script>
-<script src="../shared/daytop.js?v=299" defer></script>
-<script src="../shared/feedback.js?v=299" defer></script>
-<script src="../shared/newsletter.js?v=299" defer></script>
-<script src="../shared/nozoom.js?v=299"></script>
-<script src="../shared/update.js?v=299" data-v="299"></script>
+<script src="../shared/lang.js?v=300"></script>
+<script src="../shared/icons.js?v=300"></script>
+<script src="../shared/push.js?v=300" defer></script>
+<script src="../shared/account.js?v=300"></script>
+<script src="../shared/cadou.js?v=300" defer></script>
+<script src="../shared/end.js?v=300" defer></script>
+<script src="../shared/pay.js?v=300"></script>
+<script src="../shared/ads.js?v=300"></script>
+<script src="../shared/daily.js?v=300"></script>
+<script src="../shared/names.js?v=300" defer></script>
+<script src="../shared/plusx.js?v=300"></script>
+<script src="../shared/mytheme.js?v=300"></script>
+<script src="../shared/daytop.js?v=300" defer></script>
+<script src="../shared/feedback.js?v=300" defer></script>
+<script src="../shared/newsletter.js?v=300" defer></script>
+<script src="../shared/nozoom.js?v=300"></script>
+<script src="../shared/update.js?v=300" data-v="300"></script>
 <title>Suma 10 – joc cu cifre, provocare zilnică | Pastelo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -42,14 +42,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/suma10.jpg?v=2">
 <meta name="description" content="Găsește perechi de cifre egale sau care fac 10 și golește tabla. Joc cu cifre relaxant și gratuit în browser, cu o provocare nouă în fiecare zi.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="../shared/pastelo.css?v=299">
-<script src="../shared/figurine.js?v=299"></script>
-<script src="../shared/plus.js?v=299"></script>
-<script src="../shared/shop.js?v=299"></script>
-<script src="../shared/calm.js?v=299"></script>
-<script src="../shared/share.js?v=299"></script>
-<script src="motor.js?v=299"></script>
-<script src="texte.js?v=299"></script>
+<link rel="stylesheet" href="../shared/pastelo.css?v=300">
+<script src="../shared/figurine.js?v=300"></script>
+<script src="../shared/plus.js?v=300"></script>
+<script src="../shared/shop.js?v=300"></script>
+<script src="../shared/calm.js?v=300"></script>
+<script src="../shared/share.js?v=300"></script>
+<script src="motor.js?v=300"></script>
+<script src="texte.js?v=300"></script>
 <style>
   /* Pastelo – Suma 10. Regula platformei: fără emoji în interfață (pictogramele sunt desenate aici sau vin din shared/icons.js). */
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
@@ -149,6 +149,8 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .stage::-webkit-scrollbar { display: none; }
   .board { position: relative; touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
   .stage.still { overflow: hidden; } .stage.still, .stage.still .board { touch-action: none; }   /* tabla încape: nu e nimic de derulat, deci atingerea se simte imediat */
+  .stage.mare { overflow: auto; justify-content: start; padding: 5px 9px 9px; } .stage.mare .board { touch-action: pan-x pan-y; }   /* tabla mărită: se mută cu degetul în orice direcție */
+  .peekBtn.zmB { position: relative; padding: 6px 9px; } .peekBtn.zmB[hidden] { display: none; } .peekBtn.zmB svg { width: 20px; height: 20px; } .peekBtn.zmB::after { content: ""; position: absolute; inset: -7px -4px; }
   .paper { position: absolute; inset: 0; display: grid; } .paper i { border-radius: var(--r); background: var(--cell); opacity: var(--pgO); }
   /* cifrele sunt colorate (tint): la Ușor perechile care fac 10 au aceeași culoare, în rest culorile sunt la întâmplare */
   .t { position: absolute; left: 0; top: 0; display: grid; place-items: center; font-weight: 900; color: var(--ink); background: var(--tl); cursor: pointer; will-change: transform;
@@ -186,12 +188,12 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 </style>
 <link rel="canonical" href="https://playpastelo.com/suma10/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Pastelo Suma 10", "url": "https://playpastelo.com/suma10/", "description": "Joc cu cifre: găsește perechi de cifre egale sau care fac 10 și golește tabla. Provocare zilnică.", "genre": ["Puzzle", "Number puzzle"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "inLanguage": "ro", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Pastelo"}, "image": "https://playpastelo.com/og/suma10.jpg?v=2"}</script>
-<link rel="stylesheet" href="../shared/land.css?v=299">
-<link rel="stylesheet" href="../shared/btn.css?v=299">
+<link rel="stylesheet" href="../shared/land.css?v=300">
+<link rel="stylesheet" href="../shared/btn.css?v=300">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
-<link rel="stylesheet" href="../shared/end.css?v=299">
-<link rel="stylesheet" href="../shared/meniu.css?v=299">
-<link rel="stylesheet" href="../shared/finisaj.css?v=299">
+<link rel="stylesheet" href="../shared/end.css?v=300">
+<link rel="stylesheet" href="../shared/meniu.css?v=300">
+<link rel="stylesheet" href="../shared/finisaj.css?v=300">
 </head>
 <body class="pgN pgS">
 <div class="app">
@@ -207,7 +209,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   </div>
   <div class="score" id="score" aria-live="off"><span class="l"><b id="scT"></b><small id="scL"></small></span><b class="n" id="scN">0</b><span class="r"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffe08a"/><path d="M7 5.5H4c0 3 1.3 4.8 3.4 5M17 5.5h3c0 3-1.3 4.8-3.4 5M12 14v3M8.5 20h7l-1-3h-5z"/></svg><i id="scR">0</i></b><small id="scRL"></small></span></div>
   <div class="digs" id="digs" aria-hidden="true"></div>
-  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="addBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="addT"></span><b id="addN">5</b></button><button class="peekBtn" id="hintBtn"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="hintT"></span><b id="hintN"></b></button></div>
+  <div class="peekRow" id="peekRow" hidden><button class="peekBtn" id="addBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="addT"></span><b id="addN">5</b></button><button class="peekBtn" id="hintBtn"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><svg class="play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.3v5.4l4.4-2.7z" fill="currentColor"/></svg><span id="hintT"></span><b id="hintN"></b></button><button class="peekBtn zmB" id="zmBtn" type="button" hidden></button></div>
   <div class="stage" id="stage"><div class="board" id="board"></div></div>
   
   <div class="hint" id="hint"></div>
@@ -235,7 +237,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   </div>
   <button class="mHelp" id="mHelp"></button>
 </div></div>
-<script src="../shared/meniu.js?v=299"></script>
+<script src="../shared/meniu.js?v=300"></script>
 
 <div class="mod" id="winMod"><div class="card">
   <div id="winG"></div>
@@ -329,9 +331,19 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 
   // ---------- desen ----------
   var stage = $("stage"), board = $("board"), tiles = [], S = 40, GAP = 4;
+  // tabla mărită (butonul cu lupă): cifrele cresc, tabla se derulează și pe lat. La final și la un indiciu care nu încape se vede toată.
+  var Z = { on: get("s10_zm", false) === true, can: false }, ZI = '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 20 20M7.9 10.5h5.2';
+  function zoomed() { return Z.on && Z.can && !!G && !G.done; }
+  function zoom(on, quiet) {   // rămâne în mijloc cifra aleasă sau locul la care te uitai
+    var z = S + GAP, c = sel ? G.c.indexOf(sel) : -1, p = c >= 0 ? mid(c) : [zoomed() ? stage.scrollLeft + stage.clientWidth / 2 : W * z / 2, stage.scrollTop + stage.clientHeight / 2], q = [p[0] / z, p[1] / z];
+    Z.on = on; if (!quiet) { set("s10_zm", on); SND.step(on ? 2 : 0); } layout(); z = S + GAP;
+    stage.scrollTo({ left: Math.max(0, q[0] * z - stage.clientWidth / 2), top: Math.max(0, q[1] * z - stage.clientHeight / 2), behavior: "instant" }); if (!quiet) { if (zoomed()) say(L.zmH); else idle(); }
+  }
   function rows() { return Math.ceil(G.c.length / W); }
   function layout() {
     var r = stage.clientWidth, h = stage.clientHeight; S = Math.max(26, Math.min(54, Math.floor((r - 18 - GAP * (W - 1)) / W), Math.max(34, Math.floor(h / 5.5) - GAP)));
+    var big = Math.min(56, Math.max(44, Math.round(S * 1.4))), k = $("zmBtn"), z; Z.can = big >= S * 1.2; z = zoomed(); if (z) S = big; stage.classList.toggle("mare", z); if (!z) stage.scrollLeft = 0;
+    k.hidden = !Z.can; if (k._z !== z) { k._z = z; k.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ZI + (z ? "" : "M10.5 7.9v5.2") + '"/></svg>'; } k.setAttribute("aria-label", z ? L.zmO : L.zmI); k.title = z ? L.zmO : L.zmI;
     board.style.width = (W * S + (W - 1) * GAP) + "px";
     tiles.forEach(function (t) { if (t) size(t); }); place(); paper();
   }
@@ -341,7 +353,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var n = Math.max(rows(), Math.floor((stage.clientHeight - 14) / (S + GAP))), p = $("paper"), k = n * W; board.style.height = (n * (S + GAP) - GAP) + "px";
     while (p.children.length > k) p.lastChild.remove(); while (p.children.length < k) p.appendChild(document.createElement("i"));
     p.style.gridTemplateColumns = "repeat(" + W + ", " + S + "px)"; p.style.gridAutoRows = S + "px"; p.style.gap = GAP + "px"; p.style.setProperty("--r", Math.round(S * .26) + "px");
-    stage.classList.toggle("still", n * (S + GAP) - GAP + 14 <= stage.clientHeight + 1); if (stage.classList.contains("still")) stage.scrollTop = 0;
+    stage.classList.toggle("still", !zoomed() && n * (S + GAP) - GAP + 14 <= stage.clientHeight + 1); if (stage.classList.contains("still")) stage.scrollTop = 0;
   }
   function xy(c) { return [(c % W) * (S + GAP), Math.floor(c / W) * (S + GAP)]; }
   function mid(c) { var p = xy(c); return [p[0] + S / 2, p[1] + S / 2]; }
@@ -352,7 +364,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   }
   function mkTile(id) { var t = document.createElement("div"); t.className = "t gone"; t.style.setProperty("--c", colT(id)); t.innerHTML = "<b>" + G.val[id] + "</b>"; board.appendChild(t); tiles[id] = t; size(t); return t; }
   function render(drop) {
-    board.classList.remove("lostB"); board.innerHTML = '<div class="paper" id="paper" aria-hidden="true"></div>'; tiles = []; sel = 0; board.classList.add("tint"); stage.scrollTop = 0;
+    board.classList.remove("lostB"); board.innerHTML = '<div class="paper" id="paper" aria-hidden="true"></div>'; tiles = []; sel = 0; board.classList.add("tint"); stage.scrollTop = stage.scrollLeft = 0;
     for (var i = 1; i < G.val.length; i++) mkTile(i);
     var me = ++gen;
     if (drop && !RM) {
@@ -506,7 +518,14 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     });
     SND.pop(3, 0); buzz(14); status(); idle(); save(); if (dead()) finish(true); setTimeout(function () { if (me === gen) see(from); }, 60);
   }
-  function see(c) { var y = xy(c)[1], h = stage.clientHeight; if (y < stage.scrollTop + 10 || y + S * 2 > stage.scrollTop + h) stage.scrollTo({ top: Math.max(0, y - h * .45), behavior: RM ? "auto" : "smooth" }); }
+  function see(c) {
+    var p = xy(c), y = p[1], h = stage.clientHeight, w = stage.clientWidth, t = stage.scrollTop, l = stage.scrollLeft; if (y < t + 10 || y + S * 2 > t + h) t = Math.max(0, y - h * .45); if (zoomed() && (p[0] < l || p[0] + S + 18 > l + w)) l = Math.max(0, p[0] + S / 2 + 9 - w / 2);
+    if (t !== stage.scrollTop || l !== stage.scrollLeft) stage.scrollTo({ top: t, left: l, behavior: RM ? "auto" : "smooth" });
+  }
+  function see2(a, b) {   // indiciul: amândouă cifrele la vedere; dacă nu încap pe tabla mărită, o arătăm întreagă
+    if (zoomed()) { var p = xy(a), q = xy(b), w = stage.clientWidth, h = stage.clientHeight, dx = Math.abs(p[0] - q[0]) + S + 18, dy = Math.abs(p[1] - q[1]) + S + 14; if (dx <= w && dy <= h) { stage.scrollTo({ left: Math.max(0, (p[0] + q[0] + S + 18 - w) / 2), top: Math.max(0, (p[1] + q[1] + S + 14 - h) / 2), behavior: RM ? "auto" : "smooth" }); return; } zoom(false, true); }
+    see(Math.min(a, b));
+  }
   function sparks(m, col, d) {
     for (var i = 0; i < 5; i++) (function (i) {
       var e = document.createElement("i"), a = Math.random() * 6.28, r = S * (.5 + Math.random() * .8), z = 4 + Math.random() * S * .12; e.className = "pt"; e.style.cssText = "width:" + z + "px;height:" + z + "px;background:" + col; board.appendChild(e);
@@ -525,6 +544,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   stage.addEventListener("pointerdown", function (e) {
     if (!G || G.done || paused || e.button > 0) return; var id = hit(e); if (!id) return;
     var p = press[e.pointerId] = { id: id, x: e.clientX, y: e.clientY, was: sel, g: G };
+    if (zoomed() && e.pointerType !== "mouse") { p.wait = true; return; }   // tabla mărită: se alege la ridicarea degetului, ca mutatul tablei să nu atingă cifre
     if (!stage.classList.contains("still") && e.pointerType !== "mouse" && sel && sel !== id && S10.ok(G.val[sel], G.val[id])) { p.wait = true; tiles[id].classList.add("sel"); return; }   // tabla se poate derula: perechea se ia la ridicarea degetului
     tap(id);
   });
@@ -538,7 +558,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     if (to && to !== p.id && !G.dead[p.id]) { if (sel !== p.id) pick(p.id); tap(to); }   // tras de la o cifră la alta
   }
   addEventListener("pointerup", function (e) { lift(e); }); addEventListener("pointercancel", function (e) { lift(e, true); });
-  $("addBtn").onclick = plus;
+  $("addBtn").onclick = plus; $("zmBtn").onclick = function () { if (G && !G.done) { flush(); zoom(!zoomed()); } };
 
   // ---------- indiciu ----------
   var hintH = null;
@@ -551,7 +571,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     var any = S10.pairs(G.c, G.dead, G.val, 1)[0]; if (!any) { tell = true; idle(); SND.no(); return; }   // nicio pereche: spunem ce se poate face, fără să consumăm indiciul
     var r = S10.follow(G.c, G.dead, G.val, G.sol) || S10.solve(G.c, G.dead, G.val, 260), p = r ? r[0] : [G.c[any[0]], G.c[any[1]]]; if (r) G.sol = r;   // întâi un drum care golește tabla
     if (baseH() <= 0 && PCH.take()) R.hb = (R.hb || 0) + 1;
-    R.h = (R.h || 0) + 1; save(); status(); say(L.hintMsg); SND.step(3); p.forEach(function (id) { tiles[id].classList.add("hintS"); }); see(Math.min(G.c.indexOf(p[0]), G.c.indexOf(p[1]))); hintH = setTimeout(clearHint, 5000);
+    R.h = (R.h || 0) + 1; save(); status(); say(L.hintMsg); SND.step(3); p.forEach(function (id) { tiles[id].classList.add("hintS"); }); see2(G.c.indexOf(p[0]), G.c.indexOf(p[1])); hintH = setTimeout(clearHint, 5000);
   }
   $("hintBtn").onclick = giveHint;
   var adH = null;
@@ -597,7 +617,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     return better && s > 0;
   }
   function win() {   // tabla e golită: puncte în plus și mergem mai departe
-    var gain = (150 + 50 * (cap() - adds())) * mult(), n = R.s, u = adds(), t = Math.max(3, Math.round(elapsed())); G.sc += gain; G.done = true; G.t0 = 0; clearInterval(timerH); keepBest(); status(); hint("");
+    var gain = (150 + 50 * (cap() - adds())) * mult(), n = R.s, u = adds(), t = Math.max(3, Math.round(elapsed())); G.sc += gain; G.done = true; G.t0 = 0; clearInterval(timerH); keepBest(); status(); hint(""); layout();
     set("s10_games", (get("s10_games", 0) || 0) + 1); if (!u) set("s10_perf", (get("s10_perf", 0) || 0) + 1); if (level === 2 && mode === "free") set("s10_hard", true);
     if (mode === "day" && n === 1) {
       var dk = R.d; set("s10_day", { r: 3, d: dk, u: u, t: t }); if (!u && !R.h) set("s10_pd", true); if (new Date(dk + "T12:00").getDay() === 0) set("s10_sun", true);
@@ -613,7 +633,7 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   function banner(a, b) { var e = document.createElement("div"); e.className = "ban"; e.textContent = a; var s = document.createElement("small"); s.textContent = b; e.appendChild(s); stage.appendChild(e); setTimeout(function () { e.remove(); }, 1550); }
   // sfârșitul jocului: pierdut (nicio pereche și niciun „+”) sau „mă dau bătut”
   function finish(lost) {
-    var me = ++gen, best = keepBest(); G.t0 = 0; G.done = G.lost = true; clearInterval(timerH); clearHint(); pick(0); status(); hint(""); drop();
+    var me = ++gen, best = keepBest(); G.t0 = 0; G.done = G.lost = true; clearInterval(timerH); clearHint(); pick(0); status(); hint(""); layout(); drop();
     setTimeout(function () { if (me !== gen) return; board.classList.add("lostB"); SND.lose(); buzz([20, 60, 30]); }, RM || !lost ? 0 : 450);
     setTimeout(function () { if (me === gen) showEnd(lost, best); }, RM ? 200 : lost ? 1350 : 500);
   }
@@ -737,6 +757,6 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   if (/[?&]test\b/.test(location.search)) window.__s10 = { end: function () { finish(true); }, at: function (id) { var b = tiles[id].getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, G: function () { return G; }, start: start, mid: function (id) { var r = board.getBoundingClientRect(), m = mid(G.c.indexOf(id)); return [r.left + m[0], r.top + m[1]]; }, busy: function () { return 0; }, see: function (id) { stage.scrollTop = Math.max(0, xy(G.c.indexOf(id))[1] - 120); } };
 })();
 </script>
-<script src="../shared/finisaj.js?v=299"></script>
+<script src="../shared/finisaj.js?v=300"></script>
 </body>
 </html>
