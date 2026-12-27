@@ -620,6 +620,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - O linie terminată corect își primește culorile și X-urile singură. Verificarea unei greșeli (X pus unde trebuie umplut) e gratuită. 3 indicii la fiecare desen, apoi rezerva `pst_bk_schite`.
 - Chei: `pst_sc_*` (capul fișierului `joc.js`); `sc_l` = ultima mărime. Misiuni noi: draws, dre, dren, mini5, lns, cells, lvd, lvdn. Insigne: scFirst, scClean, scExp, scAlb. Ziua plină are 11 provocări din 27 decembrie (`D.tot`, `shared/push.js`).
 - Probe: `?test` → `window.__sc`; `sc1.py`, `sc2.py`, `sc4.py`.
+- v295, tabla mărită: butonul cu lupă din colțul foii (apare când căsuțele ar fi sub 34 px). `Z` ține mărimea și locul; `.vp` e fereastra cu pătrățele, `.ben` cele două benzi cu numere, `.pan` ce se plimbă. Un deget desenează, două degete măresc și mută, numerele se pot trage, „Mută” e a treia unealtă; la margine tabla vine singură. La indiciu și la final se arată toată tabla, apoi revine. Alegerea rămâne în `pst_sc_zm`.
 
 ## v294 – „Nouă” se cheamă „Cifre”
 
