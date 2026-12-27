@@ -77,3 +77,6 @@
 }
 /* mesajul scurt nu mai acoperă textul unei ferestre deschise */
 :root body:has(.mod.on) #toast, :root body:has(.mod.on) .toast:not(.on) { opacity: 0 !important; }
+/* numele jocului stă pe mijloc: în dreapta sunt două butoane, în stânga unul, deci îl aducem înapoi cu jumătate din diferență */
+@media (min-width: 360px) { .app > .top > h1:has(+ .ico + .ico) { position: relative; left: 25px; } .pgC .app > .top > h1:has(+ .ico + .ico) { left: 0; } }
+@media (min-width: 375px) { .pgC .app > .top > h1:has(+ .ico + .ico) { left: 27px; } }   /* sub aceste lățimi titlul ar atinge butoanele */
