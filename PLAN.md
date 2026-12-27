@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v297: butoanele Prieteni și Setări de pe pagina principală sunt din nou o singură capsulă (27 dec).
 - v296: ferestrele urcă de jos pe telefon și se trag în jos ca să le închizi, apăsare la fel peste tot, treceri line între pagini, iar în Blocuri piesa zboară înapoi în tavă (27 dec).
 - v295: Schițe: butonul cu lupă mărește tabla; o muți cu două degete, trăgând de numere sau cu „Mută”
 - v294: „Nouă” se cheamă acum „Cifre” (EN Numbers), în toate limbile; playpastelo.com/cifre duce la joc

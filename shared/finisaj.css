@@ -20,6 +20,9 @@
 
 /* suprafețe: contur fin și umbră în două straturi, în locul unei pete */
 :root body .card, :root body .mCard, :root body #menu #mMis, :root body .ico { box-shadow: var(--lift); }
+/* două butoane într-o capsulă (prieteni + setări, pagina principală): umbra o are capsula, nu fiecare buton */
+:root body .duo2 { box-shadow: var(--lift); }
+:root body .duo2 .ico { box-shadow: none; }
 
 /* apăsarea: același răspuns, în clipa atingerii, peste tot */
 :root button, :root a.big, :root a.ico, :root [role="button"] { transition: transform .16s var(--ease-out), background-color .15s ease, filter .15s ease, opacity .15s ease; }

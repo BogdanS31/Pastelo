@@ -636,3 +636,4 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Ferestrele făcute din cod (`.pdMod`, `.plM`) ies cu `PFIN.out(el)`, nu cu `el.remove()`.
 - Blocuri: `__drop` ține eliberarea piesei (întoarcere în tavă cu viteza degetului, alunecare în căsuțe 90 ms, rotire pe drum). Golirea unei linii ține 470 ms (era 720). Vecinii nu mai tresar la o piesă pusă fără linie. În modul ușor eliberarea e cea veche.
 - Probe: toate ferestrele deschise și trase, în ro, ru și de, noaptea, cu text mare, pe lat și pe calculator; 137 de mutări în Blocuri, cu tabla comparată după fiecare.
+- v297: butoanele `.ico` puse într-o capsulă (`.duo2`) nu primesc umbră proprie; altfel par două cercuri suprapuse.
