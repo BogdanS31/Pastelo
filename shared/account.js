@@ -669,6 +669,8 @@
     synced: function () { return synced; },   // progresul contului a fost potrivit cu cel de aici (shared/cadou.js așteaptă asta)
     // eticheta butonului de cont (fără să încarce biblioteca dacă nu e cazul)
     label: function () { var x = L(), m = meta(), u = user || (signedBefore && m.email ? { email: m.email } : null); return u ? x.btnIn.replace("{e}", u.email || "") : x.btnOut; },
+    // butonul de cont din capul profilului: adresa (gol = neconectat) și textele lui
+    info: function () { var x = L(), m = meta(), e = user ? user.email || x.title : signedBefore && m.email ? m.email : ""; return { email: e, title: x.title, pitch: x.pitch, go: { ro: "Conectează-te", en: "Sign in", ru: "Войти", es: "Inicia sesión", pt: "Entrar", fr: "Se connecter", de: "Anmelden", it: "Accedi" }[(window.PL && PL.code) || document.documentElement.lang] || "Sign in" }; },
     onChange: function (f) { listeners.push(f); }
   };
 })();

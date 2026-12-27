@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v303: butonul de cont stă sus în profil: card colorat până te conectezi, apoi rând cu adresa (27 dec)
 - v302: numele jocului din bara de sus stă pe mijloc în toate jocurile (27 dec)
 - v301: Suma 10: butonul cu lupă face cifrele mai mari, iar tabla rămâne toată pe ecran și nu se mai mișcă (27 dec)
 - v300: Suma 10: butonul cu lupă mărește cifrele; tabla se mută cu degetul. Licențe: pagina nu se mai mișcă lateral pe telefoane mici (27 dec)
