@@ -1,4 +1,4 @@
-/* Pastelo Nuanțe – adaptorul pentru Duel live (logica comună e în shared/live.js).
+/* Pastelo Nuanțe – adaptorul pentru Duel 1v1 (logica comună e în shared/live.js).
    Cursă: amândoi primesc aceeași grilă (mărime medie, fără „Vezi grila” și fără indicii). Câștigă cine o aranjează primul.
    Dacă trec 3 minute, câștigă cine are mai multe pătrățele la locul lor. Jos: timpul, adversarul, câte are la locul lor
    și grila lui în mic, în culorile voastre (aceeași grilă). */

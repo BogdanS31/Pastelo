@@ -1,4 +1,4 @@
-/* Pastelo Parking – adaptorul pentru Duel live (logica comună e în shared/live.js).
+/* Pastelo Parking – adaptorul pentru Duel 1v1 (logica comună e în shared/live.js).
    Cursă: amândoi primesc aceleași trei parcări, alese din sămânța camerei; câștigă cine le termină primul. O atingere te trimite la pornirea parcării.
    Adversarul se vede ca o mașină albastră, transparentă, pe aceeași parcare. Vederea trimisă: x,y,unghi (în sutimi de radian, 0–628),parcarea. */
 (function () {

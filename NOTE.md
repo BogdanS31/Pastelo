@@ -716,3 +716,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - `suma10` și `nuante` rescriu `className` la `#mFree`, deci plăcile se recunosc după loc (`.mT2 > .mCard`), nu după o clasă.
 - Un joc nou folosește din prima acest meniu.
 - Prima pagină: punctele de sub carusel (`#ndots`) se ating și se trag cu degetul; zona lor are 44 px înălțime. Cât ții degetul, `scroll-snap` e oprit.
+
+## v320 – „Duel 1v1”
+
+- Cerut de Bogdan pe 29 decembrie: jocul online în doi se cheamă la fel peste tot, „Duel 1v1” (Blocuri, Nuanțe, Parking: `shared/live.js`; Golf, Biliard, XO: `nT` din `texte.js`). Pe prima pagină, cardurile și raftul lor au eticheta `.vsTag` / `.vs`. Un joc nou cu online primește și el eticheta în `.info`.

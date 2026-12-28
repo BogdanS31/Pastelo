@@ -1,4 +1,4 @@
-/* Pastelo Blocuri – adaptorul pentru Duel live (logica comună e în shared/live.js).
+/* Pastelo Blocuri – adaptorul pentru Duel 1v1 (logica comună e în shared/live.js).
    Partida: 3 minute de Clasic cu aceeași sămânță (primele piese identice; apoi jocul alege piesele după tabla fiecăruia).
    Câștigă scorul mai mare. Jos: timpul, adversarul, scorul și tabla lui în mic. */
 (function () {

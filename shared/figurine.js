@@ -3,7 +3,7 @@
    Culoarea jeleului rămâne a temei (în joc) sau a profilului (pe pagina principală);
    urechile de pisică folosesc aceeași culoare prin currentColor.
    Tipuri: free = gratuită, buy și theme = doar cu Pastelo Plus (theme = asortată cu o temă),
-   duel = doar din Duel live: la un prag de puncte de duel sau la o insignă de duel (need.k / need.n).
+   duel = doar din Duel 1v1: la un prag de puncte de duel sau la o insignă de duel (need.k / need.n).
    Pastelo Plus le include pe toate, în afară de cele de duel. */
 (function () {
   var INK = "#4a4458";
@@ -67,7 +67,7 @@
       acc: '<ellipse cx="20" cy="7.8" rx="15.5" ry="3.1" fill="#f2d6a2"/><path d="M12 7.8C12 1 28 1 28 7.8z" fill="#f2c879"/>' +
            '<rect x="12.2" y="5" width="15.6" height="2.3" fill="#a8d8a0"/>' +
            '<g fill="#f5c6d6"><circle cx="26" cy="4.3" r="1.2"/><circle cx="27.6" cy="5.6" r="1.2"/><circle cx="26" cy="7" r="1.2"/><circle cx="24.4" cy="5.6" r="1.2"/></g><circle cx="26" cy="5.6" r=".9" fill="#f8e29a"/>' },
-    // se câștigă doar în Duel live (contra altor jucători), nu se cumpără și nu vin cu Pastelo Plus
+    // se câștigă doar în Duel 1v1 (contra altor jucători), nu se cumpără și nu vin cu Pastelo Plus
     { id: "gladiator", type: "duel", rare: "gold", need: { k: "pts", n: 300 }, ro: "Gladiator", en: "Gladiator",
       acc: '<path d="M18.6 3.6C17.6 -2.6 21.4 -8 27.6 -7.4 24.4 -5.6 23 -1.6 22 3.6z" fill="#f4a3a3"/><path d="M20.2 3.4C19.8 -0.8 22 -4.6 25.4 -5.6" stroke="#e58a8a" stroke-width=".7" fill="none"/><path d="M6.2 15.2C6.6 7 12.4 2.6 20 2.6s13.4 4.4 13.8 12.6h-3.6c-.4-1.6-1.4-2.6-3-2.6H12.8c-1.6 0-2.6 1-3 2.6z" fill="#d3d9e3" stroke="#9aa3b3" stroke-width=".8" stroke-linejoin="round"/><path d="M9 9.2C11.4 6 15.4 4.4 20 4.4" stroke="#fff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".8"/><circle cx="11.4" cy="12.4" r=".8" fill="#9aa3b3"/><circle cx="28.6" cy="12.4" r=".8" fill="#9aa3b3"/><circle cx="20" cy="9" r=".8" fill="#9aa3b3"/>' },
     { id: "hero", type: "duel", rare: "diamond", need: { k: "bs", n: 5, badge: "liveSt" }, ro: "Eroul neînvins", en: "Unbeaten hero",
@@ -83,7 +83,7 @@
   function byId(id) { for (var i = 0; i < FIGS.length; i++) if (FIGS[i].id === id) return FIGS[i]; return FIGS[0]; }
   function plus() { return get("plus", false) === true || get("free", false) === true; }
 
-  // statisticile din Duel live (blocuri/live.js): pts = puncte de duel, w = victorii, bs = cea mai lungă serie, cb = răsturnări
+  // statisticile din Duel 1v1 (blocuri/live.js): pts = puncte de duel, w = victorii, bs = cea mai lungă serie, cb = răsturnări
   function live() {
     var o = get("live", {}); if (!o || typeof o !== "object") o = {};
     if (o.pts == null && o.p) o.pts = (+o.w || 0) * 30 + Math.max(0, (+o.p || 0) - (+o.w || 0)) * 10;   // jucătorii de dinainte de puncte
@@ -160,15 +160,15 @@
     el.classList.toggle("figGlG", k === "gold"); el.classList.toggle("figGlD", k === "diamond");
   }
   function rareClass(f) { f = typeof f === "string" ? byId(f) : f; return f && f.rare === "gold" ? "figGold" : f && f.rare === "diamond" ? "figDiamond" : ""; }
-  // la apăsarea pe o figurină de duel blocată: „Doar în Duel live · 300 puncte de duel (120/300)”
-  var ONLY = { ro: "Doar în Duel live", en: "Live duel only", ru: "Только в живой дуэли", es: "Solo en el duelo en vivo", pt: "Só no duelo ao vivo", fr: "Seulement en duel en direct", de: "Nur im Live-Duell", it: "Solo nel duello dal vivo" };
+  // la apăsarea pe o figurină de duel blocată: „Doar în Duel 1v1 · 300 puncte de duel (120/300)”
+  var ONLY = { ro: "Doar în Duel 1v1", en: "Live duel only", ru: "Только в живой дуэли", es: "Solo en el duelo en vivo", pt: "Só no duelo ao vivo", fr: "Seulement en duel en direct", de: "Nur im Live-Duell", it: "Solo nel duello dal vivo" };
   function lockText(f) { var c = (window.PL && PL.code) || "ro"; return (ONLY[c] || ONLY.en) + " · " + needText(f); }
   // cum se obține o figurină blocată, în propoziții întregi (profilul de pe pagina principală)
   var HOW = {
     plus: { ro: "Vine cu Pastelo Plus.", en: "Comes with Pastelo Plus.", ru: "Входит в Pastelo Plus.", es: "Viene con Pastelo Plus.", pt: "Vem com o Pastelo Plus.", fr: "Comprise dans Pastelo Plus.", de: "Ist in Pastelo Plus enthalten.", it: "È inclusa in Pastelo Plus." },
-    pts: { ro: "Se câștigă în Duel live, când strângi {n} de puncte de duel. Acum ai {h}.", en: "Earned in Live duel, once you collect {n} duel points. You have {h}.", ru: "Даётся в живой дуэли, когда наберёшь {n} очков дуэли. У тебя {h}.", es: "Se gana en el duelo en vivo al juntar {n} puntos de duelo. Tienes {h}.", pt: "Você ganha no duelo ao vivo ao juntar {n} pontos de duelo. Você tem {h}.", fr: "Se gagne en duel en direct, avec {n} points de duel. Tu en as {h}.", de: "Gibt es im Live-Duell, sobald du {n} Duellpunkte hast. Du hast {h}.", it: "Si ottiene nel duello dal vivo con {n} punti duello. Ne hai {h}." },
-    bs: { ro: "Se câștigă în Duel live, cu {n} victorii la rând. Cea mai lungă serie a ta: {h}.", en: "Earned in Live duel, with {n} wins in a row. Your longest streak: {h}.", ru: "Даётся в живой дуэли за {n} побед подряд. Твоя лучшая серия: {h}.", es: "Se gana en el duelo en vivo con {n} victorias seguidas. Tu mejor racha: {h}.", pt: "Você ganha no duelo ao vivo com {n} vitórias seguidas. Sua maior sequência: {h}.", fr: "Se gagne en duel en direct, avec {n} victoires d'affilée. Ta plus longue série : {h}.", de: "Gibt es im Live-Duell für {n} Siege in Folge. Deine längste Serie: {h}.", it: "Si ottiene nel duello dal vivo con {n} vittorie di fila. La tua serie più lunga: {h}." },
-    cb: { ro: "Se câștigă în Duel live, când învingi după ce ai fost mult în urmă.", en: "Earned in Live duel, when you win after trailing far behind.", ru: "Даётся в живой дуэли за победу после большого отставания.", es: "Se gana en el duelo en vivo si vences tras ir muy por detrás.", pt: "Você ganha no duelo ao vivo ao vencer depois de ficar bem para trás.", fr: "Se gagne en duel en direct, si tu gagnes après avoir été largement mené.", de: "Gibt es im Live-Duell, wenn du nach großem Rückstand gewinnst.", it: "Si ottiene nel duello dal vivo se vinci dopo essere stato molto indietro." }
+    pts: { ro: "Se câștigă în Duel 1v1, când strângi {n} de puncte de duel. Acum ai {h}.", en: "Earned in Live duel, once you collect {n} duel points. You have {h}.", ru: "Даётся в живой дуэли, когда наберёшь {n} очков дуэли. У тебя {h}.", es: "Se gana en el duelo en vivo al juntar {n} puntos de duelo. Tienes {h}.", pt: "Você ganha no duelo ao vivo ao juntar {n} pontos de duelo. Você tem {h}.", fr: "Se gagne en duel en direct, avec {n} points de duel. Tu en as {h}.", de: "Gibt es im Live-Duell, sobald du {n} Duellpunkte hast. Du hast {h}.", it: "Si ottiene nel duello dal vivo con {n} punti duello. Ne hai {h}." },
+    bs: { ro: "Se câștigă în Duel 1v1, cu {n} victorii la rând. Cea mai lungă serie a ta: {h}.", en: "Earned in Live duel, with {n} wins in a row. Your longest streak: {h}.", ru: "Даётся в живой дуэли за {n} побед подряд. Твоя лучшая серия: {h}.", es: "Se gana en el duelo en vivo con {n} victorias seguidas. Tu mejor racha: {h}.", pt: "Você ganha no duelo ao vivo com {n} vitórias seguidas. Sua maior sequência: {h}.", fr: "Se gagne en duel en direct, avec {n} victoires d'affilée. Ta plus longue série : {h}.", de: "Gibt es im Live-Duell für {n} Siege in Folge. Deine längste Serie: {h}.", it: "Si ottiene nel duello dal vivo con {n} vittorie di fila. La tua serie più lunga: {h}." },
+    cb: { ro: "Se câștigă în Duel 1v1, când învingi după ce ai fost mult în urmă.", en: "Earned in Live duel, when you win after trailing far behind.", ru: "Даётся в живой дуэли за победу после большого отставания.", es: "Se gana en el duelo en vivo si vences tras ir muy por detrás.", pt: "Você ganha no duelo ao vivo ao vencer depois de ficar bem para trás.", fr: "Se gagne en duel en direct, si tu gagnes après avoir été largement mené.", de: "Gibt es im Live-Duell, wenn du nach großem Rückstand gewinnst.", it: "Si ottiene nel duello dal vivo se vinci dopo essere stato molto indietro." }
   };
   function howText(f) {
     if (!f || f.type === "free") return "";
