@@ -55,6 +55,13 @@
       for (i = 0; i < 10; i++) runs(V.map(function (l) { return l[i]; }).join("")).reverse().forEach(function (v, k) { o += txt(X0 + i * S + 8.5, Y0 - 6 - k * 12, 12.5, v); });
       return wrap("#e5dffc", o + '<g transform="translate(288 150) rotate(38)"><rect x="-11" y="-74" width="22" height="78" rx="4" fill="#ffdc80"/><path d="M-4-60V4M4-60V4" stroke="#f0be55" stroke-width="2.2"/><rect x="-11" y="-82" width="22" height="18" rx="6" fill="#f7a8bd"/><rect x="-11" y="-68" width="22" height="7" fill="#a29cc0"/><path d="M-11 3h22L0 30z" fill="#ffe2b8"/><path d="M-4.5 19h9L0 30z" fill="#6d6a86"/></g>');
     },
+    xo: function () {
+      // o partidă câștigată de X pe diagonală; tabla iese puțin din cadru, ca pe o foaie de caiet
+      var o = "", i, LX = "M17 19C36 36 62 64 83 82M82 17C64 37 36 62 18 83", LO = "M52 13C27 12 13 30 13 51C13 73 30 87 50 87C72 87 87 71 87 50C87 28 73 14 52 13";
+      function s(x, y, k) { return '<g transform="translate(' + (96 + x * 58) + " " + (22 + y * 58) + ') scale(.52)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="15"><path d="' + (k ? LO : LX) + '" stroke="' + (k ? "#4d97d3" : "#dd6a80") + '" transform="translate(0 5)"/><path d="' + (k ? LO : LX) + '" stroke="' + (k ? "#74b9ee" : "#f58ea0") + '"/><path d="' + (k ? "M24 29C31 20 39 17 47 17" : "M20 17C25 21 31 27 36 32") + '" stroke="#fff" stroke-width="3.6" opacity=".55"/></g>'; }
+      for (i = 1; i < 3; i++) o += '<path d="M' + (93 + i * 58) + " 22V194M97 " + (19 + i * 58) + 'H263" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
+      return wrap("#ffdfe4", dots("#fff", 16) + o + '<path d="M108 34L252 178" stroke="#ffb3c0" stroke-width="26" stroke-linecap="round"/>' + s(0, 0) + s(1, 1) + s(2, 2) + s(2, 0, 1) + s(0, 2, 1));
+    },
     noua: function () {
       // tabla de sudoku: careul din mijloc e gata și sub el se vede o bucată din desen
       var S = 44, D = ["", "#ffc3d0", "#ffd1ae", "#ffe697", "#dbec9f", "#abe7c3", "#a8e4ea", "#b8d6ff", "#cbc6f9", "#edc4f0"], V = ["4 7 . 5 . 9 1 . 6", ". 2 8 . . . . 3 .", "9 . 1 . . . 8 . 5", "3 . 6 . . . . 9 2", ". 5 . 8 1 6 . 4 ."], H = { "0,0": 4, "8,0": 6, "2,1": 8, "6,2": 8, "0,3": 3, "7,3": 9, "1,4": 5, "5,4": 6 }, o = "";

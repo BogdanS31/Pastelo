@@ -51,7 +51,7 @@
   function hasProgress(o) {
     if (gamesIn(o) > 0) return true;
     for (var k in o) {
-      if (/^pst_(w_|wlv_|wday|day$|duels|nu_games|s10_games|pz_games|pc_games|tr_games|sd_games|sc_games)/.test(k)) return true;
+      if (/^pst_(w_|wlv_|wday|day$|duels|nu_games|s10_games|pz_games|pc_games|tr_games|sd_games|sc_games|xo_games)/.test(k)) return true;
       if (/^pst_(hist|badges)$/.test(k)) { try { if ((JSON.parse(o[k]) || []).length) return true; } catch (e) {} }
     }
     return false;
@@ -619,7 +619,7 @@
     try { days = (JSON.parse(o.pst_hist || "[]") || []).length; } catch (e) {}
     var wp = 0; try { for (var k in o) if (/^pst_w_stats/.test(k)) wp += +(JSON.parse(o[k]) || {}).played || 0; } catch (e) {}
     try { wp += +JSON.parse(o.pst_nu_games || "0") || 0; } catch (e) {}
-    try { wp += (+JSON.parse(o.pst_s10_games || "0") || 0) + (+JSON.parse(o.pst_pz_games || "0") || 0) + (+JSON.parse(o.pst_pc_games || "0") || 0) + (+JSON.parse(o.pst_tr_games || "0") || 0) + (+JSON.parse(o.pst_sd_games || "0") || 0) + (+JSON.parse(o.pst_sc_games || "0") || 0); } catch (e) {}
+    try { wp += (+JSON.parse(o.pst_s10_games || "0") || 0) + (+JSON.parse(o.pst_pz_games || "0") || 0) + (+JSON.parse(o.pst_pc_games || "0") || 0) + (+JSON.parse(o.pst_tr_games || "0") || 0) + (+JSON.parse(o.pst_sd_games || "0") || 0) + (+JSON.parse(o.pst_sc_games || "0") || 0) + (+JSON.parse(o.pst_xo_games || "0") || 0); } catch (e) {}
     return mins >= 15 || games + wp >= 6 || days >= 2;
   }
   var nudgeEl = null;

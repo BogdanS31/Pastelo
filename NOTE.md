@@ -641,3 +641,12 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - v301, Suma 10: butonul cu lupă de lângă „Indiciu” face cifrele mai mari (`Z`, `zoomed`, `layout` în `suma10/index.html`; alegerea în `pst_s10_zm`). Tabla rămâne toată la vedere și nu se mișcă, cum a cerut Bogdan (v300 o mărea cu derulare, scos): ia toată lățimea ecranului, spațiile scad la 2 px, cifra crește la .68 din căsuță. Doar pe telefon ținut drept.
 - v302: numele jocului din bara de sus stă pe mijlocul ecranului în toate jocurile (regula din coada `shared/finisaj.css`); sub 360 px (Cuvinte: 375) rămâne între butoane, altfel le-ar atinge.
 - v303: butonul de cont stă sus în „Profilul tău” (`.accTop`, textele din `PACC.info()`): card colorat cât timp nu ești conectat, rând liniștit cu adresa după conectare. În Setări a rămas cum era.
+
+## v304 – XO (X și 0 clasic)
+
+- Folderul `xo/`: `motor.js` (XO: reguli și adversarul din telefon; „greu” nu pierde niciodată, verificat pe toate partidele posibile), `net.js` (XON: duelul live), `texte.js` (XOTX, 8 limbi), `joc.js`, `stil.css`. Semnele și tabla sunt desenate din cod.
+- Numele: „XO” în toate limbile. E numele obișnuit al jocului, deci nu-l putem apăra ca marcă; marca rămâne „Pastelo”. Nu-l folosim singur, ca nume de firmă sau pe haine ori muzică.
+- **Fără provocare zilnică, misiuni, insigne sau clasament**: `misG()` din pagina principală îl sare, iar totalul zilei (`D.tot`) nu s-a schimbat. Pe card nu apare niciodată „gata azi”.
+- Duelul: canalele Supabase Realtime `pastelo-xo-cauta` și `pastelo-xo-<cod>`, fără tabele. Nu folosește `shared/live.js`, fiindcă acolo cei doi joacă deodată; aici mută pe rând. Fiecare telefon trimite toată starea (runda, șirul mutărilor, scorul), prin prezență și printr-un mesaj rapid; așa se repară singur după o întrerupere. Șirul primit trece prin `XO.valid`. 30 s pe mutare (apoi telefonul pune semnul într-un loc liber), 25 s de așteptat la o deconectare, semnele se schimbă la fiecare rundă. Invitația: `/xo/?live=COD`.
+- Conexiunea se deschide abia când cineva apasă „Joacă online”. Rezultatele nu dau puncte și nu se scriu în jurnalul de dueluri.
+- Pagina principală are 10 jocuri: pe calculator primul card ține un rând întreg, iar în ziua plină trofeul ține cât două.
