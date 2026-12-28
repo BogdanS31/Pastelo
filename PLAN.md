@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v309: Parking: duel live 1 contra 1, trei parcări, câștigă cine le termină primul
 - v308: Parking: 20 de niveluri grele (capitolele Grele și Fără greșeală), fără puncte de ghidaj și fără nicio atingere; punctele se pot opri și la celelalte.
 - v307: imaginea de distribuire a paginii principale are toate cele 11 jocuri.
 - v306: Parking, joc nou de parcat mașina: volan, săgeți sau bară, 60 de niveluri în șase capitole, provocarea zilei cu clasament, misiuni, 4 insigne, 8 limbi. De făcut mai târziu: remorcă, duel.

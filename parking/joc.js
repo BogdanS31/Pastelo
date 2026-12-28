@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   if (!window.PKM || PKM.API !== 1 || !window.PKTX || !window.PKN || !window.PKD) {   // pagină și fișiere din versiuni diferite: luăm totul din nou
-    try { var nrx = +sessionStorage.getItem("pst_mix") || 0; if (nrx < 3) { sessionStorage.setItem("pst_mix", nrx + 1); fetch("../version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { return Promise.all(["motor.js", "niveluri.js", "texte.js", "desen.js", "joc.js", "stil.css"].map(function (f) { return fetch(f + "?v=" + j.v, { cache: "reload" }); })).then(function () { var u = new URL(location.href); u.searchParams.set("v", j.v); location.replace(u.href); }); }); } } catch (e) {}
+    try { var nrx = +sessionStorage.getItem("pst_mix") || 0; if (nrx < 3) { sessionStorage.setItem("pst_mix", nrx + 1); fetch("../version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { return Promise.all(["motor.js", "niveluri.js", "texte.js", "desen.js", "live.js", "joc.js", "stil.css"].map(function (f) { return fetch(f + "?v=" + j.v, { cache: "reload" }); })).then(function () { var u = new URL(location.href); u.searchParams.set("v", j.v); location.replace(u.href); }); }); } } catch (e) {}
     return;
   }
   try { sessionStorage.removeItem("pst_mix"); } catch (e) {}
@@ -67,30 +67,30 @@
   function culori(n, s) { n.ob.forEach((o, j) => { o.k = 1 + (j * 5 + s) % 6; }); n.mers.forEach((m, j) => { m.k = [2, 4, 5][j]; }); n.nr = s; return n; }
 
   // ---------- starea ----------
-  // mod: "zi" sau "nivel". J: n nivelul, A mașina, vit viteza, lov atingeri, h indicii, man manevre, t secunde, dr urma, faza "joc" / "gata" / "pierdut" / "stop"
-  let mod = "nivel", J = null, pz = null, vol = 0, ped = 0, tasta = 0, taste = false, ultim = 0, folosit = 0, folN = -1, gen = 0;
+  // mod: "zi", "nivel" sau "duel" (DU: sămânța, cele trei parcări, i = câte sunt gata, mașina adversarului). J: n nivelul, A mașina, vit viteza, lov atingeri, h indicii, man manevre, t secunde, dr urma, faza "joc" / "gata" / "pierdut" / "stop"
+  let DU = null, mod = "nivel", J = null, pz = null, vol = 0, ped = 0, tasta = 0, taste = false, ultim = 0, folosit = 0, folN = -1, gen = 0;
   const strateg = n => n.par + (n.par <= 1 || n.x ? 1 : 2), secunde = () => Math.floor(J.t) + 10 * (J.lov + J.h), steleA = () => Math.min(J.h ? 2 : 3, M.stele(J.lov, J.man, J.lim));
-  const live = () => J && J.faza === "joc" && !anyMenu();
+  const live = () => J && J.faza === "joc" && !anyMenu() && !(mod === "duel" && (DU.lock || DU.stop));
   function spune(s, mare) { const h = $("hint"); if (h._s === s) return; h._s = s; h.textContent = s || "\u00a0"; h.classList.toggle("mare", !!mare); }
   function begin(m, o) {
     o = o || {}; gen++; mod = m; ["winMod", "giveMod", "comMod"].forEach(i => $(i).classList.remove("on")); const d = dayKey(), nr = m === "zi" ? 0 : Math.max(0, Math.min(TOT - 1, o.nr || 0));
-    const n = culori(m === "zi" ? aZilei(d) : M.expand(lin(nr)), m === "zi" ? 3 : nr), T = M.TIP[n.st.tip], dn = m === "zi" ? get("pk_day", null) : null; let v = m === "zi" ? get("pk_Z", null) : null; if (v && (v.d !== d || !v.A)) v = null;
+    const n = culori(m === "zi" ? aZilei(d) : m === "duel" ? parcare(DU.i) : M.expand(lin(nr)), m === "zi" ? 3 : m === "duel" ? DU.i : nr), T = M.TIP[n.st.tip], dn = m === "zi" ? get("pk_day", null) : null; let v = m === "zi" ? get("pk_Z", null) : null; if (v && (v.d !== d || !v.A)) v = null;
     J = { n, nr, d, tip: n.st.tip, lim: strateg(n), A: { ...n.st, ...T, k: 0, v: 0 }, vit: 0, lov: 0, h: 0, man: 0, dir: 0, t: 0, stat: 0, faza: "joc", dr: [], mers: n.mers.map(q => ({ ...q, x: q.x === undefined ? (q.d > 0 ? q.de : q.la) : q.x, sta: 0 })), pauza: 0, scut: 0, ind: 0, conf: [], fin: 0, c: [], k: 0 };
     if (m === "nivel" && folN !== nr) { folN = nr; folosit = 0; } if (v) { J.lov = v.l; J.h = v.h; J.t = v.t; J.man = v.m; J.dir = v.dir || 0; folosit = v.h; if (!M.atinge({ ...J.A, x: v.A[0], y: v.A[1], a: v.A[2] }, n.ob)) Object.assign(J.A, { x: v.A[0], y: v.A[1], a: v.A[2] }); } else if (m === "zi") folosit = 0;
-    J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, dir: 1 }); vol = 0; ped = 0; tasta = 0; pedale(); arata(); try { sessionStorage.setItem("pst_scr_pk", JSON.stringify({ m, d, nr })); } catch (e) {}
+    J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, dir: 1 }); vol = 0; ped = 0; tasta = 0; pedale(); arata(); try { if (m === "duel") sessionStorage.removeItem("pst_scr_pk"); else sessionStorage.setItem("pst_scr_pk", JSON.stringify({ m, d, nr })); } catch (e) {} document.body.classList.toggle("duel", m === "duel");
     $("modeT").textContent = m === "zi" ? L.day : f(L.lev, { n: nr + 1 }); $("menu").classList.remove("on"); $("app").classList.remove("gata"); if (m === "nivel") set("pk_cap", Math.floor(nr / 10));
     if (dn && dn.d === d) { const e = M.drum(n).pop(); Object.assign(J.A, { x: e.x, y: e.y, a: e.a }); Object.assign(J, { t: dn.t - 10 * (dn.l + dn.h), lov: dn.l, h: dn.h, man: dn.m, prec: dn.p, ste: dn.st, faza: "stop", fin: 9, dr: (dn.tr || []).map(q => ({ x: q[0], y: q[1], a: q[2] })) }); if (J.dr.length) Object.assign(J.A, J.dr[J.dr.length - 1]); masoara(); cifre(); spune(L.won); $("app").classList.add("gata"); showEnd(true, true); return; }
-    masoara(); cifre(); spune(v && v.m ? L.back : n.x ? L.grea : L.tips[n.k]);
+    masoara(); cifre(); spune(m === "duel" ? f(L.dLot, { n: DU.i + 1 }) + " " + L.tips[n.k] : v && v.m ? L.back : n.x ? L.grea : L.tips[n.k]);
   }
   function masoara() { if (!J || $("menu").classList.contains("on")) return; const b = $("loc"); if (!b.clientWidth) return; pz = panza($("cv"), b.clientWidth, b.clientHeight, true); straturi(pz, J.n); if (J.faza === "joc") for (let i = 1; i < J.dr.length; i++) urma(pz.creta.g, J.dr[i - 1], J.dr[i], J.dr[i].dir, 0, 0, J.tip); }
   function text(e, s) { if (e._s !== s) e.textContent = e._s = s; }
-  function cifre() { text($("scT"), mmss(mod === "zi" ? secunde() : J.t)); text($("scL"), J.n.x ? L.fara : L.tch + " " + J.lov + (mod === "zi" ? "" : "/3")); text($("scM"), L.mov + " " + J.man + "/" + J.lim); const h = hintsLeft(), b = $("hintBtn"); text(b.lastChild, "" + h); b.disabled = J.faza !== "joc" || h <= 0; $("redoBtn").disabled = J.faza !== "joc"; }
+  function cifre() { text($("scT"), mmss(mod === "zi" ? secunde() : J.t)); text($("scL"), J.n.x ? L.fara : L.tch + " " + J.lov + (mod === "zi" ? "" : "/3")); text($("scM"), L.mov + " " + J.man + "/" + J.lim); const h = hintsLeft(), b = $("hintBtn"); text(b.lastChild, "" + h); b.disabled = J.faza !== "joc" || h <= 0 || mod === "duel"; $("redoBtn").disabled = J.faza !== "joc"; }
   function save() { if (!J || mod !== "zi" || J.faza !== "joc" || !J.man) return; set("pk_Z", { d: J.d, A: [J.A.x, J.A.y, J.A.a].map(x => Math.round(x * 1000) / 1000), l: J.lov, h: J.h, t: Math.floor(J.t), m: J.man, dir: J.dir }); }
 
   // ---------- mersul ----------
   function plus10() { if (mod !== "zi") return; const e = document.createElement("i"); e.className = "p30"; e.textContent = L.plus; $("scT").parentNode.appendChild(e); setTimeout(() => e.remove(), 1300); }
   function lovit(o) {
-    J.vit = 0; J.pauza = .25; if (J.scut > 0) return; J.scut = 1; J.lov++; J.zgl = .35; SND.hit(); buzz(40); plus10();
+    J.vit = 0; J.pauza = .25; if (J.scut > 0) return; J.scut = 1; J.lov++; J.zgl = .35; SND.hit(); buzz(40); plus10(); if (mod === "duel") { laStart(); spune(L.dHit); return; }
     if (o && o.f === "c") { o.jos = true; o.ra = J.A.a; o.x += Math.cos(J.A.a) * J.dir * 14; o.y += Math.sin(J.A.a) * J.dir * 14; }
     if (mod !== "zi" && J.lov >= (J.n.x ? 1 : 3)) { J.faza = "pierdut"; J.fin = 0; spune(J.n.x ? L.outG : L.out); } else spune(o && o.f === "r" ? L.duck : L.au); cifre();
   }
@@ -120,7 +120,9 @@
     if (J.faza === "joc") cifre(); SND.motor(Math.abs(J.vit), !!ped);
   }
   function rar(dr) { const k = Math.max(1, Math.ceil(dr.length / 90)); return dr.filter((_, i) => i % k === 0 || i === dr.length - 1).map(q => [Math.round(q.x), Math.round(q.y), Math.round(q.a * 100) / 100]); }
+  function laStart() { Object.assign(J.A, J.n.st, { v: 0 }); J.vit = 0; J.dir = 0; J.k = 0; J.stat = 0; J.pauza = .7; J.dr = [{ x: J.A.x, y: J.A.y, a: J.A.a, dir: 1 }]; vol = 0; arata(); masoara(); }
   function castiga() {
+    if (mod === "duel") { J.faza = "gata"; J.fin = 0; J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, dir: J.dir }); DU.i++; SND.motor(-1); SND.win(); buzz([15, 50, 25]); spune(L.W[1]); try { sessionStorage.setItem("pst_pk_du", JSON.stringify({ s: DU.seed, i: DU.i })); } catch (e) {} if (DU.i >= 3 && window.__pkDuelEnd) __pkDuelEnd(); return; }
     J.faza = "gata"; J.fin = 0; J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, dir: J.dir }); J.prec = M.precizie(J.A, J.n.t); J.ste = steleA(); SND.motor(-1); SND.win(); buzz([15, 50, 25]); spune(L.won); $("app").classList.add("gata"); for (let i = 0; i < 40; i++) J.conf.push({ x: J.A.x, y: J.A.y, u: Math.random() * 6.28, v: 50 + Math.random() * 130, k: i % 6, r: 2.5 + Math.random() * 3 });
     set("pk_games", (get("pk_games", 0) || 0) + 1); const o = lv(), rep = mod === "nivel" && get("pk_ult", -1) === J.nr;
     if (mod === "nivel") { if (J.ste > (o[J.nr] || 0)) { o[J.nr] = J.ste; set("pk_lv", o); } set("pk_ult", J.nr); }
@@ -141,7 +143,7 @@
   // ---------- indiciul: drumul bun ----------
   function hintsLeft() { return Math.max(0, 3 - folosit) + PCH.bank(); }
   function indiciu() { if (!live() || J.ind > 0 || hintsLeft() <= 0) return; if (folosit >= 3) { if (!PCH.take()) return; } else folosit++; J.h++; J.ind = 7; J.dm = M.drum(J.n); plus10(); SND.tic(); spune(L.hin); cifre(); if (J.man) save(); }
-  function redo() { if (!J || J.faza !== "joc") return; if (mod !== "zi") return begin("nivel", { nr: J.nr }); Object.assign(J.A, J.n.st, { v: 0 }); J.vit = 0; J.dr = [{ x: J.A.x, y: J.A.y, a: J.A.a, dir: 1 }]; J.k = 0; vol = 0; arata(); masoara(); spune(L.tips[J.n.k]); save(); }
+  function redo() { if (!J || J.faza !== "joc") return; if (mod === "duel") { laStart(); return; } if (mod !== "zi") return begin("nivel", { nr: J.nr }); Object.assign(J.A, J.n.st, { v: 0 }); J.vit = 0; J.dr = [{ x: J.A.x, y: J.A.y, a: J.A.a, dir: 1 }]; J.k = 0; vol = 0; arata(); masoara(); spune(L.tips[J.n.k]); save(); }
   function askRedo() { if (!J || J.faza !== "joc" || !J.man) return; if (mod !== "zi") return redo(); $("giveMod").classList.add("on"); }
 
   // ---------- desenul ----------
@@ -152,6 +154,7 @@
     if (J.faza === "joc" && !J.n.x && ghid()) {   // pe unde trec colțurile mașinii dacă apeși acum pedala
       const d = ped < 0 || !ped && J.dir < 0 ? -1 : 1; let A = J.A; g.fillStyle = D.intuneric() ? "#fff" : "#6b5db8"; for (let i = 1; i < 19; i++) { A = M.pas(A, d * 5, vol * VMAX); if (i % 2) continue; g.globalAlpha = .55 * (1 - i / 20); const c = M.colt(A); for (const q of d > 0 ? [0, 1] : [2, 3]) { D.cerc(g, c[q][0], c[q][1], 1.9); g.fill(); } } g.globalAlpha = 1;
     }
+    if (mod === "duel" && DU.op && DU.op.i === DU.i) { const o = DU.op, z = DU.zi && DU.zi.i === o.i ? DU.zi : (DU.zi = { ...o }); z.x += (o.x - z.x) * .14; z.y += (o.y - z.y) * .14; z.a += M.norm(o.a - z.a) * .14; g.globalAlpha = .42; D.masina(g, { tip: J.tip, x: z.x, y: z.y, a: z.a, k: 1 }, sv, { eu: 1 }); g.globalAlpha = 1; }
     J.n.ob.forEach(o => { if (o.f === "c") D.con(g, o, sv); }); J.mers.forEach(m => { if (m.f === "r") D.rata(g, m, sv, m.sta > 0 || RM ? 0 : t); });
     D.masina(g, J.zgl > 0 && !RM ? { ...J.A, a: J.A.a + Math.sin(J.zgl * 60) * J.zgl * .12 } : J.A, sv, { eu: 1, faruri: 1, frana: J.frana, spate: ped < 0 }); pune(g, pz.sus.c); J.mers.forEach(m => { if (m.f === "a") D.masina(g, { ...corp(m), v: 0 }, sv, { faruri: 1, frana: m.sta > 0 }); });
     if (J.faza === "gata" && J.fin < 1.5 && !RM) J.conf.forEach(c => { const e = 1 - (1 - Math.min(1, J.fin / 1.2)) ** 2; g.globalAlpha = Math.max(0, 1 - J.fin / 1.4); g.fillStyle = CURC[c.k]; D.cerc(g, c.x + Math.cos(c.u) * c.v * e, c.y + Math.sin(c.u) * c.v * e, c.r); g.fill(); }); g.globalAlpha = 1;
@@ -159,7 +162,7 @@
   function cadru(ms) {
     const dt = Math.min(.05, (ms - ultim) / 1000 || 0); ultim = ms;
     if (J && !$("menu").classList.contains("on")) {
-      if (J.faza === "joc") { if (!anyMenu()) { for (let i = 0; i < 2 && J.faza === "joc"; i++) pas(dt / 2); } else { ped = 0; tasta = 0; J.vit = 0; pedale(); SND.motor(-1); } } else if (J.faza !== "stop") { J.fin += dt; SND.motor(-1); if (J.faza === "gata" && J.fin > (RM ? .8 : 2)) showEnd(true); else if (J.faza === "pierdut" && J.fin > .9) showEnd(false); }
+      if (mod === "duel" && (DU.lock || DU.stop)) { ped = 0; tasta = 0; J.vit = 0; SND.motor(-1); } else if (J.faza === "joc") { if (!anyMenu()) { for (let i = 0; i < 2 && J.faza === "joc"; i++) pas(dt / 2); } else { ped = 0; tasta = 0; J.vit = 0; pedale(); SND.motor(-1); } } else if (J.faza !== "stop") { J.fin += dt; SND.motor(-1); if (mod === "duel") { if (J.fin > 1 && DU.i < 3) begin("duel"); } else if (J.faza === "gata" && J.fin > (RM ? .8 : 2)) showEnd(true); else if (J.faza === "pierdut" && J.fin > .9) showEnd(false); }
       deseneaza(ms / 1000);
     }
     requestAnimationFrame(cadru);
@@ -196,6 +199,16 @@
   }
   $("shareBtn").onclick = () => { const x = f(mod === "zi" ? L.inD : L.inL, { t: mmss(secunde()), n: J.nr + 1, p: J.prec }) + "\n" + here(); if (window.PSHARE) PSHARE.send({ blob: shareBlob || shareP || prepShare(), text: x, name: "pastelo-parking.png" }); else if (navigator.clipboard) navigator.clipboard.writeText(x).then(() => toast(L.copied)); };
 
+  // ---------- duel live: partea jocului (regulile duelului: parking/live.js și shared/live.js) ----------
+  // trei parcări din capitolele fără dube: una ușoară, una cu spatele sau paralelă, una din „Strada” sau „Maestru”
+  function parcare(i) { if (!DU) return null; const q = DU.l[Math.min(2, i)]; return M.expand(PKN.c[q[0]][q[1]]); }
+  function lista(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } const z = n => { h = Math.imul(h ^ h >>> 15, 2246822507) >>> 0; h = (h ^ h >>> 13) >>> 0; return h % n; }; return [[0, 3 + z(7)], [1 + z(2), z(10)], [4 + z(2), z(10)]]; }
+  window.__pkApi = {
+    start: (s, din) => { let i = 0; if (din) { if (DU && DU.seed === s && mod === "duel" && !$("menu").classList.contains("on")) { DU.stop = false; return; } try { const o = JSON.parse(sessionStorage.getItem("pst_pk_du") || "null"); if (o && o.s === s && o.i >= 0 && o.i < 3) i = o.i; } catch (e) {} } else try { sessionStorage.removeItem("pst_pk_du"); } catch (e) {} DU = { seed: s, l: lista(String(s)), i, lock: true, stop: false, op: null, zi: null }; $("helpMod").classList.remove("on"); begin("duel"); },
+    lock: on => { if (DU) DU.lock = !!on; }, stop: () => { if (DU) DU.stop = true; stai(); }, stare: () => mod === "duel" && DU && J ? { i: DU.i, A: J.A } : null,
+    inMenu: () => $("menu").classList.contains("on") || mod !== "duel", meniu: () => showMenu(), parcare, adversar: o => { if (DU) DU.op = o; }
+  };
+
   // ---------- texte și ferestre ----------
   [["h1t", "name"], ["mTitle", "name"], ["mSub", "sub"], ["giveT", "redo"], ["giveY", "redo"], ["giveN", "no"], ["giveP", "redoZ"], ["shareBtn", "share"], ["helpT", "helpT"], ["helpOk", "ok"], ["comT", "ctl"], ["comP", "ctlP"], ["comOk", "ok"], ["cZt", "day"], ["cZp", "dayP"], ["cFt", "lvT"], ["cFp", "lvP"]].forEach(x => { $(x[0]).textContent = L[x[1]]; });
   [["mSet", "set"], ["setBtn", "set"], ["mBack", "all"], ["home", "menu"], ["helpBtn", "helpT"], ["homeBtn2", "menu"], ["retryBtn", "again"], ["hintBtn", "hint"], ["redoBtn", "redo"], ["ctlBtn", "ctl"], ["sS", "stg"], ["sD", "drp"]].forEach(x => { $(x[0]).setAttribute("aria-label", L[x[1]]); $(x[0]).title = L[x[1]]; });
@@ -230,7 +243,7 @@
   $("cZgo").onclick = () => begin("zi"); $("cFgo").onclick = () => begin("nivel", { nr: urmator() }); $("home").onclick = e => { e.preventDefault(); showMenu(); }; $("homeBtn2").onclick = showMenu;
   addEventListener("resize", () => { masoara(); mini(); }); if (window.ResizeObserver) new ResizeObserver(() => { if (pz && J) { const b = $("loc"), k = b.clientWidth + "x" + b.clientHeight; if (k !== masoara.k) { masoara.k = k; masoara(); } } }).observe($("loc")); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { masoara(); mini(); });
   comenzi(); const qm = (location.search.match(/[?&]m=(day|free)\b/) || [])[1]; let scr = null; try { scr = JSON.parse(sessionStorage.getItem("pst_scr_pk") || "null"); } catch (e) {}
-  if (qm) begin(qm === "day" ? "zi" : "nivel", { nr: urmator() }); else if (scr && scr.d === dayKey() && /^(zi|nivel)$/.test(scr.m)) begin(scr.m, { nr: scr.nr }); else showMenu();
-  requestAnimationFrame(cadru); if (!get("pk_help", false)) { set("pk_help", true); setTimeout(openHelp, 400); }
+  const inv = /[?&](live|resume)=/.test(location.search); if (inv) showMenu(); else if (qm) begin(qm === "day" ? "zi" : "nivel", { nr: urmator() }); else if (scr && scr.d === dayKey() && /^(zi|nivel)$/.test(scr.m)) begin(scr.m, { nr: scr.nr }); else showMenu();
+  requestAnimationFrame(cadru); if (!inv && !get("pk_help", false)) { set("pk_help", true); setTimeout(openHelp, 400); }
   if (/[?&]test\b/.test(location.search)) window.__pk = { J: () => J, begin, aZilei, vol: v => { vol = v; arata(); }, ped: d => { ped = d; pedale(); }, pune: q => { Object.assign(J.A, q); if (!J.man) { J.man = 1; J.dir = q.dir || 1; } }, L, poza };
 })();

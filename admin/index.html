@@ -487,7 +487,7 @@
     if (!ON.length) { $("onT").innerHTML = '<tr><td class="empty">Nimeni online în acest moment.</td></tr>'; return; }
     $("onT").innerHTML = '<tr><th>Jucător</th><th>Unde</th><th>De</th><th>Țara</th><th>Limba</th><th></th></tr>' + ON.map(function (m) {
       var P = person(m), u = P.u;
-      var dl = m.d ? (m.d.s === "seek" ? '<span class="tag live">caută duel</span>' : '<span class="tag live">duel ' + (m.d.gm === "nuante" ? "Nuanțe " : "") + esc(m.d.c === "BOT" ? "cu botul" : m.d.c || "așteaptă") + (m.d.s === "play" ? " · " + fmt(m.d.my) + ":" + fmt(m.d.os) : "") + '</span>') : "";
+      var dl = m.d ? (m.d.s === "seek" ? '<span class="tag live">caută duel</span>' : '<span class="tag live">duel ' + (m.d.gm === "nuante" ? "Nuanțe " : m.d.gm === "parking" ? "Parking " : "") + esc(m.d.c === "BOT" ? "cu botul" : m.d.c || "așteaptă") + (m.d.s === "play" ? " · " + fmt(m.d.my) + ":" + fmt(m.d.os) : "") + '</span>') : "";
       return '<tr><td><div class="who"><b><span class="dot"></span>' + esc(P.nm) + (m.a ? '<span class="tag app">aplicație</span>' : "") + dl + (u && u.banned ? '<span class="tag ban">suspendat</span>' : "") + '</b><small>' + esc(P.sub) + '</small></div></td><td>' + esc(PG[m.p] || m.p) + (m.tabs > 1 ? ' <span class="tag">' + m.tabs + ' file</span>' : "") + '</td><td>' + since(m.t) + '</td><td>' + (esc(cn(P.cc)) || "–") + '</td><td>' + esc(P.lang || "") + '</td><td>' +
         (u ? '<button class="mini" data-u="' + esc(u.id) + '">Profil</button>' : "") + '</td></tr>';
     }).join("");
@@ -556,14 +556,14 @@
       var players = nm(a) + ' <span class="mut">vs</span> ' + (b ? nm(b) : r.kind === "bot" ? "Botul Pastelo" : d.s === "wait" ? "…" : "?");
       var sa = d.my || 0, sb2 = b ? (b.d.my || 0) : (d.os || 0);
       var left = d.e ? Math.max(0, Math.round((d.e - Date.now()) / 1000)) : 0;
-      return '<tr><td><b>' + esc(r.code === "BOT" ? "—" : r.code || "…") + '</b></td><td>' + (d.gm === "nuante" ? "Nuanțe" : "Blocuri") + " · " + esc(KIND[r.kind] || r.kind || "") + '</td><td>' + players + '</td><td><div class="vsx"><b class="' + (sa > sb2 ? "w" : "") + '">' + fmt(sa) + '</b><span class="mut">:</span><b class="' + (sb2 > sa ? "w" : "") + '">' + fmt(sb2) + '</b></div></td><td><span class="tag live">' + esc(PH[d.s] || d.s) + '</span></td><td>' + (d.s === "play" ? Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : "–") + '</td></tr>';
+      return '<tr><td><b>' + esc(r.code === "BOT" ? "—" : r.code || "…") + '</b></td><td>' + (d.gm === "nuante" ? "Nuanțe" : d.gm === "parking" ? "Parking" : "Blocuri") + " · " + esc(KIND[r.kind] || r.kind || "") + '</td><td>' + players + '</td><td><div class="vsx"><b class="' + (sa > sb2 ? "w" : "") + '">' + fmt(sa) + '</b><span class="mut">:</span><b class="' + (sb2 > sa ? "w" : "") + '">' + fmt(sb2) + '</b></div></td><td><span class="tag live">' + esc(PH[d.s] || d.s) + '</span></td><td>' + (d.s === "play" ? Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") : "–") + '</td></tr>';
     }).join("");
     $("duSeek").innerHTML = L.seek.length ? L.seek.map(function (m) { return '<span class="chip"><span class="dot"></span>' + esc(person(m).nm) + "<em>" + since(m.t) + "</em></span>"; }).join("") : '<span class="empty">Nimeni nu caută acum</span>';
     bars("cDuel", "aDuel", U.days);
     var R = U.recent || [];
     $("duLog").innerHTML = !R.length ? '<tr><td class="empty">Niciun duel terminat încă.</td></tr>' : '<tr><th>Când</th><th>Tip</th><th>Cameră</th><th>Jucător 1</th><th class="n">Scor</th><th>Jucător 2</th><th class="n">Scor</th><th>Câștigător</th></tr>' + R.map(function (r) {
       var w = r.forfeit ? esc(r.a_name) + ' <span class="tag">abandon</span>' : r.a_score > r.b_score ? esc(r.a_name) : r.b_score > r.a_score ? esc(r.b_name) : "egal";
-      return '<tr><td>' + when(r.at) + '</td><td>' + (r.game === "nuante" ? "Nuanțe" : "Blocuri") + " · " + esc(KIND[r.kind] || r.kind) + '</td><td>' + esc(r.code || "–") + '</td><td>' + esc(r.a_name) + '</td><td class="n">' + fmt(r.a_score) + '</td><td>' + esc(r.b_name) + '</td><td class="n">' + fmt(r.b_score) + '</td><td>' + w + '</td></tr>';
+      return '<tr><td>' + when(r.at) + '</td><td>' + (r.game === "nuante" ? "Nuanțe" : r.game === "parking" ? "Parking" : "Blocuri") + " · " + esc(KIND[r.kind] || r.kind) + '</td><td>' + esc(r.code || "–") + '</td><td>' + esc(r.a_name) + '</td><td class="n">' + fmt(r.a_score) + '</td><td>' + esc(r.b_name) + '</td><td class="n">' + fmt(r.b_score) + '</td><td>' + w + '</td></tr>';
     }).join("");
   }
   // ---- Notificări (memento zilnic) + aplicația instalată ----

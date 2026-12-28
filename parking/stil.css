@@ -36,3 +36,6 @@
 .cGh { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 14px; border-radius: 18px; background: var(--bg); text-align: left; } .cGh > div { flex: 1; } .cGh b { display: block; font-size: 14.5px; font-weight: 900; line-height: 1.25; } .cGh small { display: block; font-size: 13px; font-weight: 700; color: var(--mut); line-height: 1.3; }
 .capR .greu::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 8px; border-radius: 50%; background: #e2607c; vertical-align: 2px; }
 .com .cGh [aria-pressed="true"] { box-shadow: none; }
+/* duel live: bara cu timpul și adversarul stă sus, în locul rândului cu butoane, ca să nu acopere volanul */
+.pgQ #liveHud { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 60px); padding: 5px 12px; width: min(94vw, 460px); } .duel .bord { visibility: hidden; height: 54px; }
+@media (orientation: landscape) and (max-height: 520px) { .pgQ.duel #liveHud { left: auto !important; right: 12px !important; top: 66px !important; bottom: auto !important; height: auto !important; transform: none !important; flex-direction: row !important; width: 168px !important; max-width: 168px; min-width: 0; padding: 5px 10px; } .duel .bord { height: auto; } }

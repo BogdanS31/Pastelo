@@ -1,6 +1,8 @@
 /* Pastelo – Parking: textele, în 8 limbi. tips = sfatul de la începutul nivelului, după felul lui (k din niveluri.js). */
 var PKTX = {
   ro: {
+    dLot: "Parcarea {n} din 3.",
+    dHit: "Ai atins! De la capăt.",
     title: "Parking – joc de parcat mașina, gratuit, în browser | Pastelo",
     name: "Parking",
     sub: "Parchează fără nicio zgârietură. Roțile desenează drumul.",
@@ -75,6 +77,8 @@ var PKTX = {
     newT: "Nou"
   },
   en: {
+    dLot: "Car park {n} of 3.",
+    dHit: "Bump! Back to the start.",
     title: "Parking – free car parking game in your browser | Pastelo",
     name: "Parking",
     sub: "Park without a scratch. The wheels draw your route.",
@@ -149,6 +153,8 @@ var PKTX = {
     newT: "New"
   },
   ru: {
+    dLot: "Парковка {n} из 3.",
+    dHit: "Касание! Снова на старт.",
     title: "Парковка – бесплатная игра в браузере: припаркуй машину | Pastelo",
     name: "Парковка",
     sub: "Припаркуйся без единой царапины. Колёса рисуют твой путь.",
@@ -223,6 +229,8 @@ var PKTX = {
     newT: "Новое"
   },
   es: {
+    dLot: "Aparcamiento {n} de 3.",
+    dHit: "¡Golpe! Vuelves a la salida.",
     title: "Parking – juego gratis de aparcar en el navegador | Pastelo",
     name: "Parking",
     sub: "Aparca sin un rasguño. Las ruedas dibujan tu camino.",
@@ -297,6 +305,8 @@ var PKTX = {
     newT: "Nuevo"
   },
   pt: {
+    dLot: "Vaga {n} de 3.",
+    dHit: "Bateu! De volta à largada.",
     title: "Parking – jogo grátis de estacionar no navegador | Pastelo",
     name: "Parking",
     sub: "Estacione sem nenhum arranhão. As rodas desenham o caminho.",
@@ -371,6 +381,8 @@ var PKTX = {
     newT: "Novo"
   },
   fr: {
+    dLot: "Parking {n} sur 3.",
+    dHit: "Choc ! Retour au départ.",
     title: "Parking – jeu gratuit pour garer sa voiture | Pastelo",
     name: "Parking",
     sub: "Gare-toi sans une rayure. Les roues dessinent ton trajet.",
@@ -445,6 +457,8 @@ var PKTX = {
     newT: "Nouveau"
   },
   de: {
+    dLot: "Parkplatz {n} von 3.",
+    dHit: "Rempler! Zurück an den Start.",
     title: "Parking – kostenloses Einparkspiel im Browser | Pastelo",
     name: "Parking",
     sub: "Park ohne einen Kratzer ein. Die Räder zeichnen deinen Weg.",
@@ -519,6 +533,8 @@ var PKTX = {
     newT: "Neu"
   },
   it: {
+    dLot: "Parcheggio {n} di 3.",
+    dHit: "Urto! Si riparte da capo.",
     title: "Parking – gioco gratis di parcheggio nel browser | Pastelo",
     name: "Parking",
     sub: "Parcheggia senza un graffio. Le ruote disegnano il percorso.",

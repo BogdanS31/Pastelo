@@ -1,4 +1,4 @@
-/* Pastelo – Duel live comun (Blocuri, Nuanțe), prin Supabase Realtime (fără tabele: doar mesaje între cei doi).
+/* Pastelo – Duel live comun (Blocuri, Nuanțe, Parking), prin Supabase Realtime (fără tabele: doar mesaje între cei doi).
    Fiecare joc își pune înainte window.__liveGame (adaptorul): numele, canalele, cum pornește partida, starea, mini-tabla, botul.
    - „Caută adversar”: camera comună a jocului; primii doi care așteaptă sunt puși împreună. Dacă nu e nimeni în 25 s: Botul Pastelo.
    - „Creează cameră”: cod de 4 litere + link; „Intră cu cod”. Reconectare în 45 s; „Renunță” dă victoria pe loc adversarului.
@@ -166,6 +166,7 @@
   var PLAY = { ro: "Joacă", en: "Play", ru: "Играть", es: "Jugar", pt: "Jogar", fr: "Jouer", de: "Spielen", it: "Gioca" };
   // cele două table mici: la Blocuri linii aproape gata, la Nuanțe câte un degrade; fiecare jucător cu culorile lui
   function thumb(k) {
+    if (A.thumb) return A.thumb(k);
     var o = "", i, c, P = [["...a..aa.aabbab", 0, 1], ["..a.aa.abaabbab", 2, 3]][k];
     for (i = 0; i < 15; i++) { c = A.race ? "color-mix(in srgb,var(--p" + (k ? 2 : 0) + ") " + (100 - Math.floor(i / 3) * 20 - i % 3 * 8) + "%,var(--p" + (k ? 4 : 1) + "))" : { a: "var(--p" + P[1] + ")", b: "var(--p" + P[2] + ")" }[P[0].charAt(i)]; o += "<i" + (c ? ' style="background:' + c + '"' : "") + "></i>"; }
     return "<span>" + o + "</span>";
