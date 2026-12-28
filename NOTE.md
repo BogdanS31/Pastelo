@@ -662,3 +662,5 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Direcția: volan, săgeți sau bară, în stânga sau în dreapta (butonul cu volan din joc sau Setări → Comenzi): `pst_pk_dir`, `pst_pk_drp`. Volanul și bara rămân unde le lași; săgețile și tastele se întorc singure la mijloc.
 - Pe ecran lat parcarea se întoarce cu un sfert (`g.rot`), jocul rămâne același. Ziua plină are 12 provocări din 29 decembrie.
 - Probe: `?test` → `window.__pk`.
+
+- v308, nivelurile grele: capitolele 7 și 8 (nr 60–79, `x: 1`): locuri strâmte, alei înguste, dube; fără punctele de ghidaj, iar orice atingere, chiar și de bordură, încheie nivelul. La celelalte, punctele se pot opri din Comenzi (`pst_pk_ghid`). Generatorul le face separat (`face('g', …)`), deci primele 60 și provocările zilei au rămas identice. Au primul nivel deschis din start.

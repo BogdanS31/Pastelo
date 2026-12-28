@@ -84,13 +84,13 @@ const bun = n => {
 };
 function fa(tipar, cate, marg, semn, cond = () => true) {
   const out = [], vazut = new Set(); let inc = 0; S = semn; while (out.length < cate && inc++ < cate * 90) {
-    const n = tipar(), N = bun(n); if (!N) continue; const cheie = [n.k, n.t[0], Math.round(n.t[1] / 25), n.t[2], n.t[3] >> 3, Math.round(n.st[0] / 40), n.st[2], n.ob.length].join(); if (vazut.has(cheie)) continue; const r = solve(N, marg); if (!r || r.man > 6 || !cond(r)) continue; vazut.add(cheie);
+    const n = tipar(), N = bun(n); if (!N) continue; const cheie = [n.k, n.t[0], Math.round(n.t[1] / 25), n.t[2], n.t[3] >> 3, Math.round(n.st[0] / 40), n.st[2], n.ob.length].join(); if (vazut.has(cheie)) continue; const r = solve(N, marg); if (!r || r.man > (semn > 70 && semn < 90 ? 8 : 6) || !cond(r)) continue; vazut.add(cheie);
     n.p = r.p; { const dr = M.drum({ ...N, p: r.p }); if (!M.parcat({ ...N.st, ...M.TIP[N.st.tip], ...dr[dr.length - 1] }, N.t) || dr.some(q => M.atinge({ ...M.TIP[N.st.tip], ...q }, N.ob, marg - .5))) { console.log('drum greșit'); continue; } } n.par = r.man; n.d = Math.round(r.man * 90 + r.len * .25 + Math.min(120, r.it / 900) + (n.me || []).length * 45 + (n.st[3] ? 60 : 0) + (n.k === 9 ? 60 : 0)); out.push(n);
   } pr(PARTE + ' ' + semn + ': ' + out.length + ' din ' + inc); if (out.length < cate) console.log('PREA PUȚINE', out.length, cate, semn); return out;
 }
 const lista = (...a) => a.flat().sort((x, y) => x.d - y.d), t0 = Date.now(), pr = s => console.log(s, ((Date.now() - t0) / 1000).toFixed(0) + 's');
 const PARTE = process.argv[2], TMP = require('os').tmpdir() + '/pk_', face = (k, f) => { if (PARTE === k) { fs.writeFileSync(TMP + k, JSON.stringify(f())); process.exit(); } };
-if (!PARTE) { const cp = require('child_process'), l = ['c', 'z1', 'z2'].map(k => new Promise(ok => cp.spawn(process.execPath, [__filename, k], { stdio: 'inherit' }).on('close', ok))); Promise.all(l).then(gata); }
+if (!PARTE) { const cp = require('child_process'), l = ['c', 'z1', 'z2', 'g'].map(k => new Promise(ok => cp.spawn(process.execPath, [__filename, k], { stdio: 'inherit' }).on('close', ok))); Promise.all(l).then(gata); }
 face('c', () => [
   lista(fa(() => drept(0), 3, 5, 11, r => r.man === 1), fa(() => lateral(1), 3, 5, 12, r => r.man === 1), fa(() => oblic(1), 2, 5, 13, r => r.man === 1), fa(() => flori(), 2, 5, 14)), 
   lista(fa(() => drept(1, 'spate'), 4, 5, 21, r => r.man <= 2), fa(() => lateral(1, 'spate'), 4, 5, 22, r => r.man <= 3), fa(() => oblic(1, 'spate'), 2, 5, 23)),
@@ -100,12 +100,26 @@ face('c', () => [
   lista(fa(() => intors(2), 3, 4, 61), fa(() => garaj(1), 5, 4, 62), fa(() => flori('spate', 2), 2, 4, 64))]);
 face('z1', () => lista(fa(() => lateral(2, al(['nu', 'fata'])), 12, 5, 101), fa(() => oblic(2, al(['nu', 'fata', 'spate'])), 16, 5, 102), fa(() => flori(al(['nu', 'fata', 'spate']), 2), 16, 5, 103), fa(() => drept(2, 'spate'), 14, 5, 104), fa(() => lateral(2, 'spate'), 12, 5, 105)));
 face('z2', () => lista(fa(() => paralel(ri(124, 146), al([0, 120, 150])), 18, 4, 106), fa(() => rate(drept(0, al(['fata', 'spate'])), 2), 10, 5, 107), fa(() => strada(drept(0, al(['fata', 'spate'])), al([2, 3])), 10, 4, 108), fa(() => intors(2), 8, 4, 109), fa(() => garaj(2), 10, 4, 110)));
+/* capitolele grele (7 și 8): locuri strâmte, drumuri înguste, mai multe manevre; în joc nu se văd punctele de ghidaj, iar o singură atingere încheie nivelul */
+const stramt = (n, k = 0) => { n.t[3] = Math.min(n.t[3], (n.st[3] ? 119 : 95) - k); n.t[4] = Math.min(n.t[4], (n.st[3] ? 57 : 51)); return n; };
+const conuri = (n, k) => { for (let i = 0; i < k; i++) n.ob.push(['c', ri(40, 340), ri(140, 430)]); return n; };
+function inchis(c, tip = 0) {   // pornești dintre două mașini și parchezi cu spatele pe partea cealaltă
+  const y0 = ri(84, 100), i = ri(1, 4), j = ri(0, 5), sp = da(.7), n = { k: sp ? 4 : 1, st: [71, y0 + i * 62, 0, tip], t: [312, y0 + j * 62, sp ? 180 : 0, 95, 51, 1], ob: [...lat(66, y0, 6, [i], al([0, 180]), 62, 0), ...lat(312, y0, 6, [j], al([0, 180]), 62, 0)] }; return conuri(n, c);
+}
+function culoar(c) {   // alee îngustă, cu mașini pe ambele părți
+  const y0 = ri(84, 100), j = ri(0, 5), sp = da(.6), sus1 = da(.5), n = { k: sp ? 4 : 1, st: [ri(188, 202), sus1 ? 84 : 456, sus1 ? 90 : -90, 0], t: [312, y0 + j * 62, sp ? 180 : 0, 95, 51, 1], ob: [...lat(ri(84, 94), y0, 6, [], 0, 62, .1), ...lat(312, y0, 6, [j], al([0, 180]), 62, 0)] }; return conuri(n, c);
+}
+function intorsG(c) { const h = ri(178, 196), n = { k: 8, st: [ri(120, 130), 440, -90, 0], t: [ri(250, 260), 440, 90, 96, 51, 1], ob: [['z', 190, 415, 14, 200], ['z', 190, 16 + h / 2, 340, h], ['z', 44, 440, 48, 160], ['z', 336, 440, 48, 160]] }; return conuri(n, c); }
+function garajD(c) { const n = { k: 11, g: 1, st: [ri(60, 80), 92, 90, 1], t: [310, 448, -90, 122, 60, 1], ob: [['z', 266, 450, 14, 148], ['z', 354, 450, 14, 148]] }; if (da(.7)) n.ob.push(['z', ri(140, 180), ri(150, 200), 14, ri(130, 200)]); if (da(.8)) n.ob.push(['z', ri(90, 115), 462, ri(130, 180), ri(80, 110)]); return conuri(n, c); }
+face('g', () => {
+  const G7 = lista(fa(() => paralel(ri(116, 120), ri(150, 175)), 2, 3, 71, r => r.man >= 3), fa(() => inchis(0), 2, 3, 72, r => r.man >= 2), fa(() => culoar(1), 2, 3, 73, r => r.man >= 2), fa(() => intorsG(1), 1, 3, 74, r => r.man >= 3), fa(() => stramt(garaj(3)), 1, 3, 75, r => r.man >= 2), fa(() => garajD(1), 1, 3, 76), fa(() => stramt(strada(drept(0, 'spate'), 3)), 1, 3, 77));
+  const G8 = lista(fa(() => paralel(ri(110, 114), ri(165, 185)), 2, 2.4, 81, r => r.man >= 4), fa(() => paralel(ri(108, 112), ri(130, 150), 1), 1, 2.4, 82, r => r.man >= 3), fa(() => inchis(2), 2, 2.4, 83, r => r.man >= 2), fa(() => culoar(3), 1, 2.4, 84, r => r.man >= 2), fa(() => intorsG(3), 1, 2.4, 85, r => r.man >= 3), fa(() => garajD(3), 1, 2.4, 86, r => r.man >= 3), fa(() => stramt(flori('spate', 3)), 1, 2.4, 87, r => r.man >= 3), fa(() => stramt(rate(drept(0, 'spate'), 2)), 1, 2.4, 88)); return [G7, G8]; });
 function gata() {
 const rd = k => JSON.parse(fs.readFileSync(TMP + k)), CAP = rd('c'), ZI = lista(rd('z1'), rd('z2')).slice(0, 119); CAP[0].sort((x, y) => x.k - y.k || x.d - y.d);   // întâi drept, apoi volanul, apoi oblic
 { const n = CAP[0][0]; n.st[0] = n.t[0]; const r = solve(M.expand(n), 5); n.p = r.p; n.par = r.man; }   // primul nivel: exact în față
-CAP.forEach((c, i) => c.forEach((n, j) => { if ((i + j) % 2) n.o = 1; })); ZI.forEach((n, j) => { if (j % 2) n.o = 1; }); pr('capitole ' + CAP.map(c => c.length) + ' zile ' + ZI.length);
+CAP.forEach((c, i) => c.forEach((n, j) => { if ((i + j) % 2) n.o = 1; })); ZI.forEach((n, j) => { if (j % 2) n.o = 1; }); rd('g').forEach((c, i) => { c.forEach((n, j) => { n.x = 1; if ((i + j) % 2) n.o = 1; }); CAP.push(c); }); pr('capitole ' + CAP.map(c => c.length) + ' zile ' + ZI.length);
 const scrie = l => '[\n' + l.map(n => { const { d, ...q } = n; return JSON.stringify(q); }).join(',\n') + ']';
-fs.writeFileSync(path.join(__dirname, '../../parking/niveluri.js'), `/* Făcut de tools/parking/gen.js; nu se scrie cu mâna. PKN.c = șase capitole a câte zece niveluri, PKN.z = provocările zilei, de la ușor la greu.
+fs.writeFileSync(path.join(__dirname, '../../parking/niveluri.js'), `/* Făcut de tools/parking/gen.js; nu se scrie cu mâna. PKN.c = opt capitole a câte zece niveluri (x = 1 la cele grele: fără puncte de ghidaj, iar o singură atingere încheie nivelul), PKN.z = provocările zilei, de la ușor la greu.
    st = pornirea [x, y, unghi, dubă], t = locul [x, y, unghi, lungime, lățime, contează direcția], ob = m mașină, z zid, t tufă, c con; me = ce se mișcă; par = manevrele drumului bun, p = drumul bun */
 var PKN = { c: [${CAP.map(scrie).join(',\n')}],\nz: ${scrie(ZI)} };\nif (typeof module !== 'undefined' && module.exports) module.exports = PKN;\n`);
 CAP.forEach((c, i) => console.log(i + 1, c.map(n => n.k + ':' + n.par + '/' + n.d).join(' '))); console.log('zi', ZI.map(n => n.k + ':' + n.par).join(' '));

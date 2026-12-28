@@ -58,7 +58,7 @@
   function expand(n, o) {
     o = !o !== !n.o;
     const X = x => o ? W - x : x, U = a => (o ? 180 - a : a) * G, S = d => o ? -d : d;
-    const N = { k: n.k, par: n.par, p: n.p, o: !!o, strada: n.s, garaj: !!n.g, st: { x: X(n.st[0]), y: n.st[1], a: U(n.st[2]), tip: n.st[3] ? 'duba' : 'mica' }, t: { x: X(n.t[0]), y: n.t[1], a: U(n.t[2]), L: n.t[3], l: n.t[4], sens: !!n.t[5] } };
+    const N = { k: n.k, x: !!n.x, par: n.par, p: n.p, o: !!o, strada: n.s, garaj: !!n.g, st: { x: X(n.st[0]), y: n.st[1], a: U(n.st[2]), tip: n.st[3] ? 'duba' : 'mica' }, t: { x: X(n.t[0]), y: n.t[1], a: U(n.t[2]), L: n.t[3], l: n.t[4], sens: !!n.t[5] } };
     N.ob = n.ob.map(q => q[0] === 'm' ? { f: 'm', x: X(q[1]), y: q[2], a: U(q[3]), L: 88, l: 43 } : q[0] === 'z' ? { f: 'z', x: X(q[1]), y: q[2], a: 0, L: q[3], l: q[4] } : { f: q[0], x: X(q[1]), y: q[2], r: q[3] || 7 });
     N.mers = (n.me || []).map(q => q[0] === 'r' ? { f: 'r', y: q[1], de: o ? W - q[3] : q[2], la: o ? W - q[2] : q[3], v: q[4], d: S(q[5]) } : { f: 'a', y: q[1], v: q[2], d: S(q[3]), x: X(q[4]) });
     return N;
