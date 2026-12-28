@@ -4,7 +4,9 @@
   const W = 380, H = 540, BORD = 16, G = Math.PI / 180, VMAX = 38 * G;
   const TIP = {
     mica: { L: 90, l: 44, ax: 54, vf: 125, vs: 80 },
-    duba: { L: 114, l: 50, ax: 72, vf: 105, vs: 70 }
+    duba: { L: 114, l: 50, ax: 72, vf: 105, vs: 70 },
+    /* tirul: capul, prins de remorcă la axa din spate; R = remorca (o = mijlocul ei față de cârlig, D = de la cârlig la roțile ei), vm = cât întorc roțile */
+    tir: { L: 50, l: 34, ax: 34, vf: 100, vs: 58, vm: 30 * G, R: { L: 100, l: 34, D: 70, o: -38 } }
   };
   const colt = (o, m = 0) => {
     const c = Math.cos(o.a), s = Math.sin(o.a), h = o.L / 2 + m, k = o.l / 2 + m;
@@ -25,9 +27,12 @@
     const u = Math.max(0, Math.abs(dx * k + dy * s) - A.L / 2), v = Math.max(0, Math.abs(dy * k - dx * s) - A.l / 2);
     return u * u + v * v < (c.r + m) ** 2;
   }
+  /* remorca tirului; pentru celelalte, chiar mașina */
+  const rem = A => { const T = A.tip === 'tir' && TIP.tir; return T ? { x: A.x - Math.cos(A.a) * T.ax / 2 + Math.cos(A.c) * T.R.o, y: A.y - Math.sin(A.a) * T.ax / 2 + Math.sin(A.c) * T.R.o, a: A.c, L: T.R.L, l: T.R.l } : A; };
   const inAfara = (A, m = 0) => colt(A, m).some(([x, y]) => x < BORD || y < BORD || x > W - BORD || y > H - BORD);
   /* ce atinge mașina: 'bord', un obiect sau null */
   function atinge(A, ob, m = 0) {
+    if (A.tip === 'tir') { const { tip, ...cap } = A; return atinge(cap, ob, m) || atinge(rem(A), ob, m); }
     if (inAfara(A, m)) return 'bord';
     for (const o of ob) if (!o.jos && (o.r ? rotund(A, o, m) : drept(A, o, m))) return o;
     return null;
@@ -38,17 +43,22 @@
     let rx = A.x - Math.cos(A.a) * ax / 2, ry = A.y - Math.sin(A.a) * ax / 2;
     const da = d / ax * Math.tan(v), mid = A.a + da / 2;
     rx += Math.cos(mid) * d; ry += Math.sin(mid) * d; b.a = A.a + da;
-    b.x = rx + Math.cos(b.a) * ax / 2; b.y = ry + Math.sin(b.a) * ax / 2; return b;
+    b.x = rx + Math.cos(b.a) * ax / 2; b.y = ry + Math.sin(b.a) * ax / 2;
+    if (A.tip === 'tir') { const D = TIP.tir.R.D; let c = A.c; for (let i = 0; i < 5; i++) c = A.c + d / D * Math.sin(mid - (A.c + c) / 2); b.c = c; }   // remorca trage după cârlig; calculul merge la fel în ambele sensuri
+    return b;
   }
+  const indoit = A => A.tip === 'tir' ? Math.abs(norm(A.a - A.c)) : 0, IND = 62 * G;   // cât e îndoit tirul și cât are voie
   const norm = a => Math.atan2(Math.sin(a), Math.cos(a));
-  function abatere(A, t) { const d = Math.abs(norm(A.a - t.a)); return t.sens ? d : Math.min(d, Math.PI - d); }
+  function abatere(A, t) { A = rem(A); const d = Math.abs(norm(A.a - t.a)); return t.sens ? d : Math.min(d, Math.PI - d); }
   /* câte colțuri sunt pe loc (0–4) */
   function colturi(A, t, m = 2) {
+    A = rem(A);
     const c = Math.cos(t.a), s = Math.sin(t.a);
     return colt(A).map(([x, y]) => { const dx = x - t.x, dy = y - t.y; return Math.abs(dx * c + dy * s) <= t.L / 2 + m && Math.abs(dy * c - dx * s) <= t.l / 2 + m; });
   }
   const parcat = (A, t) => colturi(A, t).every(Boolean) && abatere(A, t) < 9 * G;
   function precizie(A, t) {
+    A = rem(A);
     const c = Math.cos(t.a), s = Math.sin(t.a), dx = A.x - t.x, dy = A.y - t.y;
     const u = Math.abs(dx * c + dy * s) / Math.max(8, (t.L - A.L) / 2 + 2), v = Math.abs(dy * c - dx * s) / Math.max(5, (t.l - A.l) / 2 + 2), w = abatere(A, t) / (9 * G);
     return Math.max(50, Math.round(100 - 50 * Math.min(1, u * .2 + v * .4 + w * .4)));
@@ -58,14 +68,14 @@
   function expand(n, o) {
     o = !o !== !n.o;
     const X = x => o ? W - x : x, U = a => (o ? 180 - a : a) * G, S = d => o ? -d : d;
-    const N = { k: n.k, x: !!n.x, par: n.par, p: n.p, o: !!o, strada: n.s, garaj: !!n.g, st: { x: X(n.st[0]), y: n.st[1], a: U(n.st[2]), tip: n.st[3] ? 'duba' : 'mica' }, t: { x: X(n.t[0]), y: n.t[1], a: U(n.t[2]), L: n.t[3], l: n.t[4], sens: !!n.t[5] } };
-    N.ob = n.ob.map(q => q[0] === 'm' ? { f: 'm', x: X(q[1]), y: q[2], a: U(q[3]), L: 88, l: 43 } : q[0] === 'z' ? { f: 'z', x: X(q[1]), y: q[2], a: 0, L: q[3], l: q[4] } : { f: q[0], x: X(q[1]), y: q[2], r: q[3] || 7 });
+    const N = { k: n.k, x: !!n.x, par: n.par, p: n.p, o: !!o, strada: n.s, garaj: !!n.g, st: { x: X(n.st[0]), y: n.st[1], a: U(n.st[2]), tip: ['mica', 'duba', 'tir'][n.st[3] || 0], ...(n.st[3] === 2 ? { c: U(n.st[4]) } : {}) }, t: { x: X(n.t[0]), y: n.t[1], a: U(n.t[2]), L: n.t[3], l: n.t[4], sens: !!n.t[5] } };
+    N.ob = n.ob.map(q => q[0] === 'm' ? { f: 'm', x: X(q[1]), y: q[2], a: U(q[3]), L: 88, l: 43 } : q[0] === 's' ? { f: 's', x: X(q[1]), y: q[2], a: U(q[3]), L: 100, l: 34 } : q[0] === 'z' || q[0] === 'h' ? { f: q[0], x: X(q[1]), y: q[2], a: 0, L: q[3], l: q[4] } : { f: q[0], x: X(q[1]), y: q[2], r: q[3] || 7 });
     N.mers = (n.me || []).map(q => q[0] === 'r' ? { f: 'r', y: q[1], de: o ? W - q[3] : q[2], la: o ? W - q[2] : q[3], v: q[4], d: S(q[5]) } : { f: 'a', y: q[1], v: q[2], d: S(q[3]), x: X(q[4]) });
     return N;
   }
   const PAS = 9, VOL = [-1, -.5, 0, .5, 1];   // literele a–e = înainte, f–j = înapoi, cu volanul la una din cele cinci poziții
-  function drum(N) { let A = { ...N.st, ...TIP[N.st.tip] }; const r = [{ x: A.x, y: A.y, a: A.a, d: 0 }]; for (const c of N.p) { const i = c.charCodeAt(0) - 97, d = i < 5 ? 1 : -1; for (let j = 0; j < 3; j++) A = pas(A, d * PAS / 3, (N.o ? -1 : 1) * VOL[i % 5] * VMAX); r.push({ x: A.x, y: A.y, a: A.a, d }); } return r; }
-  const API = 1;
-  const M = { API, expand, drum, PAS, VOL, W, H, BORD, G, VMAX, TIP, colt, drept, rotund, atinge, pas, norm, abatere, colturi, parcat, precizie, stele };
+  function drum(N) { let A = { ...N.st, ...TIP[N.st.tip] }; const r = [{ x: A.x, y: A.y, a: A.a, c: A.c, d: 0 }], vm = TIP[N.st.tip].vm || VMAX; for (const c of N.p) { const i = c.charCodeAt(0) - 97, d = i < 5 ? 1 : -1; for (let j = 0; j < 3; j++) A = pas(A, d * PAS / 3, (N.o ? -1 : 1) * VOL[i % 5] * vm); r.push({ x: A.x, y: A.y, a: A.a, c: A.c, d }); } return r; }
+  const API = 2;
+  const M = { API, expand, drum, PAS, VOL, W, H, BORD, G, VMAX, TIP, colt, drept, rotund, atinge, pas, rem, indoit, IND, norm, abatere, colturi, parcat, precizie, stele };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else rad.PKM = M;
 })(this);
