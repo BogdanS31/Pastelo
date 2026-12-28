@@ -1,6 +1,7 @@
 /* Pastelo – Parking: textele, în 8 limbi. tips = sfatul de la începutul nivelului, după felul lui (k din niveluri.js). */
 var PKTX = {
   ro: {
+    mas: "Sunetele mașinii",
     gar: "Garaj",
     garP: "Vehicule noi la nivelurile grele. Toate au aceeași mărime, deci parchezi la fel.",
     garN: "{n} din {m} vehicule",
@@ -92,6 +93,7 @@ var PKTX = {
     newT: "Nou"
   },
   en: {
+    mas: "Car sounds",
     gar: "Garage",
     garP: "New vehicles from the hard levels. All are the same size, so parking feels the same.",
     garN: "{n} of {m} vehicles",
@@ -183,6 +185,7 @@ var PKTX = {
     newT: "New"
   },
   ru: {
+    mas: "Звуки машины",
     gar: "Гараж",
     garP: "Новые машины за трудные уровни. Все одного размера, парковаться так же.",
     garN: "Машин: {n} из {m}",
@@ -274,6 +277,7 @@ var PKTX = {
     newT: "Новое"
   },
   es: {
+    mas: "Sonidos del coche",
     gar: "Garaje",
     garP: "Vehículos nuevos en los niveles difíciles. Todos miden igual, así que se aparcan igual.",
     garN: "{n} de {m} vehículos",
@@ -365,6 +369,7 @@ var PKTX = {
     newT: "Nuevo"
   },
   pt: {
+    mas: "Sons do carro",
     gar: "Garagem",
     garP: "Veículos novos nos níveis difíceis. Todos têm o mesmo tamanho, então estacionar é igual.",
     garN: "{n} de {m} veículos",
@@ -456,6 +461,7 @@ var PKTX = {
     newT: "Novo"
   },
   fr: {
+    mas: "Sons de la voiture",
     gar: "Garage",
     garP: "De nouveaux véhicules aux niveaux difficiles. Tous ont la même taille, on se gare pareil.",
     garN: "{n} véhicules sur {m}",
@@ -547,6 +553,7 @@ var PKTX = {
     newT: "Nouveau"
   },
   de: {
+    mas: "Autogeräusche",
     gar: "Garage",
     garP: "Neue Fahrzeuge für schwere Level. Alle sind gleich groß, das Parken bleibt gleich.",
     garN: "{n} von {m} Fahrzeugen",
@@ -638,6 +645,7 @@ var PKTX = {
     newT: "Neu"
   },
   it: {
+    mas: "Suoni dell'auto",
     gar: "Garage",
     garP: "Nuovi veicoli nei livelli difficili. Hanno tutti la stessa misura, si parcheggia uguale.",
     garN: "{n} veicoli su {m}",

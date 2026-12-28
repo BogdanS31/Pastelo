@@ -682,3 +682,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - v313, 100 de lovituri: nr 0–39 sunt cele din v312 (nu se ating, au stelele oamenilor), 40–59 mai grele, 60–99 „în ordine” (`o: 1` în `niveluri.js`): bilele intră în ordinea numerelor, cea care urmează are un cerc mov, iar o bilă băgată prea devreme încheie nivelul (`gresB`). Se adaugă doar la sfârșitul listei `NIV` din `gen.js`. Insigna `blAll` a rămas la 40 de lovituri.
 - v313, bila cu care lovești: `BILE` în `joc.js`, 12 înfățișări (4 libere, 4 câștigate la 10, 25, 50 și 75 de lovituri trecute, 4 în Pastelo Plus: Pepene, Planetă, Lună, Buburuză). Doar desen, fizica e aceeași. Alegerea: `pst_bl_bila`, numărul din listă; tot el merge online (`b` în `net.js`), deci se adaugă doar la sfârșit. Când lovește celălalt, se vede bila lui. Textele Plus: `rB`, `rBp`, `ex` în `plusx.js`, `plus.js`, `preturi/`.
+
+## v315 – sunete doar ale jocului, cu buton separat
+
+- `PSHOP.sunet({ k, v, nume, schimba, proba })` din `shared/shop.js` pune în Setări, sub muzică, un rând cu buton și tărie doar pentru sunetele jocului. Cine avea „Sunete” oprite pornește cu el oprit. De folosit și la jocuri noi.
+- Parking (`pst_pk_mas`, `pst_pk_masVol`): cheia, motorul (altă voce pentru fiecare vehicul, lista `MOTOR` în ordinea din `VEH`), cauciucurile, frâna, aerul la camion, piuitul la mers înapoi, claxoanele, frâna de mână și încuiatul la final. Motorul pornește la prima pedală, nu la deschiderea nivelului. Difuzoarele telefoanelor nu redau sub 200 Hz, deci contează armonicele.
+- Biliard (`pst_bl_bile`, `pst_bl_bileVol`): tac, bilă pe bilă după viteză, mantă, buzunar, foșnetul postavului. La spargere, cel mult 7 pocnete în 50 ms.

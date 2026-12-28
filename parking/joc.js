@@ -1,6 +1,6 @@
 /* Pastelo – Parking. Mașina văzută de sus, volan și două pedale. Ideea noastră: roțile lasă urme de cretă, iar la final drumul tău rămâne desenat (violet înainte, roz înapoi).
    Chei: pst_pk_Z (provocarea începută: loc, timp, atingeri), pst_pk_day { d, t secunde (cu câte 10 pentru fiecare atingere sau indiciu), l atingeri, h indicii, m manevre, p precizia, st stele, tr urma },
-   pk_days, pk_games, pk_lv { nr 0–79: stele; 60–79 sunt cele grele; 80–99 tirurile cu remorcă }, pk_veh vehiculul ales din garaj (0–10), pk_cap capitolul deschis, pk_dir 0 volan / 1 săgeți / 2 bară, pk_drp true = direcția în dreapta, pk_ghid false = fără punctele din fața mașinii, pk_help, pst_bk_parking (indicii din premii și cadouri). */
+   pk_days, pk_games, pk_lv { nr 0–79: stele; 60–79 sunt cele grele; 80–99 tirurile cu remorcă }, pk_veh vehiculul ales din garaj (0–10), pk_cap capitolul deschis, pk_dir 0 volan / 1 săgeți / 2 bară, pk_drp true = direcția în dreapta, pk_ghid false = fără punctele din fața mașinii, pk_mas false = fără sunetele mașinii, pk_masVol tăria lor 0–1, pk_help, pst_bk_parking (indicii din premii și cadouri). */
 (function () {
   "use strict";
   if (!window.PKM || PKM.API !== 2 || !window.PKTX || !window.PKN || !window.PKD) {   // pagină și fișiere din versiuni diferite: luăm totul din nou
@@ -36,15 +36,42 @@
 
   // ---------- sunet: făcut aici; muzica e cea comună (shared/calm.js) ----------
   const SND = (function () {
-    let ac = null, sfxG, musG, calm = null, mot = null;
+    let ac = null, sfxG, musG, masG, calm = null, mot = null, aer = null;
     const vol = k => { const v = get(k, 1); return typeof v === "number" ? Math.max(0, Math.min(1, v)) : 1; }, ok = k => get(k, true) !== false;
-    function ctx() { if (ac) return ac; const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); const c = ac.createDynamicsCompressor(); c.connect(ac.destination); sfxG = ac.createGain(); sfxG.connect(c); musG = ac.createGain(); musG.gain.value = 0; musG.connect(c); if (window.PCALM) calm = PCALM.create(ac, musG); const o = ac.createOscillator(), l = ac.createBiquadFilter(), g = ac.createGain(); o.type = "sawtooth"; l.type = "lowpass"; l.frequency.value = 240; g.gain.value = 0; o.connect(l); l.connect(g); g.connect(sfxG); o.start(); mot = { o, g }; levels(); return ac; }
-    function levels() { if (!ac) return; sfxG.gain.setTargetAtTime(ok("sfx") ? .5 * vol("sfxVol") : 0, ac.currentTime, .02); musG.gain.setTargetAtTime(ok("mus") ? .9 * vol("musVol") : 0, ac.currentTime, .3); }
-    function tone(m, la, g, len, tip) { if (!ok("sfx") || vol("sfxVol") === 0 || !ctx()) return; if (ac.state === "suspended") ac.resume(); const t = ac.currentTime + la, o = ac.createOscillator(), a = ac.createGain(); o.type = tip || "sine"; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); a.gain.setValueAtTime(.001, t); a.gain.exponentialRampToValueAtTime(g, t + .01); a.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(a); a.connect(sfxG); o.start(t); o.stop(t + len + .03); }
+    function ctx() { if (ac) return ac; const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); const c = ac.createDynamicsCompressor(); c.connect(ac.destination); sfxG = ac.createGain(); sfxG.connect(c); musG = ac.createGain(); musG.gain.value = 0; musG.connect(c); if (window.PCALM) calm = PCALM.create(ac, musG); masG = ac.createGain(); masG.connect(c); mot = motorul(); aer = zgomot(); levels(); return ac; }
+    function levels() { if (!ac) return; sfxG.gain.setTargetAtTime(ok("sfx") ? .5 * vol("sfxVol") : 0, ac.currentTime, .02); musG.gain.setTargetAtTime(ok("mus") ? .9 * vol("musVol") : 0, ac.currentTime, .3); masG.gain.setTargetAtTime(ok("pk_mas") ? .62 * vol("pk_masVol") : 0, ac.currentTime, .03); }
+    /* mașina: tot ce ține de ea trece prin masG, cu butonul și tăria ei (pk_mas, pk_masVol), separat de sunetele jocului și de muzică.
+       MOTOR: f = nota la ralanti, u = cât urcă la viteză, t = de câte ori pe secundă „tușește”, a = cât de tare tușește, w = forma, c = cât de deschis sună, g = tăria.
+       Difuzoarele telefoanelor nu redau sub 200 Hz, de aceea contează armonicele, nu nota de bază. */
+    const MOTOR = [{ f: 62, u: 95, t: 17, a: .3, w: "sawtooth", c: 620, g: 1 }, { f: 84, u: 190, t: 30, a: .2, w: "sawtooth", c: 1050, g: .9 }, { f: 50, u: 72, t: 13, a: .38, w: "sawtooth", c: 560, g: 1.1 }, { f: 70, u: 130, t: 12, a: .62, w: "square", c: 700, g: .75 }, { f: 40, u: 42, t: 7.5, a: .78, w: "square", c: 480, g: 1.05 }, { f: 56, u: 80, t: 9, a: .55, w: "triangle", c: 760, g: 1.7 },
+      { f: 42, u: 52, t: 10, a: .45, w: "sawtooth", c: 500, g: 1.15 }, { f: 66, u: 105, t: 20, a: .16, w: "sawtooth", c: 540, g: .9 }, { f: 40, u: 50, t: 9, a: .45, w: "sawtooth", c: 480, g: 1.2 }, { f: 48, u: 66, t: 11, a: .5, w: "sawtooth", c: 540, g: 1.1 }, { f: 58, u: 84, t: 14, a: .4, w: "triangle", c: 800, g: 1.6 }], DUBA = { f: 47, u: 60, t: 11, a: .42, w: "sawtooth", c: 520, g: 1.1 };
+    const felM = () => J && J.tip === "duba" ? DUBA : J && J.tip === "tir" ? MOTOR[8] : MOTOR[VA] || MOTOR[0], greu = () => !!J && (J.tip !== "mica" || VA === 6), masOk = () => ok("pk_mas") && vol("pk_masVol") > 0;
+    function zgomot() { const b = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+    function motorul() {
+      const o = ac.createOscillator(), o2 = ac.createOscillator(), g2 = ac.createGain(), l = ac.createBiquadFilter(), h = ac.createBiquadFilter(), tr = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain(), g = ac.createGain(), b = ac.createBufferSource(), r = ac.createBiquadFilter(), rg = ac.createGain();
+      o2.type = "square"; g2.gain.value = .3; l.type = "lowpass"; l.Q.value = 1.4; h.type = "highpass"; h.frequency.value = 90; lg.gain.value = 0; g.gain.value = 0; rg.gain.value = 0; r.type = "bandpass"; r.Q.value = .6; b.buffer = zgomot(); b.loop = true;
+      o.connect(l); o2.connect(g2); g2.connect(l); l.connect(h); h.connect(tr); lfo.connect(lg); lg.connect(tr.gain); tr.connect(g); g.connect(masG); b.connect(r); r.connect(rg); rg.connect(masG); [o, o2, lfo, b].forEach(x => x.start()); return { o, o2, l, tr, lfo, lg, g, r, rg, pornit: 0, el: 0, fr: false };
+    }
+    const gataM = () => masOk() && ctx() && ac.state === "running";
+    function suier(la, len, f1, f2, q, g, tip) { const t = ac.currentTime + la, b = ac.createBufferSource(), l = ac.createBiquadFilter(), a = ac.createGain(); b.buffer = aer; l.type = tip || "bandpass"; l.Q.value = q; l.frequency.setValueAtTime(f1, t); l.frequency.exponentialRampToValueAtTime(f2, t + len); a.gain.setValueAtTime(.001, t); a.gain.exponentialRampToValueAtTime(g, t + Math.min(.03, len / 4)); a.gain.exponentialRampToValueAtTime(.001, t + len); b.connect(l); l.connect(a); a.connect(masG); b.start(t, Math.random() * .4, len + .05); }
+    /* v = viteza (−1 = tăcere), ap = pedala apăsată, fr = frânează, vi = cât sunt întoarse roțile (0–1) */
+    function motor(v, ap, fr, vi) {
+      if (v < 0 || !masOk()) { if (mot) { const t = ac.currentTime; mot.g.gain.setTargetAtTime(0, t, .06); mot.rg.gain.setTargetAtTime(0, t, .05); mot.fr = false; } return; }
+      if (!mot && !ap || !ctx() || ac.state !== "running") return; const t = ac.currentTime, m = mot, F = felM();
+      if (!m.pornit) { if (!ap) return; m.pornit = t; for (let i = 0; i < 3; i++) { suier(i * .085, .075, 520, 330, 2.5, .3); tone(47 + i, i * .085, .1, .08, "square", masG); } m.o.type = F.w; m.el = 1; }   // cheia: trei „cârr” scurte, apoi motorul prinde
+      if (t < m.pornit + .24) return; const x = Math.min(1, v / 125); m.el += ((ap ? 1 : 0) - m.el) * .06; const n = F.f + F.u * x + F.f * .28 * m.el;
+      m.o.frequency.setTargetAtTime(n, t, .05); m.o2.frequency.setTargetAtTime(n / 2, t, .05); m.lfo.frequency.setTargetAtTime(F.t * (1 + 1.5 * x + .3 * m.el), t, .06); const a = F.a * (1 - .5 * x); m.lg.gain.setTargetAtTime(a / 2, t, .08); m.tr.gain.setTargetAtTime(1 - a / 2, t, .08);
+      m.l.frequency.setTargetAtTime(F.c * (.62 + .75 * x + .5 * m.el), t, .07); m.g.gain.setTargetAtTime(F.g * (.075 + .06 * x + .085 * m.el), t, .07);
+      m.r.frequency.setTargetAtTime(500 + 700 * x, t, .08); m.rg.gain.setTargetAtTime(.05 * x + (vi > .55 && x > .45 ? .07 * (vi - .4) : 0), t, .08);   // cauciucurile pe asfalt; la viraje strânse se aud mai tare
+      if (fr && !m.fr && v > 38) { const q = Math.min(1, v / 110); if (greu()) suier(.12, .42, 3800, 1700, .5, .1 + .08 * q, "highpass"); suier(0, .13 + .1 * q, 1900, 1250, 5, .28 * q); } m.fr = !!fr;
+    }
+    /* parcat: frâna de mână, motorul se stinge, apoi mașina se încuie */
+    function incuie() { if (!mot || !mot.pornit || !gataM()) return; const t = ac.currentTime; mot.pornit = 0; mot.o.frequency.setTargetAtTime(28, t, .12); mot.g.gain.setTargetAtTime(0, t, .1); mot.rg.gain.setTargetAtTime(0, t, .04); for (let i = 0; i < 4; i++) suier(.08 + i * .045, .03, 2300 + i * 160, 1800, 3, .22); if (VA !== 3 && VA !== 4 || J.tip !== "mica") { suier(.72, .12, 420, 180, 1.2, .5); tone(88, 1.2, .1, .07, "triangle", masG); tone(93, 1.32, .1, .1, "triangle", masG); } }
+    function tone(m, la, g, len, tip, un) { if (un ? !masOk() : !ok("sfx") || vol("sfxVol") === 0) return; if (!ctx()) return; if (ac.state === "suspended") ac.resume(); const t = ac.currentTime + la, o = ac.createOscillator(), a = ac.createGain(); o.type = tip || "sine"; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); a.gain.setValueAtTime(.001, t); a.gain.exponentialRampToValueAtTime(g, t + .01); a.gain.exponentialRampToValueAtTime(.001, t + len); o.connect(a); a.connect(un || sfxG); o.start(t); o.stop(t + len + .03); }
     return {
-      colt: k => tone([66, 69, 71, 74, 78][k], 0, .13, .2), hit: () => { tone(45, 0, .5, .2, "triangle"); tone(38, .03, .4, .25, "triangle"); }, bord: () => tone(43, 0, .22, .12, "triangle"), bip: () => tone(81, 0, .04, .1), horn: () => { tone(66, 0, .13, .22, "square"); tone(69, .01, .1, .22, "square"); }, tic: () => tone(78, 0, .06, .08),
+      colt: k => tone([66, 69, 71, 74, 78][k], 0, .13, .2), hit: () => { if (gataM()) { suier(0, .16, 900, 240, .8, .7); suier(.03, .22, 3200, 1500, 2, .14); } tone(45, 0, .5, .2, "triangle"); tone(38, .03, .4, .25, "triangle"); }, bord: () => tone(43, 0, .22, .12, "triangle"), bip: () => greu() ? tone(76, 0, .1, .2, "triangle", masG) : tone(81, 0, .07, .1, "triangle", masG), horn: () => { tone(66, 0, .13, .22, "square", masG); tone(69, .01, .1, .22, "square", masG); }, tic: () => tone(78, 0, .06, .08),
       win: () => [62, 66, 69, 74, 78, 81].forEach((m, i) => tone(m, i * .11, .17, .9)), stea: i => tone(78 + i * 3, .15 + i * .13, .13, .5),
-      motor: (v, ap) => { if (!mot) return; const t = ac.currentTime; mot.g.gain.setTargetAtTime(v < 0 ? 0 : ap ? .13 : .05, t, .08); mot.o.frequency.setTargetAtTime(46 + Math.max(0, v) * .5, t, .1); },
+      motor, incuie, nou: () => { if (mot) { mot.pornit = 0; mot.g.gain.setTargetAtTime(0, ac.currentTime, .05); mot.rg.gain.setTargetAtTime(0, ac.currentTime, .05); } }, proba: () => { tone(66, 0, .13, .16, "square", masG); tone(69, .01, .1, .16, "square", masG); },
       levels, music: () => { if (ok("mus") && vol("musVol") > 0 && !document.hidden) { if (!ctx()) return; if (ac.state === "suspended") ac.resume(); if (calm) calm.start(); } else if (calm) calm.stop(); levels(); },
       wake: () => { if (ac && ac.state === "suspended" && !document.hidden) ac.resume(); }, hide: () => { if (!ac) return; if (document.hidden) { if (calm) calm.stop(); ac.suspend(); } else { ac.resume(); SND.music(); } }
     };
@@ -78,7 +105,7 @@
   const live = () => J && J.faza === "joc" && !anyMenu() && !(mod === "duel" && (DU.lock || DU.stop));
   function spune(s, mare) { const h = $("hint"); if (h._s === s) return; h._s = s; h.textContent = s || "\u00a0"; h.classList.toggle("mare", !!mare); }
   function begin(m, o) {
-    o = o || {}; gen++; mod = m; VA = veh(); ["winMod", "giveMod", "comMod"].forEach(i => $(i).classList.remove("on")); const d = dayKey(), nr = m === "zi" ? 0 : Math.max(0, Math.min(TOT + NT - 1, o.nr || 0));
+    o = o || {}; gen++; mod = m; VA = veh(); SND.nou(); ["winMod", "giveMod", "comMod"].forEach(i => $(i).classList.remove("on")); const d = dayKey(), nr = m === "zi" ? 0 : Math.max(0, Math.min(TOT + NT - 1, o.nr || 0));
     const n = culori(m === "zi" ? aZilei(d) : m === "duel" ? parcare(DU.i) : M.expand(lin(nr)), m === "zi" ? 3 : m === "duel" ? DU.i : nr), T = M.TIP[n.st.tip], dn = m === "zi" ? get("pk_day", null) : null; let v = m === "zi" ? get("pk_Z", null) : null; if (v && (v.d !== d || !v.A)) v = null;
     J = { n, nr, d, tip: n.st.tip, lim: strateg(n), A: { ...n.st, ...T, k: 0, v: 0 }, vit: 0, lov: 0, h: 0, man: 0, dir: 0, t: 0, stat: 0, nou: 0, faza: "joc", dr: [], mers: n.mers.map(q => ({ ...q, x: q.x === undefined ? (q.d > 0 ? q.de : q.la) : q.x, sta: 0 })), pauza: 0, scut: 0, ind: 0, conf: [], fin: 0, c: [], k: 0 };
     if (m === "nivel" && folN !== nr) { folN = nr; folosit = 0; } if (v) { J.lov = v.l; J.h = v.h; J.t = v.t; J.man = v.m; J.dir = v.dir || 0; folosit = v.h; if (!M.atinge({ ...J.A, x: v.A[0], y: v.A[1], a: v.A[2] }, n.ob)) Object.assign(J.A, { x: v.A[0], y: v.A[1], a: v.A[2] }); } else if (m === "zi") folosit = 0;
@@ -123,13 +150,13 @@
     } else if (J.mers1) { J.mers1 = false; save(); }
     if (J.man) J.t += dt; const c = M.colturi(J.A, J.n.t), k = c.filter(Boolean).length; if (k > J.k && J.man) SND.colt(k); J.k = k; J.c = c;
     if (k === 4) { if (J.n.t.sens && M.abatere(J.A, J.n.t) > 1.5) spune(L.nose); else if (M.parcat(J.A, J.n.t)) { if (Math.abs(J.vit) < 1 && !ped) { J.stat += dt; if (J.stat > .4) castiga(); } else { J.stat = 0; spune(L.stop); } } else spune(L.str); } else J.stat = 0;
-    if (J.faza === "joc") cifre(); SND.motor(Math.abs(J.vit), !!ped);
+    if (J.faza === "joc") cifre(); SND.motor(Math.abs(J.vit), !!ped, J.frana, Math.abs(vol));
   }
   function rar(dr) { const k = Math.max(1, Math.ceil(dr.length / 90)); return dr.filter((_, i) => i % k === 0 || i === dr.length - 1).map(q => [Math.round(q.x), Math.round(q.y), Math.round(q.a * 100) / 100, q.dir < 0 ? -1 : 1]); }
   function laStart() { Object.assign(J.A, J.n.st, { v: 0 }); J.vit = 0; J.dir = 0; J.k = 0; J.stat = 0; J.pauza = .7; J.dr = [{ x: J.A.x, y: J.A.y, a: J.A.a, dir: 1 }]; vol = 0; arata(); masoara(); }
   function castiga() {
     if (mod === "duel") { J.faza = "gata"; J.fin = 0; J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, dir: J.dir }); DU.i++; SND.motor(-1); SND.win(); buzz([15, 50, 25]); spune(L.W[1]); try { sessionStorage.setItem("pst_pk_du", JSON.stringify({ s: DU.seed, i: DU.i })); } catch (e) {} if (DU.i >= 3 && window.__pkDuelEnd) __pkDuelEnd(); return; }
-    J.faza = "gata"; J.fin = 0; const vechi = VEH.map(amV); J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, c: J.A.c, dir: J.dir }); J.prec = M.precizie(J.A, J.n.t); J.ste = steleA(); SND.motor(-1); SND.win(); buzz([15, 50, 25]); spune(L.won); $("app").classList.add("gata"); for (let i = 0; i < 40; i++) J.conf.push({ x: J.A.x, y: J.A.y, u: Math.random() * 6.28, v: 50 + Math.random() * 130, k: i % 6, r: 2.5 + Math.random() * 3 });
+    J.faza = "gata"; J.fin = 0; const vechi = VEH.map(amV); J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, c: J.A.c, dir: J.dir }); J.prec = M.precizie(J.A, J.n.t); J.ste = steleA(); SND.motor(-1); SND.incuie(); SND.win(); buzz([15, 50, 25]); spune(L.won); $("app").classList.add("gata"); for (let i = 0; i < 40; i++) J.conf.push({ x: J.A.x, y: J.A.y, u: Math.random() * 6.28, v: 50 + Math.random() * 130, k: i % 6, r: 2.5 + Math.random() * 3 });
     set("pk_games", (get("pk_games", 0) || 0) + 1); const o = lv(), rep = mod === "nivel" && get("pk_ult", -1) === J.nr;
     if (mod === "nivel") { if (J.ste > (o[J.nr] || 0)) { o[J.nr] = J.ste; set("pk_lv", o); } set("pk_ult", J.nr); }
     else { del("pk_Z"); set("pk_day", { d: J.d, t: secunde(), l: J.lov, h: J.h, m: J.man, p: J.prec, st: J.ste, tr: rar(J.dr) }); set("pk_days", (get("pk_days", 0) || 0) + 1); let hh = get("hist", []); if (!Array.isArray(hh)) hh = []; if (hh.indexOf(J.d) < 0) { hh.push(J.d); set("hist", hh.sort().slice(-60)); } }
@@ -235,6 +262,7 @@
   if (window.PSHOP) {
     PSHOP.init({ getLang: () => window.PL ? PL.base : "ro", setLang: v => { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } }, toast, audio: true, onAudio: k => { if (k === "mus") SND.music(); else SND.levels(); }, onChange: () => { setTimeout(() => { masoara(); mini(); }, 60); }, dots: ["setBtn", "mSet"], home: "../index.html", onMenu: showMenu, inGame: () => !$("menu").classList.contains("on"), onRestart: askRedo, canRestart: () => !!J && J.faza === "joc" && J.man > 0 });
     $("setBtn").onclick = $("mSet").onclick = () => PSHOP.openSettings();
+    PSHOP.sunet({ k: "pk_mas", v: "pk_masVol", nume: L.mas, schimba: SND.levels, proba: SND.proba });   // rând separat, sub muzică
     const vr = $("psVib") && $("psVib").closest(".row"); if (vr) { const er = document.createElement("div"); er.className = "row pkRow"; er.innerHTML = '<span></span><button type="button" class="pkCt"></button>'; er.firstChild.textContent = L.ctl; er.lastChild.textContent = L.dir.join(" / "); vr.insertAdjacentElement("beforebegin", er); er.lastChild.onclick = () => $("comMod").classList.add("on"); }
   }
 

@@ -1,6 +1,7 @@
 /* Pastelo – Biliard: textele, în 8 limbi. {n} un nume sau un număr, {g} grupa, {k} codul camerei, {s} secunde. */
 var PBTX = {
   ro: {
+    sun: "Sunetele bilelor",
     balT: "Bila ta",
     balP: "Alege bila cu care lovești. Online o vede și celălalt.",
     bal: ["Alba", "Roz", "Albastră", "Lămâie", "Lavandă", "Piersică", "Marmură", "Cer cu stele", "Pepene", "Planetă", "Lună", "Buburuză"],
@@ -142,6 +143,7 @@ var PBTX = {
     newT: "Nou"
   },
   en: {
+    sun: "Ball sounds",
     balT: "Your ball",
     balP: "Pick the ball you shoot with. Online, the other player sees it too.",
     bal: ["White", "Pink", "Blue", "Lemon", "Lavender", "Peach", "Marble", "Starry sky", "Watermelon", "Planet", "Moon", "Ladybird"],
@@ -283,6 +285,7 @@ var PBTX = {
     newT: "New"
   },
   ru: {
+    sun: "Звуки шаров",
     balT: "Ваш шар",
     balP: "Выберите шар, которым бьёте. Онлайн его видит и соперник.",
     bal: ["Белый", "Розовый", "Голубой", "Лимон", "Лаванда", "Персик", "Мрамор", "Звёздное небо", "Арбуз", "Планета", "Луна", "Божья коровка"],
@@ -424,6 +427,7 @@ var PBTX = {
     newT: "Новое"
   },
   es: {
+    sun: "Sonidos de las bolas",
     balT: "Tu bola",
     balP: "Elige la bola con la que tiras. En línea también la ve el otro.",
     bal: ["Blanca", "Rosa", "Azul", "Limón", "Lavanda", "Melocotón", "Mármol", "Cielo estrellado", "Sandía", "Planeta", "Luna", "Mariquita"],
@@ -565,6 +569,7 @@ var PBTX = {
     newT: "Nuevo"
   },
   pt: {
+    sun: "Sons das bolas",
     balT: "Sua bola",
     balP: "Escolha a bola com que você joga. Online, o outro também vê.",
     bal: ["Branca", "Rosa", "Azul", "Limão", "Lavanda", "Pêssego", "Mármore", "Céu estrelado", "Melancia", "Planeta", "Lua", "Joaninha"],
@@ -706,6 +711,7 @@ var PBTX = {
     newT: "Novo"
   },
   fr: {
+    sun: "Sons des billes",
     balT: "Ta bille",
     balP: "Choisis la bille avec laquelle tu joues. En ligne, l'autre la voit aussi.",
     bal: ["Blanche", "Rose", "Bleue", "Citron", "Lavande", "Pêche", "Marbre", "Ciel étoilé", "Pastèque", "Planète", "Lune", "Coccinelle"],
@@ -847,6 +853,7 @@ var PBTX = {
     newT: "Nouveau"
   },
   de: {
+    sun: "Kugelgeräusche",
     balT: "Deine Kugel",
     balP: "Wähle die Kugel, mit der du stößt. Online sieht sie auch dein Gegner.",
     bal: ["Weiß", "Rosa", "Blau", "Zitrone", "Lavendel", "Pfirsich", "Marmor", "Sternenhimmel", "Melone", "Planet", "Mond", "Marienkäfer"],
@@ -988,6 +995,7 @@ var PBTX = {
     newT: "Neu"
   },
   it: {
+    sun: "Suoni delle bilie",
     balT: "La tua bilia",
     balP: "Scegli la bilia con cui tiri. Online la vede anche l'altro.",
     bal: ["Bianca", "Rosa", "Azzurra", "Limone", "Lavanda", "Pesca", "Marmo", "Cielo stellato", "Anguria", "Pianeta", "Luna", "Coccinella"],

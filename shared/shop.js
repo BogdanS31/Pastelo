@@ -193,7 +193,7 @@
       var v = get(r.dataset.k, 1); v = Math.round((typeof v === "number" ? v : 1) * 100);
       r.value = v; r.style.setProperty("--v", v + "%"); r.nextElementSibling.textContent = v + "%";
       r.classList.toggle("off", get(r.dataset.t, true) === false);
-      r.setAttribute("aria-label", t.vol + " " + t[r.dataset.t].toLowerCase());
+      r.setAttribute("aria-label", t.vol + " " + (t[r.dataset.t] || r.dataset.n || "").toLowerCase());
     });
     $("psThPick").innerHTML = swatch(th, [0, 1, 3, 4]) + "<b></b> ›" + (window.PPLUS && PPLUS.isNew() ? '<em class="psNew">' + (window.PL ? PL.x("New", "Nou") : "Nou") + "</em>" : ""); $("psThPick").querySelector("b").textContent = tname(th);
     if (window.PFIG) { var f = PFIG.selected(); $("psFigPick").innerHTML = PFIG.svg(f.id, th.colors[0]) + "<b></b> ›"; $("psFigPick").querySelector("b").textContent = PFIG.name(f, L()); }
@@ -330,7 +330,17 @@
     applyTheme(); dots();
   }
 
-  window.PSHOP = {
+  // un rând de sunete doar al jocului (motorul la Parking, bilele la Biliard), sub muzică: buton și tărie separate. o = { k cheia butonului, v cheia tăriei, nume, schimba(), proba() }
+  function sunet(o) {
+    if (get(o.k, null) === null && get("sfx", true) === false) { set(o.k, false); o.schimba(); }   // cine avea sunetele oprite rămâne în liniște
+    var u = $("psMus").closest(".row").nextElementSibling, a = document.createElement("div"), b = document.createElement("div"); a.className = "row psA"; a.innerHTML = '<span></span><button class="psTg" type="button"></button>'; a.firstChild.textContent = o.nume;
+    b.className = "row vrow psA"; b.innerHTML = '<span class="vl" data-ps="vol"></span><input type="range" class="psVol" min="0" max="100" step="5"><b></b>'; b.firstChild.textContent = u.querySelector(".vl").textContent; u.parentNode.insertBefore(a, u.nextSibling); u.parentNode.insertBefore(b, a.nextSibling);
+    var t = a.lastChild, r = b.querySelector("input"); r.dataset.k = o.v; r.dataset.t = o.k; r.dataset.n = o.nume; t.setAttribute("aria-label", o.nume);
+    function arat() { var on = get(o.k, true) !== false, n = get(o.v, 1), v = Math.round((typeof n === "number" ? n : 1) * 100); t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); r.classList.toggle("off", !on); r.value = v; r.style.setProperty("--v", v + "%"); r.nextElementSibling.textContent = v + "%"; }
+    arat(); t.onclick = function () { set(o.k, get(o.k, true) === false); arat(); o.schimba(); o.proba(); };
+    r.addEventListener("input", function () { set(o.v, r.value / 100); if (+r.value > 0 && get(o.k, true) === false) set(o.k, true); arat(); o.schimba(); }); r.addEventListener("change", function () { o.proba(); });
+  }
+  window.PSHOP = { sunet: sunet,
     init: init, openThemes: openThemes, theme: function () { var t = THEMES[cur()]; return { name: tname(t), colors: t.colors, label: x().colors }; }, themes: THEMES, applyTheme: applyTheme, paintAvatar: paintAvatar,
     openPlus: function () { paintShop(); open("psShop"); },
     openSettings: function () { paintSet(); open("psSet"); }
