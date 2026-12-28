@@ -34,3 +34,5 @@
 @media (orientation: landscape) and (max-height: 520px) {
   html body.pgG .app { max-width: none; display: grid; grid-template: auto auto minmax(0, 1fr) / 190px minmax(0, 1fr); gap: 7px 12px; padding: 8px 12px; } .pgG .app > .top { grid-area: 1 / 1; } .pgG .top h1 { display: none; } .pgG .top .ico { width: 42px; height: 42px; } .pgG .top .ico:first-child { margin-right: auto; } .pgG .app > .juc { grid-area: 2 / 1; grid-template-columns: 1fr; gap: 6px; } .pgG .app > .rind { grid-area: 3 / 1; flex-wrap: wrap; align-content: start; } .pgG .rind #hint { order: 2; flex: 0 0 100%; place-items: start; text-align: left; } .pgG .app > .loc { grid-area: 1 / 2 / 4 / 3; }
 }
+
+.th .tel { width: 36px; height: 60px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 2.5px #b9aee6; display: flex; flex-direction: column; align-items: center; justify-content: center; } .th .tel svg { width: 30px; height: 30px; fill: #7466b8; stroke: #7466b8; stroke-width: 0; } .th .tel path { fill: none; stroke-width: 2.4; stroke-linecap: round; } #thD .tel { width: 44px; height: 70px; }

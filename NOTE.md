@@ -700,3 +700,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Mingile: `BILE` în `joc.js` (4 libere, 4 la 3 / 10 / 20 / 30 de gropi grele trecute, adică nr 41–80, 4 în Pastelo Plus: pisică, panda, broscuță, albină). Alegerea: `pst_gf_bila`; numărul merge și online, deci se adaugă doar la sfârșit.
 - Pagina principală are 13 jocuri: pe calculator primul card ține un rând întreg, iar în ziua plină trofeul ține cât două.
 - Probe: `?test` → `window.__gf`.
+
+## v317 – meniul scurt în Golf, Biliard și Parking
+
+- Cerut de Bogdan pe 29 decembrie: meniurile jocurilor noi erau prea lungi (cam 2700 px, acum cam 890). `shared/meniu2.js` + `shared/meniu2.css`, pornite de `window.PMENIU` din pagină: `mare` (cardul cu niveluri), `placi` (felurile de joc, două câte două), `foi` (plăcile care deschid o foaie), `rand` (mingea, bila, garajul).
+- Fișierul mută bucățile cardurilor, nu le reface: id-urile rămân, deci `joc.js` completează ca înainte. Se încarcă **înainte** de `joc.js`. Misiunile (`mMis`) și duelul (`bLive`) apar mai târziu și sunt mutate când vin.
+- Pe o placă, butonul cardului se întinde peste toată placa, iar textul lui („Joacă”, „Continuă”, treapta aleasă) se vede jos. Foile sunt `.mod.foM`, puse în `#menu`; se închid singure când meniul dispare.
+- Un joc nou cu mai mult de patru carduri folosește meniul acesta. Celelalte jocuri au rămas cu cel lung din `shared/meniu.css`.

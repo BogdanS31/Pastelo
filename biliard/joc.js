@@ -341,7 +341,7 @@
 
   // ---------- meniul ----------
   function mini() {
-    const c = $("mini"); if (!$("menu").classList.contains("on")) return; const p = panza(c, Math.min(300, c.parentNode.clientWidth - 20), 160, 2), g = p.g; c.style.width = p.cv.width / 2 + "px"; c.style.height = p.cv.height / 2 + "px"; g.drawImage(p.f, 0, 0); p.T(g); g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 5; g.setLineDash([.1, 13]); g.lineCap = "round"; g.beginPath(); g.moveTo(330, 690); g.lineTo(263, 497); g.stroke(); g.setLineDash([]);
+    const c = $("mini"); if (!$("menu").classList.contains("on")) return; const p = panza(c, Math.min(300, c.parentNode.clientWidth - 116), 124, 2), g = p.g; c.style.width = p.cv.width / 2 + "px"; c.style.height = p.cv.height / 2 + "px"; g.drawImage(p.f, 0, 0); p.T(g); g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 5; g.setLineDash([.1, 13]); g.lineCap = "round"; g.beginPath(); g.moveTo(330, 690); g.lineTo(263, 497); g.stroke(); g.setLineDash([]);
     const fata = p.rot ? [0, 1, 0, 1, 0, 0, 0, 0, -1] : [-1, 0, 0, 0, 1, 0, 0, 0, -1]; [[0, 330, 690], [1, 160, 560], [9, 120, 330], [3, 330, 300], [8, 250, 470], [12, 390, 480], [6, 230, 170], [2, 90, 780], [13, 400, 850]].forEach(([n, x, y]) => { const v = p.rot ? [0, 1, 0, -1, 0, 0, 0, 0, 1] : stand(n); ORI[n] = n % 2 || !n ? v : p.rot ? [0, 1, 0, 1, 0, 0, 0, 0, -1] : fata; deseneazaBila(p, n, x, y, 1.45); }); tac(g, 330, 690, Math.atan2(-193, -67), 16);
   }
   function pereche(id, a, b) { const e = $(id); e.textContent = ""; e.classList.add("per"); [a, b].forEach(n => { const c = document.createElement("canvas"); picteaza(c, n[0], n[1] ? [-1, 0, 0, 0, 1, 0, 0, 0, -1] : stand(n[0]), 76); c.style.width = c.style.height = "38px"; e.appendChild(c); }); }
