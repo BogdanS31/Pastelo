@@ -688,3 +688,15 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - `PSHOP.sunet({ k, v, nume, schimba, proba })` din `shared/shop.js` pune în Setări, sub muzică, un rând cu buton și tărie doar pentru sunetele jocului. Cine avea „Sunete” oprite pornește cu el oprit. De folosit și la jocuri noi.
 - Parking (`pst_pk_mas`, `pst_pk_masVol`): cheia, motorul (altă voce pentru fiecare vehicul, lista `MOTOR` în ordinea din `VEH`), cauciucurile, frâna, aerul la camion, piuitul la mers înapoi, claxoanele, frâna de mână și încuiatul la final. Motorul pornește la prima pedală, nu la deschiderea nivelului. Difuzoarele telefoanelor nu redau sub 200 Hz, deci contează armonicele.
 - Biliard (`pst_bl_bile`, `pst_bl_bileVol`): tac, bilă pe bilă după viteză, mantă, buzunar, foșnetul postavului. La spargere, cel mult 7 pocnete în 50 ms.
+
+## v316 – Golf (mini-golf)
+
+- Folderul `golf/`: `motor.js` (PGM: regulile și mersul mingii, căutarea loviturii pentru indiciu și telefon, `om`/`aplica` pentru duel), `niveluri.js` (PGN, făcut de `tools/golf/gen.js` din `primele.json`, zar și `speciale.js`), `texte.js` (PGTX), `net.js` (PGNET), `joc.js`, `stil.css`. Prefixul cheilor: `gf`; clasa paginii: `pgG`.
+- „Golf” e numele sportului, deci liber. Nu folosi numele altor jocuri de golf.
+- **Mersul mingii trebuie să fie la fel pe orice telefon**: pas fix de 1/480 s și, în simulare, doar + − × ÷ și `Math.sqrt`. Unghiurile buștenilor vin din tabelul `CS`. Dacă schimbi ceva, crește `API` în `motor.js` și `joc.js` și rulează din nou `gen.js`.
+- Harta: 9 × 15 pătrate, un caracter pe pătrat (legenda e în capul lui `motor.js`). 80 de niveluri: 1–18 desenate de mână, 19–60 făcute de generator, 61–80 „speciale” (trambuline, gheață, porți). Gropile vechi nu se schimbă, se adaugă doar la sfârșit.
+- Provocarea zilei: trei gropi din `PGN.z`, după ziua săptămânii (`aleZilei`), 42 de zile, apoi în oglindă. a = lovituri + apă + indicii, b = secunde. Serverul: `tools/server/day_golf.sql`. Intră la socoteala zilei din 31 decembrie 2026.
+- Duelul live: canalele `pastelo-gf-cauta` și `pastelo-gf-<cod>`. Amândoi joacă deodată aceleași cinci gropi (`traseu`, din cod și rundă), fiecare cu mingea lui, deci nu se așteaptă la rând. Se trimit doar loviturile `[x, y, putere, pasul ceasului, mingeaX, mingeaY, timp]`, iar celălalt telefon le verifică și le recalculează. 75 s pe groapă; cel mult 10 lovituri la o groapă. Online, mingea care stă nu e împinsă de arici.
+- Mingile: `BILE` în `joc.js` (4 libere, 4 la 3 / 10 / 20 / 30 de gropi grele trecute, adică nr 41–80, 4 în Pastelo Plus: pisică, panda, broscuță, albină). Alegerea: `pst_gf_bila`; numărul merge și online, deci se adaugă doar la sfârșit.
+- Pagina principală are 13 jocuri: pe calculator primul card ține un rând întreg, iar în ziua plină trofeul ține cât două.
+- Probe: `?test` → `window.__gf`.
