@@ -707,3 +707,4 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Fișierul mută bucățile cardurilor, nu le reface: id-urile rămân, deci `joc.js` completează ca înainte. Se încarcă **înainte** de `joc.js`. Misiunile (`mMis`) și duelul (`bLive`) apar mai târziu și sunt mutate când vin.
 - Pe o placă, butonul cardului se întinde peste toată placa, iar textul lui („Joacă”, „Continuă”, treapta aleasă) se vede jos. Foile sunt `.mod.foM`, puse în `#menu`; se închid singure când meniul dispare.
 - Un joc nou cu mai mult de patru carduri folosește meniul acesta. Celelalte jocuri au rămas cu cel lung din `shared/meniu.css`.
+- v318: `tools/bump.sh` nu punea versiunea la fișierele cu cifre în nume (`meniu2`), iar pe site rămânea meniul vechi. Reparat; după o publicare cu fișiere noi, uită-te la pagina de pe site, nu doar la `version.json`.
