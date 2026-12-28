@@ -173,13 +173,15 @@
   }
 
   // ---------- meniul ----------
+  // desenul din capul ferestrei: al jocului (shared/friends.js), altfel cele două săbii
+  function semn() { var h = window.PFRIENDS && PFRIENDS.icon(A.game); return h ? '<div class="dIg">' + h + "</div>" : '<div class="dIc">' + U().icon + "</div>"; }
   function openMenu() {
     if (askResume()) return;
     var t = x();
         var lp = window.PFIG && PFIG.live ? +PFIG.live().pts || 0 : 0;
-    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.t) + '</h3><p class="lon" id="liveOn" hidden></p><p>' + esc(t.p) + "</p>" + (lp ? '<p class="lpts">' + esc(f(t.myPts, { t: "\u0001" })).replace("\u0001", "<b>" + fmt(lp) + "</b>") + "</p>" : ""), [
+    U().show(semn() + "<h3>" + esc(t.t) + '</h3><p class="lon" id="liveOn" hidden></p>' + (window.PFRIENDS ? PFRIENDS.how(t.p) : "<p>" + esc(t.p) + "</p>") + (lp ? '<p class="lpts">' + esc(f(t.myPts, { t: "\u0001" })).replace("\u0001", "<b>" + fmt(lp) + "</b>") + "</p>" : ""), [
       { t: t.find, cls: "dGo", keep: true, fn: findOpp },
-      { t: t.make, keep: true, fn: makeRoom },
+      window.PFRIENDS ? { t: PFRIENDS.label(), keep: true, fn: PFRIENDS.duel } : { t: t.make, keep: true, fn: makeRoom },
       { t: t.join, cls: "ghost", keep: true, fn: joinAsk },
       { t: t.close, cls: "ghost", fn: function () {} }
     ]);
@@ -263,7 +265,7 @@
       });
       function none() {
         if (!lobby) return;
-        U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.none) + "</h3><p>" + esc(t.noneP) + "</p>", [
+        U().show(semn() + "<h3>" + esc(t.none) + "</h3><p>" + esc(t.noneP) + "</p>", [
           { t: t.bot, cls: "dGo", fn: function () { leaveLobby(); startBot(); } },
           { t: t.wait, keep: true, fn: function () { seeking(Date.now() + LOBBY_WAIT * 1000); lobbyT = setTimeout(none, LOBBY_WAIT * 1000); } },
           { t: t.cancel, cls: "ghost", fn: stopAll }
@@ -291,7 +293,7 @@
   function roomLink(c) { return new URL("index.html?live=" + c, location.href).href; }
   function showRoom(c) {
     var t = x();
-    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.roomT) + '</h3><div class="lcode">' + esc(c) + "</div><p>" + esc(t.roomP) + '</p><div class="spin"></div><p>' + esc(t.waitFr) + "</p>", [
+    U().show(semn() + "<h3>" + esc(t.roomT) + '</h3><div class="lcode">' + esc(c) + "</div><p>" + esc(t.roomP) + '</p><div class="spin"></div><p>' + esc(t.waitFr) + "</p>", [
       { t: t.sendLink, cls: "dGo", keep: true, fn: function () { U().share(f(t.shTxt, { c: c }), roomLink(c)); } },
       { t: t.cancel, cls: "ghost", fn: stopAll }
     ]);
@@ -377,7 +379,7 @@
     else if (d.k === "re") {
       S.re.op = true;
       if (S.re.me) { if (S.host) { S.re = {}; send({ k: "go", seed: seed(), n: myName() }); begin(S.lastSeed); } }
-      else if (S.phase === "result") U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(f(t.rematchQ, { n: S.opp.n })) + "</h3>", [
+      else if (S.phase === "result") U().show(semn() + "<h3>" + esc(f(t.rematchQ, { n: S.opp.n })) + "</h3>", [
         { t: t.rematch, cls: "dGo", keep: true, fn: askRematch }, { t: t.home, cls: "ghost", fn: goHome }]);
     }
   }
@@ -408,7 +410,7 @@
   function askResume() {
     var r = getRs(); if (!r) return false;
     var t = x(), nm = r.opp && r.opp.n || t.botName;
-    U().show('<div class="dIc">' + U().icon + "</div><h3>" + esc(t.resT) + '</h3><p id="liveRes"></p>', [
+    U().show(semn() + "<h3>" + esc(t.resT) + '</h3><p id="liveRes"></p>', [
       { t: t.resB, cls: "dGo", fn: function () { clearInterval(resT); resume(r); } },
       { t: t.giveUp, cls: "ghost", fn: function () { clearInterval(resT); giveUp(r); } }
     ]);
@@ -643,7 +645,7 @@
     setTimeout(function () { if (S || m) return; if (rq) { var r0 = getRs(); if (r0) { resume(r0); return; } } askResume(); }, 900);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  window.__live = { open: openMenu, stop: stopAll,
+  window.__live = { open: openMenu, stop: stopAll, room: makeRoom,
     // pentru prieteni: gazda unei camere cu un cod ales; intrarea într-o cameră
     // html: fereastra proprie (provocare între prieteni: fără cod de cameră); onCancel: la „Anulează”
     host: function (c, waitText, html, onCancel) {

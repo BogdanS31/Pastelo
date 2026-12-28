@@ -3,7 +3,7 @@
    - Adaugi un prieten cu codul sau linkul lui → el acceptă → vă vedeți în listă (online acum, puncte de duel).
    - „Provoacă”: se creează o cameră de duel în jocul curent și prietenul primește provocarea pe loc
      (canalul lui personal „pastelo-u-<id>”) sau când deschide jocul (provocarea ține 10 minute) + notificare, dacă are memento-ul pornit.
-   Pagina își pune înainte window.PFRIENDS_GAME = "blocuri" | "nuante" | "hub" (pagina principală: alegi jocul la „Provoacă”). Regula Pastelo: fără emoji. */
+   Pagina își pune înainte window.PFRIENDS_GAME = "blocuri" | "nuante" | "parking" | "golf" | "biliard" | "xo" | "hub" (pagina principală: alegi jocul la „Provoacă”). Regula Pastelo: fără emoji. */
 (function () {
   var GAME = window.PFRIENDS_GAME || "blocuri";
   function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -17,6 +17,18 @@
     de: { t: "Freunde", btn: "Freunde", login: "Freunde hängen an deinem Konto, so hast du sie auf jedem Gerät.", loginB: "Anmelden", myCode: "Dein Freundescode", share: "Link senden", shTxt: "Lass uns auf Pastelo Freunde werden und uns zu Duellen herausfordern! Mein Code: {c}", add: "Hinzufügen", addPh: "Code des Freundes", invites: "Herausforderungen", req: "Freundschaftsanfragen", out: "Gesendet", list: "Deine Freunde", none: "Noch keine Freunde hier. Schick ihnen deinen Code oder gib ihren oben ein.", accept: "Annehmen", decline: "Ablehnen", wait: "ausstehend", challenge: "Herausfordern", remove: "Entfernen", online: "gerade online", inGame: "spielt gerade", pts: "{n} Duellpunkte", sent: "Anfrage an {n} gesendet.", ok: "{n} ist jetzt dein Freund!", already: "Ihr seid schon Freunde.", self: "Das ist dein eigener Code.", notfound: "Kein Spieler hat diesen Code.", limit: "Zu viele Anfragen. Versuch es später.", err: "Gerade nicht möglich. Prüfe dein Internet.", invT: "{n} fordert dich heraus!", invP: "Live-Duell in {g}. Jetzt beitreten?", invYes: "Zum Duell", invNo: "Nicht jetzt", waitFor: "Warte auf {n}…", declined: "{n} kann gerade nicht.", g_blocuri: "Blöcke", g_nuante: "Farbtöne", remQ: "{n} aus deinen Freunden entfernen?", close: "Schließen", friendLink: "Öffne den Link nach der Anmeldung, um Freunde zu werden.", pick: "Zu welchem Spiel forderst du {n} heraus?", s_blocuri: "die meisten Punkte in 3 Minuten", s_nuante: "wer zuerst das Raster ordnet", decT: "{n} hat die Herausforderung abgelehnt", decP: "Vielleicht ein andermal. Fordere einen anderen Freund heraus.", rgT: "Du hast ein laufendes {g}-Duell", rgP: "Gegen {n}. Das Duell dauert noch {s}. Du kannst bis dahin jederzeit zurückkommen.", rgB: "Zurück zum Duell", rgNo: "Duell aufgeben", bot: "Pastelo-Bot", sentT: "Herausforderung gesendet", sentP: "Du hast {n} zu {g} herausgefordert.", joinT: "Du trittst dem Duell mit {n} bei", joinP: "Live-Duell in {g}.", canc: "{n} hat die Herausforderung zurückgezogen." },
     it: { t: "Amici", btn: "Amici", login: "Gli amici sono legati al tuo account, così li hai su ogni dispositivo.", loginB: "Accedi", myCode: "Il tuo codice amico", share: "Invia il link", shTxt: "Diventiamo amici su Pastelo e sfidiamoci a duello! Il mio codice: {c}", add: "Aggiungi", addPh: "Codice dell'amico", invites: "Sfide", req: "Richieste di amicizia", out: "Inviate", list: "I tuoi amici", none: "Ancora nessun amico qui. Invia il tuo codice o scrivi il loro qui sopra.", accept: "Accetta", decline: "Rifiuta", wait: "in attesa", challenge: "Sfida", remove: "Rimuovi", online: "online ora", inGame: "sta giocando", pts: "{n} punti duello", sent: "Richiesta inviata a {n}.", ok: "{n} ora è tuo amico!", already: "Siete già amici.", self: "Questo è il tuo codice.", notfound: "Nessun giocatore ha questo codice.", limit: "Troppe richieste. Riprova più tardi.", err: "Non è stato possibile ora. Controlla internet.", invT: "{n} ti sfida!", invP: "Duello dal vivo a {g}. Entri ora?", invYes: "Entra nel duello", invNo: "Non ora", waitFor: "Aspettiamo {n}…", declined: "{n} ora non può.", g_blocuri: "Blocchi", g_nuante: "Tonalità", remQ: "Rimuovere {n} dagli amici?", close: "Chiudi", friendLink: "Apri il link dopo aver effettuato l'accesso per diventare amici.", pick: "A quale gioco sfidi {n}?", s_blocuri: "più punti in 3 minuti", s_nuante: "chi ordina prima la griglia", decT: "{n} ha rifiutato la sfida", decP: "Magari un'altra volta. Puoi sfidare un altro amico.", rgT: "Hai un duello a {g} in corso", rgP: "Contro {n}. Il duello dura ancora {s}. Puoi tornare quando vuoi fino ad allora.", rgB: "Torna al duello", rgNo: "Abbandona il duello", bot: "Bot Pastelo", sentT: "Sfida inviata", sentP: "Hai sfidato {n} a {g}.", joinT: "Entri nel duello con {n}", joinP: "Duello dal vivo a {g}.", canc: "{n} ha annullato la sfida." }
   };
+  // v322: provocarea din meniul de duel, la toate cele șase jocuri online
+  var MORE = {
+    ro: {"how": "Cum merge?", "chT": "Provoacă un prieten", "chL": "Trimite un link", "chA": "Adaugă prieteni", "chN": "Trimite-i un link. Intră direct, fără cont.", "g_parking": "Parking", "s_parking": "cine termină primul trei parcări", "g_golf": "Golf", "s_golf": "cinci gropi, cât mai puține lovituri", "g_biliard": "Biliard", "s_biliard": "opt bile, pe rând", "g_xo": "XO", "s_xo": "trei la rând", "p_golf": "Aceleași cinci gropi pentru amândoi, în același timp. Câștigă cine lovește mai puțin.", "p_biliard": "Pe rând, cu 40 de secunde pe lovitură. Întâi bagi bilele din grupa ta, iar la urmă neagra.", "p_xo": "Pe rând, cu 30 de secunde pe mutare. Câștigă cine pune primul trei la rând."},
+    en: {"how": "How does it work?", "chT": "Challenge a friend", "chL": "Send a link", "chA": "Add friends", "chN": "Send a link. They join right away, no account needed.", "g_parking": "Parking", "s_parking": "first to finish three car parks", "g_golf": "Golf", "s_golf": "five holes, fewest shots", "g_biliard": "Billiards", "s_biliard": "eight-ball, taking turns", "g_xo": "XO", "s_xo": "three in a row", "p_golf": "The same five holes for both of you, at the same time. Fewest shots wins.", "p_biliard": "Take turns, 40 seconds per shot. Pot your own group first, then the black.", "p_xo": "Take turns, 30 seconds per move. First to get three in a row wins."},
+    ru: {"how": "Как это работает?", "chT": "Вызвать друга", "chL": "Отправить ссылку", "chA": "Добавить друзей", "chN": "Отправьте ссылку: друг войдёт сразу, без аккаунта.", "g_parking": "Парковка", "s_parking": "кто первым пройдёт три парковки", "g_golf": "Гольф", "s_golf": "пять лунок, меньше ударов", "g_biliard": "Бильярд", "s_biliard": "восьмёрка, по очереди", "g_xo": "XO", "s_xo": "три в ряд", "p_golf": "Одни и те же пять лунок для обоих, одновременно. Побеждает тот, у кого меньше ударов.", "p_biliard": "По очереди, 40 секунд на удар. Сначала шары своей группы, в конце чёрный.", "p_xo": "По очереди, 30 секунд на ход. Побеждает тот, кто первым соберёт три в ряд."},
+    es: {"how": "¿Cómo funciona?", "chT": "Retar a un amigo", "chL": "Enviar un enlace", "chA": "Añadir amigos", "chN": "Envía un enlace. Entra al momento, sin cuenta.", "g_parking": "Parking", "s_parking": "quien termina antes tres aparcamientos", "g_golf": "Golf", "s_golf": "cinco hoyos, menos golpes", "g_biliard": "Billar", "s_biliard": "bola ocho, por turnos", "g_xo": "XO", "s_xo": "tres en raya", "p_golf": "Los mismos cinco hoyos para los dos, a la vez. Gana quien da menos golpes.", "p_biliard": "Por turnos, 40 segundos por tiro. Primero las bolas de tu grupo y al final la negra.", "p_xo": "Por turnos, 30 segundos por jugada. Gana quien haga antes tres en raya."},
+    pt: {"how": "Como funciona?", "chT": "Desafiar um amigo", "chL": "Enviar um link", "chA": "Adicionar amigos", "chN": "Envie um link. Seu amigo entra na hora, sem conta.", "g_parking": "Parking", "s_parking": "quem termina primeiro três vagas", "g_golf": "Golfe", "s_golf": "cinco buracos, menos tacadas", "g_biliard": "Bilhar", "s_biliard": "bola oito, por turnos", "g_xo": "XO", "s_xo": "três em linha", "p_golf": "Os mesmos cinco buracos para os dois, ao mesmo tempo. Ganha quem der menos tacadas.", "p_biliard": "Por turnos, 40 segundos por tacada. Primeiro as bolas do seu grupo e no fim a preta.", "p_xo": "Por turnos, 30 segundos por jogada. Ganha quem fizer primeiro três em linha."},
+    fr: {"how": "Comment ça marche ?", "chT": "Défier un ami", "chL": "Envoyer un lien", "chA": "Ajouter des amis", "chN": "Envoie un lien. Ton ami entre tout de suite, sans compte.", "g_parking": "Parking", "s_parking": "le premier à finir trois parkings", "g_golf": "Golf", "s_golf": "cinq trous, le moins de coups", "g_biliard": "Billard", "s_biliard": "jeu de la 8, chacun son tour", "g_xo": "XO", "s_xo": "trois à la suite", "p_golf": "Les cinq mêmes trous pour vous deux, en même temps. Le moins de coups gagne.", "p_biliard": "Chacun son tour, 40 secondes par coup. D'abord les billes de ton groupe, puis la noire.", "p_xo": "Chacun son tour, 30 secondes par coup. Le premier à en aligner trois gagne."},
+    de: {"how": "Wie geht das?", "chT": "Freund herausfordern", "chL": "Link senden", "chA": "Freunde hinzufügen", "chN": "Schick einen Link. Dein Freund ist sofort dabei, ohne Konto.", "g_parking": "Parking", "s_parking": "wer zuerst drei Parkplätze schafft", "g_golf": "Golf", "s_golf": "fünf Bahnen, wenigste Schläge", "g_biliard": "Billard", "s_biliard": "Acht-Ball, abwechselnd", "g_xo": "XO", "s_xo": "drei in einer Reihe", "p_golf": "Dieselben fünf Bahnen für euch beide, gleichzeitig. Wer weniger Schläge braucht, gewinnt.", "p_biliard": "Abwechselnd, 40 Sekunden pro Stoß. Erst die Kugeln deiner Gruppe, zuletzt die schwarze.", "p_xo": "Abwechselnd, 30 Sekunden pro Zug. Wer zuerst drei in einer Reihe hat, gewinnt."},
+    it: {"how": "Come funziona?", "chT": "Sfida un amico", "chL": "Invia un link", "chA": "Aggiungi amici", "chN": "Invia un link. Entra subito, senza account.", "g_parking": "Parking", "s_parking": "chi finisce prima tre parcheggi", "g_golf": "Golf", "s_golf": "cinque buche, meno colpi", "g_biliard": "Biliardo", "s_biliard": "palla otto, a turno", "g_xo": "XO", "s_xo": "tre in fila", "p_golf": "Le stesse cinque buche per tutti e due, nello stesso momento. Vince chi fa meno colpi.", "p_biliard": "A turno, 40 secondi per colpo. Prima le bilie del tuo gruppo, alla fine la nera.", "p_xo": "A turno, 30 secondi per mossa. Vince chi ne mette prima tre in fila."}
+  };
+  Object.keys(MORE).forEach(function (l) { for (var k in MORE[l]) TX[l][k] = MORE[l][k]; });
   // provocare trimisă de pe pagina principală: id-ul ei vine în link (&inv=), citit înainte ca duelul să curețe adresa
   var INV0 = /[?&]inv=(\d+)/.exec(location.search), FW0 = /[?&]fw=([^&]+)/.exec(location.search), FU0 = /[?&]fu=([0-9a-f-]{36})/.exec(location.search), JN0 = /[?&]jn=([^&]+)/.exec(location.search);
   function x() { var c = (window.PL && PL.code) || "ro"; return TX[c] || TX.en; }
@@ -32,6 +44,26 @@
   // pictogramele jocurilor pentru alegerea jocului (aceleași forme ca pe pagina principală)
   var IC_B = '<i class="frGi frGb">' + ["#7ec8e3", "#9de5c8", "", "#a6a1e8", "#9de5c8", "#ffb2c8", "", "#ffe28a", "#ffc49a"].map(function (c) { return '<i style="background:' + (c || "transparent") + '"></i>'; }).join("") + "</i>";
   var IC_N = '<i class="frGi frGn">' + ["#f6b8cf", "#f9d3a6", "#b9d9f6", "#c9e9b8"].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + "</i>";
+  function sv(h) { return '<i class="frGi frGs1"><svg viewBox="0 0 28 28" aria-hidden="true">' + h + "</svg></i>"; }
+  var ICS = { blocuri: IC_B, nuante: IC_N,
+    parking: sv('<rect x="3" y="3" width="10" height="22" rx="4" fill="#f58ea0"/><rect x="5" y="8" width="6" height="5" rx="1.6" fill="#fff" opacity=".8"/><rect x="15" y="3" width="10" height="22" rx="4" fill="#8fc6f0"/><rect x="17" y="8" width="6" height="5" rx="1.6" fill="#fff" opacity=".8"/>'),
+    golf: sv('<rect x="1" y="1" width="26" height="26" rx="7" fill="#c1e6b4"/><circle cx="19" cy="20" r="4" fill="#4b4360"/><path d="M19 20V6l-8 3 8 3" fill="#f58ea0" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="20" r="3.4" fill="#fff"/>'),
+    biliard: sv('<circle cx="10" cy="17" r="8" fill="#f5c65b"/><circle cx="10" cy="17" r="3.6" fill="#fff"/><circle cx="20" cy="10" r="7" fill="#4b4360"/><circle cx="20" cy="10" r="3" fill="#fff"/>'),
+    xo: sv('<path d="M4 6l9 9M13 6l-9 9" stroke="#f58ea0" stroke-width="3.6" stroke-linecap="round"/><circle cx="19.5" cy="18.5" r="5" fill="none" stroke="#7ab8e8" stroke-width="3.6"/>') };
+  // desenul meniului de duel, al fiecărui joc: a = jucătorul din stânga, b = cel din dreapta, m = ce stă între ei (96 × 56)
+  function cub(l, dx, c) { return l.map(function (q, i) { return '<rect x="' + (dx + q[0] * 13) + '" y="' + (8 + q[1] * 13) + '" width="12" height="12" rx="3.6" fill="' + c[i % c.length] + '"/>'; }).join(""); }
+  function auto(x0, c, d, r) { return '<g transform="rotate(' + r + " " + (x0 + 12) + ' 28)"><rect x="' + x0 + '" y="5" width="24" height="46" rx="9" fill="' + d + '"/><rect x="' + (x0 + 1.5) + '" y="5" width="21" height="44" rx="8" fill="' + c + '"/><path d="M' + (x0 + 4) + ' 20q8-5 16 0l-1.5 6h-13z" fill="#4b4360"/><rect x="' + (x0 + 5) + '" y="37" width="14" height="5" rx="2" fill="#4b4360"/><rect x="' + (x0 + 6) + '" y="27.5" width="12" height="8" rx="2.5" fill="#fff" opacity=".45"/><circle cx="' + (x0 + 5.5) + '" cy="8.5" r="2" fill="#fff3c0"/><circle cx="' + (x0 + 18.5) + '" cy="8.5" r="2" fill="#fff3c0"/></g>'; }
+  function fata(x0, y0) { return '<circle cx="' + (x0 - 4.5) + '" cy="' + y0 + '" r="1.9" fill="#4b4360"/><circle cx="' + (x0 + 4.5) + '" cy="' + y0 + '" r="1.9" fill="#4b4360"/><path d="M' + (x0 - 3.5) + " " + (y0 + 4) + 'q3.5 3.6 7 0" fill="none" stroke="#4b4360" stroke-width="1.8" stroke-linecap="round"/>'; }
+  var DUO = {
+    parking: { a: auto(16, "#f58ea0", "#d9697f", 14), b: auto(56, "#8fc6f0", "#5f9fd0", -14) },
+    blocuri: { a: cub([[0, 0], [0, 1], [0, 2], [1, 2]], 14, ["#f6a9bd", "#ffc285"]), b: cub([[1, 0], [1, 1], [0, 1], [0, 2]], 56, ["#7ec8e3", "#a6a1e8"]) },
+    nuante: { a: cub([[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]], 12, ["#ffd1e0", "#ffc4b0", "#fba9c0", "#ffae8f", "#ee86a6", "#f79274"]), b: cub([[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]], 58, ["#c4f0e2", "#c2e2fb", "#92dcc6", "#97c6f3", "#62c2a8", "#709fe4"]) },
+    golf: { a: '<circle cx="22" cy="36" r="15" fill="#fff" stroke="#ddd5e6" stroke-width="1.5"/>' + fata(22, 34), b: '<circle cx="74" cy="36" r="15" fill="#a9d2f7"/>' + fata(74, 34), m: '<ellipse cx="48" cy="50" rx="9" ry="3.6" fill="#4b4360"/><path d="M48 50V7" stroke="#cfc6dc" stroke-width="2.6" stroke-linecap="round"/><path d="M49 7l14 5.5L49 18z" fill="#f58ea0"/>' },
+    biliard: { a: '<circle cx="28" cy="30" r="19" fill="#f0788c"/><circle cx="28" cy="30" r="9.5" fill="#fff"/><path d="M26 26.500l3-2v11" fill="none" stroke="#4b4360" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>', b: '<circle cx="68" cy="30" r="19" fill="#fff"/><path d="M50.5 22.500a19 19 0 0 1 35 0v15a19 19 0 0 1-35 0z" fill="#6aaee6"/><circle cx="68" cy="30" r="9.5" fill="#fff"/><path d="M65 27.200a3.1 3.1 0 1 1 5.4 2L65 35.200h6.2" fill="none" stroke="#4b4360" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+    xo: { a: '<path d="M14 14l28 28M42 14L14 42" stroke="#f58ea0" stroke-width="9" stroke-linecap="round"/>', b: '<circle cx="69" cy="28" r="15" fill="none" stroke="#7ab8e8" stroke-width="9"/>' }
+  };
+  function duo(g) { var d = DUO[g || GAME]; return d ? '<svg class="duo1" viewBox="0 0 96 56" aria-hidden="true">' + (d.m ? '<g class="dm">' + d.m + "</g>" : "") + '<g class="da">' + d.a + '</g><g class="db">' + d.b + "</g></svg>" : ""; }
+  function IC(g) { return ICS[g] || IC_B; }
   var sb = null, me = null, chMine = null, DATA = null;
   function client() {
     if (!window.PACC || !PACC.client) return Promise.reject(new Error("no_acc"));
@@ -57,12 +89,15 @@
       "#duelMod .frG:hover .frGb i:nth-child(odd){transform:scale(.85)}#duelMod .frGi i{transition:transform .25s}#duelMod .frG:hover .frGn i:nth-child(1){transform:translate(100%,0)}#duelMod .frG:hover .frGn i:nth-child(2){transform:translate(-100%,0)}" +
       "#duelMod .frInvIc{height:auto;margin-bottom:6px}#duelMod .frInvIc .frGi{width:68px;height:68px;padding:9px;gap:4px;border-radius:18px;margin:0 auto;background:var(--cell,#efe9f5);box-shadow:0 4px 10px rgba(60,40,90,.12)}#duelMod .frInvIc .frGb i{border-radius:5px;animation:frBl 2.6s infinite}#duelMod .frInvIc .frGn i{border-radius:9px}#duelMod .frInvIc .frGn i:nth-child(1){animation:frSa 2.6s infinite}#duelMod .frInvIc .frGn i:nth-child(4){animation:frSb 2.6s infinite}" +
       "#duelMod .frInvIc .frGb i:nth-child(2){animation-delay:.1s}#duelMod .frInvIc .frGb i:nth-child(4){animation-delay:.2s}#duelMod .frInvIc .frGb i:nth-child(5){animation-delay:.3s}#duelMod .frInvIc .frGb i:nth-child(6){animation-delay:.4s}#duelMod .frInvIc .frGb i:nth-child(8){animation-delay:.5s}#duelMod .frInvIc .frGb i:nth-child(9){animation-delay:.6s}" +
-      "@keyframes frBl{0%,10%{transform:scale(.4);opacity:.3}25%,75%{transform:scale(1);opacity:1}90%,100%{transform:scale(.4);opacity:.3}}@keyframes frSa{0%,30%{transform:none}50%,80%{transform:translate(calc(100% + 4px),calc(100% + 4px))}}@keyframes frSb{0%,30%{transform:none}50%,80%{transform:translate(calc(-100% - 4px),calc(-100% - 4px))}}" +
+      "@keyframes frSp{to{transform:rotate(360deg)}}@keyframes frBl{0%,10%{transform:scale(.4);opacity:.3}25%,75%{transform:scale(1);opacity:1}90%,100%{transform:scale(.4);opacity:.3}}@keyframes frSa{0%,30%{transform:none}50%,80%{transform:translate(calc(100% + 4px),calc(100% + 4px))}}@keyframes frSb{0%,30%{transform:none}50%,80%{transform:translate(calc(-100% - 4px),calc(-100% - 4px))}}" +
       "#duelMod .card .big.frYes-blocuri{background:linear-gradient(135deg,#bfe6f3,#d4cdfb)!important}#duelMod .card .big.frYes-nuante{background:linear-gradient(90deg,#ffd1e0,#ffe2b8,#d9f2c4,#c9ecf5,#d8d2fb)!important}" +
-      "#duelMod .frEmpty{color:var(--mut,#8a8398);font-size:13px;font-weight:700;margin:4px 0}#duelMod .frMsg{min-height:18px;font-size:13px;font-weight:800;margin:6px 0 0;color:var(--ink,#3d3550)}";
+      "#duelMod .frEmpty{color:var(--mut,#8a8398);font-size:13px;font-weight:700;margin:4px 0}#duelMod .frMsg{min-height:18px;font-size:13px;font-weight:800;margin:6px 0 0;color:var(--ink,#3d3550)}" +
+      "#duelMod .frGs1{display:block;padding:4px}#duelMod .frGs1 svg{display:block;width:100%;height:100%}#duelMod .frInvIc .frGs1{padding:9px}#duelMod .frInvIc .frGs1 svg{width:100%;height:100%;filter:none}#duelMod .frG-parking{background:#e6e0f4}#duelMod .frG-golf{background:#d9f0ce}#duelMod .frG-biliard{background:#cdebe0}#duelMod .frG-xo{background:#ffe3e8}";
+    st.textContent = st.textContent.replace(/#duelMod/g, ":is(#duelMod,#netMod)");   // netMod: fereastra de duel din Golf, Biliard și XO
     document.head.appendChild(st);
   }
   function addButton() {
+    if (!/^(hub|blocuri|nuante)$/.test(GAME)) return;   // în celelalte jocuri, prietenii stau în meniul de duel
     var b = document.getElementById("frBtn");
     if (!b) {
       b = document.createElement("button"); b.className = "ico"; b.id = "frBtn"; b.type = "button";
@@ -187,7 +222,7 @@
     });
   }
   function myName() { return String(get("lbName", "") || "").trim().slice(0, 18) || "Pastelo"; }
-  function code4() { var A = "ABCDEFGHJKLMNPQRSTUVWXYZ", s = ""; for (var i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
+  function code4() { var A = "BCDFGHJKLMNPRSTVXZ", s = "";   /* literele pe care le primesc toate jocurile (vezi okCod din golf/net.js) */ for (var i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
   var calling = false;   // o singură provocare odată: apăsat de două ori, prietenul primea două invitații
   function challenge(p, g) {
     if (!p || calling) return;
@@ -196,7 +231,7 @@
       // pagina principală: alegi jocul, apoi mergi în joc ca gazdă a camerei
       if (!g) {
         var gb = function (g, ic) { return '<button class="frG frG-' + g + '" data-g="' + g + '">' + ic + '<span><b>' + esc(t["g_" + g]) + "</b><small>" + esc(t["s_" + g]) + "</small></span></button>"; };
-        UI().show("<h3>" + esc(f(t.pick, { n: p.n })) + '</h3><div class="frGs">' + gb("blocuri", IC_B) + gb("nuante", IC_N) + "</div>", [{ t: t.close, cls: "ghost frSm" }]);
+        UI().show("<h3>" + esc(f(t.pick, { n: p.n })) + '</h3><div class="frGs">' + ["blocuri", "nuante", "parking", "golf", "biliard", "xo"].map(function (q) { return gb(q, IC(q)); }).join("") + "</div>", [{ t: t.close, cls: "ghost frSm" }]);
         [].forEach.call(document.querySelectorAll("#duelMod .frG"), function (el) { el.onclick = function () { el.disabled = true; challenge(p, el.getAttribute("data-g")); }; });
         return;
       }
@@ -242,7 +277,7 @@
       { t: t.t, cls: "dGo", fn: function () { setTimeout(open, 50); } }, { t: t.close, cls: "ghost" }]);
   }
   // duel live început în alt joc (sau pe altă pagină): de pe pagina principală / celălalt joc poți reveni în el
-  var GAMES = { blocuri: { rs: "pastelo_live_rs", room: "pastelo-duel-" }, nuante: { rs: "pastelo_live_rs_nu", room: "pastelo-nuduel-" } }, rgT = null;
+  var GAMES = { blocuri: { rs: "pastelo_live_rs", room: "pastelo-duel-" }, nuante: { rs: "pastelo_live_rs_nu", room: "pastelo-nuduel-" }, parking: { rs: "pastelo_live_rs_pk", room: "pastelo-pkduel-" } }, rgT = null;
   function otherDuel() {
     var now = Date.now(), best = null;
     Object.keys(GAMES).forEach(function (g) {
@@ -259,7 +294,7 @@
     var r = otherDuel(); if (!r) return false;
     var t = x(), nm = r.opp && r.opp.n || t.bot, base = GAME === "hub" ? "" : "../";
     css();
-    UI().show('<div class="dIc frInvIc">' + (r.game === "nuante" ? IC_N : IC_B) + "</div><h3>" + esc(f(t.rgT, { g: t["g_" + r.game] })) + '</h3><p id="frRg"></p>', [
+    UI().show('<div class="dIc frInvIc">' + IC(r.game) + "</div><h3>" + esc(f(t.rgT, { g: t["g_" + r.game] })) + '</h3><p id="frRg"></p>', [
       { t: t.rgB, cls: "dGo frYes-" + r.game, fn: function () { clearInterval(rgT); go(new URL(base + r.game + "/index.html?resume=1", location.href).href); } },
       { t: t.rgNo, cls: "ghost", fn: function () { clearInterval(rgT); quitOther(r); } }]);
     lockModal();
@@ -284,7 +319,7 @@
       setTimeout(bye, 8000);
     }, function () {});
   }
-  function gIcon(g) { return '<div class="dIc frInvIc">' + (g === "nuante" ? IC_N : IC_B) + "</div>"; }
+  function gIcon(g) { return '<div class="dIc frInvIc">' + IC(g) + "</div>"; }
   // fereastra celui care provoacă: pictograma jocului, fără cod de cameră; „Anulează” retrage provocarea
   function hostFriend(code, n, iid, uid) {
     var t = x(); css();
@@ -307,8 +342,8 @@
     var t = x(), n = iv.p ? iv.p.n : iv.n;
     if (window.__live && window.__live.busy()) return;    // ești deja într-un duel
     css();
-    UI().show('<div class="dIc frInvIc">' + (iv.game === "nuante" ? IC_N : IC_B) + "</div><h3>" + esc(f(t.invT, { n: n })) + "</h3><p>" + esc(f(t.invP, { g: t["g_" + iv.game] || iv.game })) + "</p>", [
-      { t: t.invYes, cls: "dGo frYes-" + (iv.game === "nuante" ? "nuante" : "blocuri"), fn: function () { answerInvite(iv, true); } },
+    UI().show('<div class="dIc frInvIc">' + IC(iv.game) + "</div><h3>" + esc(f(t.invT, { n: n })) + "</h3><p>" + esc(f(t.invP, { g: t["g_" + iv.game] || iv.game })) + "</p>", [
+      { t: t.invYes, cls: "dGo" + (/^(blocuri|nuante)$/.test(iv.game) ? " frYes-" + iv.game : ""), fn: function () { answerInvite(iv, true); } },
       { t: t.invNo, cls: "ghost", fn: function () { answerInvite(iv, false); } }]);
     lockModal();
   }
@@ -389,7 +424,21 @@
     }, 1500);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  window.PFRIENDS = { open: open };
+  // meniul de duel → „Provoacă un prieten”: lista prietenilor (cu cont) și un link pentru oricine
+  function duel() {
+    var t = x(), link = { t: t.chL, keep: true, fn: function () { UI().hide(); window.__live.room(); } }, bye = { t: t.close, cls: "ghost" }; css();
+    if (!signed()) { UI().show('<div class="dIg">' + duo() + "</div><h3>" + esc(t.chT) + "</h3><p>" + esc(t.chN) + "</p>", [{ t: link.t, cls: "dGo", keep: true, fn: link.fn }, { t: t.loginB, cls: "", fn: function () { if (window.PACC) PACC.open(); } }, bye]); return; }
+    UI().show('<div class="dIg">' + duo() + "</div><h3>" + esc(t.chT) + '</h3><div class="fr" id="frDuel"><div class="spin" style="width:30px;height:30px;margin:12px auto;border-radius:50%;border:4px solid var(--cell,#efe9f5);border-top-color:var(--p4,#a6a1e8);animation:frSp 1s linear infinite"></div></div>', [link, { t: t.chA, cls: "ghost", keep: true, fn: open }, bye]);
+    load().then(function () {
+      var b = document.getElementById("frDuel"); if (!b) return;
+      var fr = (DATA.friends || []).slice().sort(function (a, c) { return (onl(c.id) ? 1 : 0) - (onl(a.id) ? 1 : 0) || (c.pts || 0) - (a.pts || 0); });
+      b.innerHTML = fr.length ? fr.map(function (p) { return '<div class="frRow">' + figSvg(p) + '<div class="nm"><b>' + esc(p.n) + "</b>" + status(p) + '</div><button class="frMini go" type="button" data-u="' + esc(p.id) + '">' + esc(t.challenge) + "</button></div>"; }).join("") : '<p class="frEmpty" style="text-align:center">' + esc(t.chN) + "</p>";
+      b.onclick = function (e) { var q = e.target.closest("[data-u]"); if (q) challenge(byId(q.getAttribute("data-u"))); };
+    }, function () { var b = document.getElementById("frDuel"); if (b) b.innerHTML = '<p class="frEmpty" style="text-align:center">' + esc(t.chN) + "</p>"; });
+  }
+  // „Cum merge?”: regulile stau strânse, ca meniul de duel să nu fie plin de text
+  function how(p) { return '<details class="dHow"><summary>' + esc(x().how) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>' + esc(p || x()["p_" + GAME] || "") + "</p></details>"; }
+  window.PFRIENDS = { open: open, icon: duo, duel: duel, how: how, label: function () { return x().chT; } };
   window.PFRIENDS_WAIT = function (n) { return f(x().waitFor, { n: n }); };
   // apelate de shared/live.js la deschiderea linkului ?live=COD (venit de pe pagina principală)
   window.PFRIENDS_HOST = function (code, n) { hostFriend(code, n, INV0 && INV0[1], FU0 && FU0[1]); };

@@ -720,3 +720,12 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 ## v320 – „Duel 1v1”
 
 - Cerut de Bogdan pe 29 decembrie: jocul online în doi se cheamă la fel peste tot, „Duel 1v1” (Blocuri, Nuanțe, Parking: `shared/live.js`; Golf, Biliard, XO: `nT` din `texte.js`). Pe prima pagină, cardurile și raftul lor au eticheta `.vsTag` / `.vs`. Un joc nou cu online primește și el eticheta în `.info`.
+
+## v322 – meniul de duel și fereastra Plus, cu mai puțin text
+
+- **Provoacă un prieten** e în meniul de duel al tuturor celor șase jocuri online (`PFRIENDS.duel()` din `shared/friends.js`): lista prietenilor, „Trimite un link” (o cameră cu cod) și „Adaugă prieteni”. Fără cont rămâne linkul. A înlocuit butonul „Creează cameră”.
+- Golf, Biliard și XO nu folosesc `shared/live.js`; au aceeași ușă, `window.__live` (host, join, room, stop, code, busy), în `joc.js`. Provocarea scrie în fereastra lor, `#netMod` (`prv`). Codul camerei folosește doar literele din `okCod`.
+- Serverul: `tools/server/duel_invites.sql`. Notificarea de pe telefon (`supabase/functions/push-daily`) încă scrie numele jocului nou așa cum e în baza de date („golf”, „biliard”); la următoarea publicare a funcției se adaugă în `INV`.
+- Regulile stau sub „Cum merge?” (`PFRIENDS.how`, `.dHow` din `shared/finisaj.css`). Desenul din capul ferestrei e al fiecărui joc: `DUO` din `shared/friends.js`.
+- Pastelo Plus: opt daruri cu desen (`PPLUS.shop()`), iar textul întreg sub „Tot ce primești”. Textul legal și prețul au rămas la vedere.
+- Parking: mașina mai încetinește doar puțin în loc (`usor` .8, înainte .45). Desenul din meniu arată doar asfaltul, cu colțuri întregi.

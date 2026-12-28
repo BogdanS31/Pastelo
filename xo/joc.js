@@ -135,14 +135,24 @@
   function bnet(t, cls, f) { var b = el("button", "big " + (cls || ""), t); b.type = "button"; b.addEventListener("click", function () { S.tic(); f(b); }); return b; }
   function inchide() { clearInterval(ntm); N.stopCauta(); N.iesi(); mod("netMod", false); }
   function asteapta() { el("div", "astept").innerHTML = semn(1) + semn(2); }
+  // prietenii (shared/friends.js) pornesc duelul prin aceeași ușă ca la jocurile cu shared/live.js
+  var nv = "", prv = null;   // fereastra de duel deschisă acum; provocarea către un prieten: { h: ce scrie, w: pe cine așteptăm, x: la „Anulează” }
+  window.__live = {
+    host: function (c, w, h, f0) { prv = { h: h, w: w, x: f0 }; camera(c, "h"); }, join: function (c, h) { prv = { h: h }; camera(c, "g"); },
+    room: function () { prv = null; camera(N.cod(), "h"); }, stop: function () { prv = null; inchide(); }, code: N.cod, open: function () { net("acasa"); },
+    busy: function () { return !!N.st() || ($("netMod").classList.contains("on") && /^(leg|caut|camera)$/.test(nv)); }
+  };
   function net(ce, x) {
+    nv = ce; if (ce === "acasa" || ce === "mesaj" || ce === "caut") prv = null;
     clearInterval(ntm); var fe = $("nF"); fe.innerHTML = ""; mod("netMod", true);
     if (ce === "acasa") {
-      el("h3", "", L.nB); el("p", "err", x || ""); var l = el("label", "", L.nL); l.htmlFor = "nN"; var i = el("input"); i.id = "nN"; i.maxLength = 14; i.placeholder = L.nH; i.autocomplete = "off"; i.value = D.nume; i.addEventListener("input", function () { D.nume = i.value; set("xo_nume", D.nume); });
-      bnet(L.find, "", cauta); bnet(L.room, "", function () { camera(N.cod(), "h"); });
+      if (window.PFRIENDS) el("div", "dIg").innerHTML = PFRIENDS.icon(); el("h3", "", L.nT); if (window.PFRIENDS) el("div").innerHTML = PFRIENDS.how(); el("p", "err", x || ""); var l = el("label", "", L.nL); l.htmlFor = "nN"; var i = el("input"); i.id = "nN"; i.maxLength = 14; i.placeholder = L.nH; i.autocomplete = "off"; i.value = D.nume; i.addEventListener("input", function () { D.nume = i.value; set("xo_nume", D.nume); });
+      bnet(L.find, "", cauta); bnet(window.PFRIENDS ? PFRIENDS.label() : L.room, "", function () { if (!window.PFRIENDS) return camera(N.cod(), "h"); inchide(); PFRIENDS.duel(); });
       var r = el("div", "cu"), c = document.createElement("input"), b = document.createElement("button"), go = function () { var v = c.value.toUpperCase().replace(/[^A-Z]/g, ""); if (!N.okCod(v)) { net("acasa", L.bad); $("nC").value = v; return; } S.tic(); camera(v, "g"); };
       c.id = "nC"; c.maxLength = 6; c.placeholder = L.cQ; c.autocomplete = "off"; c.setAttribute("autocapitalize", "characters"); c.setAttribute("aria-label", L.cQ); c.spellcheck = false; c.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); b.type = "button"; b.className = "big neu"; b.textContent = L.enter; b.addEventListener("click", go); r.appendChild(c); r.appendChild(b);
       bnet(L.close, "ghost", inchide);
+    } else if (prv && (ce === "leg" || ce === "camera")) {
+      el("div").innerHTML = prv.h; asteapta(); if (prv.w) el("p", "", prv.w); bnet(L.cancel, "ghost", function () { var q = prv; prv = null; inchide(); if (q && q.x) q.x(); });
     } else if (ce === "leg") { el("h3", "", x || L.conn); asteapta(); bnet(L.cancel, "ghost", function () { inchide(); }); }
     else if (ce === "caut") { el("h3", "", L.seek); var t0 = Date.now(), p = el("p", "", L.seekP); asteapta(); var bt = null; ntm = setInterval(function () { if (Date.now() - t0 > 15e3 && !bt) { p.textContent = L.none; bt = bnet(L.bot, "", function () { inchide(); if (D.niv === 3) D.niv = 1; start("tel"); }); fe.insertBefore(bt, fe.lastChild.previousSibling); } }, 500); bnet(L.cancel, "ghost", function () { N.stopCauta(); net("acasa"); }); }
     else if (ce === "camera") {
@@ -155,7 +165,9 @@
     N.intra(c, rol, D.nume, CB, vechi).then(function (ok) { if (gen !== g || !$("netMod").classList.contains("on") || (P && P.fel === "net")) return; if (!ok) { if (!N.st()) net("acasa", L.off); return; } if (vechi) return; if (rol === "h" && !gasit) return net("camera", c); if (!gasit) net("leg", f(L.look, { k: c })); ntm = setTimeout(function () { if (N.st() && !(P && P.fel === "net")) { N.iesi(); net("acasa", gasit ? L.gone : f(L.nob, { k: c })); } }, 15000); });
   }
   function cauta() { net("caut"); N.cauta(D.nume, function (c, rol) { S.sosit(); camera(c, rol, null, true); }, function () { net("acasa", L.off); }); }
-  function invitat() { var m = /[?&]live=([A-Za-z]{4})\b/.exec(location.search); if (!m) return; var c = m[1].toUpperCase(); try { var u = new URL(location.href); u.searchParams.delete("live"); history.replaceState(null, "", u.href); } catch (e) {} if (N.okCod(c) && !N.st()) { net("acasa"); $("nC").value = c; } }
+  function invitat() { var m = /[?&]live=([A-Za-z]{4})\b/.exec(location.search); if (!m) return; var c = m[1].toUpperCase(); try { var u = new URL(location.href); u.searchParams.delete("live"); history.replaceState(null, "", u.href); } catch (e) {} var pq = location.search, pg = /[?&]host=1/.test(pq) && /[?&]fw=([^&]+)/.exec(pq);
+    if (N.okCod(c) && window.PFRIENDS && (pg || /[?&]jn=/.test(pq))) { try { history.replaceState(null, "", location.pathname); } catch (e) {} setTimeout(function () { var n = ""; if (pg) { try { n = N.nume(decodeURIComponent(pg[1])); } catch (e) {} PFRIENDS_HOST(c, n); } else PFRIENDS_JOIN(c); }, 300); return; }   // provocare pornită de pe altă pagină Pastelo
+    if (N.okCod(c) && !N.st()) { net("acasa"); $("nC").value = c; } }
 
   // ---------- ecranele ----------
   function arata(e) { $("menu").classList.toggle("on", e === "menu"); jucam = e === "joc"; if (!jucam) { clearInterval(ceas); $("menu").scrollTop = 0; erou(); } }

@@ -46,6 +46,28 @@
 
   function lang() { return window.PL ? PL.base : get("lang", "ro") === "en" ? "en" : "ro"; }
 
+  // tot ce aduce Plus, ca rânduri: [pictogramă, titlu, explicație, desen în plus, svg propriu]
+  function daruri(x, sw, fg) {
+    var rows = [
+      ["noads", x.ads, x.adsP, ""], ["palette", x.th, x.thP, '<div class="ppSw">' + sw + "</div>"],
+      ["jelly", x.fg, x.fgP, fg ? '<div class="ppFg">' + fg + "</div>" : ""], ["rotate", x.rot, x.rotP, ""], ["sparkle", x.bd, x.bdP, ""]
+    ];
+    if (window.PLX) { var q = PLX.text(); rows.splice(3, 0, ["shield", q.rP, q.rPp, ""], ["undo", q.rU, q.rUp, ""], ["palette", window.PMINE ? PMINE.name() : "", q.rCp, ""], ["", q.rA, q.rAp, "", PLX.cal], ["", q.rS, q.rSp, "", PLX.chart], ["", q.rH, q.rHp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z" fill="#ffe28a"/><path d="M10 19.5h4"/></svg>'], ["", q.rV, q.rVp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7.5A1.5 1.5 0 0 1 4.5 6H15l5 5.5V16H3z" fill="#ffd9e2"/><path d="M6 9.5h5.5V12H6z" fill="#bfe6ff"/><circle cx="7.5" cy="17" r="2.2" fill="#fff"/><circle cx="16" cy="17" r="2.2" fill="#fff"/></svg>'], ["", q.rB, q.rBp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="#c5e8b7"/><path d="M8.4 5c-1.6 4.500-1.600 9.500 0 14M15.600 5c1.600 4.500 1.600 9.500 0 14" stroke="#58a878"/></svg>'], ["", q.rG, q.rGp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 9L6 3.500l5 3M18.500 9L18 3.500l-5 3" fill="#f6c08a"/><circle cx="12" cy="13" r="7.500" fill="#f6c08a"/><path d="M9.500 12.200v.1M14.500 12.200v.1M10.500 15.300q1.500 1.300 3 0"/></svg>']); }
+    return rows;
+  }
+  // fereastra de cumpărare: câteva daruri cu desen și două-trei cuvinte, iar tot textul stă sub „Tot ce primești”
+  var ALL = { ro: "Tot ce primești", en: "Everything you get", ru: "Всё, что входит", es: "Todo lo que incluye", pt: "Tudo o que inclui", fr: "Tout ce que tu reçois", de: "Alles, was drin ist", it: "Tutto quello che ricevi" };
+  function shop() {
+    var P = window.PLX && PLX.text(), x = window.PL ? PL.t(TX, "plus") : TX[lang()], c = (window.PL && PL.code) || "ro"; if (!P) return;
+    var R = daruri(x, "", ""), by = function (t) { return R.filter(function (r) { return r[1] === t; })[0]; };
+    [].forEach.call(document.querySelectorAll('#o2P, [data-ps="o2P"]'), function (e) {
+      var d = e.closest(".pAll"), g;
+      if (!d) { d = document.createElement("details"); d.className = "dHow pAll"; d.innerHTML = '<summary><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary>'; e.parentNode.insertBefore(d, e); d.appendChild(e); g = document.createElement("ul"); g.className = "pGr"; d.parentNode.insertBefore(g, d); }
+      d.querySelector("summary span").textContent = ALL[c] || ALL.en; g = d.previousElementSibling; g.textContent = "";
+      [x.th, x.fg, P.rV, P.rB, P.rG, P.rA, P.rH, P.rU].forEach(function (t) { var r = by(t); if (!r) return; var l = document.createElement("li"); l.innerHTML = '<span aria-hidden="true">' + (r[4] || (window.PIC ? PIC(r[0]) : "")) + "</span><b></b>"; l.lastChild.textContent = t; g.appendChild(l); });
+    });
+  }
+
   function welcome(o) {
     o = o || {};
     var x = window.PL ? PL.t(TX, "plus") : TX[o.lang || lang()];
@@ -58,11 +80,7 @@
     var sw = PREM.map(function (c) { return "<span>" + c.map(function (q) { return '<i style="background:' + q + '"></i>'; }).join("") + "</span>"; }).join("");
     var fg = window.PFIG ? PFIG.list.filter(function (f) { return f.id !== "none"; }).slice(0, 9).map(function (f, i) {
       return PFIG.svg(f.id, ["#7ec8e3", "#f4a3a3", "#a6a1e8", "#ffd36b", "#9de5c8"][i % 5]); }).join("") : "";
-    var rows = [
-      ["noads", x.ads, x.adsP, ""], ["palette", x.th, x.thP, '<div class="ppSw">' + sw + "</div>"],
-      ["jelly", x.fg, x.fgP, fg ? '<div class="ppFg">' + fg + "</div>" : ""], ["rotate", x.rot, x.rotP, ""], ["sparkle", x.bd, x.bdP, ""]
-    ];
-    if (window.PLX) { var q = PLX.text(); rows.splice(3, 0, ["shield", q.rP, q.rPp, ""], ["undo", q.rU, q.rUp, ""], ["palette", window.PMINE ? PMINE.name() : "", q.rCp, ""], ["", q.rA, q.rAp, "", PLX.cal], ["", q.rS, q.rSp, "", PLX.chart], ["", q.rH, q.rHp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2v.2h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z" fill="#ffe28a"/><path d="M10 19.5h4"/></svg>'], ["", q.rV, q.rVp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V7.5A1.5 1.5 0 0 1 4.5 6H15l5 5.5V16H3z" fill="#ffd9e2"/><path d="M6 9.5h5.5V12H6z" fill="#bfe6ff"/><circle cx="7.5" cy="17" r="2.2" fill="#fff"/><circle cx="16" cy="17" r="2.2" fill="#fff"/></svg>'], ["", q.rB, q.rBp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="#c5e8b7"/><path d="M8.4 5c-1.6 4.500-1.600 9.500 0 14M15.600 5c1.600 4.500 1.600 9.500 0 14" stroke="#58a878"/></svg>'], ["", q.rG, q.rGp, "", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 9L6 3.500l5 3M18.500 9L18 3.500l-5 3" fill="#f6c08a"/><circle cx="12" cy="13" r="7.500" fill="#f6c08a"/><path d="M9.500 12.200v.1M14.500 12.200v.1M10.500 15.300q1.500 1.300 3 0"/></svg>']); }
+    var rows = daruri(x, sw, fg);
     var conf = "";
     for (var i = 0; i < 22; i++) conf += '<i class="cf" style="left:' + Math.round(Math.random() * 100) + "%;background:" +
       ["#ff9ecf", "#ffd36e", "#8fe3d1", "#b69cff", "#7ee0f0"][i % 5] + ";animation-delay:" + (Math.random() * .6).toFixed(2) + 's"></i>';
@@ -83,7 +101,7 @@
   window.PPLUS = {
     // apelat la cumpărare: arată fereastra și pune notificarea la Teme
     bought: function (o) { set("plusNew", true); welcome(o); },
-    welcome: welcome,
+    welcome: welcome, shop: shop,
     isNew: function () { return get("plusNew", false) === true; },
     seen: function () { set("plusNew", false); }
   };

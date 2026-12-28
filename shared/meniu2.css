@@ -5,6 +5,8 @@ html .mS #menu .hero { padding: 0; margin-top: -56px; pointer-events: none; } ht
 html .mS #menu .mini { margin-bottom: 4px; }
 
 html .mS.pgB #menu .hero { margin-top: -46px; } html .mS.pgU #menu .hero, html .mS.pgK #menu .hero { margin-top: 0; }   /* Cifre și Schițe își trag singure desenul între butoane */
+/* Parking: din desen se vede doar asfaltul, cu colțuri rotunde întregi (iarba și bordura ar fi tăiate de rotunjire) */
+html .mS.pgQ #menu .mini { clip-path: inset(6px round 16px); border-radius: 0; box-shadow: none; margin: -4px auto -2px; }
 /* cardul principal: fără propoziție (e și sub titlu), cu desenul mai mic */
 html .mS #menu .in > .mCard { padding: 14px; } html .mS #menu .in > .mCard .pzH { align-items: center; } html .mS #menu .in:not(.mI) > .mCard .pzH p { display: none; } html .mS #menu .in > .mCard .pzH :is(.th, .thB) { transform: scale(.74); transform-origin: 0 0; margin: 0 -24px -24px 0; border-radius: 22px; } html .mS #menu .in > .mCard .pzH .lv { margin-top: 2px; color: var(--mut); }
 /* cardul principal: butonul mare și, lângă el, „Vezi toate” */

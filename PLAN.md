@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v322: v322: Provoacă un prieten la toate duelurile, desen pe fiecare joc, mai puțin text în duel și în Plus, Parking mai vioi
 - v321: v321: punctele de pe prima pagină rămân rotunde când tragi de ele
 - v320: v320: „Duel 1v1” peste tot și semnul 1v1 pe prima pagină
 - v319: v319: meniul scurt în toate jocurile; punctele de pe prima pagină se ating și se trag

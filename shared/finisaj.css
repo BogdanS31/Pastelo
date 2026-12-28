@@ -80,3 +80,18 @@
 /* numele jocului stă pe mijloc: în dreapta sunt două butoane, în stânga unul, deci îl aducem înapoi cu jumătate din diferență */
 @media (min-width: 360px) { .app > .top > h1:has(+ .ico + .ico) { position: relative; left: 25px; } .pgC .app > .top > h1:has(+ .ico + .ico) { left: 0; } }
 @media (min-width: 375px) { .pgC .app > .top > h1:has(+ .ico + .ico) { left: 27px; } }   /* sub aceste lățimi titlul ar atinge butoanele */
+
+/* „Cum merge?” din meniul de duel: regulile se deschid la atingere */
+.dHow { margin: 2px 0 10px; text-align: center; interpolate-size: allow-keywords; } .dHow summary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border-radius: 99px; background: var(--bg); color: var(--mut); font-size: 14.5px; font-weight: 800; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; transition: transform .16s var(--ease-out); } .dHow summary:active { transform: scale(.97); } .dHow summary::-webkit-details-marker { display: none; }
+.dHow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease-out); } .dHow[open] svg { transform: rotate(180deg); }
+.dHow p { margin: 8px 4px 0 !important; font-size: 15px; line-height: 1.4; text-wrap: balance; } .dHow::details-content { height: 0; overflow: clip; opacity: 0; transition: height .22s var(--ease-out), opacity .18s ease, content-visibility .22s allow-discrete; } .dHow[open]::details-content { height: auto; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .dHow::details-content { transition: opacity .18s ease; } .dHow svg { transition: none; } }
+/* desenul duelului: cei doi vin unul spre celălalt, o singură dată, la deschidere */
+.dIg { line-height: 0; margin: 0 0 6px; } .dIg svg { width: 120px; height: 70px; filter: drop-shadow(0 3px 4px rgba(60, 40, 90, .16)); overflow: visible; }
+.dIg .da { animation: duoA .42s var(--ease-out) .12s both; } .dIg .db { animation: duoB .42s var(--ease-out) .12s both; } .dIg .dm { animation: duoM .3s ease .3s both; } @keyframes duoA { from { transform: translateX(-26px); opacity: 0; } } @keyframes duoB { from { transform: translateX(26px); opacity: 0; } } @keyframes duoM { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dIg .da, .dIg .db, .dIg .dm { animation-name: duoM; } }
+/* Pastelo Plus: darurile pe scurt, cu desen; textul întreg e sub „Tot ce primești” */
+.pGr { list-style: none; margin: 12px 0 10px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pGr li { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 8px 9px; border-radius: 14px; background: var(--card); text-align: left; } .pGr b { min-width: 0; font-size: 13px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; } .pGr span { flex: none; width: 26px; height: 26px; } .pGr span svg { width: 26px; height: 26px; display: block; }
+.dHow.pAll { margin-bottom: 8px; } .dHow.pAll summary { background: none; min-height: 36px; } .dHow.pAll p { font-size: 13.5px !important; text-align: left; text-wrap: pretty; margin: 2px 2px 8px !important; }
+@media (max-width: 340px) { .pGr li { gap: 7px; padding: 7px; } .pGr b { font-size: 12px; } .pGr span, .pGr span svg { width: 22px; height: 22px; } }
+#shop .opt.best .big { max-width: none; }

@@ -139,7 +139,7 @@
     const T = M.TIP[J.tip]; J.scut -= dt; J.pauza -= dt; if (J.zgl > 0) J.zgl -= dt; if (J.ind > 0) J.ind -= dt;
     if (tasta) { vol = Math.max(-1, Math.min(1, vol + tasta * 2.2 * dt)); arata(); } else if (taste) { vol = Math.abs(vol) < 3 * dt ? 0 : vol - Math.sign(vol) * 3 * dt; if (!vol) taste = false; arata(); }   // săgețile se întorc singure la mijloc; volanul și bara rămân unde le lași
     J.A.v += Math.max(-4 * dt, Math.min(4 * dt, vol * (T.vm || VMAX) - J.A.v)); misca(dt);
-    const usor = J.k >= 2 ? .45 : 1, tinta = J.pauza > 0 ? 0 : ped > 0 ? T.vf * usor : ped < 0 ? -T.vs * usor : 0, fr = tinta === 0 || tinta * J.vit < 0, q = (fr ? 480 : 95) * dt; J.frana = fr && Math.abs(J.vit) > 1; J.vit += Math.max(-q, Math.min(q, tinta - J.vit));
+    const usor = J.k >= 2 ? .8 : 1, tinta = J.pauza > 0 ? 0 : ped > 0 ? T.vf * usor : ped < 0 ? -T.vs * usor : 0, fr = tinta === 0 || tinta * J.vit < 0, q = (fr ? 480 : 95) * dt; J.frana = fr && Math.abs(J.vit) > 1; J.vit += Math.max(-q, Math.min(q, tinta - J.vit));
     if (Math.abs(J.vit) > .5) {
       const dir = Math.sign(J.vit), B = M.pas(J.A, J.vit * dt, J.A.v), o = M.atinge(B, J.n.ob.concat(J.mers.flatMap(m => m.f === "a" ? [corp(m)] : rate(m)))), v = Math.abs(J.vit);
       if (M.indoit(B) > M.IND && M.indoit(B) > M.indoit(J.A)) { J.vit = 0; J.pauza = .2; if (ped) spune(L.ind); return; }   // tirul nu se poate îndoi mai mult
