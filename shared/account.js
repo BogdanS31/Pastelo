@@ -580,16 +580,17 @@
     lib().then(function () {
       if (pres) return;
       pres = sb.channel("pastelo-online", { config: { presence: { key: Math.random().toString(36).slice(2, 10) } } });
-      pres.subscribe(function (st) { presOn = st === "SUBSCRIBED"; presS = ""; if (presOn) presSend(); });
+      pres.subscribe(function (st) { presOn = st === "SUBSCRIBED"; presS = ""; if (presOn) presSend(); else if (st === "CLOSED") { pres = null; setTimeout(presStart, 15000); } });
     }).catch(function () {});
   }
+  var presU = 0;
   function presSend() {
     clearTimeout(presW); presW = null; if (!presOn) return;
-    var p = presPayload(), s = JSON.stringify(p); if (s === presS) return; presS = s;
+    var p = presPayload(), s = JSON.stringify(p); if (s === presS) return; presS = s; presU = Date.now();
     try { Promise.resolve(pres.track(p)).then(function (r) { if (r !== "ok" && presS === s) presS = ""; }, function () { presS = ""; }); } catch (e) { presS = ""; }
   }
   // schimbările venite una după alta (conectare, nume, scor în duel) pleacă împreună, iar dacă nu s-a schimbat nimic nu pleacă nimic
-  function presUpdate() { if (presOn && !presW) presW = setTimeout(presSend, 300); }
+  function presUpdate() { if (presOn && !presW) presW = setTimeout(presSend, Math.max(300, presU + 10000 - Date.now())); }   // cel mult 5 în 30 s, altfel serverul închide canalul
   window.__presUpdate = presUpdate;
   setTimeout(country, 1200); setTimeout(sendCc, 7000);
   setTimeout(presStart, 2500);

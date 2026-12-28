@@ -729,3 +729,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Regulile stau sub „Cum merge?” (`PFRIENDS.how`, `.dHow` din `shared/finisaj.css`). Desenul din capul ferestrei e al fiecărui joc: `DUO` din `shared/friends.js`.
 - Pastelo Plus: opt daruri cu desen (`PPLUS.shop()`), iar textul întreg sub „Tot ce primești”. Textul legal și prețul au rămas la vedere.
 - Parking: mașina mai încetinește doar puțin în loc (`usor` .8, înainte .45). Desenul din meniu arată doar asfaltul, cu colțuri întregi.
+
+## v323 – duelul nu se mai oprește la revanșă (XO, Golf, Biliard)
+
+- **Cauza:** serverul de timp real lasă fiecare client să facă cel mult 5 `track()` în 30 de secunde pe un canal; la al șaselea închide canalul, iar biblioteca nu îl mai deschide. În jurnal apare `ClientPresenceRateLimitReached`. Cele trei `net.js` trimiteau câte un `track()` la fiecare mutare, a mea sau a lui, deci o partidă scurtă plus revanșa ajungeau.
+- **Acum:** starea pleacă prin mesaj rapid (`broadcast`), repetat după 0,7 și 2,5 s, apoi la 5 s, fiindcă un mesaj se poate pierde. `track()` se face la intrare și apoi cel mult o dată la 10 s, numărat pe toate canalele jocului (`tUltim`). Dacă serverul închide totuși canalul (`CLOSED`), îl deschidem din nou singuri.
+- La fel în `shared/account.js` (câți sunt online): cel mult o dată la 10 s. Un joc online nou **nu** pune `track()` pe fiecare mutare.
+- Fereastra de duel nu mai cere numele: se ia din profil (`pst_lbName`). `pst_xo_nume` rămâne doar pentru cine îl scrisese înainte și nu are nume în profil.

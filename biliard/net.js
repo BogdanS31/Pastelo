@@ -23,23 +23,40 @@
     return amCam;
   }
   var inchid = {};   // un canal cu același nume se deschide din nou abia după ce s-a închis cel vechi
+  var tUltim = 0;   // ultima prezență trimisă, din orice canal al jocului
   function camera(sb, n) {
     return Promise.resolve(inchid[n]).then(function () { return new Promise(function (ok, no) {
-      var eu1 = rid(12, NEW), mea = {}, nr = 0, iute = {}, asc = [], gata = false, inchis = false, c = sb.channel("pastelo-" + n, { config: { broadcast: { self: false }, presence: { key: eu1 } } });
-      function ceilalti() { var st = c.presenceState(), o = []; Object.keys(st).forEach(function (k) { if (k === eu1) return; var m = null; (st[k] || []).forEach(function (q) { if (q && typeof q.s === "number" && (!m || q.s > m.s)) m = q; }); if (!m) return; var i = iute[k]; o.push({ presence: (i && i.s > m.s ? i.d : m.d) || {} }); }); return o; }
+      var eu1 = rid(12, NEW), mea = {}, nr = 0, iute = {}, asc = [], gata = false, inchis = false, c = null, pus = false, tP = 0, tR = [], vazuti = "";
+      function ceilalti() { var st = c ? c.presenceState() : {}, o = []; Object.keys(st).forEach(function (k) { if (k === eu1) return; var m = null; (st[k] || []).forEach(function (q) { if (q && typeof q.s === "number" && (!m || q.s > m.s)) m = q; }); if (!m) return; var i = iute[k]; o.push({ presence: (i && i.s > m.s ? i.d : m.d) || {} }); }); return o; }
       function suna() { var e = { peers: ceilalti() }; asc.slice().forEach(function (f) { f(e); }); }
-      function trimite() { if (!gata) return; c.track({ s: nr, d: mea }); c.send({ type: "broadcast", event: "x", payload: { k: eu1, s: nr, d: mea } }); }
-      c.on("presence", { event: "sync" }, suna);
+      // serverul închide canalul celui care face peste 5 track() în 30 s; de aceea starea pleacă mereu prin mesaj rapid, iar prezența doar la intrare și apoi cel mult o dată la 10 s
+      function prezent() { if (!gata || !c || !nr) return; var a = pus ? tUltim + 10000 - Date.now() : 0; if (a > 0) { if (!tP) tP = setTimeout(function () { tP = 0; prezent(); }, a); return; } clearTimeout(tP); tP = 0; pus = true; tUltim = Date.now(); c.track({ s: nr, d: mea }); }
+      function iuteZi() { if (gata && c && nr) c.send({ type: "broadcast", event: "x", payload: { k: eu1, s: nr, d: mea } }); }
+      // un mesaj rapid se poate pierde: îl mai spunem o dată după o clipă și apoi din când în când
+      function repeta() { tR.forEach(clearTimeout); tR = [700, 2500].map(function (z) { return setTimeout(iuteZi, z); }); }
+      function trimite() { if (!gata) return; prezent(); iuteZi(); repeta(); }
+      var bataie = setInterval(iuteZi, 5000);
+      function sync() { var v = Object.keys(c ? c.presenceState() : {}).sort().join(); if (v !== vazuti) { vazuti = v; setTimeout(iuteZi, 120); } suna(); }   // cine abia a venit află starea de acum
+      function deschide() {
+      c = sb.channel("pastelo-" + n, { config: { broadcast: { self: false }, presence: { key: eu1 } } }); var c0 = c; pus = false;
+      c.on("presence", { event: "sync" }, function () { if (c === c0) sync(); });
       c.on("broadcast", { event: "x" }, function (m) { var p = m.payload; if (!p || typeof p.k !== "string" || typeof p.s !== "number" || !p.d || typeof p.d !== "object") return; if (iute[p.k] && iute[p.k].s >= p.s) return; if (Object.keys(iute).length > 40) iute = {}; iute[p.k] = p; suna(); });
       c.on("broadcast", { event: "o" }, function (m) { var p = m.payload; if (p && cb.ochit && el && Array.isArray(p.o) && p.o.length === 4 && p.o.every(function (v) { return typeof v === "number" && isFinite(v) && Math.abs(v) < 2000; })) cb.ochit(p.o); });
+      c.subscribe(function (s) {
+        if (c !== c0) return;
+        if (s === "SUBSCRIBED") { clearTimeout(t); gata = true; pus = false; trimite(); ok(cam); }   // se cheamă din nou și după fiecare reconectare a bibliotecii
+        else if (s === "CLOSED" && gata && !inchis) { c = null; setTimeout(function () { if (!inchis) deschide(); }, 700); }   // serverul a închis canalul: biblioteca nu îl mai deschide singură
+        else if (!gata && (s === "CHANNEL_ERROR" || s === "TIMED_OUT")) { clearTimeout(t); cam.leave(); no(); }
+      });
+      }
       var cam = {
-        fulger: function (o) { if (gata) c.send({ type: "broadcast", event: "o", payload: { o: o } }); },
+        fulger: function (o) { if (gata && c) c.send({ type: "broadcast", event: "o", payload: { o: o } }); },
         presence: function (p) { for (var k in p) if (p[k] === null) delete mea[k]; else mea[k] = p[k]; nr++; trimite(); return Promise.resolve(); },
         onPeers: function (f) { asc.push(f); setTimeout(function () { if (asc.indexOf(f) >= 0) f({ peers: ceilalti() }); }, 0); return function () { asc = asc.filter(function (q) { return q !== f; }); }; },
-        leave: function () { asc = []; if (!inchis) { inchis = true; inchid[n] = Promise.race([Promise.resolve(sb.removeChannel(c)).catch(function () {}), new Promise(function (z) { setTimeout(z, 1500); })]); } return Promise.resolve(); }
+        leave: function () { asc = []; if (!inchis) { inchis = true; clearInterval(bataie); clearTimeout(tP); tR.forEach(clearTimeout); inchid[n] = Promise.race([Promise.resolve(c && sb.removeChannel(c)).catch(function () {}), new Promise(function (z) { setTimeout(z, 1500); })]); } return Promise.resolve(); }
       };
       var t = setTimeout(function () { if (!gata) { cam.leave(); no(); } }, 12000);
-      c.subscribe(function (s) { if (s === "SUBSCRIBED") { clearTimeout(t); gata = true; trimite(); ok(cam); } else if (!gata && (s === "CHANNEL_ERROR" || s === "TIMED_OUT")) { clearTimeout(t); cam.leave(); no(); } });   // după prima reușită, biblioteca se reconectează singură și trimitem starea din nou
+      deschide();
     }); });
   }
   function tine() { try { eu ? sessionStorage.setItem(SES, JSON.stringify(eu)) : sessionStorage.removeItem(SES); } catch (e) {} }
