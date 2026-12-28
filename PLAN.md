@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v312: Biliard: joc nou, opt bile, cu telefonul, în doi, 40 de lovituri, provocarea zilei și duel online
 - v311: Pastelo Plus: descrierea spune și de cele două vehicule din Parking
 - v310: Parking: garaj cu 11 vehicule, 20 de tiruri cu remorcă, fără curcubeu
 - v309: Parking: duel live 1 contra 1, trei parcări, câștigă cine le termină primul

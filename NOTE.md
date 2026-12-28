@@ -669,3 +669,13 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - v310, tiruri cu remorcă: 20 de parcări, nr 80–99 în `pst_pk_lv` (insignele numără doar sub 80). Făcute de `tools/parking/gen_tir.js`, rulat mereu după `gen.js`. Remorca are unghiul ei (`c`), se îndoaie cel mult 62°; locul se judecă după remorcă (`PKM.rem`). `PKM.API` e 2.
 - Fără curcubeu în Parking (cerut de el): drumul de la final e violet înainte și roz înapoi.
 - v311: cele două vehicule din Plus (rulota, mașina de înghețată) sunt scrise și în descrierea Pastelo Plus: `ex`, `rV`, `rVp` din `shared/plusx.js`, fereastra de bun venit din `plus.js` și `preturi/`.
+
+## v312 – Biliard (opt bile)
+
+- Folderul `biliard/`: `motor.js` (PBM: fizica, regulile, partida ca socoteală curată, gândirea telefonului), `niveluri.js` (făcut de `tools/biliard/gen.js`), `texte.js` (PBTX), `net.js` (PBNET, duelul live), `joc.js`, `stil.css`. Prefixul cheilor: `bl`; clasa paginii: `pgI`.
+- Numele: „Biliard” e numele sportului, deci liber. „8 Ball Pool” e marca altei firme: nu-l folosi nicăieri, nici în titluri, etichete sau clipuri.
+- **Fizica trebuie să dea același rezultat pe orice telefon**: pas fix de 1/600 s și, în simulare, doar + − × ÷ și `Math.sqrt`. Fără sin, cos, pow, hypot. Direcția loviturii vine ca x, y rotunjite. Dacă se schimbă ceva în fizică, rulează din nou `gen.js` și crește `API` în `motor.js` și `joc.js`.
+- Spargerea: când 5 perechi de bile sunt lipite, `gramada()` folosește arcuri și pași de 12 ori mai mici; altfel forța trece prin grămadă fără s-o miște.
+- Duelul live: canalele `pastelo-bl-cauta` și `pastelo-bl-<cod>`, după modelul de la XO. Se trimit doar loviturile (`[x, y, v, sx, sy, albaX, albaY, timp, semnul mesei]`), iar celălalt telefon le verifică (`PBM.buna`) și le recalculează. Aranjarea bilelor vine din cod și rundă. 40 s pe lovitură (apoi celălalt primește alba în mână), 25 s de revenit. Invitația: `/biliard/?live=COD`. Rezultatele nu dau puncte și nu se scriu în jurnalul de dueluri.
+- Provocarea zilei: `aZilei()`, 12 mese pentru fiecare zi a săptămânii, apoi în oglindă. Scorul: a = lovituri + indicii + albe căzute, b = secunde. Serverul: `tools/server/day_biliard.sql`. Intră la socoteala zilei din 30 decembrie 2026.
+- Pagina principală are 12 jocuri: pe calculator primul card ține cât patru (două pe două), iar în ziua plină trofeul ține un rând.
