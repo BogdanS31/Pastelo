@@ -43,7 +43,7 @@
     }); });
   }
   function tine() { try { eu ? sessionStorage.setItem(SES, JSON.stringify(eu)) : sessionStorage.removeItem(SES); } catch (e) {} }
-  function spune() { tine(); if (ch && eu) ch.presence({ x: { v: 1, id: eu.id, rol: eu.rol, n: eu.n, o: eu.o, g: eu.g, m: eu.m, re: eu.re, sc: eu.sc } }).catch(function () {}); }
+  function spune() { tine(); if (ch && eu) ch.presence({ x: { v: 1, id: eu.id, rol: eu.rol, n: eu.n, o: eu.o, g: eu.g, m: eu.m, re: eu.re, sc: eu.sc, b: window.PBSK ? PBSK() : 0 } }).catch(function () {}); }
   // partida, refăcută din lovituri; P se ține minte și se continuă doar cu ce e nou
   function samanta(g) { var h = 17, a = eu.c + ":" + g; for (var i = 0; i < a.length; i++) h = (h * 31 + a.charCodeAt(i)) % 1000003; return h * 7 + 1; }
   function reface(g, m) { var P = M.partida(M.zar(samanta(g)), g % 2); for (var i = 0; i < m.length; i++) { if (!M.buna(P, m[i])) return null; M.aplica(P, m[i]); } return P; }
@@ -54,7 +54,7 @@
     var x = p && p.presence && p.presence.x; if (!x || typeof x !== "object" || x.v !== 1 || typeof x.id !== "string" || x.id.length > 20 || x.id === eu.id) return null;
     if (x.rol !== "h" && x.rol !== "g") return null; var int = function (v) { return typeof v === "number" && v >= 0 && v < 1e4 && v === Math.floor(v); };
     if (!int(x.g) || !int(x.re) || !valid(x.m) || !Array.isArray(x.sc) || x.sc.length !== 3 || !x.sc.every(int)) return null;
-    return { id: x.id, rol: x.rol, n: nume(x.n), o: typeof x.o === "string" ? x.o : null, g: x.g, m: x.m, re: x.re, sc: x.sc.slice() };
+    return { id: x.id, rol: x.rol, n: nume(x.n), o: typeof x.o === "string" ? x.o : null, g: x.g, m: x.m, re: x.re, sc: x.sc.slice(), b: int(x.b) && x.b < 12 ? x.b : 0 };
   }
   function numara() { if (PA.fin !== null) eu.sc[PA.fin]++; }
   function vad(ch2) {
@@ -120,6 +120,6 @@
     ocheste: function (o) { if (ch && el && !plecat) ch.fulger(o); },
     partida: function () { return { l: M.copie(PA.l), S: { rand: PA.S.rand, grup: PA.S.grup.slice(), spart: PA.S.spart }, mana: PA.mana, fin: PA.fin }; },
     inca: function () { if (!eu || PA.fin === null) return; eu.re = eu.g + 1; spune(); if (el && el.re > eu.g) urmatoarea(); },
-    st: function () { if (!eu) return null; var h = loc(); return { cod: eu.c, loc: h, g: eu.g, n: eu.m.length, fin: PA.fin, eu: eu.n, el: nume(el ? el.n : eu.on), sc: [eu.sc[h], eu.sc[1 - h]], cer: eu.re > eu.g, vrea: !!(el && el.re > eu.g), plecat: plecat > 0 }; }
+    st: function () { if (!eu) return null; var h = loc(); return { cod: eu.c, loc: h, g: eu.g, n: eu.m.length, fin: PA.fin, eu: eu.n, el: nume(el ? el.n : eu.on), b: el ? el.b : 0, sc: [eu.sc[h], eu.sc[1 - h]], cer: eu.re > eu.g, vrea: !!(el && el.re > eu.g), plecat: plecat > 0 }; }
   };
 })();
