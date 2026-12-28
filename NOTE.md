@@ -708,3 +708,11 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Pe o placă, butonul cardului se întinde peste toată placa, iar textul lui („Joacă”, „Continuă”, treapta aleasă) se vede jos. Foile sunt `.mod.foM`, puse în `#menu`; se închid singure când meniul dispare.
 - Un joc nou cu mai mult de patru carduri folosește meniul acesta. Celelalte jocuri au rămas cu cel lung din `shared/meniu.css`.
 - v318: `tools/bump.sh` nu punea versiunea la fișierele cu cifre în nume (`meniu2`), iar pe site rămânea meniul vechi. Reparat; după o publicare cu fișiere noi, uită-te la pagina de pe site, nu doar la `version.json`.
+
+## v319 – meniul scurt în toate jocurile
+
+- Cerut de Bogdan pe 29 decembrie, împreună cu regula: **la orice schimbare de design se folosesc principiile din `github.com/emilkowalski/skills`** (`/emil`): o singură acțiune mare pe ecran, răspuns la apăsare, foi care urcă de jos, mișcare scurtă sau deloc.
+- Toate cele 13 jocuri au `window.PMENIU` + `shared/meniu2.js/.css` (vezi v317). La Golf, Biliard și Parking cardul mare e cel cu niveluri (`toate: true`, grila în foaie); la celelalte e provocarea zilei, cu clasamentul și arhiva ca butoane rotunde lângă „Joacă” (la XO, jocul cu telefonul).
+- `suma10` și `nuante` rescriu `className` la `#mFree`, deci plăcile se recunosc după loc (`.mT2 > .mCard`), nu după o clasă.
+- Un joc nou folosește din prima acest meniu.
+- Prima pagină: punctele de sub carusel (`#ndots`) se ating și se trag cu degetul; zona lor are 44 px înălțime. Cât ții degetul, `scroll-snap` e oprit.

@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v319: v319: meniul scurt în toate jocurile; punctele de pe prima pagină se ating și se trag
 - v318: v318: meniul scurt apare și pe site (versiunea fișierelor meniu2)
 - v317: v317: meniu scurt la Golf, Biliard și Parking (plăci și foi)
 - v316: Golf: joc nou de mini-golf, 80 de gropi, trei gropi pe zi, duel online, mingi de câștigat și patru în Pastelo Plus
