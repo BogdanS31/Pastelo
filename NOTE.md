@@ -588,6 +588,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 ## v289 – invitații noi în admin
 
+- Admin, ora exactă (v305): `clock(t)` scrie „azi, 13:12” / „ieri, 22:40” / „24 dec., 09:05”, după ceasul dispozitivului pe care se uită adminul. E la Invitați (rândul = ultima dată; deschis = prima și ultima) și la Conturi (Creat, Activ). Invitatul trimite rezumatul cel mult o dată la 10 minute, deci ultima dată poate fi cu până la 10 minute în urmă.
 - Admin → Invitați: „Toți / Noi / Azi / 7 zile”. „Numără de acum” pune un reper (nu șterge nimic); „Noi” și numărul de pe filă arată doar invitații cu `first_seen` după reper. Reperul stă în contul adminului (`user_metadata.adm_from`), cu o copie în `pastelo_adm_from`, deci e același pe telefon și pe calculator.
 
 ## v290 – Nouă (sudoku cu un desen ascuns)

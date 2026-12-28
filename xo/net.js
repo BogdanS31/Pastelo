@@ -12,7 +12,9 @@
   function rid(n, al) { var s = "", a = new Uint32Array(n); crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += al[a[i] % al.length]; return s; }
   function cod() { return rid(4, LIT); }
   function okCod(c) { return typeof c === "string" && /^[BCDFGHJKLMNPRSTVXZ]{4}$/.test(c); }
-  function nume(v) { return (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f<>]/g, "").trim().slice(0, 14) : "") || (window.XOL ? XOL.fr : "Pastelo"); }
+  // numele meu poate fi gol: la mine scrie „Tu”, la celălalt „Prieten”
+  function curat(v) { return (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f<>]/g, "").trim().slice(0, 14) : ""); }
+  function nume(v) { return curat(v) || (window.XOL ? XOL.fr : "Pastelo"); }
   // biblioteca vine doar la nevoie; „camera” = un canal în care fiecare își ține starea, plus un mesaj rapid la fiecare schimbare
   function legatura() {
     if (!amCam) amCam = new Promise(function (ok, no) {
@@ -78,7 +80,7 @@
   function cade(de) { var f = cb.gata; iesi(); f && f(de); }
 
   function intra(c, rol, n, o, vechi) {
-    iesi(true); cb = o || {}; var k = ++nrc; eu = vechi || { id: rid(12, NEW), c: c, rol: rol, n: nume(n), o: null, g: 0, m: "", re: 0, sc: [0, 0, 0] }; el = null; plecat = vechi ? Date.now() : 0;
+    iesi(true); cb = o || {}; var k = ++nrc; eu = vechi || { id: rid(12, NEW), c: c, rol: rol, n: curat(n), o: null, g: 0, m: "", re: 0, sc: [0, 0, 0] }; el = null; plecat = vechi ? Date.now() : 0;
     return legatura().then(function (r) {
       if (k !== nrc) return false; if (!r) { iesi(); return false; }
       return r.join("xo-" + eu.c.toLowerCase()).then(function (q) {

@@ -112,7 +112,7 @@
   .gsF { display:flex; gap:6px; margin-bottom:4px; } .gsF input[type=search] { flex:1; min-width:0; margin:0; padding:7px 11px; font-size:13px; border-radius:10px; } .gsF select { border:0; background:var(--soft); color:var(--ink); font:700 13px "Nunito",sans-serif; padding:7px 8px; border-radius:10px; }
   .gsR { border-bottom:1px solid var(--line); } .gsR:last-of-type { border-bottom:0; }
   .gsR summary { display:flex; align-items:baseline; gap:8px; padding:7px 2px; cursor:pointer; list-style:none; font-size:13.5px; } .gsR summary::-webkit-details-marker { display:none; }
-  .gsR summary b { flex:0 1 auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; } .gsR summary > span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mut); font-size:12px; font-weight:700; } .gsR time { color:var(--mut); font-size:12px; font-weight:700; white-space:nowrap; }
+  .gsR summary b { flex:0 1 auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; } .gsR summary > span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mut); font-size:12px; font-weight:700; } .gsR time { color:var(--ink); font-size:12px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; } .gsR time i { display:inline-block; min-width:46px; margin-left:4px; text-align:right; font-style:normal; color:var(--mut); }
   .gsR > div { display:flex; flex-wrap:wrap; gap:4px 14px; padding:0 2px 9px; font-size:12px; font-weight:700; color:var(--mut); } .gsR > div b { color:var(--ink); }
   .gsT em { font-style:normal; opacity:.75; } .gsT { flex-wrap:wrap; margin:10px 0 8px; } .gsB { display:flex; align-items:center; gap:10px; margin-bottom:10px; padding:9px 12px; border-radius:12px; background:var(--soft); } .gsB p { flex:1; min-width:0; margin:0; font-size:13px; font-weight:700; line-height:1.45; color:var(--mut); } .gsB p b { color:var(--ink); font-weight:900; } .gsB .mini { flex:none; background:var(--card); }
   .gsM { display:block; margin:8px auto 0; }
@@ -286,6 +286,12 @@
     if (s < 60) return "acum"; if (s < 3600) return Math.floor(s / 60) + " min"; if (s < 86400) return Math.floor(s / 3600) + " h";
     if (s < 86400 * 30) return Math.floor(s / 86400) + " z"; return new Date(t).toLocaleDateString("ro-RO");
   }
+  // ora exactă, după ceasul dispozitivului de pe care te uiți: „azi, 13:12”, „ieri, 22:40”, „24 dec., 09:05”
+  function clock(t) {
+    if (!t) return "–"; var d = new Date(t), z = new Date(), h = d.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" }); z.setHours(0, 0, 0, 0);
+    if (d >= z) return "azi, " + h; z.setDate(z.getDate() - 1); if (d >= z) return "ieri, " + h;
+    return d.toLocaleDateString("ro-RO", d.getFullYear() === new Date().getFullYear() ? { day: "numeric", month: "short" } : { day: "numeric", month: "short", year: "numeric" }) + ", " + h;
+  }
   // când datele nu se încarcă: arătăm direct ce parte a serverului răspunde și ce nu
   function down() { live().then(function () { var e = $("stLive"); if (!e) { e = document.createElement("div"); e.id = "stLive"; e.className = "svL"; e.style.cssText = "margin-top:16px;text-align:left"; $("stP").after(e); } e.innerHTML = liveHtml(); }); }
   function state(t, p, go) { $("app").hidden = true; $("state").hidden = false; $("stT").textContent = t; $("stP").textContent = p || ""; $("stGo").hidden = !go; $("reload").hidden = true; }
@@ -356,7 +362,7 @@
     $("users").innerHTML = '<tr>' + UC.map(function (c) { return '<th data-k="' + c[1] + '"' + (c[2] ? ' class="n"' : "") + '>' + c[0] + (SORT.k === c[1] ? (SORT.d > 0 ? " ↑" : " ↓") : "") + '</th>'; }).join("") + '</tr>' +
       rows.map(function (r) {
         var tags = (r.banned ? '<span class="tag ban">suspendat</span>' : "") + (r.plus ? '<span class="tag p">Plus</span>' : r.noads ? '<span class="tag">Fără reclame</span>' : "") + (r.confirmed ? "" : '<span class="tag">neconfirmat</span>') + '<span class="tag">' + esc(r.lang || "") + '</span>' + (UCC[r.id] ? '<span class="tag">' + esc(cn(UCC[r.id])) + '</span>' : "");
-        return '<tr><td><div class="who"><b>' + esc(r.nm || "(fără nume)") + tags + '</b><small>' + esc(r.email) + '</small></div></td><td>' + when(r.created_at) + '</td><td>' + when(r.updated_at) + '</td>' +
+        return '<tr><td><div class="who"><b>' + esc(r.nm || "(fără nume)") + tags + '</b><small>' + esc(r.email) + '</small></div></td><td style="white-space:nowrap">' + clock(r.created_at) + '</td><td style="white-space:nowrap">' + clock(r.updated_at) + '</td>' +
           ["b_best", "b_games", "w_level", "n_games", "days_played", "badges"].map(function (k) { return '<td class="n">' + fmt(r[k]) + '</td>'; }).join("") + '<td><button class="mini" data-u="' + esc(r.id) + '">Profil</button></td></tr>';
       }).join("");
     $("users").querySelectorAll("[data-u]").forEach(function (b) { b.onclick = function () { profile(b.dataset.u); }; });
@@ -391,8 +397,8 @@
     var open = {}; $("guests").querySelectorAll("details[open]").forEach(function (e) { open[e.dataset.g] = 1; });
     $("guests").innerHTML = rows.slice(0, gMax).map(function (r) {
       var st = []; if (+r.b_games) st.push(fmt(r.b_games) + (+r.b_games === 1 ? " partidă" : " partide")); if (+r.b_best) st.push("record " + fmt(r.b_best)); if (+r.w_level > 1) st.push("Cuvinte niv. " + fmt(r.w_level)); if (+r.n_games) st.push("Nuanțe " + fmt(r.n_games));
-      var dl = [["Prima vizită", when(r.first_seen)], ["Vizite", fmt(r.visits)], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["De unde", esc(String(r.src || "direct").slice(0, 20))], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Țara", esc(cn(r.cc)) || "–"], ["Cod", esc(String(r.id).slice(0, 8))]];
-      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b><span>' + (r.cc ? esc(cn(r.cc)) + " · " : "") + (st.join(" · ") || "doar a vizitat") + '</span><time>' + when(r.last_seen) + '</time></summary><div>' +
+      var dl = [["A intrat prima dată", clock(r.first_seen)], ["Ultima dată", clock(r.last_seen)], ["Vizite", fmt(r.visits)], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["De unde", esc(String(r.src || "direct").slice(0, 20))], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Țara", esc(cn(r.cc)) || "–"], ["Cod", esc(String(r.id).slice(0, 8))]];
+      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b><span>' + (r.cc ? esc(cn(r.cc)) + " · " : "") + (st.join(" · ") || "doar a vizitat") + '</span><time>' + clock(r.last_seen) + '<i>' + (Date.now() - new Date(r.last_seen) < 2592e6 ? when(r.last_seen) : "") + '</i></time></summary><div>' +
         dl.map(function (x) { return '<span>' + x[0] + ' <b>' + x[1] + '</b></span>'; }).join("") + '</div></details>';
     }).join("") + (rows.length > gMax ? '<button class="mini gsM" id="gMore">Arată încă ' + Math.min(25, rows.length - gMax) + ' din ' + (rows.length - gMax) + '</button>' : "");
     if ($("gMore")) $("gMore").onclick = function () { gMax += 25; drawGuests(); };

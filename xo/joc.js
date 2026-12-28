@@ -78,7 +78,7 @@
     else { var v = D.partida; P = !nou && v && v.fel === fel && v.niv === D.niv && (fel === "doi" || v.eu === D.semn) && X.valid(v.m) && !X.stare(v.m).fin ? v : { fel: fel, niv: D.niv, m: "", eu: fel === "doi" ? 0 : D.semn }; D.partida = P; save(); }
     arata("joc"); T = Tabla($("tb"), true); for (var i = 0; i < P.m.length; i++) T.pune(+P.m[i], i % 2 + 1); masura(); tRand = Date.now(); vezi(); if (X.stare(P.m).fin) gata(true); else randul();
   }
-  function nume() { return P.fel === "doi" ? ["X", "O"] : P.fel === "net" ? [N.st().eu, N.st().el] : [L.you, L.tel]; }
+  function nume() { return P.fel === "doi" ? ["X", "O"] : P.fel === "net" ? [N.st().eu || L.you, N.st().el] : [L.you, L.tel]; }
   function vezi(creste) {
     var s = X.stare(P.m), n = nume(), sc = scor(), se = P.fel === "doi" ? [1, 2] : [P.eu, 3 - P.eu], h = $("scor"); h.innerHTML = "";
     [0, 1].forEach(function (p) {
