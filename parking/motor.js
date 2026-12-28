@@ -1,0 +1,71 @@
+/* Pastelo – Parking: regulile, fără nimic pe ecran. Unghi 0 = spre dreapta, -90 = în sus.
+   Nivelurile sunt în niveluri.js, scrise scurt; expand() le desface, iar drum() reface drumul bun (indiciul) din șirul lui de pași. */
+(function (rad) {
+  const W = 380, H = 540, BORD = 16, G = Math.PI / 180, VMAX = 38 * G;
+  const TIP = {
+    mica: { L: 90, l: 44, ax: 54, vf: 125, vs: 80 },
+    duba: { L: 114, l: 50, ax: 72, vf: 105, vs: 70 }
+  };
+  const colt = (o, m = 0) => {
+    const c = Math.cos(o.a), s = Math.sin(o.a), h = o.L / 2 + m, k = o.l / 2 + m;
+    return [[h, k], [h, -k], [-h, -k], [-h, k]].map(([u, v]) => [o.x + u * c - v * s, o.y + u * s + v * c]);
+  };
+  const peAxa = (p, x, y) => { let a = 1e9, b = -1e9; for (const q of p) { const d = q[0] * x + q[1] * y; if (d < a) a = d; if (d > b) b = d; } return [a, b]; };
+  function drept(A, B, m = 0) {
+    const r = (A.L + A.l + B.L + B.l) / 2 + m; if (Math.abs(A.x - B.x) > r || Math.abs(A.y - B.y) > r) return false;
+    const p = colt(A, m), q = colt(B);
+    for (const t of [A.a, A.a + Math.PI / 2, B.a, B.a + Math.PI / 2]) {
+      const x = Math.cos(t), y = Math.sin(t), i = peAxa(p, x, y), j = peAxa(q, x, y);
+      if (i[1] <= j[0] || j[1] <= i[0]) return false;
+    }
+    return true;
+  }
+  function rotund(A, c, m = 0) {
+    const dx = c.x - A.x, dy = c.y - A.y, k = Math.cos(A.a), s = Math.sin(A.a);
+    const u = Math.max(0, Math.abs(dx * k + dy * s) - A.L / 2), v = Math.max(0, Math.abs(dy * k - dx * s) - A.l / 2);
+    return u * u + v * v < (c.r + m) ** 2;
+  }
+  const inAfara = (A, m = 0) => colt(A, m).some(([x, y]) => x < BORD || y < BORD || x > W - BORD || y > H - BORD);
+  /* ce atinge mașina: 'bord', un obiect sau null */
+  function atinge(A, ob, m = 0) {
+    if (inAfara(A, m)) return 'bord';
+    for (const o of ob) if (!o.jos && (o.r ? rotund(A, o, m) : drept(A, o, m))) return o;
+    return null;
+  }
+  /* un pas de drum d (negativ = cu spatele), cu roțile din față întoarse la unghiul v */
+  function pas(A, d, v) {
+    const ax = TIP[A.tip].ax, b = { ...A };
+    let rx = A.x - Math.cos(A.a) * ax / 2, ry = A.y - Math.sin(A.a) * ax / 2;
+    const da = d / ax * Math.tan(v), mid = A.a + da / 2;
+    rx += Math.cos(mid) * d; ry += Math.sin(mid) * d; b.a = A.a + da;
+    b.x = rx + Math.cos(b.a) * ax / 2; b.y = ry + Math.sin(b.a) * ax / 2; return b;
+  }
+  const norm = a => Math.atan2(Math.sin(a), Math.cos(a));
+  function abatere(A, t) { const d = Math.abs(norm(A.a - t.a)); return t.sens ? d : Math.min(d, Math.PI - d); }
+  /* câte colțuri sunt pe loc (0–4) */
+  function colturi(A, t, m = 2) {
+    const c = Math.cos(t.a), s = Math.sin(t.a);
+    return colt(A).map(([x, y]) => { const dx = x - t.x, dy = y - t.y; return Math.abs(dx * c + dy * s) <= t.L / 2 + m && Math.abs(dy * c - dx * s) <= t.l / 2 + m; });
+  }
+  const parcat = (A, t) => colturi(A, t).every(Boolean) && abatere(A, t) < 9 * G;
+  function precizie(A, t) {
+    const c = Math.cos(t.a), s = Math.sin(t.a), dx = A.x - t.x, dy = A.y - t.y;
+    const u = Math.abs(dx * c + dy * s) / Math.max(8, (t.L - A.L) / 2 + 2), v = Math.abs(dy * c - dx * s) / Math.max(5, (t.l - A.l) / 2 + 2), w = abatere(A, t) / (9 * G);
+    return Math.max(50, Math.round(100 - 50 * Math.min(1, u * .2 + v * .4 + w * .4)));
+  }
+  const stele = (lov, man, par) => !lov && man <= par ? 3 : lov <= 1 ? 2 : 1;
+  /* un nivel scris scurt -> obiecte; o = oglindit, același nivel cu stânga și dreapta schimbate între ele */
+  function expand(n, o) {
+    o = !o !== !n.o;
+    const X = x => o ? W - x : x, U = a => (o ? 180 - a : a) * G, S = d => o ? -d : d;
+    const N = { k: n.k, par: n.par, p: n.p, o: !!o, strada: n.s, garaj: !!n.g, st: { x: X(n.st[0]), y: n.st[1], a: U(n.st[2]), tip: n.st[3] ? 'duba' : 'mica' }, t: { x: X(n.t[0]), y: n.t[1], a: U(n.t[2]), L: n.t[3], l: n.t[4], sens: !!n.t[5] } };
+    N.ob = n.ob.map(q => q[0] === 'm' ? { f: 'm', x: X(q[1]), y: q[2], a: U(q[3]), L: 88, l: 43 } : q[0] === 'z' ? { f: 'z', x: X(q[1]), y: q[2], a: 0, L: q[3], l: q[4] } : { f: q[0], x: X(q[1]), y: q[2], r: q[3] || 7 });
+    N.mers = (n.me || []).map(q => q[0] === 'r' ? { f: 'r', y: q[1], de: o ? W - q[3] : q[2], la: o ? W - q[2] : q[3], v: q[4], d: S(q[5]) } : { f: 'a', y: q[1], v: q[2], d: S(q[3]), x: X(q[4]) });
+    return N;
+  }
+  const PAS = 9, VOL = [-1, -.5, 0, .5, 1];   // literele a–e = înainte, f–j = înapoi, cu volanul la una din cele cinci poziții
+  function drum(N) { let A = { ...N.st, ...TIP[N.st.tip] }; const r = [{ x: A.x, y: A.y, a: A.a, d: 0 }]; for (const c of N.p) { const i = c.charCodeAt(0) - 97, d = i < 5 ? 1 : -1; for (let j = 0; j < 3; j++) A = pas(A, d * PAS / 3, (N.o ? -1 : 1) * VOL[i % 5] * VMAX); r.push({ x: A.x, y: A.y, a: A.a, d }); } return r; }
+  const API = 1;
+  const M = { API, expand, drum, PAS, VOL, W, H, BORD, G, VMAX, TIP, colt, drept, rotund, atinge, pas, norm, abatere, colturi, parcat, precizie, stele };
+  if (typeof module !== 'undefined' && module.exports) module.exports = M; else rad.PKM = M;
+})(this);

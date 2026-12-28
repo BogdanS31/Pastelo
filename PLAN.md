@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v306: Parking, joc nou de parcat mașina: volan, săgeți sau bară, 60 de niveluri în șase capitole, provocarea zilei cu clasament, misiuni, 4 insigne, 8 limbi. De făcut mai târziu: remorcă, duel.
 - v305: Admin: ora exactă la care a intrat fiecare invitat și fiecare cont; XO: scrie „Tu” când nu ai pus numele
 - v304: XO: joc nou, X și 0 clasic, online 1 contra 1, doi pe același telefon sau cu telefonul (28 dec)
 - v303: butonul de cont stă sus în profil: card colorat până te conectezi, apoi rând cu adresa (27 dec)

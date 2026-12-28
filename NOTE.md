@@ -651,3 +651,14 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Duelul: canalele Supabase Realtime `pastelo-xo-cauta` și `pastelo-xo-<cod>`, fără tabele. Nu folosește `shared/live.js`, fiindcă acolo cei doi joacă deodată; aici mută pe rând. Fiecare telefon trimite toată starea (runda, șirul mutărilor, scorul), prin prezență și printr-un mesaj rapid; așa se repară singur după o întrerupere. Șirul primit trece prin `XO.valid`. 30 s pe mutare (apoi telefonul pune semnul într-un loc liber), 25 s de așteptat la o deconectare, semnele se schimbă la fiecare rundă. Invitația: `/xo/?live=COD`.
 - Conexiunea se deschide abia când cineva apasă „Joacă online”. Rezultatele nu dau puncte și nu se scriu în jurnalul de dueluri.
 - Pagina principală are 10 jocuri: pe calculator primul card ține un rând întreg, iar în ziua plină trofeul ține cât două.
+
+## v306 – Parking (parcat mașina)
+
+- Folderul `parking/`: `motor.js` (PKM: mersul mașinii, atingeri, locul de parcare), `niveluri.js` (PKN: `c` = 6 capitole × 10 niveluri, `z` = 119 provocări ale zilei; făcut de `node tools/parking/gen.js`, nu se scrie cu mâna), `desen.js` (PKD: mașini, tufe, conuri, rățuște, asfalt – totul pe canvas), `texte.js` (PKTX, 8 limbi), `joc.js`, `stil.css`.
+- Numele: „Parking” (ru „Парковка”), ales de Bogdan. E un cuvânt obișnuit, deci nu-l putem apăra ca marcă; „Car Parking” e cerut ca marcă de altcineva, nu-l folosim ca nume.
+- Generatorul conduce mașina cu regulile jocului și păstrează doar parcările care se pot termina cu câțiva pixeli de rezervă; drumul găsit e indiciul (`p`: a–e înainte, f–j înapoi). Dacă se schimbă `TIP`, `VMAX`, `PAS` sau `VOL` din motor, nivelurile trebuie făcute din nou. **Orice schimbare în `PKN.z` schimbă provocarea de azi**: de făcut doar cu o dată viitoare.
+- Provocarea zilei depinde numai de dată (`aZilei`): luni ușoară, duminică grea; după 119 zile se repetă în oglindă. Fiecare atingere sau indiciu adaugă 10 s, nu se pierde; în clasament g = `parking`, a = secunde, b = atingeri + indicii, contează primul rezultat (`tools/server/day_parking.sql`). „Ia de la capăt” păstrează timpul și atingerile.
+- La niveluri: trei atingeri și o iei de la capăt; o atingere ușoară a bordurii nu se numără. Trei stele = fără atingeri, fără indicii, cel mult `lim` manevre. Primul nivel din fiecare capitol e mereu deschis.
+- Direcția: volan, săgeți sau bară, în stânga sau în dreapta (butonul cu volan din joc sau Setări → Comenzi): `pst_pk_dir`, `pst_pk_drp`. Volanul și bara rămân unde le lași; săgețile și tastele se întorc singure la mijloc.
+- Pe ecran lat parcarea se întoarce cu un sfert (`g.rot`), jocul rămâne același. Ziua plină are 12 provocări din 29 decembrie.
+- Probe: `?test` → `window.__pk`.
