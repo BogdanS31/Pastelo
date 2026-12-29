@@ -27,6 +27,7 @@
     lock: function (on) { api().lock(on); },
     state: function () { var d = api().stare(); return d ? { score: d.i, solved: d.i >= 3, view: vedere(d.A, d.l) } : null; },
     skin: function () { return api().vehicul(); }, oppSkin: function (k) { api().vehiculLui(k); },   // vehiculul din garaj al fiecăruia
+    trail: function () { return api().drumMeu(); }, oppTrail: function (l) { api().drumLui(l); }, oppHide: function (on) { api().ascunde(on); },
     watch: function () { api().priveste(); },
     stopGame: function () { api().stop(); },
     onGameScreen: function () { return !api().inMenu(); },

@@ -382,7 +382,7 @@
       if (S.myDone) send({ k: "end", s: S.myS || 0, w: S.myW ? 1 : 0 }); else if (g0) send({ k: "st", s: g0.score, g: g0.view });
       drawHud();
     }
-    else if (d.k === "st") { S.oppS = num(d.s); if (okView(d.g)) S.oppG = d.g; drawHud(); }
+    else if (d.k === "st") { if (A.oppTrail && Array.isArray(d.p)) A.oppTrail(d.p); S.oppS = num(d.s); if (okView(d.g)) S.oppG = d.g; drawHud(); }
     else if (d.k === "end" && A.race && d.w && !S.myDone) {
       // adversarul a rezolvat primul: a câștigat, dar eu pot termina (el mă privește)
       if (S.late || S.phase !== "play") return;
@@ -526,7 +526,8 @@
       if (g && S.phase === "play") {
         var gs = g.view, sig = g.score + "|" + gs;
         var df = g.score - S.oppS; if (S.minDiff == null || df < S.minDiff) S.minDiff = df;
-        if (sig !== last) { last = sig; S.myS = g.score; if (S.bot) botStep(); else send({ k: "st", s: g.score, g: gs }); pres(); }
+        var tr = !S.bot && A.trail ? A.trail() : null;   // drumul din ultimul sfert de secundă (Parking): celălalt îl vede lin, fără mai multe mesaje
+        if (sig !== last || tr && tr.length) { var nou = sig !== last; last = sig; S.myS = g.score; if (S.bot) botStep(); else send({ k: "st", s: g.score, g: gs, p: tr || undefined }); if (nou) pres(); }
         drawHud();
       }
       if (S.bot) botTick();
@@ -547,7 +548,7 @@
     var on = h.querySelector(".op small"), nm = S.opp ? S.opp.n : x().botName;
     on.textContent = S.awayAt ? f(x().away, { n: nm, s: mmss(((S.end || Date.now()) - Date.now()) / 1000) }) : nm; on.style.color = S.awayAt ? "#e8687e" : "";
     var g = A.state(); b.classList.toggle("ahead", !!(g && S.oppS > g.score));
-    A.drawMini(h.querySelector(".mb"), S.oppG || "");
+    A.drawMini(h.querySelector(".mb"), S.oppG || ""); if (A.oppHide) A.oppHide(!!(S.late || S.awayAt));   // a terminat sau s-a deconectat: nu mai stă în drum
     h.classList.toggle("late", !!S.late); h.querySelector(".lq").textContent = x().lateB;
     var w = document.getElementById("liveW"); if (w) { A.drawMini(w, S.oppG || ""); w.nextSibling.textContent = fmtS(S.oppS); }
   }
@@ -560,6 +561,7 @@
     if (!S || S.myDone) return;
     S.myDone = true; S.myS = score; S.phase = "doneMe"; pres(true);
     S.myW = !!(A.race && (A.state() || {}).solved); S.myT = Math.max(1, DUR * 1000 - (S.end - Date.now()));
+    if (!S.bot && A.trail) { var gt = A.state(); send({ k: "st", s: score, g: gt ? gt.view : "", p: A.trail() }); }   // ultima bucată de drum, până în loc
     if (!S.bot) send({ k: "end", s: score, w: S.myW ? 1 : 0, t: S.myT, l: S.late ? 1 : 0 });
     var t = x();
     // cursă (Nuanțe, Parking): cine rezolvă primul câștigă pe loc și îl poate privi pe celălalt

@@ -127,10 +127,30 @@
     if (mod !== "zi" && J.lov >= (J.n.x ? 1 : 3)) { J.faza = "pierdut"; J.fin = 0; spune(J.n.x ? L.outG : L.out); } else spune(o && o.f === "r" ? L.duck : L.au); cifre();
   }
   const corp = m => ({ ...m, a: m.d > 0 ? 0 : Math.PI, L: 88, l: 43 }), rate = m => [0, 1, 2].map(i => ({ f: "r", x: m.x - m.d * i * 23, y: m.y, r: i ? 6 : 9 }));
-  /* duel: am terminat primul și îl văd pe celălalt, pe parcarea la care e el acum */
-  function privesc(dt) {
-    ped = tasta = 0; SND.motor(-1); const o = DU.op; if (!o) return; if (o.i !== DU.v) { DU.v = o.i; begin("duel"); Object.assign(J.A, { k: 1 }); }
-    const A = J.A, sare = Math.hypot(o.x - A.x, o.y - A.y) > 130 ? 1 : 1 - Math.pow(.0001, dt); A.x += (o.x - A.x) * sare; A.y += (o.y - A.y) * sare; A.a += M.norm(o.a - A.a) * sare; J.c = M.colturi(A, J.n.t); misca(dt);
+  /* duel: drumul fiecăruia. Eu notez unde sunt la ~55 ms: [ms, x, y, unghi, roți, parcarea, apoi traficul: (x + 1000) × sensul]; pleacă adunat, de 4 ori pe secundă.
+     El îl redă cu INTARZ ms în urmă, între două puncte, deci mișcarea e lină chiar dacă mesajele vin neregulat. */
+  const INTARZ = 400, r3 = v => Math.round(v * 1e3) / 1e3;
+  function noteaza(ms) {
+    if (DU.vad || DU.lock || ms - DU.t0 < 55) return; const q = [Math.round(ms), r3(J.A.x), r3(J.A.y), r3(M.norm(J.A.a)), r3(J.A.v || 0), J.l].concat(J.mers.map(m => Math.round((m.x + 1000) * 10) / 10 * m.d)), k = q.slice(1).join();
+    if (k === DU.k) { DU.t0 = ms; DU.stat = 1; return; } if (DU.stat && DU.ult) DU.meu.push([Math.round(DU.t0)].concat(DU.ult.slice(1))); DU.stat = 0; DU.t0 = ms; DU.k = k; DU.ult = q; DU.meu.push(q); if (DU.meu.length > 14) DU.meu.splice(0, DU.meu.length - 14);
+  }
+  function primesc(l) {
+    if (!DU) return; l = l.slice(0, 16).filter(q => Array.isArray(q) && q.length >= 6 && q.length < 16 && q.every(v => typeof v === "number" && isFinite(v)) && q[1] > -100 && q[1] < 500 && q[2] > -100 && q[2] < 660 && Math.abs(q[3]) < 7 && [0, 1, 2].includes(q[5])); if (!l.length) return;
+    const T = DU.lui, n = l[l.length - 1][0], d = performance.now() - n; if (T.length && n < T[T.length - 1][0] - 2000) { T.length = 0; DU.dif = undefined; }   // și-a reîncărcat pagina: ceasul lui a luat-o de la capăt
+    for (const q of l) if (!T.length || q[0] > T[T.length - 1][0]) T.push(q); if (T.length > 120) T.splice(0, T.length - 120);
+    if (DU.dif === undefined) DU.dif = DU.difS = d; else DU.dif = d < DU.dif ? d : DU.dif + Math.min(5, (d - DU.dif) * .03);
+  }
+  function unde(ms) {   // locul lui acum
+    const T = DU.lui; if (!T.length) return null; DU.difS += (DU.dif - DU.difS) * .06; const t = ms - DU.difS - INTARZ; while (T.length > 1 && T[1][0] <= t) T.shift();
+    const a = T[0], b = T[1], u = b ? Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0]))) : 0, sar = !b || a[5] !== b[5] || Math.hypot(b[1] - a[1], b[2] - a[2]) > 40, z = i => sar ? a[i] : a[i] + (b[i] - a[i]) * u;
+    return { x: z(1), y: z(2), a: sar ? a[3] : a[3] + M.norm(b[3] - a[3]) * u, v: z(4), i: a[5], m: a.slice(6).map((w, i) => { const e = sar ? w : b[6 + i], x = e * w > 0 && Math.abs(e - w) < 40 ? w + (e - w) * u : w; return { x: Math.abs(x) - 1000, d: x < 0 ? -1 : 1 }; }) };
+  }
+  /* am terminat primul și îl văd pe celălalt, pe parcarea la care e el acum */
+  function privesc(dt, ms) {
+    ped = tasta = 0; SND.motor(-1); const o = unde(ms) || DU.op; if (!o) return; if (o.i !== DU.v) { DU.v = o.i; begin("duel"); Object.assign(J.A, { k: 1 }); }
+    const A = J.A, s = o.m || Math.hypot(o.x - A.x, o.y - A.y) > 130 ? 1 : 1 - Math.pow(.0001, dt); A.x += (o.x - A.x) * s; A.y += (o.y - A.y) * s; A.a += M.norm(o.a - A.a) * s; A.v = o.v || 0; J.c = M.colturi(A, J.n.t);
+    if (o.m && o.m.length === J.mers.length) o.m.forEach((q, i) => { J.mers[i].x = q.x; J.mers[i].d = q.d; J.mers[i].sta = 0; }); else misca(dt);
+    const u = J.dr[J.dr.length - 1], l = Math.hypot(A.x - u.x, A.y - u.y); if (l > 45) { J.dr = [{ x: A.x, y: A.y, a: A.a, dir: 1 }]; masoara(); } else if (l > 3) { const p = { x: A.x, y: A.y, a: A.a, dir: (A.x - u.x) * Math.cos(A.a) + (A.y - u.y) * Math.sin(A.a) < 0 ? -1 : 1 }; urma(pz.creta.g, u, p, p.dir, 0, 0, J.tip); J.dr.push(p); }
   }
   function misca(dt) {
     J.mers.forEach((m, i) => {
@@ -189,14 +209,17 @@
   function askRedo() { if (!J || J.faza !== "joc" || !J.man) return; if (mod !== "zi") return redo(); $("giveMod").classList.add("on"); }
 
   // ---------- desenul ----------
-  function deseneaza(t) {
+  function deseneaza(t, ms) {
     if (!pz) return; const { g, T, sv } = pz; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height); T(g); pune(g, pz.fund.c); D.loc(g, J.n, J.faza === "gata" || J.faza === "stop" && J.prec ? [1, 1, 1, 1] : J.c, RM ? 0 : t); if (J.faza !== "stop" || !J.prec) pune(g, pz.creta.c);
     if (J.faza === "gata" || J.faza === "stop" && J.prec) drumul(g, J.dr, Math.min(J.dr.length - 1, RM ? 1e9 : Math.floor(J.dr.length * Math.min(1, J.fin / 1.3))), J.tip);
     if (J.ind > 0 && J.faza === "joc") { const p = J.dm; g.globalAlpha = Math.min(1, J.ind); g.lineWidth = 4; g.lineCap = "round"; g.setLineDash([.1, 9]); for (let i = 1; i < p.length; i++) { g.strokeStyle = p[i].d > 0 ? (D.intuneric() ? "#b9aaff" : "#7a67cf") : "#f0708a"; g.beginPath(); g.moveTo(p[i - 1].x, p[i - 1].y); g.lineTo(p[i].x, p[i].y); g.stroke(); } g.setLineDash([]); const q = p[Math.min(p.length - 1, Math.floor((7 - J.ind) / 5.5 * p.length))]; g.globalAlpha *= .5; D.masina(g, { ...J.n.st, x: q.x, y: q.y, a: q.a, c: q.c, k: 4 }, sv); g.globalAlpha = 1; }
     if (J.faza === "joc" && !J.n.x && ghid() && !(mod === "duel" && DU.vad)) {   // pe unde trec colțurile mașinii dacă apeși acum pedala
       const d = ped < 0 || !ped && J.dir < 0 ? -1 : 1; let A = J.A; const vm = M.TIP[J.tip].vm || VMAX; g.fillStyle = D.intuneric() ? "#fff" : "#6b5db8"; for (let i = 1; i < 19; i++) { A = M.pas(A, d * 5, vol * vm); if (i % 2) continue; g.globalAlpha = .55 * (1 - i / 20); const c = M.colt(d < 0 ? M.rem(A) : A); for (const q of d > 0 ? [0, 1] : [2, 3]) { D.cerc(g, c[q][0], c[q][1], 1.9); g.fill(); } } g.globalAlpha = 1;
     }
-    if (mod === "duel" && !DU.vad && DU.op && DU.op.i === J.l) { const o = DU.op, z = DU.zi && DU.zi.i === o.i ? DU.zi : (DU.zi = { ...o }); z.x += (o.x - z.x) * .14; z.y += (o.y - z.y) * .14; z.a += M.norm(o.a - z.a) * .14; g.globalAlpha = .55; D.masina(g, { tip: J.tip, x: z.x, y: z.y, a: z.a, k: 1 }, sv, { eu: 1, veh: DU.sk }); g.globalAlpha = 1; }
+    if (mod === "duel" && !DU.vad && !DU.asc) {
+      let z = unde(ms); if (!z && DU.op) { const o = DU.op; z = DU.zi && DU.zi.i === o.i ? DU.zi : (DU.zi = { ...o }); z.x += (o.x - z.x) * .14; z.y += (o.y - z.y) * .14; z.a += M.norm(o.a - z.a) * .14; }   // botul sau o versiune mai veche: doar 4 locuri pe secundă
+      if (z && z.i === J.l) { g.globalAlpha = .55; D.masina(g, { tip: J.tip, x: z.x, y: z.y, a: z.a, v: z.v || 0, k: 1 }, sv, { eu: 1, veh: DU.sk }); g.globalAlpha = 1; }
+    }
     J.n.ob.forEach(o => { if (o.f === "c") D.con(g, o, sv); }); J.mers.forEach(m => { if (m.f === "r") D.rata(g, m, sv, m.sta > 0 || RM ? 0 : t); });
     D.masina(g, J.zgl > 0 && !RM ? { ...J.A, a: J.A.a + Math.sin(J.zgl * 60) * J.zgl * .12 } : J.A, sv, { eu: 1, veh: mod === "duel" && DU.vad ? DU.sk : VA, faruri: 1, frana: J.frana, spate: ped < 0 }); pune(g, pz.sus.c); J.mers.forEach(m => { if (m.f === "a") D.masina(g, { ...corp(m), v: 0 }, sv, { faruri: 1, frana: m.sta > 0 }); });
     if (J.faza === "gata" && J.fin < 1.5 && !RM) J.conf.forEach(c => { const e = 1 - (1 - Math.min(1, J.fin / 1.2)) ** 2; g.globalAlpha = Math.max(0, 1 - J.fin / 1.4); g.fillStyle = CURC[c.k]; D.cerc(g, c.x + Math.cos(c.u) * c.v * e, c.y + Math.sin(c.u) * c.v * e, c.r); g.fill(); }); g.globalAlpha = 1;
@@ -204,8 +227,8 @@
   function cadru(ms) {
     const dt = Math.min(.05, (ms - ultim) / 1000 || 0); ultim = ms;
     if (J && !$("menu").classList.contains("on")) {
-      if (mod === "duel" && DU.vad) privesc(dt); else if (mod === "duel" && (DU.lock || DU.stop)) { ped = 0; tasta = 0; J.vit = 0; SND.motor(-1); } else if (J.faza === "joc") { if (!anyMenu()) { for (let i = 0; i < 2 && J.faza === "joc"; i++) pas(dt / 2); } else { ped = 0; tasta = 0; J.vit = 0; pedale(); SND.motor(-1); } } else if (J.faza !== "stop") { J.fin += dt; SND.motor(-1); if (mod === "duel") { if (J.fin > 1 && DU.i < 3) begin("duel"); } else if (J.faza === "gata" && J.fin > (RM ? .8 : 2)) showEnd(true); else if (J.faza === "pierdut" && J.fin > .9) showEnd(false); }
-      deseneaza(ms / 1000);
+      if (mod === "duel" && DU.vad) privesc(dt, ms); else if (mod === "duel" && (DU.lock || DU.stop)) { ped = 0; tasta = 0; J.vit = 0; SND.motor(-1); } else if (J.faza === "joc") { if (!anyMenu()) { for (let i = 0; i < 2 && J.faza === "joc"; i++) pas(dt / 2); } else { ped = 0; tasta = 0; J.vit = 0; pedale(); SND.motor(-1); } } else if (J.faza !== "stop") { J.fin += dt; SND.motor(-1); if (mod === "duel") { if (J.fin > 1 && DU.i < 3) begin("duel"); } else if (J.faza === "gata" && J.fin > (RM ? .8 : 2)) showEnd(true); else if (J.faza === "pierdut" && J.fin > .9) showEnd(false); }
+      if (mod === "duel" && DU) noteaza(ms); deseneaza(ms / 1000, ms);
     }
     requestAnimationFrame(cadru);
   }
@@ -246,9 +269,10 @@
   function parcare(i) { if (!DU) return null; const q = DU.l[Math.min(2, i)]; return M.expand(PKN.c[q[0]][q[1]]); }
   function lista(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } const z = n => { h = Math.imul(h ^ h >>> 15, 2246822507) >>> 0; h = (h ^ h >>> 13) >>> 0; return h % n; }; return [[0, 3 + z(7)], [1 + z(2), z(10)], [4 + z(2), z(10)]]; }
   window.__pkApi = {
-    start: (s, din) => { let i = 0; if (din) { if (DU && DU.seed === s && mod === "duel" && !$("menu").classList.contains("on")) { DU.stop = false; return; } try { const o = JSON.parse(sessionStorage.getItem("pst_pk_du") || "null"); if (o && o.s === s && o.i >= 0 && o.i < 3) i = o.i; } catch (e) {} } else try { sessionStorage.removeItem("pst_pk_du"); } catch (e) {} DU = { seed: s, l: lista(String(s)), i, lock: true, stop: false, op: null, zi: null, sk: 0, vad: false, v: 0 }; $("helpMod").classList.remove("on"); begin("duel"); },
+    start: (s, din) => { let i = 0; if (din) { if (DU && DU.seed === s && mod === "duel" && !$("menu").classList.contains("on")) { DU.stop = false; return; } try { const o = JSON.parse(sessionStorage.getItem("pst_pk_du") || "null"); if (o && o.s === s && o.i >= 0 && o.i < 3) i = o.i; } catch (e) {} } else try { sessionStorage.removeItem("pst_pk_du"); } catch (e) {} DU = { seed: s, l: lista(String(s)), i, lock: true, stop: false, op: null, zi: null, sk: 0, vad: false, v: 0, asc: false, meu: [], lui: [], t0: 0, k: "", ult: null, stat: 0 }; $("helpMod").classList.remove("on"); begin("duel"); },
     lock: on => { if (DU) DU.lock = !!on; }, stop: () => { if (DU) DU.stop = true; stai(); }, stare: () => mod === "duel" && DU && J ? { i: DU.i, A: J.A, l: J.l } : null,
-    vehicul: veh, vehiculLui: k => { if (DU) DU.sk = VEH[k] ? k : 0; }, priveste: () => { if (!DU) return; DU.vad = true; DU.stop = true; DU.v = DU.op ? DU.op.i : 0; begin("duel"); Object.assign(J.A, { k: 1 }, DU.op ? { x: DU.op.x, y: DU.op.y, a: DU.op.a } : {}); },
+    vehicul: veh, vehiculLui: k => { if (DU) DU.sk = VEH[k] ? k : 0; }, drumMeu: () => DU ? DU.meu.splice(0) : [], drumLui: primesc, ascunde: on => { if (DU) DU.asc = !!on; },
+    priveste: () => { if (!DU) return; DU.vad = true; DU.stop = true; { const u = DU.lui[0] || null; DU.v = u ? u[5] : DU.op ? DU.op.i : 0; } begin("duel"); Object.assign(J.A, { k: 1 }, DU.op ? { x: DU.op.x, y: DU.op.y, a: DU.op.a } : {}); },
     inMenu: () => $("menu").classList.contains("on") || mod !== "duel", meniu: () => showMenu(), parcare, adversar: o => { if (DU) DU.op = o; }
   };
 

@@ -745,3 +745,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Blocuri: cine rămâne fără loc vede tabla celuilalt până la final. Golf arăta deja mingea celuilalt cât aștepți.
 - Vehiculul din garaj al fiecăruia pleacă în prezență (`sk`), iar adversarul îl vede așa, transparent. La Golf și Biliard mingea și bila celuilalt erau deja trimise (`b`). Un joc nou cu lucruri de ales: `skin()` și `oppSkin()` în adaptor.
 - Probă cu două telefoane: `end`, renunțare, reîncărcare, revanșă.
+
+## v325 – Parking: privitul e lin, mașina celui care a terminat dispare
+
+- Înainte se trimitea doar locul de acum, de 4 ori pe secundă, deci mașina celuilalt sărea. Acum mesajul (tot de 4 ori pe secundă) duce și drumul de între timp (`p`, din `A.trail()`): puncte la ~55 ms, cu roțile și traficul. Celălalt le redă cu 400 ms în urmă (`INTARZ`, `unde()` în `parking/joc.js`). Traficul de pe ecranul celui care privește e al celui privit, nu unul propriu.
+- `A.oppHide`: mașina adversarului nu se mai desenează după ce a terminat sau cât e deconectat.
