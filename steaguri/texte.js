@@ -61,7 +61,19 @@ var SGTX = {
     dir: ["nord", "nord-est", "est", "sud-est", "sud", "sud-vest", "vest", "nord-vest"],
     q: "Tu câte puncte faci?",
     zone: ["E în Europa.", "E la hotarul dintre Europa și Asia.", "E în Asia.", "E în Oceania.", "E în Africa.", "E în America de Nord.", "E în America Centrală sau în Caraibe.", "E în America de Sud.", "E o insulă din estul Mediteranei."],
-    h: ["Uită-te la steag și gândește-te a cui e.", "Rotește globul cu un deget, mărește-l cu două, apoi atinge țara. O poți căuta și după nume.", "Dacă greșești, un fir roșu pornește spre țara corectă și primești un indiciu. Ai cinci încercări.", "Fără niciun indiciu iei 100 de puncte. Fiecare indiciu costă 20, fiecare greșeală încă 10. Indiciile din misiuni sunt gratis.", "La Rapid alegi numele din patru variante. Jocul se termină la a treia greșeală."]
+    lT: "Niveluri pe timp",
+    lP: "40 de niveluri: ghicește toate steagurile înainte să treacă timpul.",
+    lev: "Nivelul {n}",
+    lose: "Timpul a trecut!",
+    lWin: "Ai ghicit toate steagurile la timp.",
+    next: "Nivelul următor",
+    left: "Timp rămas",
+    pen: "−3 s",
+    findF: "Găsește steagul: {n}",
+    stL: "stele",
+    rem: "Mai aveai de ghicit: {n}",
+    err: "Greșeli",
+    h: ["Uită-te la steag și gândește-te a cui e.", "Rotește globul cu un deget, mărește-l cu două, apoi atinge țara. O poți căuta și după nume.", "Dacă greșești, un fir roșu pornește spre țara corectă și primești un indiciu. Ai cinci încercări.", "Fără niciun indiciu iei 100 de puncte. Fiecare indiciu costă 20, fiecare greșeală încă 10. Indiciile din misiuni sunt gratis.", "La Rapid alegi numele din patru variante. Jocul se termină la a treia greșeală.", "La Niveluri pe timp ghicești toate steagurile înainte să se golească bara. O greșeală îți ia 3 secunde. Cu cât termini mai repede, cu atât primești mai multe stele."]
   },
   en: {
     name: "Flags",
@@ -124,7 +136,19 @@ var SGTX = {
     dir: ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"],
     q: "How many points can you get?",
     zone: ["It is in Europe.", "It is where Europe and Asia meet.", "It is in Asia.", "It is in Oceania.", "It is in Africa.", "It is in North America.", "It is in Central America or the Caribbean.", "It is in South America.", "It is an island in the eastern Mediterranean."],
-    h: ["Look at the flag and think whose it is.", "Turn the globe with one finger, zoom with two, then tap the country. You can also search by name.", "If you are wrong, a red thread sets off towards the right country and you get a clue. You have five tries.", "With no clues you get 100 points. Each clue costs 20 and each mistake 10 more. Clues earned in missions are free.", "In Quick you pick the name out of four. The third mistake ends the game."]
+    lT: "Timed levels",
+    lP: "40 levels: guess all the flags before time runs out.",
+    lev: "Level {n}",
+    lose: "Time's up!",
+    lWin: "You guessed all the flags in time.",
+    next: "Next level",
+    left: "Time left",
+    pen: "−3 s",
+    findF: "Find the flag: {n}",
+    stL: "stars",
+    rem: "Flags still to guess: {n}",
+    err: "Mistakes",
+    h: ["Look at the flag and think whose it is.", "Turn the globe with one finger, zoom with two, then tap the country. You can also search by name.", "If you are wrong, a red thread sets off towards the right country and you get a clue. You have five tries.", "With no clues you get 100 points. Each clue costs 20 and each mistake 10 more. Clues earned in missions are free.", "In Quick you pick the name out of four. The third mistake ends the game.", "In Timed levels, guess all the flags before the bar runs out. A mistake costs 3 seconds. The faster you finish, the more stars you get."]
   },
   ru: {
     name: "Флаги",
@@ -187,7 +211,19 @@ var SGTX = {
     dir: ["север", "северо-восток", "восток", "юго-восток", "юг", "юго-запад", "запад", "северо-запад"],
     q: "А ты сколько очков наберёшь?",
     zone: ["Это в Европе.", "Это там, где Европа встречается с Азией.", "Это в Азии.", "Это в Океании.", "Это в Африке.", "Это в Северной Америке.", "Это в Центральной Америке или на Карибах.", "Это в Южной Америке.", "Это остров на востоке Средиземного моря."],
-    h: ["Посмотри на флаг и подумай, чей он.", "Крути глобус одним пальцем, приближай двумя, потом нажми на страну. Можно искать и по названию.", "При ошибке красная нить тянется к нужной стране, и открывается подсказка. У тебя пять попыток.", "Без подсказок — 100 очков. Каждая подсказка стоит 20, каждая ошибка ещё 10. Подсказки за миссии бесплатны.", "В режиме «Быстро» выбирай название из четырёх. Третья ошибка заканчивает игру."]
+    lT: "Уровни на время",
+    lP: "40 уровней: угадай все флаги, пока не вышло время.",
+    lev: "Уровень {n}",
+    lose: "Время вышло!",
+    lWin: "Все флаги угаданы вовремя.",
+    next: "Следующий уровень",
+    left: "Осталось времени",
+    pen: "−3 с",
+    findF: "Найди флаг: {n}",
+    stL: "звёзды",
+    rem: "Осталось угадать: {n}",
+    err: "Ошибки",
+    h: ["Посмотри на флаг и подумай, чей он.", "Крути глобус одним пальцем, приближай двумя, потом нажми на страну. Можно искать и по названию.", "При ошибке красная нить тянется к нужной стране, и открывается подсказка. У тебя пять попыток.", "Без подсказок — 100 очков. Каждая подсказка стоит 20, каждая ошибка ещё 10. Подсказки за миссии бесплатны.", "В режиме «Быстро» выбирай название из четырёх. Третья ошибка заканчивает игру.", "В уровнях на время угадай все флаги, пока полоска не опустела. Ошибка отнимает 3 секунды. Чем быстрее, тем больше звёзд."]
   },
   es: {
     name: "Banderas",
@@ -250,7 +286,19 @@ var SGTX = {
     dir: ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"],
     q: "¿Cuántos puntos haces tú?",
     zone: ["Está en Europa.", "Está donde se juntan Europa y Asia.", "Está en Asia.", "Está en Oceanía.", "Está en África.", "Está en América del Norte.", "Está en América Central o el Caribe.", "Está en América del Sur.", "Es una isla del Mediterráneo oriental."],
-    h: ["Mira la bandera y piensa de quién es.", "Gira el globo con un dedo, amplía con dos y toca el país. También puedes buscarlo por su nombre.", "Si fallas, un hilo rojo sale hacia el país correcto y recibes una pista. Tienes cinco intentos.", "Sin pistas ganas 100 puntos. Cada pista cuesta 20 y cada error, 10 más. Las pistas de las misiones son gratis.", "En Rápido eliges el nombre entre cuatro. Al tercer error se acaba."]
+    lT: "Niveles contrarreloj",
+    lP: "40 niveles: adivina todas las banderas antes de que acabe el tiempo.",
+    lev: "Nivel {n}",
+    lose: "¡Se acabó el tiempo!",
+    lWin: "Adivinaste todas las banderas a tiempo.",
+    next: "Siguiente nivel",
+    left: "Tiempo restante",
+    pen: "−3 s",
+    findF: "Encuentra la bandera: {n}",
+    stL: "estrellas",
+    rem: "Te faltaban: {n}",
+    err: "Errores",
+    h: ["Mira la bandera y piensa de quién es.", "Gira el globo con un dedo, amplía con dos y toca el país. También puedes buscarlo por su nombre.", "Si fallas, un hilo rojo sale hacia el país correcto y recibes una pista. Tienes cinco intentos.", "Sin pistas ganas 100 puntos. Cada pista cuesta 20 y cada error, 10 más. Las pistas de las misiones son gratis.", "En Rápido eliges el nombre entre cuatro. Al tercer error se acaba.", "En los niveles contrarreloj, adivina todas las banderas antes de que se vacíe la barra. Un error quita 3 segundos. Cuanto más rápido, más estrellas."]
   },
   pt: {
     name: "Bandeiras",
@@ -313,7 +361,19 @@ var SGTX = {
     dir: ["norte", "nordeste", "leste", "sudeste", "sul", "sudoeste", "oeste", "noroeste"],
     q: "Quantos pontos você faz?",
     zone: ["Fica na Europa.", "Fica onde a Europa encontra a Ásia.", "Fica na Ásia.", "Fica na Oceania.", "Fica na África.", "Fica na América do Norte.", "Fica na América Central ou no Caribe.", "Fica na América do Sul.", "É uma ilha no leste do Mediterrâneo."],
-    h: ["Olhe a bandeira e pense de quem ela é.", "Gire o globo com um dedo, amplie com dois e toque no país. Você também pode buscar pelo nome.", "Se errar, um fio vermelho sai na direção do país certo e você ganha uma dica. São cinco tentativas.", "Sem dicas você faz 100 pontos. Cada dica custa 20 e cada erro, mais 10. As dicas das missões são grátis.", "No Rápido você escolhe o nome entre quatro. No terceiro erro, o jogo acaba."]
+    lT: "Níveis contra o tempo",
+    lP: "40 níveis: adivinhe todas as bandeiras antes que o tempo acabe.",
+    lev: "Nível {n}",
+    lose: "O tempo acabou!",
+    lWin: "Você adivinhou todas as bandeiras a tempo.",
+    next: "Próximo nível",
+    left: "Tempo restante",
+    pen: "−3 s",
+    findF: "Encontre a bandeira: {n}",
+    stL: "estrelas",
+    rem: "Faltavam: {n}",
+    err: "Erros",
+    h: ["Olhe a bandeira e pense de quem ela é.", "Gire o globo com um dedo, amplie com dois e toque no país. Você também pode buscar pelo nome.", "Se errar, um fio vermelho sai na direção do país certo e você ganha uma dica. São cinco tentativas.", "Sem dicas você faz 100 pontos. Cada dica custa 20 e cada erro, mais 10. As dicas das missões são grátis.", "No Rápido você escolhe o nome entre quatro. No terceiro erro, o jogo acaba.", "Nos níveis contra o tempo, adivinhe todas as bandeiras antes que a barra acabe. Um erro tira 3 segundos. Quanto mais rápido, mais estrelas."]
   },
   fr: {
     name: "Drapeaux",
@@ -376,7 +436,19 @@ var SGTX = {
     dir: ["le nord", "le nord-est", "l'est", "le sud-est", "le sud", "le sud-ouest", "l'ouest", "le nord-ouest"],
     q: "Combien de points feras-tu ?",
     zone: ["C'est en Europe.", "C'est là où l'Europe rencontre l'Asie.", "C'est en Asie.", "C'est en Océanie.", "C'est en Afrique.", "C'est en Amérique du Nord.", "C'est en Amérique centrale ou dans les Caraïbes.", "C'est en Amérique du Sud.", "C'est une île de l'est de la Méditerranée."],
-    h: ["Regarde le drapeau et cherche à qui il est.", "Tourne le globe avec un doigt, agrandis avec deux, puis touche le pays. Tu peux aussi le chercher par son nom.", "Si tu te trompes, un fil rouge part vers le bon pays et tu reçois un indice. Tu as cinq essais.", "Sans indice, tu gagnes 100 points. Chaque indice coûte 20, chaque erreur 10 de plus. Les indices des missions sont gratuits.", "En mode Rapide, choisis le nom parmi quatre. À la troisième erreur, c'est fini."]
+    lT: "Niveaux chronométrés",
+    lP: "40 niveaux : devine tous les drapeaux avant la fin du temps.",
+    lev: "Niveau {n}",
+    lose: "Temps écoulé !",
+    lWin: "Tous les drapeaux devinés à temps.",
+    next: "Niveau suivant",
+    left: "Temps restant",
+    pen: "−3 s",
+    findF: "Trouve le drapeau : {n}",
+    stL: "étoiles",
+    rem: "Il en restait : {n}",
+    err: "Erreurs",
+    h: ["Regarde le drapeau et cherche à qui il est.", "Tourne le globe avec un doigt, agrandis avec deux, puis touche le pays. Tu peux aussi le chercher par son nom.", "Si tu te trompes, un fil rouge part vers le bon pays et tu reçois un indice. Tu as cinq essais.", "Sans indice, tu gagnes 100 points. Chaque indice coûte 20, chaque erreur 10 de plus. Les indices des missions sont gratuits.", "En mode Rapide, choisis le nom parmi quatre. À la troisième erreur, c'est fini.", "Dans les niveaux chronométrés, devine tous les drapeaux avant que la barre soit vide. Une erreur coûte 3 secondes. Plus tu vas vite, plus tu gagnes d'étoiles."]
   },
   de: {
     name: "Flaggen",
@@ -439,7 +511,19 @@ var SGTX = {
     dir: ["Norden", "Nordosten", "Osten", "Südosten", "Süden", "Südwesten", "Westen", "Nordwesten"],
     q: "Wie viele Punkte schaffst du?",
     zone: ["Es liegt in Europa.", "Es liegt dort, wo Europa und Asien sich treffen.", "Es liegt in Asien.", "Es liegt in Ozeanien.", "Es liegt in Afrika.", "Es liegt in Nordamerika.", "Es liegt in Mittelamerika oder der Karibik.", "Es liegt in Südamerika.", "Es ist eine Insel im östlichen Mittelmeer."],
-    h: ["Schau dir die Flagge an und überleg, wem sie gehört.", "Dreh den Globus mit einem Finger, vergrößere mit zweien und tipp das Land an. Du kannst auch nach dem Namen suchen.", "Liegst du falsch, läuft ein roter Faden Richtung richtiges Land und du bekommst einen Hinweis. Du hast fünf Versuche.", "Ohne Hinweis gibt es 100 Punkte. Jeder Hinweis kostet 20, jeder Fehler noch 10. Hinweise aus Missionen sind gratis.", "Bei Schnell wählst du den Namen aus vier. Nach dem dritten Fehler ist Schluss."]
+    lT: "Level auf Zeit",
+    lP: "40 Level: Errate alle Flaggen, bevor die Zeit abläuft.",
+    lev: "Level {n}",
+    lose: "Zeit abgelaufen!",
+    lWin: "Alle Flaggen rechtzeitig erraten.",
+    next: "Nächstes Level",
+    left: "Restzeit",
+    pen: "−3 s",
+    findF: "Finde die Flagge: {n}",
+    stL: "Sterne",
+    rem: "Noch offen: {n}",
+    err: "Fehler",
+    h: ["Schau dir die Flagge an und überleg, wem sie gehört.", "Dreh den Globus mit einem Finger, vergrößere mit zweien und tipp das Land an. Du kannst auch nach dem Namen suchen.", "Liegst du falsch, läuft ein roter Faden Richtung richtiges Land und du bekommst einen Hinweis. Du hast fünf Versuche.", "Ohne Hinweis gibt es 100 Punkte. Jeder Hinweis kostet 20, jeder Fehler noch 10. Hinweise aus Missionen sind gratis.", "Bei Schnell wählst du den Namen aus vier. Nach dem dritten Fehler ist Schluss.", "Bei Level auf Zeit errätst du alle Flaggen, bevor der Balken leer ist. Ein Fehler kostet 3 Sekunden. Je schneller, desto mehr Sterne."]
   },
   it: {
     name: "Bandiere",
@@ -502,6 +586,18 @@ var SGTX = {
     dir: ["nord", "nord-est", "est", "sud-est", "sud", "sud-ovest", "ovest", "nord-ovest"],
     q: "Quanti punti fai tu?",
     zone: ["È in Europa.", "È dove l'Europa incontra l'Asia.", "È in Asia.", "È in Oceania.", "È in Africa.", "È in Nord America.", "È in America Centrale o nei Caraibi.", "È in Sud America.", "È un'isola del Mediterraneo orientale."],
-    h: ["Guarda la bandiera e pensa di chi è.", "Gira il globo con un dito, ingrandisci con due, poi tocca il paese. Puoi anche cercarlo per nome.", "Se sbagli, un filo rosso parte verso il paese giusto e ricevi un indizio. Hai cinque tentativi.", "Senza indizi fai 100 punti. Ogni indizio costa 20, ogni errore altri 10. Gli indizi delle missioni sono gratis.", "In Rapido scegli il nome tra quattro. Al terzo errore finisce il gioco."]
+    lT: "Livelli a tempo",
+    lP: "40 livelli: indovina tutte le bandiere prima che scada il tempo.",
+    lev: "Livello {n}",
+    lose: "Tempo scaduto!",
+    lWin: "Hai indovinato tutte le bandiere in tempo.",
+    next: "Livello successivo",
+    left: "Tempo rimasto",
+    pen: "−3 s",
+    findF: "Trova la bandiera: {n}",
+    stL: "stelle",
+    rem: "Ne mancavano: {n}",
+    err: "Errori",
+    h: ["Guarda la bandiera e pensa di chi è.", "Gira il globo con un dito, ingrandisci con due, poi tocca il paese. Puoi anche cercarlo per nome.", "Se sbagli, un filo rosso parte verso il paese giusto e ricevi un indizio. Hai cinque tentativi.", "Senza indizi fai 100 punti. Ogni indizio costa 20, ogni errore altri 10. Gli indizi delle missioni sono gratis.", "In Rapido scegli il nome tra quattro. Al terzo errore finisce il gioco.", "Nei livelli a tempo indovina tutte le bandiere prima che la barra si svuoti. Un errore toglie 3 secondi. Più sei veloce, più stelle ottieni."]
   }
 };

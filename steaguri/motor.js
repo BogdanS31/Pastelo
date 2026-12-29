@@ -14,5 +14,10 @@
   function rapid() { var l = [1, 2, 3].map(function (g) { return amesteca(grup(g, STEAGURI)); }); return l[0].slice(0, 8).concat(amesteca(l[1].concat(l[0].slice(8))), l[2]); }
   // patru variante: țara și trei din aceeași zonă, pe cât se poate la fel de cunoscute
   function variante(c) { var z = STEAGURI.find(function (t) { return t[0] === c; }), l = amesteca(STEAGURI.filter(function (t) { return t[0] !== c && GEMENE[c] !== t[0]; })); l.sort(function (a, b) { return (b[2] === z[2]) - (a[2] === z[2]) || Math.abs(a[1] - z[1]) - Math.abs(b[1] - z[1]); }); return amesteca([c].concat(amesteca(l.slice(0, 8)).slice(0, 3).map(function (t) { return t[0]; }))); }
-  r.SGM = { API: 1, GEMENE: GEMENE, ZONE: ZONE, joc: joc, zi: zi, rapid: rapid, variante: variante };
+  // niveluri pe timp: { n câte steaguri, t secunde, w greutățile (1–3) din care se aleg, inv: din nume alegi steagul }. Timpul scade încet de la un nivel la altul
+  var NIV = 40;
+  function nivel(i) { var d = Math.floor(i / 10), k = i % 10, n = 6 + d * 2 + Math.floor(k / 4), p = [5, 4.2, 3.8, 3.4][d] - k * .09; return { n: n, t: Math.round(n * p), w: [[1], [1, 2], [2], [2, 3]][d], inv: i % 3 === 2 }; }
+  function steaguriNivel(i, vazute) { var v = nivel(i), l = amesteca(STEAGURI.filter(function (t) { return v.w.indexOf(t[1]) >= 0; }).map(function (t) { return t[0]; })); l.sort(function (a, b) { return vazute.indexOf(a) - vazute.indexOf(b); }); return amesteca(l.slice(0, v.n)); }
+  function stele(ramas, total) { return ramas >= total * .5 ? 3 : ramas >= total * .25 ? 2 : 1; }
+  r.SGM = { NIV: NIV, nivel: nivel, steaguriNivel: steaguriNivel, stele: stele,  API: 1, GEMENE: GEMENE, ZONE: ZONE, joc: joc, zi: zi, rapid: rapid, variante: variante };
 })(typeof window !== "undefined" ? window : global);

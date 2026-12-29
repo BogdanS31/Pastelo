@@ -125,9 +125,9 @@
       [n("lvl", p([11, 13]), f("lvl")), cu(p([10, 12])), nohn(p([13, 15])), tm(p([8, 9])), n("pkst", p([30, 34]), f("st")), pr(p([97, 98])), n("pkr", p([9, 10]), f("sp"))]]; },
     // Steaguri: la fiecare steag găsit pe glob { ct: 1, un: fără niciun indiciu }; la Rapid { tl: 1 }; la sfârșit { won, pts, t, tot: 1 dacă le-a ghicit pe toate }
     steaguri: function (p) { return [
-      [n("pfc", p([3, 4]), f("ct")), k("sgu", null, function (e) { return !!e.un; }), n("sgr", p([8, 10, 12]), f("tl")), pts(p([200, 250])), D],
-      [n("pfc", p([10, 12]), f("ct")), n("sgv", p([4, 5]), f("un")), n("sgr", p([25, 30]), f("tl")), pts(p([360, 400])), k("sga", null, function (e) { return !!e.tot; })],
-      [n("pfc", p([22, 25]), f("ct")), n("sgv", p([12, 14]), f("un")), n("sgr", p([60, 70]), f("tl")), pts(p([450, 470]))]]; },
+      [n("pfc", p([3, 4]), f("ct")), k("sgu", null, function (e) { return !!e.un; }), n("sgr", p([8, 10, 12]), f("tl")), n("lvl", p([1, 2]), f("lvl")), pts(p([200, 250])), D],
+      [n("pfc", p([10, 12]), f("ct")), n("sgv", p([4, 5]), f("un")), n("sgr", p([25, 30]), f("tl")), n("lvl", p([4, 5]), f("lvl")), pts(p([360, 400])), k("sga", null, function (e) { return !!e.tot; })],
+      [n("pfc", p([22, 25]), f("ct")), n("sgv", p([12, 14]), f("un")), n("sgr", p([60, 70]), f("tl")), n("lvl", p([8, 10]), f("lvl")), pts(p([450, 470]))]]; },
     // Pe fir: la fiecare țară ghicită { ct: 1, un: din primul indiciu }; la un eveniment pus bine { tl: 1 }; la sfârșitul drumului { won, pts, t, tot: 1 dacă le-a ghicit pe toate }
     pefir: function (p) { return [
       [n("pfc", p([3, 4]), f("ct")), k("pfo", null, function (e) { return !!e.un; }), n("pft", p([5, 6, 7]), f("tl")), pts(p([200, 250])), D],
