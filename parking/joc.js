@@ -106,13 +106,13 @@
   function spune(s, mare) { const h = $("hint"); if (h._s === s) return; h._s = s; h.textContent = s || "\u00a0"; h.classList.toggle("mare", !!mare); }
   function begin(m, o) {
     o = o || {}; gen++; mod = m; VA = veh(); SND.nou(); ["winMod", "giveMod", "comMod"].forEach(i => $(i).classList.remove("on")); const d = dayKey(), nr = m === "zi" ? 0 : Math.max(0, Math.min(TOT + NT - 1, o.nr || 0));
-    const n = culori(m === "zi" ? aZilei(d) : m === "duel" ? parcare(DU.i) : M.expand(lin(nr)), m === "zi" ? 3 : m === "duel" ? DU.i : nr), T = M.TIP[n.st.tip], dn = m === "zi" ? get("pk_day", null) : null; let v = m === "zi" ? get("pk_Z", null) : null; if (v && (v.d !== d || !v.A)) v = null;
-    J = { n, nr, d, tip: n.st.tip, lim: strateg(n), A: { ...n.st, ...T, k: 0, v: 0 }, vit: 0, lov: 0, h: 0, man: 0, dir: 0, t: 0, stat: 0, nou: 0, faza: "joc", dr: [], mers: n.mers.map(q => ({ ...q, x: q.x === undefined ? (q.d > 0 ? q.de : q.la) : q.x, sta: 0 })), pauza: 0, scut: 0, ind: 0, conf: [], fin: 0, c: [], k: 0 };
+    const du = m === "duel" ? Math.min(2, DU.vad ? DU.v : DU.i) : 0, n = culori(m === "zi" ? aZilei(d) : m === "duel" ? parcare(du) : M.expand(lin(nr)), m === "zi" ? 3 : m === "duel" ? du : nr), T = M.TIP[n.st.tip], dn = m === "zi" ? get("pk_day", null) : null; let v = m === "zi" ? get("pk_Z", null) : null; if (v && (v.d !== d || !v.A)) v = null;
+    J = { n, nr, d, l: du, tip: n.st.tip, lim: strateg(n), A: { ...n.st, ...T, k: 0, v: 0 }, vit: 0, lov: 0, h: 0, man: 0, dir: 0, t: 0, stat: 0, nou: 0, faza: "joc", dr: [], mers: n.mers.map(q => ({ ...q, x: q.x === undefined ? (q.d > 0 ? q.de : q.la) : q.x, sta: 0 })), pauza: 0, scut: 0, ind: 0, conf: [], fin: 0, c: [], k: 0 };
     if (m === "nivel" && folN !== nr) { folN = nr; folosit = 0; } if (v) { J.lov = v.l; J.h = v.h; J.t = v.t; J.man = v.m; J.dir = v.dir || 0; folosit = v.h; if (!M.atinge({ ...J.A, x: v.A[0], y: v.A[1], a: v.A[2] }, n.ob)) Object.assign(J.A, { x: v.A[0], y: v.A[1], a: v.A[2] }); } else if (m === "zi") folosit = 0;
-    J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, c: J.A.c, dir: 1 }); vol = 0; ped = 0; tasta = 0; pedale(); arata(); try { if (m === "duel") sessionStorage.removeItem("pst_scr_pk"); else sessionStorage.setItem("pst_scr_pk", JSON.stringify({ m, d, nr })); } catch (e) {} document.body.classList.toggle("duel", m === "duel");
+    J.dr.push({ x: J.A.x, y: J.A.y, a: J.A.a, c: J.A.c, dir: 1 }); vol = 0; ped = 0; tasta = 0; pedale(); arata(); try { if (m === "duel") sessionStorage.removeItem("pst_scr_pk"); else sessionStorage.setItem("pst_scr_pk", JSON.stringify({ m, d, nr })); } catch (e) {} document.body.classList.toggle("duel", m === "duel"); document.body.classList.toggle("vad", m === "duel" && !!DU.vad);
     $("modeT").textContent = m === "zi" ? L.day : numeN(nr); $("menu").classList.remove("on"); $("app").classList.remove("gata"); if (m === "nivel" && nr < TOT) set("pk_cap", Math.floor(nr / 10));
     if (dn && dn.d === d) { const e = M.drum(n).pop(); Object.assign(J.A, { x: e.x, y: e.y, a: e.a }); Object.assign(J, { t: dn.t - 10 * (dn.l + dn.h), lov: dn.l, h: dn.h, man: dn.m, prec: dn.p, ste: dn.st, faza: "stop", fin: 9, dr: (dn.tr || []).map(q => ({ x: q[0], y: q[1], a: q[2], dir: q[3] || 1 })) }); if (J.dr.length) Object.assign(J.A, J.dr[J.dr.length - 1]); masoara(); cifre(); spune(L.won); $("app").classList.add("gata"); showEnd(true, true); return; }
-    masoara(); cifre(); spune(m === "duel" ? f(L.dLot, { n: DU.i + 1 }) + " " + L.tips[n.k] : v && v.m ? L.back : n.x ? L.grea : L.tips[n.k]);
+    masoara(); cifre(); spune(m === "duel" ? f(L.dLot, { n: du + 1 }) + (DU.vad ? "" : " " + L.tips[n.k]) : v && v.m ? L.back : n.x ? L.grea : L.tips[n.k]);
   }
   function masoara() { if (!J || $("menu").classList.contains("on")) return; const b = $("loc"); if (!b.clientWidth) return; pz = panza($("cv"), b.clientWidth, b.clientHeight, true); straturi(pz, J.n); if (J.faza === "joc") for (let i = 1; i < J.dr.length; i++) urma(pz.creta.g, J.dr[i - 1], J.dr[i], J.dr[i].dir, 0, 0, J.tip); }
   function text(e, s) { if (e._s !== s) e.textContent = e._s = s; }
@@ -127,6 +127,11 @@
     if (mod !== "zi" && J.lov >= (J.n.x ? 1 : 3)) { J.faza = "pierdut"; J.fin = 0; spune(J.n.x ? L.outG : L.out); } else spune(o && o.f === "r" ? L.duck : L.au); cifre();
   }
   const corp = m => ({ ...m, a: m.d > 0 ? 0 : Math.PI, L: 88, l: 43 }), rate = m => [0, 1, 2].map(i => ({ f: "r", x: m.x - m.d * i * 23, y: m.y, r: i ? 6 : 9 }));
+  /* duel: am terminat primul și îl văd pe celălalt, pe parcarea la care e el acum */
+  function privesc(dt) {
+    ped = tasta = 0; SND.motor(-1); const o = DU.op; if (!o) return; if (o.i !== DU.v) { DU.v = o.i; begin("duel"); Object.assign(J.A, { k: 1 }); }
+    const A = J.A, sare = Math.hypot(o.x - A.x, o.y - A.y) > 130 ? 1 : 1 - Math.pow(.0001, dt); A.x += (o.x - A.x) * sare; A.y += (o.y - A.y) * sare; A.a += M.norm(o.a - A.a) * sare; J.c = M.colturi(A, J.n.t); misca(dt);
+  }
   function misca(dt) {
     J.mers.forEach((m, i) => {
       const nx = { ...m, x: m.x + m.d * 26 }, st = m.f === "a" ? M.drept(corp(nx), J.A, 3) || J.mers.some((q, j) => j !== i && q.f === "a" && q.y === m.y && (q.x - m.x) * m.d > 0 && (q.x - m.x) * m.d < 112) : [0, 9, 18, 26].some(q => M.rotund(J.A, { x: m.x + m.d * q, y: m.y, r: 9 })) || rate(m).some(q => M.rotund(J.A, q, 3));
@@ -188,18 +193,18 @@
     if (!pz) return; const { g, T, sv } = pz; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, g.canvas.width, g.canvas.height); T(g); pune(g, pz.fund.c); D.loc(g, J.n, J.faza === "gata" || J.faza === "stop" && J.prec ? [1, 1, 1, 1] : J.c, RM ? 0 : t); if (J.faza !== "stop" || !J.prec) pune(g, pz.creta.c);
     if (J.faza === "gata" || J.faza === "stop" && J.prec) drumul(g, J.dr, Math.min(J.dr.length - 1, RM ? 1e9 : Math.floor(J.dr.length * Math.min(1, J.fin / 1.3))), J.tip);
     if (J.ind > 0 && J.faza === "joc") { const p = J.dm; g.globalAlpha = Math.min(1, J.ind); g.lineWidth = 4; g.lineCap = "round"; g.setLineDash([.1, 9]); for (let i = 1; i < p.length; i++) { g.strokeStyle = p[i].d > 0 ? (D.intuneric() ? "#b9aaff" : "#7a67cf") : "#f0708a"; g.beginPath(); g.moveTo(p[i - 1].x, p[i - 1].y); g.lineTo(p[i].x, p[i].y); g.stroke(); } g.setLineDash([]); const q = p[Math.min(p.length - 1, Math.floor((7 - J.ind) / 5.5 * p.length))]; g.globalAlpha *= .5; D.masina(g, { ...J.n.st, x: q.x, y: q.y, a: q.a, c: q.c, k: 4 }, sv); g.globalAlpha = 1; }
-    if (J.faza === "joc" && !J.n.x && ghid()) {   // pe unde trec colțurile mașinii dacă apeși acum pedala
+    if (J.faza === "joc" && !J.n.x && ghid() && !(mod === "duel" && DU.vad)) {   // pe unde trec colțurile mașinii dacă apeși acum pedala
       const d = ped < 0 || !ped && J.dir < 0 ? -1 : 1; let A = J.A; const vm = M.TIP[J.tip].vm || VMAX; g.fillStyle = D.intuneric() ? "#fff" : "#6b5db8"; for (let i = 1; i < 19; i++) { A = M.pas(A, d * 5, vol * vm); if (i % 2) continue; g.globalAlpha = .55 * (1 - i / 20); const c = M.colt(d < 0 ? M.rem(A) : A); for (const q of d > 0 ? [0, 1] : [2, 3]) { D.cerc(g, c[q][0], c[q][1], 1.9); g.fill(); } } g.globalAlpha = 1;
     }
-    if (mod === "duel" && DU.op && DU.op.i === DU.i) { const o = DU.op, z = DU.zi && DU.zi.i === o.i ? DU.zi : (DU.zi = { ...o }); z.x += (o.x - z.x) * .14; z.y += (o.y - z.y) * .14; z.a += M.norm(o.a - z.a) * .14; g.globalAlpha = .42; D.masina(g, { tip: J.tip, x: z.x, y: z.y, a: z.a, k: 1 }, sv, { eu: 1 }); g.globalAlpha = 1; }
+    if (mod === "duel" && !DU.vad && DU.op && DU.op.i === J.l) { const o = DU.op, z = DU.zi && DU.zi.i === o.i ? DU.zi : (DU.zi = { ...o }); z.x += (o.x - z.x) * .14; z.y += (o.y - z.y) * .14; z.a += M.norm(o.a - z.a) * .14; g.globalAlpha = .55; D.masina(g, { tip: J.tip, x: z.x, y: z.y, a: z.a, k: 1 }, sv, { eu: 1, veh: DU.sk }); g.globalAlpha = 1; }
     J.n.ob.forEach(o => { if (o.f === "c") D.con(g, o, sv); }); J.mers.forEach(m => { if (m.f === "r") D.rata(g, m, sv, m.sta > 0 || RM ? 0 : t); });
-    D.masina(g, J.zgl > 0 && !RM ? { ...J.A, a: J.A.a + Math.sin(J.zgl * 60) * J.zgl * .12 } : J.A, sv, { eu: 1, veh: VA, faruri: 1, frana: J.frana, spate: ped < 0 }); pune(g, pz.sus.c); J.mers.forEach(m => { if (m.f === "a") D.masina(g, { ...corp(m), v: 0 }, sv, { faruri: 1, frana: m.sta > 0 }); });
+    D.masina(g, J.zgl > 0 && !RM ? { ...J.A, a: J.A.a + Math.sin(J.zgl * 60) * J.zgl * .12 } : J.A, sv, { eu: 1, veh: mod === "duel" && DU.vad ? DU.sk : VA, faruri: 1, frana: J.frana, spate: ped < 0 }); pune(g, pz.sus.c); J.mers.forEach(m => { if (m.f === "a") D.masina(g, { ...corp(m), v: 0 }, sv, { faruri: 1, frana: m.sta > 0 }); });
     if (J.faza === "gata" && J.fin < 1.5 && !RM) J.conf.forEach(c => { const e = 1 - (1 - Math.min(1, J.fin / 1.2)) ** 2; g.globalAlpha = Math.max(0, 1 - J.fin / 1.4); g.fillStyle = CURC[c.k]; D.cerc(g, c.x + Math.cos(c.u) * c.v * e, c.y + Math.sin(c.u) * c.v * e, c.r); g.fill(); }); g.globalAlpha = 1;
   }
   function cadru(ms) {
     const dt = Math.min(.05, (ms - ultim) / 1000 || 0); ultim = ms;
     if (J && !$("menu").classList.contains("on")) {
-      if (mod === "duel" && (DU.lock || DU.stop)) { ped = 0; tasta = 0; J.vit = 0; SND.motor(-1); } else if (J.faza === "joc") { if (!anyMenu()) { for (let i = 0; i < 2 && J.faza === "joc"; i++) pas(dt / 2); } else { ped = 0; tasta = 0; J.vit = 0; pedale(); SND.motor(-1); } } else if (J.faza !== "stop") { J.fin += dt; SND.motor(-1); if (mod === "duel") { if (J.fin > 1 && DU.i < 3) begin("duel"); } else if (J.faza === "gata" && J.fin > (RM ? .8 : 2)) showEnd(true); else if (J.faza === "pierdut" && J.fin > .9) showEnd(false); }
+      if (mod === "duel" && DU.vad) privesc(dt); else if (mod === "duel" && (DU.lock || DU.stop)) { ped = 0; tasta = 0; J.vit = 0; SND.motor(-1); } else if (J.faza === "joc") { if (!anyMenu()) { for (let i = 0; i < 2 && J.faza === "joc"; i++) pas(dt / 2); } else { ped = 0; tasta = 0; J.vit = 0; pedale(); SND.motor(-1); } } else if (J.faza !== "stop") { J.fin += dt; SND.motor(-1); if (mod === "duel") { if (J.fin > 1 && DU.i < 3) begin("duel"); } else if (J.faza === "gata" && J.fin > (RM ? .8 : 2)) showEnd(true); else if (J.faza === "pierdut" && J.fin > .9) showEnd(false); }
       deseneaza(ms / 1000);
     }
     requestAnimationFrame(cadru);
@@ -241,8 +246,9 @@
   function parcare(i) { if (!DU) return null; const q = DU.l[Math.min(2, i)]; return M.expand(PKN.c[q[0]][q[1]]); }
   function lista(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } const z = n => { h = Math.imul(h ^ h >>> 15, 2246822507) >>> 0; h = (h ^ h >>> 13) >>> 0; return h % n; }; return [[0, 3 + z(7)], [1 + z(2), z(10)], [4 + z(2), z(10)]]; }
   window.__pkApi = {
-    start: (s, din) => { let i = 0; if (din) { if (DU && DU.seed === s && mod === "duel" && !$("menu").classList.contains("on")) { DU.stop = false; return; } try { const o = JSON.parse(sessionStorage.getItem("pst_pk_du") || "null"); if (o && o.s === s && o.i >= 0 && o.i < 3) i = o.i; } catch (e) {} } else try { sessionStorage.removeItem("pst_pk_du"); } catch (e) {} DU = { seed: s, l: lista(String(s)), i, lock: true, stop: false, op: null, zi: null }; $("helpMod").classList.remove("on"); begin("duel"); },
-    lock: on => { if (DU) DU.lock = !!on; }, stop: () => { if (DU) DU.stop = true; stai(); }, stare: () => mod === "duel" && DU && J ? { i: DU.i, A: J.A } : null,
+    start: (s, din) => { let i = 0; if (din) { if (DU && DU.seed === s && mod === "duel" && !$("menu").classList.contains("on")) { DU.stop = false; return; } try { const o = JSON.parse(sessionStorage.getItem("pst_pk_du") || "null"); if (o && o.s === s && o.i >= 0 && o.i < 3) i = o.i; } catch (e) {} } else try { sessionStorage.removeItem("pst_pk_du"); } catch (e) {} DU = { seed: s, l: lista(String(s)), i, lock: true, stop: false, op: null, zi: null, sk: 0, vad: false, v: 0 }; $("helpMod").classList.remove("on"); begin("duel"); },
+    lock: on => { if (DU) DU.lock = !!on; }, stop: () => { if (DU) DU.stop = true; stai(); }, stare: () => mod === "duel" && DU && J ? { i: DU.i, A: J.A, l: J.l } : null,
+    vehicul: veh, vehiculLui: k => { if (DU) DU.sk = VEH[k] ? k : 0; }, priveste: () => { if (!DU) return; DU.vad = true; DU.stop = true; DU.v = DU.op ? DU.op.i : 0; begin("duel"); Object.assign(J.A, { k: 1 }, DU.op ? { x: DU.op.x, y: DU.op.y, a: DU.op.a } : {}); },
     inMenu: () => $("menu").classList.contains("on") || mod !== "duel", meniu: () => showMenu(), parcare, adversar: o => { if (DU) DU.op = o; }
   };
 

@@ -1,6 +1,6 @@
 /* Pastelo Parking – adaptorul pentru Duel 1v1 (logica comună e în shared/live.js).
    Cursă: amândoi primesc aceleași trei parcări, alese din sămânța camerei; câștigă cine le termină primul. O atingere te trimite la pornirea parcării.
-   Adversarul se vede ca o mașină albastră, transparentă, pe aceeași parcare. Vederea trimisă: x,y,unghi (în sutimi de radian, 0–628),parcarea. */
+   Adversarul se vede transparent, cu vehiculul lui, pe aceeași parcare; cine termină primul îl privește pe celălalt. Vederea trimisă: x,y,unghi (în sutimi de radian, 0–628),parcarea. */
 (function () {
   function api() { return window.__pkApi; }
   var TX = {
@@ -25,7 +25,9 @@
     thumb: function (k) { var c = [["#d9697f", "#f58ea0", "#ffc3cd"], ["#5f9fd0", "#8fc6f0", "#c6e4fa"]][k]; return '<svg viewBox="0 0 34 60" width="36" height="64" style="transform:rotate(' + (k ? 6 : -6) + 'deg)"><rect x="3" y="4" width="28" height="54" rx="9" fill="' + c[0] + '"/><rect x="3" y="1" width="28" height="54" rx="9" fill="' + c[1] + '"/><path d="M7 19q10-5 20 0l-2 7H9z" fill="#6d6a90"/><rect x="9" y="28" width="16" height="13" rx="4" fill="' + c[2] + '"/><rect x="10" y="44" width="14" height="4" rx="2" fill="#6d6a90"/><circle cx="8.5" cy="6" r="2.5" fill="#fff3bd"/><circle cx="25.5" cy="6" r="2.5" fill="#fff3bd"/></svg>'; },
     start: function (sd) { api().start(sd); },
     lock: function (on) { api().lock(on); },
-    state: function () { var d = api().stare(); return d ? { score: d.i, solved: d.i >= 3, view: vedere(d.A, Math.min(2, d.i)) } : null; },
+    state: function () { var d = api().stare(); return d ? { score: d.i, solved: d.i >= 3, view: vedere(d.A, d.l) } : null; },
+    skin: function () { return api().vehicul(); }, oppSkin: function (k) { api().vehiculLui(k); },   // vehiculul din garaj al fiecăruia
+    watch: function () { api().priveste(); },
     stopGame: function () { api().stop(); },
     onGameScreen: function () { return !api().inMenu(); },
     resume: function (sd) { api().start(sd, true); api().lock(false); },

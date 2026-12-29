@@ -67,7 +67,7 @@
     home: function () { api().menu(); },
     fmtScore: function (n) { var g = G(); return (+n || 0) + "/" + (g ? g.mov : "?"); },
     // grila adversarului în mic: aceeași grilă, deci o colorăm cu culorile noastre după pozițiile primite
-    miniInit: function (mb) { mb.innerHTML = ""; },
+    miniInit: function (mb) { mb.innerHTML = ""; }, cols: function () { var g = G(); return g ? g.W : 8; },
     drawMini: function (mb, view) {
       var g = G(); if (!g) return;
       if (mb.childNodes.length !== g.pos.length) {

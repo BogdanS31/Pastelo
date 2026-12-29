@@ -736,3 +736,12 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Acum:** starea pleacă prin mesaj rapid (`broadcast`), repetat după 0,7 și 2,5 s, apoi la 5 s, fiindcă un mesaj se poate pierde. `track()` se face la intrare și apoi cel mult o dată la 10 s, numărat pe toate canalele jocului (`tUltim`). Dacă serverul închide totuși canalul (`CLOSED`), îl deschidem din nou singuri.
 - La fel în `shared/account.js` (câți sunt online): cel mult o dată la 10 s. Un joc online nou **nu** pune `track()` pe fiecare mutare.
 - Fereastra de duel nu mai cere numele: se ia din profil (`pst_lbName`). `pst_xo_nume` rămâne doar pentru cine îl scrisese înainte și nu are nume în profil.
+
+## v324 – privești duelul celuilalt; vehiculele se văd
+
+- **Cursele (Parking, Nuanțe)**: cine termină primul a câștigat, dar partida nu se mai oprește. El intră în faza `watch` din `shared/live.js`: în Parking parcarea celuilalt pe tabla mare (`A.watch` → `privesc()` din `joc.js`, bara `#liveBar`), în Nuanțe tabla lui mărită în fereastră (`watchBoard`). Celălalt are `S.late`: joacă mai departe până termină, până la sfârșitul timpului sau până apasă „Rezultat”.
+- `S.raceW` („me” / „op”) spune cine a câștigat; scorurile pot fi egale (3/3), deci nu se mai compară ele. Dacă termină deodată, contează timpul (`t` din mesajul `end`), apoi gazda. Victoria se scrie la 1,5 s după sosire, ca să nu se piardă dacă închide pagina.
+- `v: 2` din prezență: celălalt știe să joace mai departe. Cu o versiune mai veche, rezultatul apare imediat, ca înainte. Cu botul la fel.
+- Blocuri: cine rămâne fără loc vede tabla celuilalt până la final. Golf arăta deja mingea celuilalt cât aștepți.
+- Vehiculul din garaj al fiecăruia pleacă în prezență (`sk`), iar adversarul îl vede așa, transparent. La Golf și Biliard mingea și bila celuilalt erau deja trimise (`b`). Un joc nou cu lucruri de ales: `skin()` și `oppSkin()` în adaptor.
+- Probă cu două telefoane: `end`, renunțare, reîncărcare, revanșă.
