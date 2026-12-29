@@ -360,10 +360,12 @@
         '<button class="big" id="accVer">' + x.verify + '</button><p class="msg" id="accMsg"></p>' +
         '<div id="accTs" style="display:flex;justify-content:center;margin:6px 0 0"></div><button class="lnk" id="accRe">' + x.resend + '</button> &nbsp; <button class="lnk" id="accOther">' + x.other + '</button><button class="big ghost" id="accClose">' + x.close + "</button>";
     } else {
+      // în browserul din Messenger, Instagram, Facebook… Google nu lasă conectarea: rămâne codul pe e-mail
+      var goo = CFG.google && !/FBAN|FBAV|FB_IAB|Messenger|Instagram|musical_ly|Bytedance|Snapchat/i.test(navigator.userAgent || "");
       h = IC_CLOUD + "<h3>" + x.title + "</h3><p>" + x.pitch + "</p>" +
-        (CFG.google ? '<button class="big prov" id="accG">' + IC_G + x.google + "</button>" : "") +
+        (goo ? '<button class="big prov" id="accG">' + IC_G + x.google + "</button>" : "") +
         (CFG.apple ? '<button class="big prov" id="accA">' + IC_A + x.apple + "</button>" : "") +
-        (CFG.google || CFG.apple ? '<div class="or">' + x.or + "</div>" : "") +
+        (goo || CFG.apple ? '<div class="or">' + x.or + "</div>" : "") +
         '<input id="accMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="' + x.email + '" value="' + esc(lastMail()) + '">' +
         '<div id="accTs" style="display:flex;justify-content:center;margin:6px 0 0"></div><button class="big" id="accSend">' + x.send + '</button><p class="msg" id="accMsg"></p><p class="tiny">' + legal(x.privacy) + '</p><button class="big ghost" id="accClose">' + x.close + "</button>";
     }
@@ -625,7 +627,7 @@
   }
   var nudgeEl = null;
   function nudgeShow() {
-    if (nudgeEl || window.__tur || !nudgeDue()) return;
+    if (nudgeEl || window.__tur || window.PSALUT && PSALUT.visible() || !nudgeDue()) return;
     if (document.querySelector(".accM.on")) return;
     var x = NTX[(window.PL && PL.code) || "en"] || NTX.en, st = nst();
     st.n++; st.t = Date.now(); try { localStorage.setItem(NK, JSON.stringify(st)); } catch (e) {}

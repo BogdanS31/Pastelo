@@ -758,3 +758,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Final de duel mai mic:** clasa `dF` pe `#winMod` (Golf, Biliard), stilul în `shared/end.css`.
 - **Biliard:** prima bilă băgată alege grupa, și la spargere (înainte, spargerea nu conta). Alte reguli decât v325, de aceea canalele sunt `pastelo-bl2-…`. Bilele tale au un cerc alb la rândul tău, iar numele grupei stă lângă nume.
 - `PFRIENDS.semn()` pune pe butonul „Provoacă un prieten” figurinele prietenilor (cel mult trei) sau doi omuleți.
+
+## v327 – săgeata spre cont și butonul de instalare de sus
+
+- `shared/salut.js` (doar pagina principală): cine nu are cont vede, după tutorial, o săgeată spre figurină și „Fă-ți cont aici”. Cel mult de 3 ori, o dată pe vizită (`pastelo_salut`, 9 = închis cu X). Nu apare peste altă fereastră; îndemnul vechi din `account.js` așteaptă.
+- `#instTop`, între prieteni și setări (`shared/pwa.js`): se vede pe telefoane și unde browserul oferă instalarea. Dispare în aplicație, după `appinstalled` și după „Am instalat-o” (`pastelo_installed`). Safari nu spune paginii că aplicația e deja pe ecran, de aceea e nevoie de butonul acela. În Setări rămâne, pentru cine a șters aplicația.
+- În browserul din Messenger, Instagram, Facebook, TikTok etc. nu se poate instala: fereastra arată cum deschizi pagina în Safari sau Chrome. Tot acolo Google blochează conectarea, deci rămâne doar codul pe e-mail.
