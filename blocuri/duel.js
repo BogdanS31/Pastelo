@@ -120,9 +120,9 @@
     "#duelMod .dIc .duelIc{width:64px;height:64px;display:block;margin:0 auto;filter:drop-shadow(0 3px 4px rgba(60,40,90,.18))}" +
     "#oDuel{display:flex;align-items:center;justify-content:center;gap:8px}#oDuel .duelIc{width:26px;height:26px;flex:0 0 auto}" +
     "#duelMod .vs{display:flex;align-items:stretch;gap:8px;margin:12px 0}" +
-    "#duelMod .pl{flex:1;background:var(--bg,#fbf7f2);border-radius:18px;padding:12px 8px;border:3px solid transparent;transition:transform .3s}" +
+    "#duelMod .pl{flex:1;background:var(--bg,#fbf7f2);border-radius:18px;padding:7px 8px;border:3px solid transparent;transition:transform .3s}" +
     "#duelMod .pl.w{border-color:var(--p1);transform:scale(1.04)}#duelMod .pl small{display:block;font-weight:800;color:var(--mut,#8a8398);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    "#duelMod .pl b{display:block;font-size:26px;font-weight:900}#duelMod .pl i{font-style:normal;font-size:22px;display:block;height:24px}" +
+    "#duelMod .pl b{display:block;font-size:20px;line-height:1.25;font-weight:900}#duelMod .pl i{font-style:normal;font-size:22px;display:block;height:24px}" +
     "#duelMod .vsT{align-self:center;font-weight:900;color:var(--mut,#8a8398)}" +
     "#duelMod .beat{background:var(--bg,#fbf7f2);border-radius:16px;padding:10px;margin:10px 0}#duelMod .beat small{display:block;color:var(--mut,#8a8398);font-weight:800}#duelMod .beat b{font-size:30px;font-weight:900}" +
     "#oDuel{background:linear-gradient(90deg,var(--p4),var(--p0));color:#3d3550}" +

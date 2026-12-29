@@ -59,7 +59,7 @@
     blocuri: { a: cub([[0, 0], [0, 1], [0, 2], [1, 2]], 14, ["#f6a9bd", "#ffc285"]), b: cub([[1, 0], [1, 1], [0, 1], [0, 2]], 56, ["#7ec8e3", "#a6a1e8"]) },
     nuante: { a: cub([[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]], 12, ["#ffd1e0", "#ffc4b0", "#fba9c0", "#ffae8f", "#ee86a6", "#f79274"]), b: cub([[0, 0], [1, 0], [0, 1], [1, 1], [0, 2], [1, 2]], 58, ["#c4f0e2", "#c2e2fb", "#92dcc6", "#97c6f3", "#62c2a8", "#709fe4"]) },
     golf: { a: '<circle cx="22" cy="36" r="15" fill="#fff" stroke="#ddd5e6" stroke-width="1.5"/>' + fata(22, 34), b: '<circle cx="74" cy="36" r="15" fill="#a9d2f7"/>' + fata(74, 34), m: '<ellipse cx="48" cy="50" rx="9" ry="3.6" fill="#4b4360"/><path d="M48 50V7" stroke="#cfc6dc" stroke-width="2.6" stroke-linecap="round"/><path d="M49 7l14 5.5L49 18z" fill="#f58ea0"/>' },
-    biliard: { a: '<circle cx="28" cy="30" r="19" fill="#f0788c"/><circle cx="28" cy="30" r="9.5" fill="#fff"/><path d="M26 26.500l3-2v11" fill="none" stroke="#4b4360" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>', b: '<circle cx="68" cy="30" r="19" fill="#fff"/><path d="M50.5 22.500a19 19 0 0 1 35 0v15a19 19 0 0 1-35 0z" fill="#6aaee6"/><circle cx="68" cy="30" r="9.5" fill="#fff"/><path d="M65 27.200a3.1 3.1 0 1 1 5.4 2L65 35.200h6.2" fill="none" stroke="#4b4360" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+    biliard: { a: '<circle cx="28" cy="30" r="19" fill="#f0788c"/><circle cx="28" cy="30" r="9.5" fill="#fff"/><path d="M26 26.5l3-2v11" fill="none" stroke="#4b4360" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>', b: '<circle cx="68" cy="30" r="19" fill="#fff"/><path d="M50.5 22.5a19 19 0 0 1 35 0v15a19 19 0 0 1-35 0z" fill="#6aaee6"/><circle cx="68" cy="30" r="9.5" fill="#fff"/><path d="M65 27.2a3.1 3.1 0 1 1 5.4 2L65 35.2h6.2" fill="none" stroke="#4b4360" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
     xo: { a: '<path d="M14 14l28 28M42 14L14 42" stroke="#f58ea0" stroke-width="9" stroke-linecap="round"/>', b: '<circle cx="69" cy="28" r="15" fill="none" stroke="#7ab8e8" stroke-width="9"/>' }
   };
   function duo(g) { var d = DUO[g || GAME]; return d ? '<svg class="duo1" viewBox="0 0 96 56" aria-hidden="true">' + (d.m ? '<g class="dm">' + d.m + "</g>" : "") + '<g class="da">' + d.a + '</g><g class="db">' + d.b + "</g></svg>" : ""; }
@@ -93,6 +93,7 @@
       "#duelMod .card .big.frYes-blocuri{background:linear-gradient(135deg,#bfe6f3,#d4cdfb)!important}#duelMod .card .big.frYes-nuante{background:linear-gradient(90deg,#ffd1e0,#ffe2b8,#d9f2c4,#c9ecf5,#d8d2fb)!important}" +
       "#duelMod .frEmpty{color:var(--mut,#8a8398);font-size:13px;font-weight:700;margin:4px 0}#duelMod .frMsg{min-height:18px;font-size:13px;font-weight:800;margin:6px 0 0;color:var(--ink,#3d3550)}" +
       "#duelMod .frGs1{display:block;padding:4px}#duelMod .frGs1 svg{display:block;width:100%;height:100%}#duelMod .frInvIc .frGs1{padding:9px}#duelMod .frInvIc .frGs1 svg{width:100%;height:100%;filter:none}#duelMod .frG-parking{background:#e6e0f4}#duelMod .frG-golf{background:#d9f0ce}#duelMod .frG-biliard{background:#cdebe0}#duelMod .frG-xo{background:#ffe3e8}";
+    st.textContent += "#duelMod .big:has(.frS){display:flex!important;align-items:center;justify-content:center;gap:9px}#duelMod .frS{display:inline-flex;align-items:center;flex:none}#duelMod .frS .frP{width:30px;height:24px}#duelMod .frS .fg{width:28px;height:28px;padding:2px;box-sizing:border-box;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(61,53,80,.12)}#duelMod .frS .fg+.fg{margin-left:-9px}";
     st.textContent = st.textContent.replace(/#duelMod/g, ":is(#duelMod,#netMod)");   // netMod: fereastra de duel din Golf, Biliard și XO
     document.head.appendChild(st);
   }
@@ -438,7 +439,18 @@
   }
   // „Cum merge?”: regulile stau strânse, ca meniul de duel să nu fie plin de text
   function how(p) { return '<details class="dHow"><summary>' + esc(x().how) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><p>' + esc(p || x()["p_" + GAME] || "") + "</p></details>"; }
-  window.PFRIENDS = { open: open, icon: duo, duel: duel, how: how, label: function () { return x().chT; } };
+  // butonul „Provoacă un prieten”: figurinele prietenilor (cu cont), altfel doi omuleți
+  function semn() {
+    css(); var pic = '<svg class="frP" viewBox="0 0 30 24" aria-hidden="true"><circle cx="20.5" cy="8" r="4.2" fill="#7ab8e8"/><path d="M12.5 22q0-8 8-8t8 8z" fill="#7ab8e8"/><circle cx="10" cy="7" r="5" fill="#f58ea0" stroke="#fff" stroke-width="1.6"/><path d="M.8 22.5q0-9.5 9.2-9.5t9.2 9.5z" fill="#f58ea0" stroke="#fff" stroke-width="1.6"/></svg>';
+    function pune() {
+      [].forEach.call(document.querySelectorAll("#duelMod.on .big, #netMod.on .big"), function (b) {
+        var s = b.querySelector(".frS"); if (!s) { if (b.textContent !== x().chT) return; s = document.createElement("span"); s.className = "frS"; s.setAttribute("aria-hidden", "true"); b.insertBefore(s, b.firstChild); }
+        var fr = signed() && DATA ? (DATA.friends || []).slice().sort(function (a, c) { return (onl(c.id) ? 1 : 0) - (onl(a.id) ? 1 : 0); }).slice(0, 3).map(figSvg).join("") : ""; s.innerHTML = fr || pic; s.classList.toggle("fig", !!fr);
+      });
+    }
+    pune(); if (signed() && !DATA) load().then(pune, function () {});
+  }
+  window.PFRIENDS = { open: open, semn: semn, icon: duo, duel: duel, how: how, label: function () { return x().chT; } };
   window.PFRIENDS_WAIT = function (n) { return f(x().waitFor, { n: n }); };
   // apelate de shared/live.js la deschiderea linkului ?live=COD (venit de pe pagina principală)
   window.PFRIENDS_HOST = function (code, n) { hostFriend(code, n, INV0 && INV0[1], FU0 && FU0[1]); };

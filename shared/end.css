@@ -56,3 +56,7 @@ html #duelMod .card:has(.vs) .big:not(.dGo) { max-width: none; min-height: 48px 
   .eC h3 { font-size: 24px !important; } .eC .stats { margin-top: 10px; } #winMod .eC:has(.pdBox) > img.eArt { width: 84px !important; height: 112px !important; }
   #endMod #closeBtn { left: 8px; right: auto; }
 }
+
+/* duel 1v1 (v326): desen și cifre mai mici, ca să fie loc de „Spune-i ceva” (shared/vorbe.js) */
+.dF .eC .stats { margin-top: 10px; gap: 6px; } .dF .eC .stats > div { flex: 1 1 auto; flex-direction: row-reverse; justify-content: center; align-items: baseline; gap: 6px; padding: 6px 8px; border-radius: 13px; } .dF .eC .stats b { font-size: 16px; } .dF .eC .stats small { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#winMod.dF .tabl canvas { width: auto; max-width: 100%; height: min(116px, 16dvh); } #winMod.dF .card > h3 { font-size: 24px; }

@@ -184,12 +184,17 @@
     var t = x();
         var lp = window.PFIG && PFIG.live ? +PFIG.live().pts || 0 : 0;
     U().show(semn() + "<h3>" + esc(t.t) + '</h3><p class="lon" id="liveOn" hidden></p>' + (window.PFRIENDS ? PFRIENDS.how(t.p) : "<p>" + esc(t.p) + "</p>") + (lp ? '<p class="lpts">' + esc(f(t.myPts, { t: "\u0001" })).replace("\u0001", "<b>" + fmt(lp) + "</b>") + "</p>" : ""), [
-      { t: t.find, cls: "dGo", keep: true, fn: findOpp },
+      { t: t.find, cls: "dGo", keep: true, fn: function () { findOpp(); } },
       window.PFRIENDS ? { t: PFRIENDS.label(), keep: true, fn: PFRIENDS.duel } : { t: t.make, keep: true, fn: makeRoom },
       { t: t.join, cls: "ghost", keep: true, fn: joinAsk },
       { t: t.close, cls: "ghost", fn: function () {} }
     ]);
-    paintOnline();
+    paintOnline(); if (window.PFRIENDS) PFRIENDS.semn();
+  }
+  // „Spune-i ceva” (shared/vorbe.js), înaintea butoanelor din fereastră
+  function vorbe() {
+    var c = document.querySelector("#duelMod .card"); if (!window.PVORBE || !c || !S || S.bot || S.oppGone) return;
+    var d = document.createElement("div"); c.insertBefore(d, c.querySelector(".big")); PVORBE.pune(d, A.game, function (i) { send({ k: "em", i: i }); });
   }
   function busy(title, p, btns) { U().show('<div class="spin"></div><h3>' + esc(title) + "</h3><p>" + esc(p || "") + "</p>", btns); }
   // căutarea adversarului: inel care se golește, cu secundele rămase până apare varianta cu botul
@@ -234,23 +239,26 @@
     return out;
   }
 
-  // căutare adversar
-  function findOpp() {
-    var t = x(); stopAll();
-    var until = Date.now() + LOBBY_WAIT * 1000;
+  // căutare adversar. Cine rămâne în listă fără să mai fie acolo (pagină închisă, telefon blocat) nu contează: fiecare spune „sunt aici” la 3 s (hb), iar cine nu vine în cameră e sărit un minut.
+  var sar = {};
+  function findOpp(din) {
+    var t = x(); stopAll(); if (typeof din !== "number") { din = 0; sar = {}; }
+    var until = din || Date.now() + LOBBY_WAIT * 1000, auz = {};
     seeking(until);
     client().then(function () {
       var since = Date.now();
       lobby = sb.channel(A.lobby, { config: { broadcast: { self: false }, presence: { key: myId } } });
       lobby.on("broadcast", { event: "match" }, function (m) {
         var d = m.payload || {}; if (d.b !== myId || !lobby || !okCode(d.code)) return;
-        leaveLobby(); enterRoom(d.code, false);
+        leaveLobby(); enterRoom(d.code, false); reia(d.a, until);
       });
+      lobby.on("broadcast", { event: "hb" }, function (m) { var d = m.payload || {}; if (typeof d.id === "string" && d.id.length < 20) auz[d.id] = Date.now(); });
+      var L0 = lobby, bat = setInterval(function () { if (lobby !== L0) return clearInterval(bat); try { L0.send({ type: "broadcast", event: "hb", payload: { id: myId } }); } catch (e) {} }, 3000);
       var matched = false;
       function tryMatch() {
         if (!lobby || matched) return;
         var st = lobby.presenceState(), all = [];
-        Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (p && p.w) all.push({ id: k, t: time(p.t), r: num(p.r), u: typeof p.u === "string" ? p.u : "" }); });
+        Object.keys(st).forEach(function (k) { var p = st[k] && st[k][0]; if (!p || !p.w) return; var ac = Date.now(); if (k !== myId) { if (!auz[k]) auz[k] = ac; if (p.hb && ac - auz[k] > 9000 || sar[k] > ac) return; } all.push({ id: k, t: time(p.t), r: num(p.r), u: typeof p.u === "string" ? p.u : "" }); });
         all.sort(function (a, b) { return a.t - b.t || (a.id < b.id ? -1 : 1); });
         // cel care a intrat primul din pereche creează camera și îl cheamă pe celălalt
         var pr = pairs(all, Math.floor(Date.now() / STEP) * STEP).filter(function (q) { return q[0] === myId; })[0];
@@ -258,13 +266,13 @@
           matched = true;
           var code = code4();
           lobby.send({ type: "broadcast", event: "match", payload: { a: myId, b: pr[1], code: code } });
-          setTimeout(function () { leaveLobby(); enterRoom(code, true); }, 300);
+          setTimeout(function () { leaveLobby(); enterRoom(code, true); reia(pr[1], until); }, 300);
         }
       }
       lobby.on("presence", { event: "sync" }, tryMatch);
       lobbyM = setInterval(tryMatch, STEP);
       lobby.subscribe(function (s) {
-        if (s === "SUBSCRIBED") { lobby.track({ w: 1, t: since, r: rating(), u: who() }); pres(true); }
+        if (s === "SUBSCRIBED") { lobby.track({ w: 1, hb: 1, t: since, r: rating(), u: who() }); pres(true); }
         else if (s === "CHANNEL_ERROR" || s === "TIMED_OUT") offline();
       });
       function none() {
@@ -278,6 +286,8 @@
       lobbyT = setTimeout(none, Math.max(3000, until - Date.now()));
     }, offline);
   }
+  // perechea nu a apărut în cameră în 7 s: înapoi la căutare, fără ea
+  function reia(id, until) { var me = S; setTimeout(function () { if (!me || S !== me || me.phase !== "wait") return; if (typeof id === "string") sar[id] = Date.now() + 60000; findOpp(Math.max(until, Date.now() + 12000)); }, 7000); }
   function leaveLobby() { clearTimeout(lobbyT); lobbyT = null; clearInterval(lobbyM); lobbyM = null; if (lobby) { try { lobby.untrack(); sb.removeChannel(lobby); } catch (e) {} lobby = null; pres(true); } }
 
   // camere cu cod
@@ -394,12 +404,13 @@
       S.oppS = num(d.s); S.oppDone = true; drawHud(); var we = S; setTimeout(function () { if (S === we && we.phase === "watch") finish(); }, 1200);
     }
     else if (d.k === "end") { S.oppS = num(d.s); S.oppDone = true; drawHud(); if (S.phase === "doneMe") finish(); }
+    else if (d.k === "em") { if (window.PVORBE && S.opp) PVORBE.vine(d.i, S.opp.n, A.game); }
     else if (d.k === "re") {
       S.re.op = true;
       if (S.late && !S.myDone) U().toast(f(t.rematchQ, { n: S.opp.n }));
       if (S.re.me) { if (S.host) { S.re = {}; send({ k: "go", seed: seed(), n: myName() }); begin(S.lastSeed); } }
       else if (S.phase === "result") U().show(semn() + "<h3>" + esc(f(t.rematchQ, { n: S.opp.n })) + "</h3>", [
-        { t: t.rematch, cls: "dGo", keep: true, fn: askRematch }, { t: t.home, cls: "ghost", fn: goHome }]);
+        { t: t.rematch, cls: "dGo", keep: true, fn: askRematch }, { t: t.home, cls: "ghost", fn: goHome }]), vorbe();
     }
   }
 
@@ -501,7 +512,7 @@
   // ---------- partida ----------
   function begin(sd) {
     if (!S || S.phase === "play" || S.phase === "count") return;
-    var t = x();
+    var t = x(); if (window.PVORBE) PVORBE.gata();
     S.phase = "count"; S.seed = sd; S.logged = false; S.counted = false; S.minDiff = null; S.round = (S.round || 0) + 1; S.oppS = 0; S.oppG = ""; S.oppDone = false; S.myDone = false; S.oppGone = false; S.myS = 0; S.raceW = ""; S.late = false; S.lateS = 0; S.nf = null; S.gain = 0; clearTimeout(S.wGone); watchBar(false);
     U().hide();
     A.start(sd); oppSkin(); A.lock(true);
@@ -631,13 +642,13 @@
     if (S.bot) btns.push({ t: t.rematch, cls: "dGo", fn: function () { startBot(); } });
     else if (!S.oppGone) btns.push({ t: t.rematch, cls: "dGo", keep: true, fn: askRematch });
     btns.push({ t: t.home, cls: "ghost", fn: goHome });
-    U().show(html, btns);
+    U().show(html, btns); vorbe();
   }
   function askRematch() {
     var t = x(); if (!S) return;
     S.re.me = true; send({ k: "re" });
     if (S.re.op && S.host) { S.re = {}; send({ k: "go", seed: seed(), n: myName() }); begin(S.lastSeed); return; }
-    busy(t.rematchW, "", [{ t: t.home, cls: "ghost", fn: goHome }]);
+    busy(t.rematchW, "", [{ t: t.home, cls: "ghost", fn: goHome }]); vorbe();
   }
   function goHome() { stopAll(); U().leave(); A.home(); }
 

@@ -750,3 +750,11 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - Înainte se trimitea doar locul de acum, de 4 ori pe secundă, deci mașina celuilalt sărea. Acum mesajul (tot de 4 ori pe secundă) duce și drumul de între timp (`p`, din `A.trail()`): puncte la ~55 ms, cu roțile și traficul. Celălalt le redă cu 400 ms în urmă (`INTARZ`, `unde()` în `parking/joc.js`). Traficul de pe ecranul celui care privește e al celui privit, nu unul propriu.
 - `A.oppHide`: mașina adversarului nu se mai desenează după ce a terminat sau cât e deconectat.
+
+## v326 – căutarea nu se mai blochează, „Spune-i ceva”, grupa la Biliard
+
+- **Caută adversar:** o pagină închisă sau un telefon blocat poate rămâne câteva zeci de secunde în prezența camerei de căutare. Perechea se făcea după listă, deci cineva era legat de o pagină moartă și nu se găsea nimeni. Acum contează doar cine s-a auzit de curând (11 s în `net.js`, mesajul `hb` la 3 s în `shared/live.js`), cine nu răspunde în 4 s e sărit, iar în `live.js`, dacă perechea nu apare în cameră în 7 s, căutarea se reia singură (`reia`). Probă: prezență falsă în lista de la început.
+- **`shared/vorbe.js` (PVORBE):** la finalul oricărui duel, trei propoziții după joc și trei fețe desenate. Pleacă doar un număr 0–5, niciodată text. Joc nou cu duel: textele în `T`, `PVORBE.pune()` în fereastra de final, `PVORBE.vine()` la primire, `PVORBE.gata()` la partidă nouă.
+- **Final de duel mai mic:** clasa `dF` pe `#winMod` (Golf, Biliard), stilul în `shared/end.css`.
+- **Biliard:** prima bilă băgată alege grupa, și la spargere (înainte, spargerea nu conta). Alte reguli decât v325, de aceea canalele sunt `pastelo-bl2-…`. Bilele tale au un cerc alb la rândul tău, iar numele grupei stă lângă nume.
+- `PFRIENDS.semn()` pune pe butonul „Provoacă un prieten” figurinele prietenilor (cel mult trei) sau doi omuleți.

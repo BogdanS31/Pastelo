@@ -143,7 +143,7 @@
   const spre = () => { const o = J.o ? J.l.find(b => b.n === urmB(J.l)) : mese().sort((a, b) => Math.hypot(a.x - alba().x, a.y - alba().y) - Math.hypot(b.x - alba().x, b.y - alba().y))[0]; return o ? Math.atan2(o.y - alba().y, o.x - alba().x) : -PI / 2; };
   const permise = () => { if (J.o) { const u = urmB(J.l); return n => n === u; } if (solo()) return n => n !== 8; const g = J.S.grup[J.S.rand]; if (!g) return n => n !== 8; return M.raman(J.l, g) ? n => M.tip(n) === g : n => n === 8; };
   function tabela() {
-    if (solo()) return; [0, 1].forEach(p => { const i = J.mod === "n" && J.eu === 1 ? 1 - p : p, e = $("j" + p), g = J.S.grup[i], s = e.lastChild; e.classList.toggle("on", J.S.rand === i && J.faza !== "final"); e.firstChild.textContent = nume(i) + (net1() && N.st() ? " · " + N.st().sc[p] : ""); s.textContent = ""; if (!g) { s.textContent = L.nog; return; } for (let n = g === "p" ? 1 : 9, k = 0; k < 7; k++, n++) { const c = bilaMica(n, 40); if (J.l.find(b => b.n === n).jos) c.className = "gol"; s.appendChild(c); } const c = bilaMica(8, 40); if (M.raman(J.l, g)) c.className = "gol"; s.appendChild(c); });
+    if (solo()) return; [0, 1].forEach(p => { const i = J.mod === "n" && J.eu === 1 ? 1 - p : p, e = $("j" + p), g = J.S.grup[i], s = e.lastChild; e.classList.toggle("on", J.S.rand === i && J.faza !== "final"); e.firstChild.textContent = nume(i) + (net1() && N.st() ? " · " + N.st().sc[p] : ""); s.textContent = ""; e.classList.toggle("fg", !g); if (!g) { s.appendChild(bilaMica(1, 40)); s.appendChild(bilaMica(9, 40)); s.appendChild(document.createTextNode("?")); s.setAttribute("aria-label", L.nog); return; } s.removeAttribute("aria-label"); e.firstChild.appendChild(document.createElement("i")).textContent = L.grp[g === "p" ? 0 : 1]; for (let n = g === "p" ? 1 : 9, k = 0; k < 7; k++, n++) { const c = bilaMica(n, 40); if (J.l.find(b => b.n === n).jos) c.className = "gol"; s.appendChild(c); } const c = bilaMica(8, 40); if (M.raman(J.l, g)) c.className = "gol"; s.appendChild(c); });
   }
   function hintsLeft() { return Math.max(0, 3 - folosit) + PCH.bank(); }
   function cifre() { if (!J) return; const h = hintsLeft(), b = $("hintBtn"); b.lastChild.textContent = h; b.disabled = !solo() || J.faza !== "ochit" || h <= 0; $("redoBtn").disabled = !J.lov && !J.c; }
@@ -193,6 +193,7 @@
     if (!J) return; const s = solo(), n1 = net1(); $("winT").textContent = s ? (ok ? L.done : J.capT) : J.capT; const a = $("winPic"); a.textContent = ""; const cp = poza(600); cp.removeAttribute("style"); a.appendChild(cp); $("winS").innerHTML = s && ok ? stars(J.ste) : ""; $("winS").setAttribute("aria-label", (J.ste || 0) + " " + L.stL); $("winP").textContent = s ? (ok ? (J.ste === 3 ? f(L.doneP, { n: socot() }) : f(L.out3, { n: J.k })) : J.capP) : J.capP;
     (n1 ? [[L.shots, J.lov], [nume(J.eu), N.st() ? N.st().sc[0] : 0], [nume(1 - J.eu), N.st() ? N.st().sc[1] : 0]] : [[L.shots, s ? socot() : J.lov], [s ? L.hint : L.row, s ? J.h : J.maxS], [L.time, mmss(J.t)]]).forEach((x, k) => { $("w" + (k + 1) + "L").textContent = x[0]; $("w" + (k + 1)).textContent = x[1]; });
     { const n = ok && !vechi && J.nou > 0 ? J.nou : 0, w = $("winV"); w.hidden = !n; if (n) { $("wvC").textContent = ""; $("wvC").appendChild(bilaP(n, 40)); $("wvT").textContent = f(L.newB, { v: L.bal[n] }); const b = $("wvB"); b.disabled = false; b.textContent = L.drv; b.onclick = () => { set("bl_bila", n); bilaA(); b.textContent = L.drvd; b.disabled = true; SND.tic(); }; } }
+    $("winMod").classList.toggle("dF", n1); $("vbW").hidden = true; if (n1 && window.PVORBE) PVORBE.pune($("vbW"), "biliard", N.vorba);
     butonFinal(); $("retryBtn").hidden = !(J.mod === "l" && ok); $("shareBtn").style.display = ok ? "" : "none"; $("pdRes").className = ""; $("pdRes").innerHTML = ""; if (ok && J.mod === "z" && window.PDAY) PDAY.result($("pdRes"), { g: "biliard", v: "", a: socot(), b: Math.max(2, Math.floor(J.t)), d: J.d });
     modal("winMod", true); if (s && ok && !vechi) for (let i = 0; i < J.ste; i++) SND.stea(i); shareP = shareBlob = null; if (ok) try { prepShare(); } catch (e) {}
   }
@@ -223,7 +224,7 @@
     if (am && Date.now() - trimis > 260) { const a = alba(), o = [Math.round(u * 1e3) / 1e3, Math.round(put * 100) / 100, Math.round(a.x), Math.round(a.y)], k = o.join(); if (k !== bate.k) { bate.k = k; trimis = Date.now(); N.ocheste(o); } }
   }
   const CB = {
-    start: () => { S.sosit(); startNet(); }, lovitura: (s, meu) => { if (!net1() || meu) return; coada.push(s); urmeaza(); },
+    start: () => { if (window.PVORBE) PVORBE.gata(); S.sosit(); startNet(); }, vorba: i => { if (window.PVORBE && N.st()) PVORBE.vine(i, N.st().el, "biliard"); }, lovitura: (s, meu) => { if (!net1() || meu) return; coada.push(s); urmeaza(); },
     ochit: o => { if (net1() && J.faza === "ochit" && J.S.rand !== J.eu && !coada.length) { uEl = o[0]; pEl = Math.max(0, Math.min(1, o[1])); if (J.mana && M.poatePune(J, o[2], o[3])) { alba().x = o[2]; alba().y = o[3]; } } },
     vrea: () => { if (net1() && J.faza === "final" && !N.st().cer) { if (J.anunt !== N.st().g) { J.anunt = N.st().g; S.sosit(); toast(f(L.wants, { n: N.st().el })); } butonFinal(); } },
     legat: (da, s) => { if (!net1()) return; if (da) { tRand = Date.now(); spune(f(L.back, { n: N.st().el })); } else if (J.faza !== "mers" && J.faza !== "tac") spune(f(L.lost, { s })); },
@@ -246,7 +247,7 @@
     clearInterval(ntm); var fe = $("nF"); fe.innerHTML = ""; modal("netMod", true);
     if (ce === "acasa") {
       if (window.PFRIENDS) el("div", "dIg").innerHTML = PFRIENDS.icon(); el("h3", "", L.nT); if (window.PFRIENDS) el("div").innerHTML = PFRIENDS.how(); el("p", "err", x || ""); 
-      bnet(L.find, "", cauta); bnet(window.PFRIENDS ? PFRIENDS.label() : L.room, "", function () { if (!window.PFRIENDS) return camera(N.cod(), "h"); inchide(); PFRIENDS.duel(); });
+      bnet(L.find, "", cauta); bnet(window.PFRIENDS ? PFRIENDS.label() : L.room, "", function () { if (!window.PFRIENDS) return camera(N.cod(), "h"); inchide(); PFRIENDS.duel(); }); if (window.PFRIENDS) PFRIENDS.semn();
       var r = el("div", "cu"), c = document.createElement("input"), b = document.createElement("button"), go = function () { var v = c.value.toUpperCase().replace(/[^A-Z]/g, ""); if (!N.okCod(v)) { net("acasa", L.bad); $("nC").value = v; return; } SND.tic(); camera(v, "g"); };
       c.id = "nC"; c.maxLength = 6; c.placeholder = L.cQ; c.autocomplete = "off"; c.setAttribute("autocapitalize", "characters"); c.setAttribute("aria-label", L.cQ); c.spellcheck = false; c.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); b.type = "button"; b.className = "big neu"; b.textContent = L.enter; b.addEventListener("click", go); r.appendChild(c); r.appendChild(b);
       bnet(L.close, "ghost", inchide);
@@ -289,6 +290,7 @@
       if (J.ajut) { g.strokeStyle = "#8672c0"; g.lineWidth = 5; g.setLineDash([12, 10]); const q = M.raza(l, J.ajut.u); g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(q.x, q.y); g.stroke(); g.setLineDash([]); if (q.b) { g.beginPath(); g.moveTo(q.b.x, q.b.y); g.lineTo(q.b.x + (q.b.x - q.x) * 4, q.b.y + (q.b.y - q.y) * 4); g.stroke(); } }
     }
     if (J.o && och) { const b = l.find(q => q.n === urmB(l)); if (b) { g.strokeStyle = "#8672c0"; g.lineWidth = 4; g.beginPath(); g.arc(b.x, b.y, R + 7 + (RM ? 0 : Math.sin(t / 260) * 1.6), 0, 7); g.stroke(); } }
+    if (!solo() && och && J.S.grup[J.S.rand] && (net1() ? randEu() : eu(J.S.rand) || J.mod === "d")) { const m = permise(); g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 3; for (const b of l) if (!b.jos && b.n && m(b.n)) { g.beginPath(); g.arc(b.x, b.y, R + 4, 0, 7); g.stroke(); } }   // bilele mele au un cerc alb
     for (const b of l) if (!b.jos) deseneazaBila(p, b.n, b.x, b.y, 1);
     if (och && !a.jos) tac(g, a.x, a.y, u, (al ? pEl : put) * 130); else if (J.faza === "tac") { const k = Math.min(1, (t - J.t0) / 80); tac(g, a.x, a.y, u, J.pf * 130 * (1 - k * k) - 5 * k); }
     if (J.conf.length) { const k = (t - J.tc) / 1100; if (k < 1) for (const c of J.conf) { const e = 1 - (1 - k) ** 2; g.globalAlpha = 1 - k; g.fillStyle = CUL[c[4]]; g.beginPath(); g.arc(c[0] + Math.cos(c[2]) * c[3] * e, c[1] + Math.sin(c[2]) * c[3] * e, c[5], 0, 7); g.fill(); } g.globalAlpha = 1; }

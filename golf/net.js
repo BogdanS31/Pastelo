@@ -26,8 +26,8 @@
   var tUltim = 0;   // ultima prezență trimisă, din orice canal al jocului
   function camera(sb, n) {
     return Promise.resolve(inchid[n]).then(function () { return new Promise(function (ok, no) {
-      var eu1 = rid(12, NEW), mea = {}, nr = 0, iute = {}, asc = [], gata = false, inchis = false, c = null, pus = false, tP = 0, tR = [], vazuti = "";
-      function ceilalti() { var st = c ? c.presenceState() : {}, o = []; Object.keys(st).forEach(function (k) { if (k === eu1) return; var m = null; (st[k] || []).forEach(function (q) { if (q && typeof q.s === "number" && (!m || q.s > m.s)) m = q; }); if (!m) return; var i = iute[k]; o.push({ presence: (i && i.s > m.s ? i.d : m.d) || {} }); }); return o; }
+      var eu1 = rid(12, NEW), mea = {}, nr = 0, iute = {}, asc = [], gata = false, inchis = false, c = null, pus = false, tP = 0, tR = [], vazuti = "", auz = {};
+      function ceilalti() { var st = c ? c.presenceState() : {}, o = []; Object.keys(st).forEach(function (k) { if (k === eu1) return; var m = null; (st[k] || []).forEach(function (q) { if (q && typeof q.s === "number" && (!m || q.s > m.s)) m = q; }); if (!m) return; var i = iute[k]; if (!auz[k]) auz[k] = Date.now(); o.push({ presence: (i && i.s > m.s ? i.d : m.d) || {}, auz: auz[k] }); }); return o; }
       function suna() { var e = { peers: ceilalti() }; asc.slice().forEach(function (f) { f(e); }); }
       // serverul închide canalul celui care face peste 5 track() în 30 s; de aceea starea pleacă mereu prin mesaj rapid, iar prezența doar la intrare și apoi cel mult o dată la 10 s
       function prezent() { if (!gata || !c || !nr) return; var a = pus ? tUltim + 10000 - Date.now() : 0; if (a > 0) { if (!tP) tP = setTimeout(function () { tP = 0; prezent(); }, a); return; } clearTimeout(tP); tP = 0; pus = true; tUltim = Date.now(); c.track({ s: nr, d: mea }); }
@@ -40,8 +40,9 @@
       function deschide() {
       c = sb.channel("pastelo-" + n, { config: { broadcast: { self: false }, presence: { key: eu1 } } }); var c0 = c; pus = false;
       c.on("presence", { event: "sync" }, function () { if (c === c0) sync(); });
-      c.on("broadcast", { event: "x" }, function (m) { var p = m.payload; if (!p || typeof p.k !== "string" || typeof p.s !== "number" || !p.d || typeof p.d !== "object") return; if (iute[p.k] && iute[p.k].s >= p.s) return; if (Object.keys(iute).length > 40) iute = {}; iute[p.k] = p; suna(); });
+      c.on("broadcast", { event: "x" }, function (m) { var p = m.payload; if (!p || typeof p.k !== "string" || typeof p.s !== "number" || !p.d || typeof p.d !== "object") return; auz[p.k] = Date.now(); if (iute[p.k] && iute[p.k].s >= p.s) return; if (Object.keys(iute).length > 40) iute = {}; iute[p.k] = p; suna(); });
       c.on("broadcast", { event: "o" }, function (m) { var p = m.payload; if (p && cb.ochit && el && Array.isArray(p.o) && p.o.length === 4 && p.o.every(function (v) { return typeof v === "number" && isFinite(v) && Math.abs(v) < 2000; })) cb.ochit(p.o); });
+      c.on("broadcast", { event: "v" }, function (m) { if (el && cb.vorba && m.payload) cb.vorba(m.payload.i); });   // vorbele scurte de la final (shared/vorbe.js)
       c.subscribe(function (s) {
         if (c !== c0) return;
         if (s === "SUBSCRIBED") { clearTimeout(t); gata = true; pus = false; trimite(); ok(cam); }   // se cheamă din nou și după fiecare reconectare a bibliotecii
@@ -50,6 +51,8 @@
       });
       }
       var cam = {
+        vorba: function (i) { if (gata && c) c.send({ type: "broadcast", event: "v", payload: { i: i } }); },
+        vecini: ceilalti,
         fulger: function (o) { if (gata && c) c.send({ type: "broadcast", event: "o", payload: { o: o } }); },
         presence: function (p) { for (var k in p) if (p[k] === null) delete mea[k]; else mea[k] = p[k]; nr++; trimite(); return Promise.resolve(); },
         onPeers: function (f) { asc.push(f); setTimeout(function () { if (asc.indexOf(f) >= 0) f({ peers: ceilalti() }); }, 0); return function () { asc = asc.filter(function (q) { return q !== f; }); }; },
@@ -116,22 +119,29 @@
   function iesi(tacut) { nrc++; clearInterval(tick); if (oprit) oprit(); oprit = null; var q = ch; ch = null; if (q) { q.presence({ x: eu ? { v: 1, id: eu.id, pa: 1 } : null }).catch(function () {}); setTimeout(function () { q.leave().catch(function () {}); }, 300); } /* „pa” = am ieșit cu voia mea; altfel celălalt m-ar aștepta */ if (!tacut) stopCauta(); eu = null; el = null; plecat = 0; cb = {}; tine(); }
 
   // „Caută adversar”: cei care caută se văd între ei; perechea se face doar când amândoi s-au ales unul pe altul
+  // Cineva poate rămâne în listă fără să mai fie acolo (pagină închisă, telefon blocat): cine nu s-a auzit de 11 s nu contează, iar cine nu răspunde în 4 s e sărit o vreme.
   function cauta(n, gasit, rau) {
-    stopCauta(); if (cautL) { clearTimeout(cautT); cautL(); cautL = null; } var id = rid(12, NEW), cu = null, fin = false, k = ++nrc;
+    stopCauta(); if (cautL) { clearTimeout(cautT); cautL(); cautL = null; } var id = rid(12, NEW), cu = null, cuT = 0, sing = 0, sar = {}, fin = false, k = ++nrc;
     legatura().then(function (r) {
       return k === nrc && r ? r.join("gf-cauta") : null; }).then(function (r) {
       if (!r) { if (k === nrc) rau(); return; } if (k !== nrc) return r.leave(); var zi = function () { r.presence({ cauta: { id: id, cu: cu } }).catch(function () {}); }; zi();
-      var off = r.onPeers(function (e) {
-        if (fin || k !== nrc) return; var l = e.peers.map(function (p) { return p.presence && p.presence.cauta; }).filter(function (c) { return c && typeof c === "object" && typeof c.id === "string" && /^[a-z0-9]{12}$/.test(c.id); }), dupa = {}; l.forEach(function (c) { dupa[c.id] = c; });
-        if (cu && dupa[cu] && dupa[cu].cu === id) { fin = true; off(); cautO = null; cautT = setTimeout(r.leave, 4000); cautL = r.leave; var h = id < cu, a = h ? id + cu : cu + id, z = 7, s = ""; for (var i = 0; i < 4; i++) { for (var j = 0; j < a.length; j++) z = (z * 31 + a.charCodeAt(j) + i) >>> 0; s += LIT[z % LIT.length]; } return gasit(s, h ? "h" : "g"); }
-        var lib = l.filter(function (c) { return c.id !== id && !(c.cu && c.cu !== id && dupa[c.cu] && dupa[c.cu].cu === c.id); }).map(function (c) { return c.id; }).concat(id).sort(), q = lib.indexOf(id) ^ 1, nou = lib[q] || null; if (nou !== cu) { cu = nou; zi(); }
-      });
-      cautO = function () { fin = true; off(); r.leave(); };
+      function alege(peers) {
+        if (fin || k !== nrc) return; var t = Date.now(), dupa = {}, l = peers.filter(function (p) { return t - p.auz < 11000; }).map(function (p) { return p.presence && p.presence.cauta; }).filter(function (c) { return c && typeof c === "object" && typeof c.id === "string" && /^[a-z0-9]{12}$/.test(c.id) && c.id !== id; }); l.forEach(function (c) { dupa[c.id] = c; });
+        if (cu && dupa[cu] && dupa[cu].cu === id) { fin = true; off(); clearInterval(ceas); cautO = null; cautT = setTimeout(r.leave, 4000); cautL = r.leave; var h = id < cu, a = h ? id + cu : cu + id, z = 7, s = ""; for (var i = 0; i < 4; i++) { for (var j = 0; j < a.length; j++) z = (z * 31 + a.charCodeAt(j) + i) >>> 0; s += LIT[z % LIT.length]; } return gasit(s, h ? "h" : "g"); }
+        if (cu && t - cuT > 4000) sar[cu] = t + 9000;
+        var spre = l.filter(function (c) { return c.cu === id; }).map(function (c) { return c.id; }).sort();   // cine m-a ales deja: îi răspund lui
+        var lib = l.filter(function (c) { return !(c.cu && c.cu !== id && dupa[c.cu] && dupa[c.cu].cu === c.id) && !(sar[c.id] > t); }).map(function (c) { return c.id; }), tot = lib.concat(id).sort(), nou = spre.indexOf(cu) >= 0 ? cu : spre[0] || tot[tot.indexOf(id) ^ 1] || null;
+        if (nou || !lib.length) sing = 0; else if (!sing) sing = t; else if (t - sing > 3000) nou = lib.sort()[0];   // număr fără soț: încerc la cineva
+        if (nou !== cu) { cu = nou; cuT = t; zi(); }
+      }
+      var off = r.onPeers(function (e) { alege(e.peers); }), ceas = setInterval(function () { alege(r.vecini()); }, 1000);
+      cautO = function () { fin = true; off(); clearInterval(ceas); r.leave(); };
     }, function () { if (k === nrc) rau(); });
   }
   function stopCauta() { if (cautO) { var f = cautO; cautO = null; nrc++; f(); } }
 
   window.PGNET = {
+    vorba: function (i) { if (ch && el) ch.vorba(i); },
     cod: cod, okCod: okCod, nume: nume, legatura: legatura, intra: intra, iesi: iesi, cauta: cauta, stopCauta: function () { stopCauta(); nrc++; },
     vechi: function () { try { var o = JSON.parse(sessionStorage.getItem(SES) || "null"); return o && okCod(o.c) && o.o && valid(o.m) ? o : null; } catch (e) { return null; } },
     loveste: function (s) { if (!eu || !el || !M.buna(PA.eu, s)) return false; M.aplica(PA.eu, s); eu.m.push(s); spune(); verdict(); return true; },

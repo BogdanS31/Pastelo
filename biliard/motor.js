@@ -64,8 +64,8 @@
     const j = S.rand, g = S.grup[j], alb = r.buz.includes(0), opt = r.buz.includes(8), o = { fault: null, castiga: null, rand: j, grup: S.grup.slice(), iar: false, optSus: false };
     if (alb) o.fault = 'alb'; else if (r.prima === null) o.fault = 'nimic'; else if (S.spart) { if (!g && r.prima === 8) o.fault = 'alta'; else if (g && (inainte ? tip(r.prima) !== g : r.prima !== 8)) o.fault = 'alta'; }
     if (opt) { if (!S.spart) o.optSus = true; else { o.castiga = g && !inainte && !o.fault ? j : 1 - j; return o; } }
-    const b = r.buz.filter(n => n && n !== 8); if (!g && S.spart && !o.fault && b.length) { const t = tip(b[0]); o.grup[j] = t; o.grup[1 - j] = alt(t); o.nou = t; }
-    const gg = o.grup[j]; o.iar = !o.fault && (S.spart && gg ? b.some(n => tip(n) === gg) : b.length > 0); o.rand = o.iar ? j : 1 - j; return o;
+    const b = r.buz.filter(n => n && n !== 8); if (!g && !o.fault && b.length) { const t = tip(b[0]); o.grup[j] = t; o.grup[1 - j] = alt(t); o.nou = t; }
+    const gg = o.grup[j]; o.iar = !o.fault && (gg ? b.some(n => tip(n) === gg) : b.length > 0); o.rand = o.iar ? j : 1 - j; return o;
   }
 
   /* ---------- o partidă de opt bile, ca o socoteală curată: P = { l, S, mana, fin } ----------

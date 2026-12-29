@@ -190,6 +190,7 @@
     if (!J) return; const s = solo(), n1 = net1(), l = J.mod === "l", p = l ? J.H.par : J.T.reduce((q, n) => q + n.p, 0), tot = s ? socot() : 0; $("winT").textContent = s ? (l && tot === 1 ? L.ace : J.ste === 3 ? L.perf : L.inH) : J.capT; const a = $("winPic"); a.textContent = ""; a.appendChild(poza(1.5)); $("winS").innerHTML = s ? stars(J.ste) : ""; $("winS").setAttribute("aria-label", (J.ste || 0) + " " + L.stL); $("winP").textContent = s ? (J.ste === 3 ? "" : f(L.out3, { n: p })) : "";
     const P = n1 && N.st() ? N.partida() : null, t2 = P ? [M.suma(P.eu), M.suma(P.el)] : J.tot; statistici(s ? [[L.shots, tot], [L.hint, J.h], [L.time, mmss(J.t)]] : [[nume(0), t2[0]], [nume(1), t2[1]], n1 && N.st() ? [L.sc, N.st().sc.join(" – ")] : [L.time, mmss(J.t)]]);
     { const n = ok && !vechi && J.nou > 0 ? J.nou : 0, w = $("winV"); w.hidden = !n; if (n) { $("wvC").textContent = ""; $("wvC").appendChild(bilaMica(n, 44)); $("wvT").textContent = f(L.newB, { v: L.bal[n] }); const b = $("wvB"); b.disabled = false; b.textContent = L.drv; b.onclick = () => { set("gf_bila", n); bilaA(); b.textContent = L.drvd; b.disabled = true; SND.tic(); }; } }
+    $("winMod").classList.toggle("dF", n1); $("vbW").hidden = true; if (n1 && window.PVORBE) PVORBE.pune($("vbW"), "golf", N.vorba);
     butonFinal(); $("retryBtn").hidden = !l; $("shareBtn").style.display = ok ? "" : "none"; $("pdRes").className = ""; $("pdRes").innerHTML = ""; if (ok && J.mod === "z" && window.PDAY) PDAY.result($("pdRes"), { g: "golf", v: "", a: tot, b: Math.max(2, Math.floor(J.t)), d: J.d });
     modal("winMod", true); if (s && !vechi) for (let i = 0; i < J.ste; i++) SND.stea(i); shareP = shareBlob = null; if (ok) try { prepShare(); } catch (e) {}
   }
@@ -225,7 +226,7 @@
     if (J.faza === "joc" && !J.mers && Date.now() - trimis > 260) { const o = [Math.round(J.u * 1e3) / 1e3, J.och ? Math.round(J.p * 100) / 100 : 0, J.i, 0], k = o.join(); if (k !== bate.k) { bate.k = k; trimis = Date.now(); N.ocheste(o); } }
   }
   const CB = {
-    start: () => { S.sosit(); startNet(); }, lovitura: (s, g) => { if (!net1()) return; J.coada.push([s, g]); urmeazaEl(); }, vad: () => { if (net1()) { tabela(); impreuna(); } },
+    start: () => { if (window.PVORBE) PVORBE.gata(); S.sosit(); startNet(); }, vorba: i => { if (window.PVORBE && N.st()) PVORBE.vine(i, N.st().el, "golf"); }, lovitura: (s, g) => { if (!net1()) return; J.coada.push([s, g]); urmeazaEl(); }, vad: () => { if (net1()) { tabela(); impreuna(); } },
     ochit: o => { if (net1() && o[2] === J.i && !J.op) { uEl = o[0]; pEl = Math.max(0, Math.min(1, o[1])); } },
     vrea: () => { if (net1() && J.faza === "final" && !N.st().cer) { if (J.anunt !== N.st().g) { J.anunt = N.st().g; S.sosit(); toast(f(L.wants, { n: N.st().el })); } butonFinal(); } },
     legat: (da, s) => { if (!net1()) return; if (da) spune(f(L.back, { n: N.st().el })); else if (!J.mers) spune(f(L.lost, { s })); },
@@ -248,7 +249,7 @@
     clearInterval(ntm); var fe = $("nF"); fe.innerHTML = ""; modal("netMod", true);
     if (ce === "acasa") {
       if (window.PFRIENDS) el("div", "dIg").innerHTML = PFRIENDS.icon(); el("h3", "", L.nT); if (window.PFRIENDS) el("div").innerHTML = PFRIENDS.how(); el("p", "err", x || ""); 
-      bnet(L.find, "", cauta); bnet(window.PFRIENDS ? PFRIENDS.label() : L.room, "", function () { if (!window.PFRIENDS) return camera(N.cod(), "h"); inchide(); PFRIENDS.duel(); });
+      bnet(L.find, "", cauta); bnet(window.PFRIENDS ? PFRIENDS.label() : L.room, "", function () { if (!window.PFRIENDS) return camera(N.cod(), "h"); inchide(); PFRIENDS.duel(); }); if (window.PFRIENDS) PFRIENDS.semn();
       var r = el("div", "cu"), c = document.createElement("input"), b = document.createElement("button"), go = function () { var v = c.value.toUpperCase().replace(/[^A-Z]/g, ""); if (!N.okCod(v)) { net("acasa", L.bad); $("nC").value = v; return; } SND.tic(); camera(v, "g"); };
       c.id = "nC"; c.maxLength = 6; c.placeholder = L.cQ; c.autocomplete = "off"; c.setAttribute("autocapitalize", "characters"); c.setAttribute("aria-label", L.cQ); c.spellcheck = false; c.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); b.type = "button"; b.className = "big neu"; b.textContent = L.enter; b.addEventListener("click", go); r.appendChild(c); r.appendChild(b);
       bnet(L.close, "ghost", inchide);

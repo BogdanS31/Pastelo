@@ -73,6 +73,7 @@
   function alMeu() { var s = X.stare(P.m); return !s.fin && !ocup && (P.fel === "doi" || s.rand === P.eu) && !(P.fel === "net" && N.st() && N.st().plecat); }
 
   function start(fel, nou) {
+    $("vbW").hidden = true;
     gen++; ocup = 0;
     if (fel === "net") { var s = N.st(); P = { fel: "net", m: s.m, eu: s.semn }; legat = null; mod("netMod", false); }
     else { var v = D.partida; P = !nou && v && v.fel === fel && v.niv === D.niv && (fel === "doi" || v.eu === D.semn) && X.valid(v.m) && !X.stare(v.m).fin ? v : { fel: fel, niv: D.niv, m: "", eu: fel === "doi" ? 0 : D.semn }; D.partida = P; save(); }
@@ -117,6 +118,7 @@
     var z = X.stare(P.m).fin, p = !z.w ? 2 : P.fel === "doi" ? z.w - 1 : z.w === P.eu ? 0 : 1; clearInterval(ceas);
     if (!vechi && P.fel !== "net") { scor()[p]++; D.partida = null; save(); } if (!vechi) set("xo_games", (get("xo_games", 0) || 0) + 1); vezi(vechi ? -1 : p); if (z.w) T.fin(z);
     spune(p === 2 ? L.draw : P.fel === "doi" ? f(L.wins, { n: z.w === 1 ? "X" : "O" }) : p ? (P.fel === "net" ? f(L.wins, { n: N.st().el }) : L.telW) : L.win, true); if (vechi) return;
+    if (P.fel === "net" && window.PVORBE) PVORBE.pune($("vbW"), "xo", N.vorba);
     if (p === 2) S.remiza(); else if (p === 1 && P.fel !== "doi") S.pierd(); else { S.bine(); bzz([12, 50, 18]); var g = gen; setTimeout(function () { if (g === gen) confeti(z.w); }, 420); }
   }
   function inapoi() { if (!alMeu() || P.fel === "net") return; P.m = P.m.slice(0, P.fel === "doi" ? -1 : -2); S.tic(); start(P.fel); }
@@ -124,7 +126,8 @@
 
   // ---------- online ----------
   var CB = {
-    start: function () { S.sosit(); start("net"); },
+    start: function () { if (window.PVORBE) PVORBE.gata(); S.sosit(); start("net"); },
+    vorba: function (i) { if (window.PVORBE && N.st()) PVORBE.vine(i, N.st().el, "xo"); },
     mutare: function (i, c) { if (!P || P.fel !== "net") return; P.m = N.st().m; arat(i, c); },
     vrea: function () { if (P && P.fel === "net" && !N.st().cer) { if ($("spune").dataset.r !== P.m + N.st().g) { $("spune").dataset.r = P.m + N.st().g; S.sosit(); spune(f(L.wants, { n: N.st().el })); } butoane(); } },
     legat: function (da, s) { if (!P || P.fel !== "net") return; if (da) { tRand = Date.now(); vezi(); if (!X.stare(P.m).fin) randul(); else spune(f(L.back, { n: N.st().el })); } else { if (legat !== false) vezi(); spune(f(L.lost, { s: s })); } legat = da; },
@@ -147,7 +150,7 @@
     clearInterval(ntm); var fe = $("nF"); fe.innerHTML = ""; mod("netMod", true);
     if (ce === "acasa") {
       if (window.PFRIENDS) el("div", "dIg").innerHTML = PFRIENDS.icon(); el("h3", "", L.nT); if (window.PFRIENDS) el("div").innerHTML = PFRIENDS.how(); el("p", "err", x || ""); 
-      bnet(L.find, "", cauta); bnet(window.PFRIENDS ? PFRIENDS.label() : L.room, "", function () { if (!window.PFRIENDS) return camera(N.cod(), "h"); inchide(); PFRIENDS.duel(); });
+      bnet(L.find, "", cauta); bnet(window.PFRIENDS ? PFRIENDS.label() : L.room, "", function () { if (!window.PFRIENDS) return camera(N.cod(), "h"); inchide(); PFRIENDS.duel(); }); if (window.PFRIENDS) PFRIENDS.semn();
       var r = el("div", "cu"), c = document.createElement("input"), b = document.createElement("button"), go = function () { var v = c.value.toUpperCase().replace(/[^A-Z]/g, ""); if (!N.okCod(v)) { net("acasa", L.bad); $("nC").value = v; return; } S.tic(); camera(v, "g"); };
       c.id = "nC"; c.maxLength = 6; c.placeholder = L.cQ; c.autocomplete = "off"; c.setAttribute("autocapitalize", "characters"); c.setAttribute("aria-label", L.cQ); c.spellcheck = false; c.addEventListener("keydown", function (e) { if (e.key === "Enter") go(); }); b.type = "button"; b.className = "big neu"; b.textContent = L.enter; b.addEventListener("click", go); r.appendChild(c); r.appendChild(b);
       bnet(L.close, "ghost", inchide);
