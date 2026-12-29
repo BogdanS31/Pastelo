@@ -799,3 +799,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Notificarea de pe telefon la „Provoacă un prieten” scrie „fotbal” până la următoarea publicare a funcției `push-daily` (se adaugă în `INV`).
 - Pagina principală are 16 jocuri: pe calculator primul card ține un rând întreg, iar în ziua plină trofeul ține cât două.
 - Probe: `?test` → `window.__fo`.
+
+## v332 – pagina principală pe calculator, fără derulare lungă
+
+- Cerut pe 30 decembrie: „prea multe jocuri și pagina e lungă”. De la 960 px: jocul care urmează rămâne mare, sus; toate celelalte sunt plăci mici (desen + nume), fără descriere și fără „Joacă”. Toată placa se apasă, iar descrierea apare la oprirea cu mausul (`title`). La 1440 px pagina a scăzut de la 2155 la circa 1070 px, cu toate jocurile până la 760 px.
+- Numărul de plăci pe rând (`--gc`: 5, 4 sau 6) îl alege `paintNext`, ca ultimul rând să fie cât mai plin. Un joc nou nu mai cere schimbări de grilă; regulile vechi pentru „primul card ține 2 × 2 / un rând” nu mai sunt valabile.
+- „Nou” apare doar pe cele mai noi trei plăci (clasa `nw3`). Sub 1240 px, „1v1” se ascunde pe plăcile gata azi, ca să nu se suprapună cu „Gata azi”.
+- Telefonul, tableta și telefonul pe lat nu s-au schimbat.

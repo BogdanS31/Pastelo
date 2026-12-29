@@ -11,22 +11,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script>/* un fișier de stil sau de cod n-a ajuns: îl cerem din nou, ca pagina să nu rămână fără stil */
 addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;if(t.tagName==="LINK"&&/stylesheet/.test(t.rel)){var n=+(t.dataset.r||0)+1;if(n>4)return;var l=t.cloneNode();l.dataset.r=n;u=new URL(t.href);u.searchParams.set("r",n);l.href=u.href;setTimeout(function(){t.parentNode?t.replaceWith(l):document.head.appendChild(l)},n*400)}else if(t.tagName==="SCRIPT"&&t.src&&new URL(t.src).origin===location.origin){try{if(Date.now()-(+sessionStorage.getItem("pst_heal")||0)<60000)return;sessionStorage.setItem("pst_heal",Date.now())}catch(x){return}setTimeout(function(){location.reload()},600)}},true)</script>
-<script src="shared/lang.js?v=331"></script>
-<script src="shared/icons.js?v=331"></script>
-<script src="shared/pwa.js?v=331" defer></script>
-<script src="shared/salut.js?v=331" defer></script>
-<script src="shared/push.js?v=331" defer></script>
-<script src="shared/account.js?v=331" data-hub></script>
-<script src="shared/cadou.js?v=331" defer></script>
-<script src="shared/tur.js?v=331" defer></script>
-<script src="shared/pay.js?v=331"></script>
-<script src="shared/names.js?v=331" defer></script>
-<script src="shared/plusx.js?v=331"></script>
-<script src="shared/mytheme.js?v=331"></script>
-<script src="shared/feedback.js?v=331" defer></script>
-<script src="shared/newsletter.js?v=331" defer></script>
-<script src="shared/nozoom.js?v=331"></script>
-<script src="shared/update.js?v=331" data-v="331"></script>
+<script src="shared/lang.js?v=332"></script>
+<script src="shared/icons.js?v=332"></script>
+<script src="shared/pwa.js?v=332" defer></script>
+<script src="shared/salut.js?v=332" defer></script>
+<script src="shared/push.js?v=332" defer></script>
+<script src="shared/account.js?v=332" data-hub></script>
+<script src="shared/cadou.js?v=332" defer></script>
+<script src="shared/tur.js?v=332" defer></script>
+<script src="shared/pay.js?v=332"></script>
+<script src="shared/names.js?v=332" defer></script>
+<script src="shared/plusx.js?v=332"></script>
+<script src="shared/mytheme.js?v=332"></script>
+<script src="shared/feedback.js?v=332" defer></script>
+<script src="shared/newsletter.js?v=332" defer></script>
+<script src="shared/nozoom.js?v=332"></script>
+<script src="shared/update.js?v=332" data-v="332"></script>
 <title>Pastelo – jocuri zilnice gratuite: cuvinte, blocuri și culori</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pastelo">
@@ -41,15 +41,15 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <meta name="twitter:image" content="https://playpastelo.com/og/hub.jpg?v=7">
 <meta name="description" content="Pastelo: jocuri mici și gratuite în browser, cu o provocare nouă în fiecare zi. Ghicește cuvântul zilei în română, completează linii la Blocuri, aranjează culorile la Nuanțe și golește tabla la Suma 10.">
 <meta name="theme-color" content="#fbf7f2">
-<link rel="stylesheet" href="shared/pastelo.css?v=331">
-<script src="shared/figurine.js?v=331"></script>
-<script src="shared/plus.js?v=331"></script>
-<script src="shared/shop.js?v=331"></script>
-<script src="shared/duelui.js?v=331"></script>
-<script src="shared/homeart.js?v=331"></script>
-<script src="shared/daily.js?v=331"></script>
+<link rel="stylesheet" href="shared/pastelo.css?v=332">
+<script src="shared/figurine.js?v=332"></script>
+<script src="shared/plus.js?v=332"></script>
+<script src="shared/shop.js?v=332"></script>
+<script src="shared/duelui.js?v=332"></script>
+<script src="shared/homeart.js?v=332"></script>
+<script src="shared/daily.js?v=332"></script>
 <script>window.PFRIENDS_GAME = "hub";</script>
-<script src="shared/friends.js?v=331"></script>
+<script src="shared/friends.js?v=332"></script>
 <style>
   body { overflow-x: hidden; }
   #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -166,20 +166,22 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   .nar { position: absolute; top: calc(var(--ah) / 2 + 4px); margin-top: -21px; z-index: 3; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--card); color: var(--ink); box-shadow: 0 3px 12px var(--sh); display: none; place-items: center; cursor: pointer; } .nar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .nar.l { left: 4px; } .nar.r { right: 4px; }
   @media (hover: hover) and (pointer: fine) { .nar.on { display: grid; } }
   .ndots { display: flex; justify-content: center; align-items: center; gap: 7px; width: fit-content; max-width: 100%; height: 44px; margin: -20px auto -2px; padding: 0 18px; position: relative; z-index: 1; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; } .ndots i { flex: none; width: 8px; height: 8px; border-radius: 4px; background: var(--cell); transition: width var(--dur-2), background var(--dur-2); } .ndots i.on { width: 20px; background: var(--p4); }
-  /* calculator (de la 960 px): toate jocurile la vedere – primul mare, restul în grilă – iar ziua și insignele stau în dreapta. Telefonul și tableta nu se schimbă. */
+  /* calculator (de la 960 px): toate jocurile la vedere – primul mare, restul plăci mici – iar ziua și insignele stau în dreapta. Telefonul și tableta nu se schimbă. */
   @media (min-width: 960px) {
-    .wrap { max-width: 1120px; padding: 22px 28px 40px; }
-    .top { max-width: none; position: relative; z-index: 2; } .top .me { flex: 0 1 330px; } .top .me + * { margin-left: auto; } .hero { margin: -57px 0 28px !important; pointer-events: none; position: relative; z-index: 3; } .hero h1 { font-size: 46px !important; } .hero h1 > * { pointer-events: auto; }
-    .cols { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 26px; align-items: start; margin-bottom: 18px; }
+    .wrap { max-width: 1200px; padding: 20px 28px 34px; }
+    .top { max-width: none; position: relative; z-index: 2; } .top .me { flex: 0 1 330px; } .top .me + * { margin-left: auto; } .hero { margin: -57px 0 20px !important; pointer-events: none; position: relative; z-index: 3; } .hero h1 { font-size: 46px !important; } .hero h1 > * { pointer-events: auto; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 29vw, 344px); gap: 24px; align-items: start; margin-bottom: 14px; }
     .nxt { margin: 0; } .nar, .ndots, .shelf, .col1 h3.sec { display: none !important; }
-    .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; padding: 0; -webkit-mask-image: none; mask-image: none; }
-    .game { --ah: 128px; box-shadow: 0 3px 14px var(--sh); } a.game:hover { transform: translateY(-3px); } a.game:hover .cta { filter: brightness(1.03); }
-    .game .icon { display: none; } .game .gb { padding: 13px 16px 0; align-items: flex-start; } .game .info b { font-size: 18.5px; } .game .cta { height: 42px; font-size: 15.5px; border-radius: 14px; margin: 11px 14px 14px; }
-    .game .lab { left: 11px; top: 11px; font-size: 12.5px; padding: 4px 11px; }
-    .game.lead { grid-column: span 2; display: grid; grid-template-columns: 56% 1fr; grid-template-rows: 1fr auto; border-radius: 30px; }
-    .game.lead .art { grid-row: 1 / 3; height: 292px; } .game.lead .icon { display: grid; } .game.lead .gb { flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 14px; padding: 24px 26px 0; } .game.lead .info { flex: none; width: 100%; } .game.lead .info b { font-size: 30px; } .game.lead .newTag { font-size: 12.5px; vertical-align: 5px; } .game.lead .state { font-size: 15.5px; margin-top: 5px; } .game.lead .cta { height: 56px; font-size: 18.5px; border-radius: 19px; margin: 20px 26px 26px; } .game.lead .lab { left: 16px; top: 16px; font-size: 14px; padding: 6px 15px; }
-    .game.lead:not(.full) { grid-column: 1 / -1; } .game.lead:not(.full) .art { height: 100%; min-height: 262px; }   /* cu 16 jocuri: primul ține un rând întreg, apoi 15 = cinci rânduri pline */
-    .game.full.lead { grid-column: span 2; grid-template-columns: 42% 1fr; grid-template-rows: 1fr; } .game.full.lead .art { grid-row: 1; height: 100%; min-height: 150px; } .game.full.lead .gb { grid-row: 1; justify-content: center; text-align: left; padding: 20px 26px; }   /* zi plină: trofeul ține cât două, plus 16 jocuri = șase rânduri pline */
+    .games { display: grid; grid-template-columns: repeat(var(--gc, 5), minmax(0, 1fr)); gap: 14px; overflow: visible; padding: 0; -webkit-mask-image: none; mask-image: none; }
+    /* toate jocurile dintr-o privire: plăci mici (desen + nume), fără descriere și fără buton; toată placa se apasă. Descrierea apare la oprirea cu mausul (title). --gc (câte pe rând) vine din paintNext */
+    .game { position: relative; border-radius: 20px; box-shadow: 0 2px 10px var(--sh); } a.game:active { transform: scale(.97); } @media (hover: hover) and (pointer: fine) { a.game:not(.lead):hover { transform: translateY(-3px); } a.game:not(.lead):hover:active { transform: scale(.97); } a.game:hover .cta { filter: brightness(1.03); } }
+    .game .icon, .game:not(.lead) .state, .game:not(.lead) .cta, .game:not(.lead) .langNote, .game:not(.lead):not(.nw3) .newTag { display: none; }
+    .game:not(.lead) .art { height: auto; aspect-ratio: 1.62; } .game:not(.lead) .gb { padding: 9px 8px 11px; justify-content: center; text-align: center; } .game:not(.lead) .info b { font-size: 16px; line-height: 1.2; overflow-wrap: anywhere; }
+    .game:not(.lead) .vsTag, .game:not(.lead) .newTag { position: absolute; top: 7px; right: 7px; z-index: 2; font-size: 10.5px; line-height: 1.5; padding: 1px 8px; box-shadow: 0 1px 5px rgba(74, 68, 88, .18); } .game:not(.lead) .newTag { right: auto; left: 7px; }
+    .game:not(.lead) .lab { left: 7px; top: 7px; font-size: 10.5px; line-height: 1.5; padding: 1px 8px; } .game:not(.lead):has(.lab.ok) .newTag { display: none; } @media (max-width: 1240px) { .game:not(.lead):has(.lab.ok) .vsTag { display: none; } }
+    .game.lead { grid-column: 1 / -1; display: grid; grid-template-columns: 54% 1fr; grid-template-rows: 1fr auto; border-radius: 28px; }
+    .game.lead .art { grid-row: 1 / 3; height: 100%; min-height: 226px; } .game.lead .icon { display: none; } .game.lead .gb { flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 22px 26px 0; } .game.lead .info { flex: none; width: 100%; } .game.lead .info b { font-size: 29px; } .game.lead .newTag { font-size: 12.5px; vertical-align: 5px; } .game.lead .state { font-size: 15.5px; margin-top: 5px; } .game.lead .cta { height: 54px; font-size: 18px; border-radius: 18px; margin: 18px 26px 24px; } .game.lead .lab { left: 16px; top: 16px; font-size: 14px; padding: 6px 15px; }
+    .game.full.lead { grid-template-columns: 38% 1fr; grid-template-rows: 1fr; } .game.full.lead .art { grid-row: 1; min-height: 150px; } .game.full.lead .gb { grid-row: 1; justify-content: center; text-align: left; padding: 20px 26px; }   /* zi plină: trofeul ține rândul de sus */
     .wrap > #about, .wrap > .tmN, .wrap > .ft { max-width: 640px; margin-left: auto; margin-right: auto; }
   }
   /* telefonul întors pe lat: bara și titlul pe un rând, mai multe jocuri unul lângă altul (se trag lateral), iar jos ziua și insignele alături */
@@ -356,9 +358,9 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
 <link rel="canonical" href="https://playpastelo.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Pastelo", "alternateName": "Pastelo – jocuri zilnice", "url": "https://playpastelo.com/", "inLanguage": ["ro", "en", "ru", "es", "pt", "fr", "de", "it"], "description": "Jocuri zilnice gratuite în browser: cuvinte, blocuri și culori."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Pastelo", "url": "https://playpastelo.com/", "logo": "https://playpastelo.com/logo/pastelo-icon-512.png?v=3", "email": "hello@playpastelo.com"}</script>
-<link rel="stylesheet" href="shared/btn.css?v=331">
+<link rel="stylesheet" href="shared/btn.css?v=332">
 <script>if(!(navigator.vibrate&&matchMedia("(pointer:coarse)").matches))document.documentElement.classList.add("noVib")</script>
-<link rel="stylesheet" href="shared/finisaj.css?v=331">
+<link rel="stylesheet" href="shared/finisaj.css?v=332">
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -1186,6 +1188,10 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
     st.sort(function (a, b) { return a.d - b.d || (a.d ? 0 : b.nw - a.nw) || a.i - b.i; });
     full.hidden = !D.allDone; $("fullS").textContent = x.fullP;
     st.forEach(function (q, i) { var l = q.c.querySelector(".lab"); l.textContent = q.d ? x.doneT : i === 0 ? x.upT : ""; l.classList.toggle("ok", q.d); q.c.classList.toggle("lead", !i && !D.allDone); }); full.classList.toggle("lead", D.allDone);
+    // calculator: „Nou” doar pe cele mai noi trei plăci; câte plăci pe rând (5, 4 sau 6), ca ultimul rând să fie cât mai plin
+    var mici = D.allDone ? st : st.slice(1), top3 = mici.filter(function (q) { return q.nw; }).sort(function (a, b) { return b.nw - a.nw; }).slice(0, 3), gol = function (k) { return (k - mici.length % k) % k; };
+    st.forEach(function (q) { q.c.classList.toggle("nw3", top3.indexOf(q) >= 0); q.c.title = (q.c.querySelector(".state").textContent || "").trim(); });
+    box.style.setProperty("--gc", [5, 4, 6].reduce(function (a, b) { return gol(b) < gol(a) ? b : a; }));
     var key = st.map(function (q) { return q.c.dataset.k + q.d; }).join(); if (key !== nxtKey) { var cur = nxtKey ? cardsOn()[nearest()] : null; nxtKey = key; st.forEach(function (q) { box.appendChild(q.c); }); box.scrollLeft = 0; if (cur) showCard(cur); else backCard(); }
     // raftul: aceeași ordine mereu, ca degetul să știe unde e fiecare joc
     sh.textContent = ""; st.slice().sort(function (a, b) { return a.i - b.i; }).forEach(function (q) {
@@ -1534,6 +1540,6 @@ addEventListener("error",function(e){var t=e.target,u;if(!t||t===window)return;i
   addEventListener("pageshow", both);
 })();
 </script>
-<script src="shared/finisaj.js?v=331"></script>
+<script src="shared/finisaj.js?v=332"></script>
 </body>
 </html>
