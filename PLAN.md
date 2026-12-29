@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v329: Steaguri: joc nou, vezi steagul și găsești țara pe glob, plus Rapid cu patru variante și album
 - v328: Pe fir: joc nou, ghicești țara din povești pe un glob 3D, cu provocare zilnică, drum liber, Firul timpului și timbre
 - v327: v327: săgeată spre cont pentru cine e nou, buton de instalare lângă prieteni, pași pentru Messenger și Instagram
 - v326: v326: căutarea de adversar nu se mai blochează, „Spune-i ceva” la final, grupa de bile de la prima bilă, figurinele prietenilor pe buton

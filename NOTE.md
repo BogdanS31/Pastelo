@@ -765,12 +765,22 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - `#instTop`, între prieteni și setări (`shared/pwa.js`): se vede pe telefoane și unde browserul oferă instalarea. Dispare în aplicație, după `appinstalled` și după „Am instalat-o” (`pastelo_installed`). Safari nu spune paginii că aplicația e deja pe ecran, de aceea e nevoie de butonul acela. În Setări rămâne, pentru cine a șters aplicația.
 - În browserul din Messenger, Instagram, Facebook, TikTok etc. nu se poate instala: fereastra arată cum deschizi pagina în Safari sau Chrome. Tot acolo Google blochează conectarea, deci rămâne doar codul pe e-mail.
 
+## v329 – Steaguri (ghicești țara după steag)
+
+- Folderul `steaguri/`: `motor.js` (SGM: ce steaguri se dau), `joc.js`, `texte.js` (SGTX), `stil.css`, `liste/steaguri.js` (STEAGURI: cod, greutate 1–3, zonă, desen; făcut de `tools/steaguri/steag.mjs` din flag-icons, MIT; se ia abia la prima deschidere a jocului). Globul, harta, regulile, stilul și numele țărilor sunt cele din `pefir/`: o schimbare acolo se vede în amândouă jocurile. Pagina are clasele `pgF pgV`.
+- Moduri: provocarea zilei și jocul liber (cinci steaguri pe glob: două cunoscute, două medii, unul greu; punctele ca la Pe fir), Rapid (numele din patru, trei greșeli), Album (163). Litera din statistici: `l`. Chei `pst_sg_*`.
+- Indicii: zona, vecinii, primele două litere. Dintre vecini se numesc întâi țările care au steag în joc; restul intră la „și alții”.
+- Steaguri aproape la fel (`GEMENE`: România–Ciad, Indonezia–Monaco, Olanda–Luxemburg): țara geamănă nu e greșeală, iar la Rapid nu apar împreună. Teritoriile disputate și câteva steaguri schimbate de curând sau contestate nu sunt în listă.
+- Provocarea zilei folosește doar primele 163 de steaguri (`ZN`): cele noi se adaugă la sfârșit, greutatea celor vechi nu se schimbă. Intră la socoteala zilei din 2 ianuarie 2027. Serverul: `tools/server/day_steaguri.sql`.
+- Pagina principală are 15 jocuri: pe calculator primul card ține 2 × 2, iar în ziua plină trofeul ține un rând.
+- Probe: `?test` → `window.__sg`.
+
 ## v328 – Pe fir (ghicești țara din povești, pe glob)
 
 - Folderul `pefir/`: `harta.js` (contururile țărilor, Natural Earth, făcut de `tools/pefir/glob.mjs`), `forme.js` (forma fiecărei țări pentru timbru, `tools/pefir/forme.mjs`), `date.js` (PFT: țara și greutatea 1–3; PFA: anii), `liste/<limba>.js` (PFPV: cele patru povești ale fiecărei țări, evenimentele, numele țărilor; se încarcă doar limba jucătorului), `motor.js` (PFM, regulile), `glob3d.js` + `earcut.js` (globul pe placa video, WebGL2), `glob.js` (PGLOB: rotire, zoom, nume, fir; fără WebGL2 desenează singur pe pânză), `texte.js` (PFTX), `joc.js`, `stil.css`. Prefixul cheilor: `pf`; clasa paginii: `pgF`; litera pentru statistici: `f`.
 - Un drum: cinci țări (două ușoare, două medii, una grea). 100 de puncte din primul indiciu, −20 pentru fiecare indiciu în plus, −10 pentru fiecare greșeală, cel puțin 10; cinci încercări. O greșeală deschide singură indiciul următor. Indiciile din misiuni deschid un indiciu fără să coste.
 - Provocarea zilei (`PFM.zi`) depinde numai de dată: fiecare grup are o ordine fixă și se ia pe rând. Folosește doar primele 63 de țări (`ZN`): țările noi se adaugă la sfârșitul lui `PFT`, iar greutatea celor vechi nu se schimbă. a = puncte, b = secunde. Intră la socoteala zilei din 1 ianuarie 2027. Serverul: `tools/server/day_pefir.sql`.
-- Poveștile: doar fapte verificate, fără războaie, politică sau subiecte care dezbină; răspunsul nu are voie să apară în indiciu (o verifică generatorul listelor). `liste/*.js` au aceeași ordine a evenimentelor ca `PFA`.
+- Poveștile: doar fapte (o parte căutate una câte una în surse, restul scrise din cunoștințe generale; de verificat pe rând), fără războaie, politică sau subiecte care dezbină; răspunsul nu are voie să apară în indiciu (o verifică generatorul listelor). `liste/*.js` au aceeași ordine a evenimentelor ca `PFA`.
 - Harta: Crimeea e la Ucraina, cum o recunoaște ONU; Natural Earth o pune altfel, deci rulează mereu scriptul, nu înlocui fișierul de mână. Teritoriile disputate nu sunt niciodată răspuns.
 - Numele țărilor se văd pe glob numai dacă încap cu totul în țara lor (`loculNumelui`). Firul e măsurat pe suprafața globului (radiani), nu în pixeli: altfel pare că plutește.
 - Pagina principală are 14 jocuri: pe calculator primul card ține cât două, iar în ziua plină trofeul ține cât unul.
