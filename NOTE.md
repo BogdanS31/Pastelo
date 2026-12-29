@@ -785,3 +785,17 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Numele țărilor se văd pe glob numai dacă încap cu totul în țara lor (`loculNumelui`). Firul e măsurat pe suprafața globului (radiani), nu în pixeli: altfel pare că plutește.
 - Pagina principală are 14 jocuri: pe calculator primul card ține cât două, iar în ziua plină trofeul ține cât unul.
 - Probe: `?test` → `window.__pf`.
+
+## v331 – Fotbal (nasturi pe stofă)
+
+- Cerut și aprobat de Bogdan pe 29 decembrie 2026. Folderul `fotbal/`: `motor.js` (PFM: mersul nasturilor, regulile, gândirea telefonului, `partida` / `buna` / `aplica` pentru duel), `niveluri.js` (PFN, făcut de `tools/fotbal/gen.js` pe bucăți și `uneste.js`), `desen.js` (PFD: stofa, buzunarele, nasturii, ghemul), `texte.js` (PFTX), `net.js` (PFNET), `joc.js`, `stil.css`. Prefixul cheilor: `fo`; clasa paginii: `pgO` (`pgF` e la Pe fir).
+- Numele: „Fotbal” e numele sportului, deci liber. „Fotbal cu nasturi” e și titlul unui joc al altcuiva: îl folosim doar ca descriere a felului de joc, nu ca nume. Ce e al nostru: nasturii cu față (găurile sunt ochii, ața e gura), ghemul care lasă un fir, porțile-buzunar, portarul cu marginea ondulată. Fără steaguri de țări, fără echipe adevărate, fără nume de jucători.
+- **Mersul trebuie să fie la fel pe orice telefon**: pas fix de 1/240 s și, în simulare, doar + − × ÷ și `Math.sqrt`. Dacă schimbi ceva, crește `API` în `motor.js` și `joc.js` și refă nivelurile.
+- Meciul: 3 goluri; după 40 de mutări câștigă cine conduce, altfel golul de aur. Echipa 0 atacă în sus. Pe ecran lat terenul se culcă; la online oaspetele (echipa 1) îl vede întors, dar calculele rămân în aceleași coordonate (`J.lc`).
+- 40 de lovituri: 1–20 ies dintr-o mutare, 21–40 din două. Ai cu două mutări mai mult decât trebuie, apoi o iei de la capăt. Nivelurile se adaugă doar la sfârșit.
+- Provocarea zilei: trei lovituri din `PFN.z`, după ziua săptămânii (`aleZilei`), 42 de zile, apoi în oglindă. a = mutări + indicii (cel mult 8 mutări la o lovitură), b = secunde. Serverul: `tools/server/day_fotbal.sql` (aplicat ca `day_scores_fotbal`, tot acolo și provocarea între prieteni). Intră la socoteala zilei din 3 ianuarie 2027. În clasament, litera ei e `o`.
+- Duelul live: canalele `pastelo-fo-cauta` și `pastelo-fo-<cod>`, după modelul de la Biliard (pe rând). Se trimit doar mutările `[nasturele, x, y, viteza]`; `[-1, 0, 0, 0]` = i-au trecut cele 30 de secunde. Se vede și încotro ochește celălalt.
+- Echipa aleasă: `pst_fo_ec` (0–4), merge și online; dacă amândoi au aceeași echipă, a celuilalt se schimbă doar pe ecranul tău.
+- Notificarea de pe telefon la „Provoacă un prieten” scrie „fotbal” până la următoarea publicare a funcției `push-daily` (se adaugă în `INV`).
+- Pagina principală are 16 jocuri: pe calculator primul card ține un rând întreg, iar în ziua plină trofeul ține cât două.
+- Probe: `?test` → `window.__fo`.
