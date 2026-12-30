@@ -146,7 +146,8 @@
   function save() { if (!J || J.faza !== "joc" || J.mers) return; if (J.mod === "z") { if (J.lov[0] || J.i || J.h) set("gf_Z", { d: J.d, i: J.i, l: J.lov[0], tot: J.tot[0], h: J.h, t: Math.floor(J.t), x: J.b.x, y: J.b.y }); } else if (doi() && !J.lov[0] && !J.lov[1]) set("gf_P", { mod: J.mod, s: J.s, i: J.i, tot: J.tot, grad: J.grad, t: Math.floor(J.t) }); }
   const socot = () => J.tot[0] + J.lov[0] + J.h;
   function tabela() { if (solo()) return; [0, 1].forEach(i => { const e = $("j" + i), a = net1() && N.st() ? (i ? N.partida().el : N.partida().eu) : null, l = i && a ? a.lov[J.i] : J.lov[i], t = a ? a.lov.slice(0, J.i).reduce((x, y) => x + y, 0) : J.tot[i]; e.classList.toggle("on", J.faza !== "final" && (net1() ? !(a && a.i > J.i) : J.r === i)); text(e.firstChild, nume(i) + (net1() && N.st() ? " · " + N.st().sc[i] : "")); text(e.lastChild, L.shots + ": " + l + " · " + L.tot + ": " + (t + l)); }); }
-  function hintsLeft() { return Math.max(0, 3 - folosit) + PCH.bank(); }
+  const LIB = () => J && J.mod === "l" ? 1 : 3;   // indicii gratuite: unul la fiecare nivel, trei la provocarea zilei; apoi rezerva din misiuni
+  function hintsLeft() { return Math.max(0, LIB() - folosit) + PCH.bank(); }
   function cifre() { if (!J) return; const h = hintsLeft(), b = $("hintBtn"); text(b.lastChild, "" + h); b.disabled = !solo() || J.faza !== "joc" || J.mers || h <= 0; $("redoBtn").disabled = !J.lov[0]; }
   function randul(ud) {
     tabela(); cifre(); const l = J.lov[0]; J.text = ud ? L.pleosc : J.mod === "l" ? (l ? f(L.st, { a: l, b: J.H.par }) : J.nr === 0 ? L.first : f(L.st0, { n: J.H.par })) : J.mod === "z" ? (socot() ? f(L.stZ, { a: socot() }) : L.first) : net1() ? (l ? f(L.stZ, { a: l }) : L.first) : J.mod === "t" ? (J.r ? L.think : L.turn) : f(L.mv, { n: nume(J.r) }); spune(J.text); save(); if (J.mod === "t" && J.r === 1) telefon();
@@ -275,7 +276,7 @@
 
   // ---------- indiciul ----------
   function indiciu() {
-    if (!poate() || !solo() || J.ajut || hintsLeft() <= 0) return; const h = M.gandeste(J.H, { ...J.b, g: null }, J.n + M.HZ, M.distante(J.H), Math.random)(260); if (h.z > 60) return spune(L.nohin); if (folosit >= 3) { if (!PCH.take()) return; } else folosit++; J.h++; J.ajut = h; SND.tic(); spune(f(L.hin, { n: Math.round(h.p * 100) })); save(); cifre();
+    if (!poate() || !solo() || J.ajut || hintsLeft() <= 0) return; const h = M.gandeste(J.H, { ...J.b, g: null }, J.n + M.HZ, M.distante(J.H), Math.random)(260); if (h.z > 60) return spune(L.nohin); if (folosit >= LIB()) { if (!PCH.take()) return; } else folosit++; J.h++; J.ajut = h; SND.tic(); spune(f(L.hin, { n: Math.round(h.p * 100) })); save(); cifre();
   }
 
   // ---------- ecranul ----------

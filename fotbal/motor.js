@@ -2,12 +2,19 @@
    Terenul e de 500 × 800, tu ataci în sus. Pas fix, în simulare doar + − × ÷ și radical, ca să iasă la fel pe orice telefon. */
 (function (rad) {
   const W = 500, H = 800, CR = 95, G = 72, DT = 1 / 240, MIJ = W / 2, PUT = 150, FRG = 300, DRG = 1, VM = 1000;
-  const RAZA = { n: 28, p: 36, g: 15, a: 11 }, MASA = { n: 1, p: 1.7, g: .34, a: 1e9 };
+  const RAZA = { n: 28, p: 36, g: 15, a: 11, b: 9, e: 8, m: 10 }, MASA = { n: 1, p: 1.7, g: .34, a: 1e9, b: 1e9, e: 1e9, m: 1e9 }, VS = 105;
   // f: felul (n nasture, p portar, g ghem, a ac cu gămălie); e: echipa (0 tu, 1 ceilalți, -1 nimeni)
-  const corp = (f, e, x, y) => ({ f, e, x, y, vx: 0, vy: 0, r: RAZA[f], m: MASA[f] });
+  // obstacolele: b riglă, e elastic, m suveică (merge doar cât se mișcă ceva). Sunt bețe: mijlocul x, y și jumătatea lor dx, dy; suveica se plimbă cu ax, ay în jurul lui x0, y0; s = unde e acum (-1…1), d = încotro
+  const corp = (f, e, x, y, dx, dy, ax, ay, s, d) => { const b = { f, e, x, y, vx: 0, vy: 0, r: RAZA[f], m: MASA[f] }; if (dx !== undefined) { b.dx = dx; b.dy = dy; if (f === 'm') { b.x0 = x; b.y0 = y; b.ax = ax; b.ay = ay; b.s = s || 0; b.d = d || 1; b.x = x + ax * b.s; b.y = y + ay * b.s; } } return b; };
+  const scurt = b => b.dx === undefined ? [b.f, b.e, b.x, b.y] : b.f === 'm' ? [b.f, b.e, b.x0, b.y0, b.dx, b.dy, b.ax, b.ay, b.s, b.d] : [b.f, b.e, b.x, b.y, b.dx, b.dy];   // corp(...scurt(b)) = b, oprit
+  const bat = b => b.dx !== undefined;
   const STALPI = [[MIJ - G, 0], [MIJ + G, 0], [MIJ - G, H], [MIJ + G, H]].map(([x, y]) => ({ f: 's', e: -1, x, y, vx: 0, vy: 0, r: 7, m: 1e9 }));
   const copie = l => l.map(b => ({ ...b }));
-  const start = () => { const j = [['p', 250, 738], ['n', 118, 600], ['n', 382, 600], ['n', 250, 505]]; return [corp('g', -1, MIJ, H / 2), ...j.map(a => corp(a[0], 0, a[1], a[2])), ...j.map(a => corp(a[0], 1, W - a[1], H - a[2]))]; };
+  /* terenurile cu obstacole ale meciurilor: jumătate din ele, cealaltă jumătate e la fel, întoarsă, ca să fie drept pentru amândoi */
+  const TER = [[['b', 105, 400, 48, 0]], [['m', 250, 152, 40, 0, 84, 0, 0, 1]], [['e', 152, 400, 0, 46]], [['b', 128, 322, 34, 22], ['a', 250, 175]], [['m', 118, 350, 38, 0, 62, 0, 0, 1], ['b', 250, 160, 36, 0]], [['b', 72, 470, 26, -18], ['e', 178, 160, 30, 14]]];
+  const invers = o => o.length === 3 ? [o[0], W - o[1], H - o[2]] : [o[0], W - o[1], H - o[2], o[3], o[4], ...(o[0] === 'm' ? [o[5], o[6], -o[7], -o[8]] : [])];
+  const pune = o => corp(o[0], -1, ...o.slice(1)), asezare = (ter, n) => ter ? 1 + n % TER.length : 0;   // n = a câta așezare din meci: se schimbă după fiecare gol
+  const start = k => { const j = [['p', 250, 738], ['n', 118, 600], ['n', 382, 600], ['n', 250, 505]]; return [corp('g', -1, MIJ, H / 2), ...j.map(a => corp(a[0], 0, a[1], a[2])), ...j.map(a => corp(a[0], 1, W - a[1], H - a[2])), ...(k ? TER[k - 1].flatMap(o => [pune(o), pune(invers(o))]) : [])]; };
   const rot = (v, k) => Math.round(v * k) / k;
   const tir = (i, u, p) => ({ i, x: rot(Math.cos(u), 1e5), y: rot(Math.sin(u), 1e5), v: rot(150 + VM * Math.pow(p, 1.25), 10) });
   const loveste = (l, t) => { const b = l[t.i], k = b.f === 'p' ? .86 : 1; b.vx = t.x * t.v * k; b.vy = t.y * t.v * k; };
@@ -31,6 +38,18 @@
     const j = 1.78 * v / s; a.vx -= j * ia * nx; a.vy -= j * ia * ny; b.vx += j * ib * nx; b.vy += j * ib * ny;
     if (ev) ev.push({ k: a.f === 'g' || b.f === 'g' ? 'g' : 'n', v, a, b });
   }
+  /* un nasture sau ghemul atinge un băț */
+  function lovBat(o, b, ev) {
+    const ex = b.x - o.x, ey = b.y - o.y, R = o.r + b.r; let t = (ex * o.dx + ey * o.dy) / (o.dx * o.dx + o.dy * o.dy); t = t < -1 ? -1 : t > 1 ? 1 : t;
+    const px = ex - o.dx * t, py = ey - o.dy * t, dd = px * px + py * py; if (dd >= R * R || dd === 0) return false; if (ev === 0) return true;
+    const m = Math.sqrt(dd), nx = px / m, ny = py / m, v = b.vx * nx + b.vy * ny, E = o.f === 'e' ? .97 : b.f === 'g' ? .7 : .55; b.x += nx * (R - m); b.y += ny * (R - m);
+    if (v < 0) { b.vx -= (1 + E) * v * nx; b.vy -= (1 + E) * v * ny; if (ev) ev.push({ k: o.f === 'e' ? 'e' : 'w', v: -v, b, o }); } return true;
+  }
+  /* suveica: dacă dă de ceva oprit, se întoarce; nu împinge pe nimeni, așa că totul se oprește mereu */
+  function suveica(o, l) {
+    const s0 = o.s; o.s += o.d * VS * DT / Math.sqrt(o.ax * o.ax + o.ay * o.ay); if (o.s > 1) { o.s = 1; o.d = -1; } else if (o.s < -1) { o.s = -1; o.d = 1; } o.x = o.x0 + o.ax * o.s; o.y = o.y0 + o.ay * o.s;
+    for (const b of l) if (!bat(b) && b.f !== 'a' && !b.vx && !b.vy && lovBat(o, b, 0)) { o.s = s0; o.d = -o.d; o.x = o.x0 + o.ax * s0; o.y = o.y0 + o.ay * s0; return; }
+  }
   /* un pas; întoarce true cât se mai mișcă ceva */
   function pas(l, ev) {
     let mers = false;
@@ -38,9 +57,9 @@
       if (!b.vx && !b.vy) continue; const v = Math.sqrt(b.vx * b.vx + b.vy * b.vy), g = b.f === 'g', n = v - ((g ? FRG : 640) + v * (g ? DRG : .35)) * DT;
       if (n <= 4) { b.vx = b.vy = 0; continue; } const k = n / v; b.vx *= k; b.vy *= k; b.x += b.vx * DT; b.y += b.vy * DT; mers = true;
     }
-    if (!mers) return false;
-    for (let i = 0; i < l.length; i++) { const a = l[i]; for (let j = i + 1; j < l.length; j++) { const b = l[j]; if (a.vx || a.vy || b.vx || b.vy) ciocnire(a, b, ev); } }
-    for (const b of l) if (b.vx || b.vy) { for (const s of STALPI) ciocnire(s, b, ev); perete(b, ev); }
+    if (!mers) return false; let nb = l.length; while (bat(l[nb - 1])) { nb--; if (l[nb].f === 'm') suveica(l[nb], l); }   // bețele stau la coada listei
+    for (let i = 0; i < nb; i++) { const a = l[i]; for (let j = i + 1; j < nb; j++) { const b = l[j]; if (a.vx || a.vy || b.vx || b.vy) ciocnire(a, b, ev); } }
+    for (let i = 0; i < nb; i++) { const b = l[i]; if (b.vx || b.vy) { for (let j = nb; j < l.length; j++) lovBat(l[j], b, ev || null); for (const s of STALPI) ciocnire(s, b, ev); perete(b, ev); } }
     return true;
   }
   /* 0: ai marcat tu (sus), 1: au marcat ceilalți (jos), -1: nimic */
@@ -66,11 +85,11 @@
   }
   /* o partidă întreagă ca socoteală curată, pentru duelul online: s = [nasturele, x, y, viteza]; [-1,0,0,0] = timpul a trecut, mută celălalt */
   const LIM = 40, GOLURI = 3;
-  const partida = r => ({ L: start(), sc: [0, 0], rand: r, nr: 0, fin: null });
+  const partida = (r, ter, b) => ({ L: start(asezare(ter, b || 0)), sc: [0, 0], rand: r, nr: 0, fin: null, ter: ter || 0, b: b || 0 });
   const buna = (P, s) => { if (P.fin !== null || !Array.isArray(s) || s.length !== 4 || !s.every(v => typeof v === 'number' && isFinite(v))) return false; if (s[0] === -1) return true; const b = P.L[s[0]]; return !!b && b.e === P.rand && Math.abs(s[1] * s[1] + s[2] * s[2] - 1) < .001 && s[3] >= 150 && s[3] <= 150 + VM + .1; };
-  function aplica(P, s) { let g = -1; if (s[0] >= 0) { const q = simuleaza(P.L, { i: s[0], x: s[1], y: s[2], v: s[3] }); P.L = q.l; g = q.g; } P.nr++; if (g >= 0) { P.sc[g]++; P.L = start(); P.rand = 1 - g; } else P.rand = 1 - P.rand; if (Math.max(...P.sc) >= GOLURI || (P.nr >= LIM && P.sc[0] !== P.sc[1])) P.fin = P.sc[0] > P.sc[1] ? 0 : 1; return g; }
-  /* o lovitură de antrenament din datele ei scurte: [ghem, ai tăi, ceilalți, portar, ace] */
-  const masa = n => [corp('g', -1, ...n.g), ...n.t.map(p => corp('n', 0, ...p)), ...(n.c || []).map(p => corp('n', 1, ...p)), ...(n.p ? [corp('p', 1, ...n.p)] : []), ...(n.a || []).map(p => corp('a', -1, ...p))];
-  rad.PFM = { API: 1, W, H, CR, G, DT, MIJ, PUT, STALPI, RAZA, corp, copie, start, tir, loveste, pas, gol, simuleaza, incercari, gandeste, nota, masa, partida, buna, aplica, LIM, GOLURI };
+  function aplica(P, s) { let g = -1; if (s[0] >= 0) { const q = simuleaza(P.L, { i: s[0], x: s[1], y: s[2], v: s[3] }); P.L = q.l; g = q.g; } P.nr++; if (g >= 0) { P.sc[g]++; P.L = start(asezare(P.ter, P.b + P.sc[0] + P.sc[1])); P.rand = 1 - g; } else P.rand = 1 - P.rand; if (Math.max(...P.sc) >= GOLURI || (P.nr >= LIM && P.sc[0] !== P.sc[1])) P.fin = P.sc[0] > P.sc[1] ? 0 : 1; return g; }
+  /* o lovitură de antrenament din datele ei scurte: [ghem, ai tăi, ceilalți, portar, ace, obstacole] */
+  const masa = n => [corp('g', -1, ...n.g), ...n.t.map(p => corp('n', 0, ...p)), ...(n.c || []).map(p => corp('n', 1, ...p)), ...(n.p ? [corp('p', 1, ...n.p)] : []), ...(n.a || []).map(p => corp('a', -1, ...p)), ...(n.o || []).map(pune)];
+  rad.PFM = { API: 2, W, H, CR, G, DT, MIJ, PUT, STALPI, RAZA, corp, scurt, bat, TER, asezare, copie, start, tir, loveste, pas, gol, simuleaza, incercari, gandeste, nota, masa, partida, buna, aplica, LIM, GOLURI };
   if (typeof module !== 'undefined') module.exports = rad.PFM;
 })(typeof window === 'undefined' ? globalThis : window);

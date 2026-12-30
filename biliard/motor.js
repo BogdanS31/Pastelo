@@ -9,7 +9,13 @@
     [[W, H / 2 - d], [W, c], [W + q, c - q], [W + q, H / 2 - d + 9]], [[W, H - c], [W, H / 2 + d], [W + q, H / 2 + d - 9], [W + q, H - c + q]],
     [[W - c, 0], [c, 0], [c - q, -q], [W - c + q, -q]], [[c, H], [W - c, H], [W - c + q, H + q], [c - q, H + q]]];
   const BUZ = [[-9, -9, 25], [W + 9, -9, 25], [-19, H / 2, 23], [W + 19, H / 2, 23], [-9, H + 9, 25], [W + 9, H + 9, 25]], TINT = [[12, 12], [W - 12, 12], [2, H / 2], [W - 2, H / 2], [12, H - 12], [W - 12, H - 12]];
-  const bila = (n, x, y) => ({ n, x, y, vx: 0, vy: 0, wx: 0, wy: 0, wz: 0, jos: false }), copie = l => l.map(b => ({ ...b }));
+  const bila = (n, x, y) => ({ n, x, y, vx: 0, vy: 0, wx: 0, wy: 0, wz: 0, jos: false }), copie = l => { const z = l.map(b => ({ ...b })); if (l.ob) z.ob = l.ob.map(o => ({ ...o })); return z; };
+  /* obstacolele nivelurilor de la 101 încolo, puse pe listă ca l.ob: c = cub de cretă, t = tac scurt, m = tac care se plimbă (doar cât se mișcă bilele). Sunt bețe: mijlocul x, y și jumătatea lor dx, dy (la cretă 0);
+     cel care se plimbă merge cu ax, ay în jurul lui x0, y0; s = unde e (-1…1), d = încotro. Nu împinge bile oprite, se întoarce din ele, așa că totul se oprește mereu */
+  const obst = a => a.map(([f, x, y, dx, dy, ax, ay, s, d]) => { const o = { f, x, y, dx: dx || 0, dy: dy || 0, r: f === 'c' ? 23 : 10 }; if (f === 'm') { o.x0 = x; o.y0 = y; o.ax = ax; o.ay = ay; o.s = s; o.d = d; o.x += ax * s; o.y += ay * s; } return o; });
+  function fata(o, x, y) { const L = o.dx * o.dx + o.dy * o.dy; let t = L ? ((x - o.x) * o.dx + (y - o.y) * o.dy) / L : 0; t = t < -1 ? -1 : t > 1 ? 1 : t; return [o.x + o.dx * t, o.y + o.dy * t]; }
+  function plimba(o, l) { const s0 = o.s; o.s += o.d * 95 * DT / H2(o.ax, o.ay); if (o.s > 1) { o.s = 1; o.d = -1; } else if (o.s < -1) { o.s = -1; o.d = 1; } o.x = o.x0 + o.ax * o.s; o.y = o.y0 + o.ay * o.s; for (const b of l) if (!b.jos && !mic(b)) { const [x, y] = fata(o, b.x, b.y); if (H2(b.x - x, b.y - y) < R + o.r) { o.s = s0; o.d = -o.d; o.x = o.x0 + o.ax * s0; o.y = o.y0 + o.ay * s0; return; } } }
+  function lovOb(o, b, ev) { const [px, py] = fata(o, b.x, b.y), m = H2(b.x - px, b.y - py), Q = R + o.r; if (m >= Q || !m) return; const nx = (b.x - px) / m, ny = (b.y - py) / m, vn = b.vx * nx + b.vy * ny; b.x = px + nx * Q; b.y = py + ny * Q; if (vn >= 0) return; const tx = -ny, ty = nx, vt = b.vx * tx + b.vy * ty, al = vt - b.wz * R, mx = MB * (1 + EB) * -vn, dt = -Math.max(-mx, Math.min(mx, al * 2 / 7)), n2 = -EB * vn, t2 = vt + dt; b.vx = nx * n2 + tx * t2; b.vy = ny * n2 + ty * t2; b.wz -= 2.5 * dt / R; b.wx *= .45; b.wy *= .45; ev.push({ k: 'm', n: b.n, v: -vn }); }
   const mic = b => b.vx || b.vy || b.wx || b.wy || b.wz;
 
   /* din unghi și putere (0–1) în lovitura trimisă: direcția x, y, viteza v, efectul sx (lateral) și sy (sus / jos), fiecare -1…1 */
@@ -36,6 +42,7 @@
         const t = Math.min(DT, (-dv + Math.sqrt(Math.max(0, dv * dv + vv * (4 * R * R - dd)))) / vv);   // înapoi exact la clipa atingerii
         a.x -= a.vx * t; a.y -= a.vy * t; b.x -= b.vx * t; b.y -= b.vy * t; dx = b.x - a.x; dy = b.y - a.y; const m = H2(dx, dy), nx = dx / m, ny = dy / m, p = (vx * nx + vy * ny) * (1 + E) / 2;
         if (p > 0) { a.vx -= p * nx; a.vy -= p * ny; b.vx += p * nx; b.vy += p * ny; ev.push({ k: 'b', a: a.n, b: b.n, v: p }); } a.x += a.vx * t; a.y += a.vy * t; b.x += b.vx * t; b.y += b.vy * t; } } }
+    if (l.ob) { for (const o of l.ob) if (o.f === 'm') plimba(o, l); for (const b of l) if (!b.jos && (b.vx || b.vy)) for (const o of l.ob) lovOb(o, b, ev); }
     for (const b of l) {
       if (b.jos || !(b.vx || b.vy)) continue; if (b.x > R && b.x < W - R && b.y > R && b.y < H - R) continue;
       let g = false; for (let i = 0; i < 6; i++) { const p = BUZ[i]; if (H2(b.x - p[0], b.y - p[1]) < p[2]) { b.jos = true; b.vx = b.vy = b.wx = b.wy = b.wz = 0; ev.push({ k: 'p', n: b.n, p: i }); g = true; break; } } if (g) continue;
@@ -57,7 +64,7 @@
     let i = 0; for (let r = 0; r < 5; r++) for (let s = 0; s <= r; s++) l.push(bila(o[i++], W / 2 + (s - r / 2) * (2 * R + .1) + (rnd() - .5) * .06, 262 - r * (R * 1.7321 + .1) + (rnd() - .5) * .06)); return l;
   }
   const tip = n => n === 8 ? 'n' : n < 8 ? 'p' : 'd', alt = t => t === 'p' ? 'd' : 'p', raman = (l, t) => l.filter(b => !b.jos && b.n && tip(b.n) === t).length;
-  const liber = (l, x, y, fara) => x >= R + 1 && y >= R + 1 && x <= W - R - 1 && y <= H - R - 1 && l.every(b => b.jos || b.n === fara || H2(b.x - x, b.y - y) > 2 * R + .5);
+  const liber = (l, x, y, fara) => x >= R + 1 && y >= R + 1 && x <= W - R - 1 && y <= H - R - 1 && l.every(b => b.jos || b.n === fara || H2(b.x - x, b.y - y) > 2 * R + .5) && (!l.ob || l.ob.every(o => { const q = fata(o, x, y); return H2(q[0] - x, q[1] - y) > R + o.r + .5; }));
   function pePunct(l, n, x, y) { const b = l.find(e => e.n === n); for (let i = 0; i < 400; i++) { const v = y + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 6; if (liber(l, x, v, n)) { Object.assign(b, bila(n, x, v)); return; } } }
   /* S = { rand, grup: [t0, t1], spart } → ce urmează. l = bilele după lovitură, r = rezumatul, inainte = câte din grupa lui erau */
   function arbitru(S, l, r, inainte) {
@@ -88,7 +95,7 @@
   function aplica(P, s) { if (s[7]) { timp(P); return null; } const k = ale(P); P.l[0].x = s[5]; P.l[0].y = s[6]; const q = simuleaza(P.l, lovitura(s)); P.l = q.l; return dupa(P, q.r, k); }
 
   /* ---------- gândirea telefonului ---------- */
-  function drum(l, x1, y1, x2, y2, fara, m) { const dx = x2 - x1, dy = y2 - y1, L = dx * dx + dy * dy; for (const b of l) { if (b.jos || fara.includes(b.n)) continue; const t = Math.max(0, Math.min(1, ((b.x - x1) * dx + (b.y - y1) * dy) / L)); if (H2(b.x - x1 - dx * t, b.y - y1 - dy * t) < 2 * R + m) return false; } return true; }
+  function drum(l, x1, y1, x2, y2, fara, m) { const dx = x2 - x1, dy = y2 - y1, L = dx * dx + dy * dy; for (const b of l) { if (b.jos || fara.includes(b.n)) continue; const t = Math.max(0, Math.min(1, ((b.x - x1) * dx + (b.y - y1) * dy) / L)); if (H2(b.x - x1 - dx * t, b.y - y1 - dy * t) < 2 * R + m) return false; } if (l.ob) { const D = Math.sqrt(L), n = Math.ceil(D / 6); for (const o of l.ob) for (let i = 0; i <= n; i++) { const x = x1 + dx * i / n, y = y1 + dy * i / n, q = fata(o, x, y); if (H2(q[0] - x, q[1] - y) < R + o.r + m) return false; } } return true; }
   /* loviturile directe, de la ușoară la grea; bune = numerele permise */
   function directe(l, bune) {
     const a = l.find(b => b.n === 0), o = []; if (a.jos) return o;
@@ -110,8 +117,8 @@
   /* pe unde merge bila albă până la prima atingere: { x, y, b } */
   function raza(l, u) {
     const a = l[0], x = Math.cos(u), y = Math.sin(u); let T = 1e9, b = null; for (const o of l) { if (o.jos || !o.n) continue; const dx = o.x - a.x, dy = o.y - a.y, p = dx * x + dy * y, h = dx * dx + dy * dy - p * p; if (p <= 0 || h >= 4 * R * R) continue; const t = p - Math.sqrt(4 * R * R - h); if (t < T) { T = t; b = o; } }
-    for (const [p, v, m] of [[a.x, x, W], [a.y, y, H]]) if (v) { const t = ((v > 0 ? m - R : R) - p) / v; if (t < T && t >= 0) { T = t; b = null; } } return { x: a.x + x * T, y: a.y + y * T, b, t: T };
+    for (const [p, v, m] of [[a.x, x, W], [a.y, y, H]]) if (v) { const t = ((v > 0 ? m - R : R) - p) / v; if (t < T && t >= 0) { T = t; b = null; } } if (l.ob) for (let t = 0; t < T; t += 2) if (l.ob.some(o => { const q = fata(o, a.x + x * t, a.y + y * t); return H2(q[0] - a.x - x * t, q[1] - a.y - y * t) < R + o.r; })) { T = t; b = null; break; } return { x: a.x + x * T, y: a.y + y * T, b, t: T };
   }
-  const API = 1, M = { API, W, H, R, DT, tir, zar, partida, ale, albaSus, dupa, timp, poatePune, semn, buna, lovitura, aplica, MANT, BUZ, TINT, bila, copie, loveste, pas, stau, rezumat, simuleaza, asezare, tip, alt, raman, liber, pePunct, arbitru, directe, gandeste, locAlb, raza };
+  const API = 2, M = { API, obst, fata, W, H, R, DT, tir, zar, partida, ale, albaSus, dupa, timp, poatePune, semn, buna, lovitura, aplica, MANT, BUZ, TINT, bila, copie, loveste, pas, stau, rezumat, simuleaza, asezare, tip, alt, raman, liber, pePunct, arbitru, directe, gandeste, locAlb, raza };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else rad.PBM = M;
 })(this);

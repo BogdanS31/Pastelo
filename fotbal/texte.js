@@ -1,6 +1,8 @@
 /* Pastelo – Fotbal: textele, în 8 limbi. {n} un nume sau un număr, {k} codul camerei, {s} secunde. */
 var PFTX = {
   ro: {
+    terT: "Terenul",
+    ter: ["Cu obstacole", "Liber"],
     balT: "Echipa ta",
     balP: "Alege nasturii cu care joci. Online îi vede și celălalt.",
     bal: ["Zmeurii","Mentele","Lavandele","Caisele","Cerul"],
@@ -33,7 +35,7 @@ var PFTX = {
     inL: "Am dat gol la lovitura {n} din Fotbal. Tu poți?",
     inP: "Am câștigat un meci de Fotbal pe Pastelo. Hai și tu!",
     q: "Tu din câte mutări?",
-    h: ["Pune degetul pe un nasture și trage înapoi, ca la o praștie. Pleacă în partea cealaltă.","Împinge ghemul în buzunarul de sus. Doar ghemul intră în buzunar, nasturii nu.","Portarul are marginea ondulată. E mai greu și apără mai bine.","Mutați pe rând. Câștigă cine dă primul 3 goluri.","După 40 de mutări câștigă cine conduce. La egalitate decide golul de aur."],
+    h: ["Pune degetul pe un nasture și trage înapoi, ca la o praștie. Pleacă în partea cealaltă.","Împinge ghemul în buzunarul de sus. Doar ghemul intră în buzunar, nasturii nu.","Portarul are marginea ondulată. E mai greu și apără mai bine.","Mutați pe rând. Câștigă cine dă primul 3 goluri.","După 40 de mutări câștigă cine conduce. La egalitate decide golul de aur.", "Rigla oprește, elasticul te aruncă înapoi, iar suveica se plimbă doar cât se mișcă nasturii. După fiecare gol, terenul se schimbă."],
     sun: "Sunetele nasturilor",
     hin: "Trage pe linia arătată, cu aceeași putere.",
     pl: "Jucătorul",
@@ -109,6 +111,8 @@ var PFTX = {
     failP: "Ghemul n-a ajuns în buzunar."
   },
   en: {
+    terT: "Pitch",
+    ter: ["With obstacles", "Clear"],
     balT: "Your team",
     balP: "Pick the buttons you play with. Online, the other player sees them too.",
     bal: ["Raspberries","Mints","Lavenders","Apricots","Skies"],
@@ -141,7 +145,7 @@ var PFTX = {
     inL: "I scored shot {n} in Football. Can you?",
     inP: "I won a Football match on Pastelo. Come and play!",
     q: "How many moves do you need?",
-    h: ["Put your finger on a button and pull back, like a slingshot. It goes the other way.","Push the yarn into the pocket at the top. Only the yarn fits in, buttons don't.","The keeper has a wavy edge. It is heavier and defends better.","Take turns. The first to score 3 goals wins.","After 40 moves, whoever is ahead wins. If it's level, the golden goal decides."],
+    h: ["Put your finger on a button and pull back, like a slingshot. It goes the other way.","Push the yarn into the pocket at the top. Only the yarn fits in, buttons don't.","The keeper has a wavy edge. It is heavier and defends better.","Take turns. The first to score 3 goals wins.","After 40 moves, whoever is ahead wins. If it's level, the golden goal decides.", "The ruler blocks, the elastic bounces you back, and the shuttle slides only while the buttons are moving. The pitch changes after every goal."],
     sun: "Button sounds",
     hin: "Pull along the line shown, with the same power.",
     pl: "Player",
@@ -217,6 +221,8 @@ var PFTX = {
     failP: "The yarn didn't reach the pocket."
   },
   ru: {
+    terT: "Поле",
+    ter: ["С препятствиями", "Пустое"],
     balT: "Ваша команда",
     balP: "Выберите пуговицы, которыми играете. Онлайн их видит и соперник.",
     bal: ["Малинки","Мята","Лаванда","Абрикосы","Небо"],
@@ -249,7 +255,7 @@ var PFTX = {
     inL: "Я забил удар {n} в Футболе. А ты сможешь?",
     inP: "Я выиграл матч в Футбол на Pastelo. Присоединяйся!",
     q: "За сколько ходов справитесь?",
-    h: ["Поставьте палец на пуговицу и потяните назад, как рогатку. Она полетит в другую сторону.","Загоните клубок в верхний карман. В карман попадает только клубок, пуговицы не проходят.","У вратаря волнистый край. Он тяжелее и лучше защищает.","Ходите по очереди. Побеждает тот, кто первым забьёт 3 гола.","После 40 ходов побеждает тот, кто ведёт. При ничьей решает золотой гол."],
+    h: ["Поставьте палец на пуговицу и потяните назад, как рогатку. Она полетит в другую сторону.","Загоните клубок в верхний карман. В карман попадает только клубок, пуговицы не проходят.","У вратаря волнистый край. Он тяжелее и лучше защищает.","Ходите по очереди. Побеждает тот, кто первым забьёт 3 гола.","После 40 ходов побеждает тот, кто ведёт. При ничьей решает золотой гол.", "Линейка не пускает, резинка отбрасывает назад, а челнок ездит, только пока пуговицы движутся. После каждого гола поле меняется."],
     sun: "Звуки пуговиц",
     hin: "Тяните по показанной линии с той же силой.",
     pl: "Игрок",
@@ -325,6 +331,8 @@ var PFTX = {
     failP: "Клубок не попал в карман."
   },
   es: {
+    terT: "Campo",
+    ter: ["Con obstáculos", "Libre"],
     balT: "Tu equipo",
     balP: "Elige los botones con los que juegas. En línea también los ve el otro.",
     bal: ["Frambuesas","Mentas","Lavandas","Albaricoques","Cielo"],
@@ -357,7 +365,7 @@ var PFTX = {
     inL: "He marcado el tiro {n} en Fútbol. ¿Puedes tú?",
     inP: "He ganado un partido de Fútbol en Pastelo. ¡Juega tú también!",
     q: "¿Cuántas jugadas necesitas?",
-    h: ["Pon el dedo en un botón y tira hacia atrás, como un tirachinas. Sale hacia el otro lado.","Empuja el ovillo al bolsillo de arriba. Solo entra el ovillo, los botones no.","El portero tiene el borde ondulado. Pesa más y defiende mejor.","Jugáis por turnos. Gana quien marque antes 3 goles.","Tras 40 jugadas gana quien va por delante. Si hay empate, decide el gol de oro."],
+    h: ["Pon el dedo en un botón y tira hacia atrás, como un tirachinas. Sale hacia el otro lado.","Empuja el ovillo al bolsillo de arriba. Solo entra el ovillo, los botones no.","El portero tiene el borde ondulado. Pesa más y defiende mejor.","Jugáis por turnos. Gana quien marque antes 3 goles.","Tras 40 jugadas gana quien va por delante. Si hay empate, decide el gol de oro.", "La regla frena, el elástico te devuelve y la lanzadera se desliza solo mientras se mueven los botones. El campo cambia después de cada gol."],
     sun: "Sonidos de los botones",
     hin: "Tira por la línea que ves, con la misma fuerza.",
     pl: "Jugador",
@@ -433,6 +441,8 @@ var PFTX = {
     failP: "El ovillo no llegó al bolsillo."
   },
   pt: {
+    terT: "Campo",
+    ter: ["Com obstáculos", "Livre"],
     balT: "Seu time",
     balP: "Escolha os botões com que você joga. Online, o outro também vê.",
     bal: ["Framboesas","Mentas","Lavandas","Damascos","Céu"],
@@ -465,7 +475,7 @@ var PFTX = {
     inL: "Fiz o gol do chute {n} no Futebol. Você consegue?",
     inP: "Ganhei uma partida de Futebol no Pastelo. Venha jogar!",
     q: "De quantas jogadas você precisa?",
-    h: ["Coloque o dedo em um botão e puxe para trás, como um estilingue. Ele sai para o outro lado.","Empurre o novelo para o bolso de cima. Só o novelo entra, os botões não.","O goleiro tem a borda ondulada. É mais pesado e defende melhor.","Joguem um de cada vez. Ganha quem fizer 3 gols primeiro.","Depois de 40 jogadas, ganha quem está na frente. No empate, decide o gol de ouro."],
+    h: ["Coloque o dedo em um botão e puxe para trás, como um estilingue. Ele sai para o outro lado.","Empurre o novelo para o bolso de cima. Só o novelo entra, os botões não.","O goleiro tem a borda ondulada. É mais pesado e defende melhor.","Joguem um de cada vez. Ganha quem fizer 3 gols primeiro.","Depois de 40 jogadas, ganha quem está na frente. No empate, decide o gol de ouro.", "A régua trava, o elástico devolve e a lançadeira só desliza enquanto os botões se movem. O campo muda depois de cada gol."],
     sun: "Sons dos botões",
     hin: "Puxe pela linha mostrada, com a mesma força.",
     pl: "Jogador",
@@ -541,6 +551,8 @@ var PFTX = {
     failP: "O novelo não chegou ao bolso."
   },
   fr: {
+    terT: "Terrain",
+    ter: ["Avec obstacles", "Libre"],
     balT: "Ton équipe",
     balP: "Choisis tes boutons. En ligne, l'autre joueur les voit aussi.",
     bal: ["Framboises","Menthes","Lavandes","Abricots","Ciel"],
@@ -573,7 +585,7 @@ var PFTX = {
     inL: "J'ai marqué au tir {n} du Football. Et toi ?",
     inP: "J'ai gagné un match de Football sur Pastelo. Viens jouer !",
     q: "Combien de coups te faut-il ?",
-    h: ["Pose le doigt sur un bouton et tire en arrière, comme un lance-pierre. Il part de l'autre côté.","Pousse la pelote dans la poche du haut. Seule la pelote y entre, pas les boutons.","Le gardien a un bord ondulé. Il est plus lourd et défend mieux.","Jouez chacun votre tour. Le premier à 3 buts gagne.","Après 40 coups, celui qui mène gagne. En cas d'égalité, le but en or décide."],
+    h: ["Pose le doigt sur un bouton et tire en arrière, comme un lance-pierre. Il part de l'autre côté.","Pousse la pelote dans la poche du haut. Seule la pelote y entre, pas les boutons.","Le gardien a un bord ondulé. Il est plus lourd et défend mieux.","Jouez chacun votre tour. Le premier à 3 buts gagne.","Après 40 coups, celui qui mène gagne. En cas d'égalité, le but en or décide.", "La règle bloque, l’élastique renvoie et la navette glisse seulement quand les boutons bougent. Le terrain change après chaque but."],
     sun: "Sons des boutons",
     hin: "Tire le long de la ligne, avec la même force.",
     pl: "Joueur",
@@ -649,6 +661,8 @@ var PFTX = {
     failP: "La pelote n'a pas atteint la poche."
   },
   de: {
+    terT: "Spielfeld",
+    ter: ["Mit Hindernissen", "Frei"],
     balT: "Dein Team",
     balP: "Wähle deine Knöpfe. Online sieht sie auch der andere.",
     bal: ["Himbeeren","Minzen","Lavendel","Aprikosen","Himmel"],
@@ -681,7 +695,7 @@ var PFTX = {
     inL: "Ich habe Schuss {n} im Fußball verwandelt. Du auch?",
     inP: "Ich habe ein Fußballspiel auf Pastelo gewonnen. Mach mit!",
     q: "Wie viele Züge brauchst du?",
-    h: ["Leg den Finger auf einen Knopf und zieh zurück, wie bei einer Schleuder. Er fliegt in die andere Richtung.","Schieb das Knäuel in die obere Tasche. Nur das Knäuel passt hinein, Knöpfe nicht.","Der Torwart hat einen gewellten Rand. Er ist schwerer und verteidigt besser.","Ihr spielt abwechselnd. Wer zuerst 3 Tore schießt, gewinnt.","Nach 40 Zügen gewinnt, wer vorne liegt. Bei Gleichstand entscheidet das goldene Tor."],
+    h: ["Leg den Finger auf einen Knopf und zieh zurück, wie bei einer Schleuder. Er fliegt in die andere Richtung.","Schieb das Knäuel in die obere Tasche. Nur das Knäuel passt hinein, Knöpfe nicht.","Der Torwart hat einen gewellten Rand. Er ist schwerer und verteidigt besser.","Ihr spielt abwechselnd. Wer zuerst 3 Tore schießt, gewinnt.","Nach 40 Zügen gewinnt, wer vorne liegt. Bei Gleichstand entscheidet das goldene Tor.", "Das Lineal blockt, das Gummiband wirft zurück, und das Schiffchen gleitet nur, solange sich die Knöpfe bewegen. Nach jedem Tor ändert sich das Feld."],
     sun: "Knopfgeräusche",
     hin: "Zieh entlang der Linie, mit derselben Kraft.",
     pl: "Spieler",
@@ -757,6 +771,8 @@ var PFTX = {
     failP: "Das Knäuel hat die Tasche nicht erreicht."
   },
   it: {
+    terT: "Campo",
+    ter: ["Con ostacoli", "Libero"],
     balT: "La tua squadra",
     balP: "Scegli i bottoni con cui giochi. Online li vede anche l'altro.",
     bal: ["Lamponi","Mente","Lavande","Albicocche","Cielo"],
@@ -789,7 +805,7 @@ var PFTX = {
     inL: "Ho segnato il tiro {n} a Calcio. Tu ci riesci?",
     inP: "Ho vinto una partita di Calcio su Pastelo. Gioca anche tu!",
     q: "Quante mosse ti servono?",
-    h: ["Metti il dito su un bottone e tira indietro, come una fionda. Parte dall'altro lato.","Spingi il gomitolo nella tasca in alto. Entra solo il gomitolo, i bottoni no.","Il portiere ha il bordo ondulato. È più pesante e difende meglio.","Si gioca a turno. Vince chi segna per primo 3 gol.","Dopo 40 mosse vince chi è in vantaggio. In parità decide il golden gol."],
+    h: ["Metti il dito su un bottone e tira indietro, come una fionda. Parte dall'altro lato.","Spingi il gomitolo nella tasca in alto. Entra solo il gomitolo, i bottoni no.","Il portiere ha il bordo ondulato. È più pesante e difende meglio.","Si gioca a turno. Vince chi segna per primo 3 gol.","Dopo 40 mosse vince chi è in vantaggio. In parità decide il golden gol.", "Il righello blocca, l’elastico rimanda indietro e la spoletta scorre solo mentre i bottoni si muovono. Il campo cambia dopo ogni gol."],
     sun: "Suoni dei bottoni",
     hin: "Tira lungo la linea indicata, con la stessa forza.",
     pl: "Giocatore",

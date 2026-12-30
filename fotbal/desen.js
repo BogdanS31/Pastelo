@@ -27,6 +27,16 @@
     for (const [u, col] of [[.3, '#f2bd4b'], [1.9, '#fff0bd'], [3.6, '#eeb23c']]) { c.save(); c.rotate(u); c.strokeStyle = col; for (let k = -1; k < 3; k++) { c.beginPath(); c.arc(r * .95, 0, r * (.42 + k * .3 + .3), 1.9, 4.4); c.stroke(); } c.restore(); } c.restore(); c.strokeStyle = '#d99a24'; c.lineWidth = r * .1; cerc(c, 0, 0, r * .96); c.stroke(); c.restore();
   }
   function ac(c, x, y, r) { c.save(); c.translate(x, y); c.strokeStyle = 'rgba(60,45,80,.25)'; c.lineCap = 'round'; c.lineWidth = r * .3; c.beginPath(); c.moveTo(0, 0); c.lineTo(r * 1.5, r * 1.7); c.stroke(); const g = c.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r); g.addColorStop(0, '#fff'); g.addColorStop(.35, '#ff9db0'); g.addColorStop(1, '#e56f8a'); c.fillStyle = g; cerc(c, 0, 0, r); c.fill(); c.restore(); }
+  /* obstacolele: rigla de croitorie, elasticul, suveica pe șina ei; q = cât tremură elasticul (0–1), t = clipa */
+  function bat(c, b, q, t) {
+    const L = Math.sqrt(b.dx * b.dx + b.dy * b.dy), r = b.r, n = Math.max(2, Math.round(2 * L / 12)); c.save();
+    if (b.f === 'm') { const a = Math.sqrt(b.ax * b.ax + b.ay * b.ay) || 1, ux = b.ax / a, uy = b.ay / a, k = a + Math.abs(b.dx * ux + b.dy * uy) + 4; c.beginPath(); c.moveTo(b.x0 - ux * k, b.y0 - uy * k); c.lineTo(b.x0 + ux * k, b.y0 + uy * k); c.lineCap = 'round'; c.strokeStyle = 'rgba(60,45,80,.2)'; c.lineWidth = 7; c.stroke(); c.setLineDash([1, 9]); c.strokeStyle = '#fff'; c.lineWidth = 4; c.stroke(); c.setLineDash([]); }
+    c.translate(b.x, b.y); c.rotate(Math.atan2(b.dy, b.dx)); const cap = (d, w, col) => { c.beginPath(); c.roundRect(-L - w, -w + d, 2 * (L + w), 2 * w, w); c.fillStyle = col; c.fill(); }; cap(4.5, r, 'rgba(60,45,80,.24)');
+    if (b.f === 'b') { cap(0, r, '#d6a24b'); cap(-1.2, r - 1.6, '#fbe3a6'); c.strokeStyle = '#a8752c'; c.lineCap = 'round'; for (let i = 0; i <= n; i++) { const x = -L + 2 * L * i / n; c.lineWidth = 1.7; c.beginPath(); c.moveTo(x, -r + 2.4); c.lineTo(x, i % 2 ? -r + 6.5 : -r + 10); c.stroke(); } }
+    else if (b.f === 'e') { cap(0, r, '#5b86d6'); cap(-1, r - 1.8, '#a9c8fa'); c.beginPath(); for (let i = 0; i <= n * 4; i++) { const x = -L + 2 * L * i / (n * 4), y = (i % 2 ? 1 : -1) * 2.2 + (q ? Math.sin(t / 22) * q * 7 * (1 - x * x / (L * L)) : 0); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.strokeStyle = '#fff'; c.lineWidth = 2.4; c.lineJoin = c.lineCap = 'round'; c.stroke(); for (const s of [-1, 1]) { c.fillStyle = '#5b86d6'; cerc(c, s * L, 0, r + 2.5); c.fill(); c.fillStyle = '#e4eeff'; cerc(c, s * L, -1, r - 2.6); c.fill(); } }
+    else { cap(0, r, '#8a6fd0'); cap(-1.2, r - 1.7, '#cdbcf7'); c.fillStyle = '#ff9db0'; c.beginPath(); c.roundRect(-L * .5, -r + 3.2, L, 2 * r - 7.5, 5); c.fill(); c.strokeStyle = '#ffd3dc'; c.lineWidth = 1.6; for (let x = -L * .5 + 5; x < L * .5 - 2; x += 5) { c.beginPath(); c.moveTo(x, -r + 4.5); c.lineTo(x + 1.5, r - 5.5); c.stroke(); } }
+    c.restore();
+  }
   const cusut = (c, w, cul, l1, l2) => { c.setLineDash([l1 || 13, l2 || 8]); c.lineCap = 'round'; c.save(); c.translate(0, 1.8); c.strokeStyle = 'rgba(50,70,60,.22)'; c.lineWidth = w; c.stroke(); c.restore(); c.strokeStyle = cul; c.lineWidth = w; c.stroke(); c.setLineDash([]); };
   function contur(c) { const { W, H, CR } = M; c.beginPath(); c.moveTo(CR, 0); c.arcTo(W, 0, W, H, CR); c.arcTo(W, H, 0, H, CR); c.arcTo(0, H, 0, 0, CR); c.arcTo(0, 0, W, 0, CR); c.closePath(); }
   /* stofa cu liniile cusute; unitățile sunt cele ale terenului */
@@ -47,5 +57,5 @@
     c.save(); c.scale(.93, .86); c.translate(0, 3); f(); c.setLineDash([9, 6]); c.lineCap = 'round'; c.strokeStyle = E.l; c.lineWidth = 3; c.stroke(); c.restore(); c.fillStyle = E.l; c.beginPath(); c.roundRect(-w - 2, 4, 2 * w + 4, 12, 6); c.fill();
     for (const s of [-1, 1]) { c.fillStyle = '#fff'; cerc(c, s * G, 2, 9); c.fill(); c.fillStyle = E.i; cerc(c, s * G, 2, 5.5); c.fill(); } c.restore();
   }
-  window.PFD = { VX: -15, VY: -82, VW: 530, VH: 964, ECHIPE, nasture, ghem, ac, teren, buzunar, cerc };
+  window.PFD = { VX: -15, VY: -82, VW: 530, VH: 964, ECHIPE, nasture, ghem, ac, bat, teren, buzunar, cerc };
 })();

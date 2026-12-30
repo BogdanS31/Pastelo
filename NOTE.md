@@ -806,3 +806,13 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Numărul de plăci pe rând (`--gc`: 5, 4 sau 6) îl alege `paintNext`, ca ultimul rând să fie cât mai plin. Un joc nou nu mai cere schimbări de grilă; regulile vechi pentru „primul card ține 2 × 2 / un rând” nu mai sunt valabile.
 - „Nou” apare doar pe cele mai noi trei plăci (clasa `nw3`). Sub 1240 px, „1v1” se ascunde pe plăcile gata azi, ca să nu se suprapună cu „Gata azi”.
 - Telefonul, tableta și telefonul pe lat nu s-au schimbat.
+
+## v333 – obstacole la Fotbal și Biliard, Parking 81–120, premii luate cu mâna
+
+- Cerute de Bogdan pe 30 decembrie 2026.
+- **Misiunile, în toate jocurile:** premiul nu mai intră singur. Stă în `pst_prem` (`{ joc: [[ziua, misiunea, indicii, priviri]] }`) până apasă omul „Ia” sau „Ia toate premiile”; rămâne și a doua zi („Din zilele trecute”). `PCH.ia(joc, care)`, `PCH.cate(joc)`, `PCH.semn()`. Semnul: pastila `.pchW` jos, în meniul jocului și pe pagina principală (`PCH.laMisiuni`), plus rândul „Misiunile de azi” colorat (`.are`). `PCH.ev()` întoarce tot cât s-a câștigat, dar rezerva (`pst_bk_…`) nu se schimbă atunci.
+- **Mai puține indicii la jocurile cu niveluri scurte** (`NOI` în `daily.js`: Parking, Biliard, Golf, Fotbal, Pe fir, Steaguri): misiunile dau 1 / 1 / 2, nu 2 / 4 / 8. La Parking, Biliard, Golf și Fotbal e un singur indiciu gratuit la fiecare nivel (`LIB()`), trei la provocarea zilei. Ce au strâns deja oamenii rămâne al lor.
+- **Fotbal:** `API` 2. Corpuri noi în `motor.js`: riglă (`b`), elastic (`e`), suveică (`m`, se plimbă doar cât se mișcă ceva, se întoarce din ce stă pe loc). Șase terenuri simetrice (`TER`), altul după fiecare gol; se pot opri din meniu (`fo_ter`). Online: canalele `pastelo-fo2-…`, terenul îl alege gazda (`t`). Fără obstacole, mersul e identic cu cel vechi.
+- **Biliard:** `API` 2. Nivelurile 101–140 (`ob` în `niveluri.js`): cretă (`c`), tac scurt (`t`), tac care se plimbă (`m`). Stau pe listă, `l.ob = M.obst(n.ob)`, și `copie()` le duce mai departe; fără `ob` fizica e identică (verificat pe 149 de lovituri), deci duelul nu s-a schimbat.
+- **Parking:** `PKM.API` 3. `PKN.n` = capitolele 9–12 (Labirint, Bariere, Cu bilete, Expert), făcute de `tools/parking/gen_nou.js`, după `gen.js` și `gen_tir.js`. Salvate în `pst_pk_lv` cu numerele 100–139 (80–99 sunt tirurile); pe ecran sunt nivelurile 81–120 (`nrE`, `NIV`). Bariera (`f: "b"` în `mers`) stă pe loc până la prima mișcare și nu coboară peste mașină. Biletele (`bil`): fără ele parcarea nu se încheie. Contează și ele la garaj (`grele()`).
+- Volanul lăsat din mână se întoarce singur la mijloc. Cu mouse-ul se întoarce abia după ce ridici și de pe pedală, altfel nu le-ai putea folosi pe rând. Bara rămâne unde o lași.

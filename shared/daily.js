@@ -4,7 +4,8 @@
               PCH.bank() / PCH.take() – premiile strânse;  PCH.paint() – la deschiderea meniului
      pagina principală:  PCH.sum() → { a, b }  și  PCH.hub([{ g, name, icon, href }]) – fereastra cu toate jocurile; apăsarea duce la <joc>?mis=<nr>
      misiune = { k: cheia textului, p: { n, t }, ok: fn(e) → bool } sau { k, p, n: cât trebuie strâns, add: fn(e) → număr } sau { k, day: 1 }
-   Chei: pst_mis_<joc> = { d, ok: [0/1 × 7], c: [strâns × 7] }, pst_bk_<joc> (la Puzzle pst_pz_bk) = câte premii are. Premiile nu se folosesc la duel. */
+   Chei: pst_mis_<joc> = { d, ok: [0/1 × 7], c: [strâns × 7] }, pst_bk_<joc> (la Puzzle pst_pz_bk) = câte premii are. Premiile nu se folosesc la duel.
+   Din v333 premiile nu mai intră singure: stau în pst_prem până apasă omul „Ia” (ia(), semn()). */
 (function () {
   // pagina principală se întoarce la cartonașul jocului din care ieși
   try { var lg = /\/(blocuri|cuvinte|nuante|suma10|puzzle|picaturi|trio|noua|schite|parking|biliard|golf|fotbal|pefir|steaguri|xo)\//.exec(location.pathname); if (lg) sessionStorage.setItem("pst_lastg", lg[1]); } catch (e) {}
@@ -197,20 +198,43 @@
   function takeEye() { var v = eyes(); if (v <= 0) return false; set("bk_nu_e", v - 1); return true; }
   function give(g, v) { set(bk(g), Math.min(99, bank(g) + v)); }   // cadou din panoul admin (shared/cadou.js)
   function unit(g) { return UNIT[g || C.g] || "h"; }
-  function gift(g, m) { return (unit(g) === "s" ? [1, 2, 4] : [2, 4, 8])[m && m.z || 0]; }   // mai grea = mai mult
+  /* jocurile cu niveluri scurte: misiunile se împlinesc repede, deci premii mici */
+  var NOI = { parking: 1, biliard: 1, golf: 1, fotbal: 1, pefir: 1, steaguri: 1 };
+  function gift(g, m) { return (NOI[g] ? [1, 1, 2] : unit(g) === "s" ? [1, 2, 4] : [2, 4, 8])[m && m.z || 0]; }   // mai grea = mai mult
   function text(m, o, i) {
     var x = L(), p = m.p || {}, s = x[m.k], t = p.t; if (p.n % 100 > 0 && p.n % 100 < 20 && (window.PL === undefined || (PL.code || "ro") === "ro")) s = s.replace("{n} de ", "{n} ");
     if (m.m) t = (get("pz_ls", {}) || {})[m.m] || (m.m === "fire" ? 20 : 30);   // timpul crește cu nivelul; îl scrie Puzzle
     s = s.replace("{n}", num(p.n)).replace("{m}", p.m).replace("{t}", mmss(t || 0)).replace("{l}", m.m ? x.pm[m.m === "fire" ? 1 : 0] : x.lv[m.lv || 0]); return s + (m.add && m.n > 1 && !o.ok[i] ? " · " + num(Math.min(m.n, o.c[i])) + "/" + num(m.n) : "");
   }
 
-  var last = [0, 0];
-  function settle(g, e) {   // ce misiuni s-au împlinit acum; întoarce cât s-a câștigat
-    var o = st(g), w = 0, ch = false, eye = 0;
-    today(g).forEach(function (m, i) { if (o.ok[i]) return; var y; if (m.day) y = dayOk(g); else if (!e) return; else if (m.add) { var v = +m.add(e) || 0; if (v) { o.c[i] += v; ch = true; } y = o.c[i] >= m.n; } else y = !!m.ok(e); if (y) { o.ok[i] = 1; var am = gift(g, m); w += am; if (m.u) eye += am; ch = true; } });
-    if (ch) set("mis_" + g, o); if (w > eye) set(bk(g), Math.min(99, bank(g) + w - eye)); if (eye) set("bk_nu_e", Math.min(99, eyes() + eye)); last = [w - eye, eye]; return w;
+  /* premiile câștigate și neluate încă: pst_prem = { joc: [[ziua, a câta misiune, câte indicii (rotiri, salvări), câte priviri la grilă]] }. Rămân și a doua zi, până apasă omul pe ele. */
+  function prem() { var o = get("prem", {}); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; }
+  function neluate(g) { var l = prem()[g]; return Array.isArray(l) ? l.filter(function (q) { return Array.isArray(q) && q.length === 4; }) : []; }
+  function cate(g) { return g ? neluate(g).length : Object.keys(prem()).reduce(function (a, k) { return a + neluate(k).length; }, 0); }
+  function areP(g, i) { return neluate(g).some(function (q) { return q[0] === day() && q[1] === i; }); }
+  function ia(g, vrea) {   // ia premiile alese de vrea(q); fără vrea, pe toate ale jocului
+    var a = 0, b = 0, rest = neluate(g).filter(function (q) { if (vrea && !vrea(q)) return true; a += +q[2] || 0; b += +q[3] || 0; return false; }), P = prem(); if (!a && !b) return 0;
+    if (rest.length) P[g] = rest; else delete P[g]; set("prem", P); if (a) set(bk(g), Math.min(99, bank(g) + a)); if (b) set("bk_nu_e", Math.min(99, eyes() + b));
+    if (C && C.g === g && C.won) try { C.won(); } catch (e) {} semn(); return a + b;
   }
-  function ev(e) { if (!C) return 0; var w = settle(C.g, e); if (w) { if (!C.quiet) flash(w); if (C.won) C.won(); } return w; }
+  var CAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 11.500h15V19a1.500 1.500 0 0 1-1.500 1.500H6A1.500 1.500 0 0 1 4.500 19zM3.500 8h17v3.500h-17zM12 8v12.500M12 8C10.500 4 6.500 3.500 6.500 6c0 1.700 2.500 2 5.500 2zM12 8c1.500-4 5.500-4.500 5.500-2 0 1.700-2.500 2-5.500 2z"/></svg>';
+  var PR = { ro: ["Ia", "Ia toate premiile", "Premii de luat: {n}", "Din zilele trecute", "Misiune reușită! Premiul te așteaptă la misiuni."], en: ["Get", "Get all prizes", "Prizes to collect: {n}", "From earlier days", "Mission complete! Your prize is waiting in missions."], ru: ["Забрать", "Забрать все призы", "Призов ждёт: {n}", "За прошлые дни", "Задание выполнено! Приз ждёт в заданиях."], es: ["Coger", "Coger todos los premios", "Premios por recoger: {n}", "De días anteriores", "¡Misión cumplida! Tu premio te espera en misiones."],
+    pt: ["Pegar", "Pegar todos os prêmios", "Prêmios para pegar: {n}", "De dias anteriores", "Missão cumprida! O prêmio espera por você nas missões."], fr: ["Prendre", "Prendre tous les prix", "Prix à prendre : {n}", "Des jours passés", "Mission réussie ! Ton prix t'attend dans les missions."], de: ["Holen", "Alle Preise holen", "Preise zum Abholen: {n}", "Von früheren Tagen", "Mission geschafft! Dein Preis wartet bei den Missionen."], it: ["Prendi", "Prendi tutti i premi", "Premi da ritirare: {n}", "Dei giorni scorsi", "Missione compiuta! Il premio ti aspetta nelle missioni."] };
+  function T(i, n) { return (PR[(window.PL && PL.code) || "ro"] || PR.en)[i].replace("{n}", n); }
+  /* semnul: o pastilă jos, în meniul jocului și pe pagina principală, cât timp sunt premii de luat; apăsată, deschide misiunile */
+  var pst = null, laMis = null;
+  function semn() {
+    var n = C ? cate(C.g) : laMis ? cate() : 0; document.documentElement.classList.toggle("arePr", n > 0);
+    if (!n) { if (pst) pst.hidden = true; return; } css();
+    if (!pst) { pst = document.createElement("button"); pst.type = "button"; pst.className = "pchW"; pst.innerHTML = "<i>" + CAD + "</i><span></span>"; pst.onclick = function () { if (laMis) return laMis(); var r = document.querySelector(".mR .misR"); if (r) r.click(); else open(); }; (C && document.getElementById("menu") || document.body).appendChild(pst); }
+    pst.hidden = false; pst.lastChild.textContent = T(2, n);
+  }
+  function settle(g, e) {   // ce misiuni s-au împlinit acum; întoarce cât s-a câștigat
+    var o = st(g), w = 0, ch = false, pun = [];
+    today(g).forEach(function (m, i) { if (o.ok[i]) return; var y; if (m.day) y = dayOk(g); else if (!e) return; else if (m.add) { var v = +m.add(e) || 0; if (v) { o.c[i] += v; ch = true; } y = o.c[i] >= m.n; } else y = !!m.ok(e); if (y) { o.ok[i] = 1; var am = gift(g, m); w += am; pun.push([o.d, i, m.u ? 0 : am, m.u ? am : 0]); ch = true; } });
+    if (ch) set("mis_" + g, o); if (pun.length) { var P = prem(); P[g] = (P[g] || []).concat(pun).slice(-60); set("prem", P); } return w;
+  }
+  function ev(e) { if (!C) return 0; var w = settle(C.g, e); if (w) { if (!C.quiet) flash(); semn(); if (box) fill(box); } return w; }
   function take() { var v = bank(); if (v <= 0) return false; set(bk(C.g), v - 1); return true; }
 
   function css() {
@@ -219,37 +243,44 @@
       ".pchL{display:grid;gap:8px}.pchL button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:14px;line-height:1.25;text-align:left;cursor:pointer}.pchL button:active:not(:disabled){transform:scale(.985)}.pchL button:disabled{cursor:default;opacity:1}" +
       ".pchL .ck{flex:none;width:24px;height:24px;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 2.5px var(--cell);display:grid;place-items:center}.pchL .ck svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}.pchL .ok .ck{background:#57b98a;box-shadow:none}.pchL .ok .ck svg{opacity:1}.pchL .tx{flex:1;min-width:0}.pchL .ok .tx{color:var(--mut)}" +
       ".pchP{flex:none;display:inline-flex;align-items:center;gap:3px;font-style:normal;font-weight:900;font-size:13px;padding:4px 9px 4px 7px;border-radius:99px;background:#fff0c9;color:#7a5510}.pchP svg,.pchF svg,.pchB svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.pchL .ok .pchP{opacity:.5}.pchL .z1 .tx small,.pchL .z2 .tx small{display:table;margin:0 0 3px;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:900;line-height:1.45;background:#ffe3c9;color:#8a4a12}.pchL .z2 .tx small{background:#ffd3dc;color:#9a2f4b}.pchL .z2 .pchP{background:#e6defa;color:#5a47a8}.pchL .ok .tx small{opacity:.55}.pchN{margin:10px 0 0!important;font-weight:800!important;font-size:13px!important;color:var(--mut)}.pchN[hidden]{display:none}" +
-      ".pchF{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-90px);z-index:450;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 28px);padding:11px 18px;border-radius:99px;background:#dff6ea;color:#24694a;font-weight:900;font-size:15px;box-shadow:0 6px 22px rgba(40,60,50,.22);transition:transform .45s cubic-bezier(.3,1.35,.5,1);pointer-events:none}.pchF.on{transform:translate(-50%,0)}.pchF i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:11px;background:#57b98a;color:#fff}.pchF i svg{width:13px;height:13px;stroke-width:3.6}" +
+      ".pchF{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-90px);z-index:450;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 28px);padding:11px 18px;border-radius:99px;background:#dff6ea;color:#24694a;font-weight:900;font-size:15px;box-shadow:0 6px 22px rgba(40,60,50,.22);transition:transform .45s cubic-bezier(.3,1.35,.5,1);pointer-events:none}.pchF.on{transform:translate(-50%,0)}.pchF i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:11px;background:#57b98a;color:#fff}.pchF i svg{width:15px;height:15px;stroke-width:2.4}" +
       ".pchM{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:16px;background:rgba(40,32,58,.45)}.pchM.on{display:grid}.pchM>div{width:min(94vw,390px);max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:26px;padding:20px}.pchM h3{margin:0 0 4px;font-size:22px;font-weight:900;text-align:center}.pchM p{margin:0 0 14px;color:var(--mut);font-weight:700;font-size:14px;text-align:center}.pchM .pchX{display:block;width:100%;margin-top:14px;padding:12px;border:0;border-radius:99px;background:var(--cell);color:var(--ink);font:inherit;font-weight:900;font-size:16px;cursor:pointer}" +
-      ".pchB{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:300px;padding:10px 16px;border:0;border-radius:99px;background:var(--card);color:var(--ink);font:inherit;font-weight:900;font-size:15px;box-shadow:0 2px 10px var(--sh);cursor:pointer}.pchB:active{transform:scale(.98)}.pchB em{font-style:normal;font-size:13px;padding:2px 9px;border-radius:99px;background:#fff0c9;color:#7a5510}@media(prefers-reduced-motion:reduce){.pchF{transition:none}}" +
+      ".pchB{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:300px;padding:10px 16px;border:0;border-radius:99px;background:var(--card);color:var(--ink);font:inherit;font-weight:900;font-size:15px;box-shadow:0 2px 10px var(--sh);cursor:pointer}.pchB:active{transform:scale(.98)}.pchB em{font-style:normal;font-size:13px;padding:2px 9px;border-radius:99px;background:#fff0c9;color:#7a5510}" +
+      ".pchL .pchT,.pchH .pchT{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;padding:11px 14px;border:0;border-radius:99px;background:#f58ea0;color:#4a1626;font:inherit;font-weight:900;font-size:16px;cursor:pointer;transition:transform .16s ease-out}.pchL .pchT:active,.pchH .pchT:active,.pchW:active{transform:scale(.97)}.pchT svg,.pchW svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}" +
+      ".pchL .ia{box-shadow:inset 0 0 0 2.5px #f58ea0}.pchL .ok.ia .tx{color:var(--ink)}.pchL .ok.ia .pchP,.pchL .ok.ia .tx small{opacity:1}.pchIa{flex:none;font-style:normal;font-weight:900;font-size:14px;padding:8px 14px;border-radius:99px;background:#f58ea0;color:#4a1626}" +
+      ".pchW{position:fixed;left:0;right:0;margin:0 auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);min-height:52px;padding:8px 20px 8px 9px;border:0;border-radius:99px;background:#f58ea0;color:#4a1626;font:inherit;font-weight:900;font-size:16px;box-shadow:0 8px 26px rgba(120,40,70,.35);cursor:pointer;transition:transform .16s ease-out;animation:pchI .28s cubic-bezier(.23,1,.32,1)}.pchW[hidden]{display:none}.pchW i{display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#fff;color:#c4476a}@keyframes pchI{from{opacity:0;translate:0 24px}}html.arePr #menu .in{padding-bottom:92px!important}.mod.on~.pchW,#menu:has(.mod.on) .pchW,body:has(.pchM.on) .pchW,body:has(.mod.on) .pchW{display:none}" +
+      ".pchB.are em,.pchG.are .ct{background:#f58ea0!important;color:#4a1626!important}.pchG.are .ct{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px}.pchG.are .ct svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}@media(prefers-reduced-motion:reduce){.pchF,.pchW{transition:none;animation:none}}" +
       ".pchH{display:grid;gap:8px}.pchG{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px 9px 9px;border:0;border-radius:18px;background:var(--bg);color:var(--ink);font:inherit;font-weight:900;font-size:16px;text-align:left;cursor:pointer}.pchG .ic{flex:none;position:relative;width:42px;height:42px}.pchG .ic>*{position:absolute;left:-11px;top:-11px;width:64px!important;height:64px!important;border-radius:20px!important;padding:9px!important;background:var(--card)!important;transform:scale(.66)}.pchG .ic svg{width:46px!important;height:46px!important;margin:0!important}.pchG .ic *{animation:none!important}.pchL .pchS{padding:7px 10px 7px 7px}.pchS .tx{flex:1;min-width:0}.pchS small{display:block;font-size:12px;font-weight:800;color:var(--mut);line-height:1.2}.pchG .words i:not([style*=background]){background:var(--cell)}.pchG .nm{flex:1;min-width:0}.pchG .dt{display:flex;gap:4px;margin-top:5px}.pchG .dt i{width:12px;height:6px;border-radius:3px;background:var(--cell)}.pchG .dt i.on{background:#57b98a}.pchG .go{flex:none;width:18px;height:18px;fill:none;stroke:var(--mut);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.pchG[aria-expanded=true] .go{transform:rotate(90deg)}.pchG .ct{flex:none;color:var(--mut);font-weight:800;font-size:14px}.pchH .pchL{padding:0 0 8px 6px}.pchH .pchL[hidden]{display:none}";
     document.head.appendChild(s);
   }
   var fH = null;
-  function flash(w) { css(); var f = document.querySelector(".pchF"); if (!f) { f = document.createElement("div"); f.className = "pchF"; f.setAttribute("role", "status"); document.body.appendChild(f); f.offsetWidth; } f.innerHTML = "<i>" + TICK + "</i><span></span>"; f.lastChild.textContent = L().ok.replace("{r}", [last[0] && L()[unit()].replace(/\d+/, last[0]), last[1] && L().e.replace(/\d+/, last[1])].filter(Boolean).join(", ")); f.classList.add("on"); clearTimeout(fH); fH = setTimeout(function () { f.classList.remove("on"); }, 3400); }
+  function flash() { css(); var f = document.querySelector(".pchF"); if (!f) { f = document.createElement("div"); f.className = "pchF"; f.setAttribute("role", "status"); document.body.appendChild(f); f.offsetWidth; } f.innerHTML = "<i>" + CAD + "</i><span></span>"; f.lastChild.textContent = T(4); f.classList.add("on"); clearTimeout(fH); fH = setTimeout(function () { f.classList.remove("on"); }, 4200); }
 
   function left() { return L().bank[{ h: 0, r: 1, s: 2 }[unit()]].replace("{n}", bank()); }   // „Salvări strânse: 3”
-  function rows(box, g, go) {   // rândurile cu misiunile unui joc
-    var o = st(g); box.textContent = "";
+  function rows(box, g, go, dupa) {   // rândurile cu misiunile unui joc; întâi butonul care ia tot, apoi premiile rămase din alte zile
+    var o = st(g), n = neluate(g), v = n.filter(function (q) { return q[0] !== day(); }); box.textContent = "";
+    if (n.length > 1 && C) { var tt = document.createElement("button"); tt.type = "button"; tt.className = "pchT"; tt.innerHTML = CAD + "<span></span>"; tt.lastChild.textContent = T(1); tt.onclick = function () { ia(g); dupa(); }; box.appendChild(tt); }
+    if (v.length) { var vb = document.createElement("button"), sm = function (k) { return v.reduce(function (a, q) { return a + (+q[k] || 0); }, 0); }; vb.type = "button"; vb.className = "ok ia"; vb.innerHTML = '<span class="ck">' + TICK + '</span><span class="tx"></span><i class="pchP">' + svg(IC[unit(g)]) + "+" + (sm(2) + sm(3)) + '</i><i class="pchIa"></i>'; vb.children[1].textContent = T(3); vb.lastChild.textContent = T(0); vb.onclick = function () { ia(g, function (q) { return q[0] !== day(); }); dupa(); }; box.appendChild(vb); }
     today(g).forEach(function (m, i) {
-      var b = document.createElement("button"), ok = !!o.ok[i]; b.type = "button"; b.className = ok ? "ok" : ""; b.disabled = ok; b.innerHTML = '<span class="ck">' + TICK + '</span><span class="tx"></span><i class="pchP">' + svg(IC[m.u || unit(g)]) + "+" + gift(g, m) + "</i>"; b.className += " z" + m.z; if (m.z) b.children[1].innerHTML = "<small></small>"; if (m.z) b.children[1].firstChild.textContent = L().tr[m.z]; b.children[1].appendChild(document.createTextNode(text(m, o, i)));
-      b.onclick = function () { go(m, i); }; box.appendChild(b);
+      var b = document.createElement("button"), ok = !!o.ok[i]; b.type = "button"; b.className = ok ? "ok" : ""; b.disabled = ok; b.innerHTML = '<span class="ck">' + TICK + '</span><span class="tx"></span><i class="pchP">' + svg(IC[m.u || unit(g)]) + "+" + gift(g, m) + "</i>"; b.className += " z" + m.z; var de = ok && areP(g, i); if (de) { b.disabled = false; b.className += " ia"; b.insertAdjacentHTML("beforeend", '<i class="pchIa"></i>'); b.lastChild.textContent = T(0); } if (m.z) b.children[1].innerHTML = "<small></small>"; if (m.z) b.children[1].firstChild.textContent = L().tr[m.z]; b.children[1].appendChild(document.createTextNode(text(m, o, i)));
+      b.onclick = function () { if (de) { ia(g, function (q) { return q[0] === day() && q[1] === i; }); return dupa(); } go(m, i); }; box.appendChild(b);
     });
+    var pr = box.querySelector(".ok, .z0, .z1, .z2"); [].slice.call(box.querySelectorAll(".ia")).forEach(function (e) { if (pr && pr !== e) box.insertBefore(e, box.querySelector("button:not(.pchT):not(.ia)")); });
   }
   function done(g) { return st(g).ok.filter(Boolean).length; }
   var SHOW = 3, more = false;
   function fill(el) {
     var x = L(), u = x.un[{ h: 0, r: 1, s: 2 }[unit()]]; el.querySelector("h3").textContent = x.t; el.querySelector("p").textContent = unit() === "s" ? x.ps : C.g === "nuante" ? x.pe : x.p.replace("{r}", u);
-    var g = el.querySelector(".pchL"), b = el.querySelector(".pchMo"); rows(g, C.g, function (m) { if (mod) mod.classList.remove("on"); C.go(m); });
+    var g = el.querySelector(".pchL"), b = el.querySelector(".pchMo"); rows(g, C.g, function (m) { if (mod) mod.classList.remove("on"); C.go(m); }, function () { paint(); }); el.classList.toggle("are", cate(C.g) > 0); el.dataset.pr = cate(C.g) ? T(2, cate(C.g)) : "";
     if (b) {   // în meniul jocului: întâi cele nefăcute, trei la vedere, restul sub „Mai multe”
-      [].slice.call(g.children).filter(function (e) { return e.disabled; }).forEach(function (e) { g.appendChild(e); }); [].forEach.call(g.children, function (e, i) { e.hidden = !more && i >= SHOW; });
+      [].slice.call(g.children).filter(function (e) { return e.disabled; }).forEach(function (e) { g.appendChild(e); }); [].forEach.call(g.children, function (e, i) { e.hidden = !more && i >= SHOW && !e.classList.contains("ia"); });
       b.innerHTML = "<span></span>" + (more ? "" : "<em>" + (N - SHOW) + "</em>") + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg>'; b.firstChild.textContent = more ? x.le : x.mo; b.setAttribute("aria-expanded", more); el.querySelector(".pchC").textContent = done(C.g) + "/" + N;
     }
     var e = el.querySelector(".pchN"); var ey = C.g === "nuante" ? eyes() : 0; e.hidden = !bank() && !ey; e.textContent = [bank() && left(), ey && x.be.replace("{n}", ey)].filter(Boolean).join(" · ");
   }
   function paint() {
-    if (!C) return; if (today().some(function (m, i) { return m.day && !st().ok[i]; }) && dayOk(C.g)) ev(null);
-    if (box) fill(box); if (pill) { pill.innerHTML = STAR + "<span></span><em>" + done(C.g) + "/" + N + "</em>"; pill.children[1].textContent = L().t; } if (mod && mod.classList.contains("on")) fill(mod.firstChild);
+    semn(); if (!C) return; if (today().some(function (m, i) { return m.day && !st().ok[i]; }) && dayOk(C.g)) ev(null);
+    if (box) fill(box); if (pill) { pill.innerHTML = STAR + "<span></span><em>" + done(C.g) + "/" + N + "</em>"; pill.children[1].textContent = L().t; pill.classList.toggle("are", cate(C.g) > 0); } if (mod && mod.classList.contains("on")) fill(mod.firstChild);
   }
   function modal(cls) {
     if (!mod) { mod = document.createElement("div"); mod.className = "pchM"; mod.innerHTML = '<div role="dialog" aria-modal="true"><h3></h3><p></p><div class="' + cls + '"></div><div class="pchN" hidden></div><button class="pchX" type="button"></button></div>'; mod.addEventListener("click", function (e) { if (e.target === mod || e.target.className === "pchX") mod.classList.remove("on"); }); document.addEventListener("keydown", function (e) { if (e.key === "Escape") mod.classList.remove("on"); }); document.body.appendChild(mod); }
@@ -265,14 +296,15 @@
     x.slice(0, k).forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.className = "pchG pchS"; b.innerHTML = '<span class="ic" aria-hidden="true"></span><span class="tx"><small></small><span></span></span><i class="pchP">' + svg(IC[c.m.u || unit(c.q.g)]) + "+" + gift(c.q.g, c.m) + "</i>"; if (c.q.icon) b.firstChild.appendChild(c.q.icon); b.children[1].firstChild.textContent = c.q.name; b.children[1].lastChild.textContent = text(c.m, st(c.q.g), c.i); b.onclick = function () { location.href = c.q.href + "?mis=" + c.i; }; el.appendChild(b); });
   }
   var openG = null;
-  function sum() { var a = 0, b = 0; Object.keys(POOL).forEach(function (g) { settle(g, null); a += done(g); b += N; }); return { a: a, b: b, t: L().t, s: L().hb.replace("{a}", a).replace("{b}", b) }; }
+  function sum() { var a = 0, b = 0; Object.keys(POOL).forEach(function (g) { settle(g, null); a += done(g); b += N; }); return { a: a, b: b, t: L().t, s: cate() ? T(2, cate()) : L().hb.replace("{a}", a).replace("{b}", b), pr: cate() }; }
   function hub(L0) {
     css(); var x = L(), el = modal("pchH"), h = el.querySelector(".pchH"); el.querySelector("h3").textContent = x.t; el.querySelector("p").textContent = x.hp; h.textContent = "";
-    if (!openG || !L0.some(function (q) { return q.g === openG; })) { var f = L0.filter(function (q) { return done(q.g) < N; })[0]; openG = f ? f.g : ""; }
-    L0.forEach(function (q) {
+    if (!openG || !L0.some(function (q) { return q.g === openG; })) { var f = L0.filter(function (q) { return cate(q.g); })[0] || L0.filter(function (q) { return done(q.g) < N; })[0]; openG = f ? f.g : ""; }
+    if (cate() > 1) { var ta = document.createElement("button"); ta.type = "button"; ta.className = "pchT"; ta.innerHTML = CAD + "<span></span>"; ta.lastChild.textContent = T(1); ta.onclick = function () { L0.forEach(function (q) { ia(q.g); }); hub(L0); if (window.paintMis) window.paintMis(); }; h.appendChild(ta); }
+    L0.slice().sort(function (a, b) { return (cate(b.g) > 0) - (cate(a.g) > 0); }).forEach(function (q) {
       var b = document.createElement("button"), l = document.createElement("div"), a = done(q.g), on = q.g === openG, o = st(q.g); b.type = "button"; b.className = "pchG"; b.setAttribute("aria-expanded", on); b.innerHTML = '<span class="ic" aria-hidden="true"></span><span class="nm"><span></span><span class="dt"></span></span><span class="ct">' + a + "/" + N + '</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
       if (q.icon) b.children[0].appendChild(q.icon); b.children[1].firstChild.textContent = q.name; o.ok.slice().sort(function (y, z) { return z - y; }).forEach(function (y) { b.children[1].lastChild.insertAdjacentHTML("beforeend", y ? '<i class="on"></i>' : "<i></i>"); });
-      l.className = "pchL"; l.hidden = !on; rows(l, q.g, function (m, i) { location.href = q.href + "?mis=" + i; });
+      l.className = "pchL"; l.hidden = !on; rows(l, q.g, function (m, i) { location.href = q.href + "?mis=" + i; }, function () { openG = q.g; hub(L0); if (window.paintMis) window.paintMis(); }); var np = cate(q.g); if (np) { b.classList.add("are"); b.querySelector(".ct").innerHTML = CAD + np; }
       b.onclick = function () { var was = l.hidden; [].forEach.call(h.querySelectorAll(".pchL"), function (e) { e.hidden = true; }); [].forEach.call(h.querySelectorAll(".pchG"), function (e) { e.setAttribute("aria-expanded", "false"); }); l.hidden = !was; b.setAttribute("aria-expanded", was); openG = was ? q.g : ""; if (was && l.scrollIntoView) l.scrollIntoView({ block: "nearest" }); };
       h.appendChild(b); h.appendChild(l);
     });
@@ -282,11 +314,11 @@
     C = o; css();
     if (o.btn) { pill = document.createElement("button"); pill.type = "button"; pill.className = "pchB"; pill.onclick = function () { if (o.click) o.click(); open(); }; o.after.insertAdjacentElement("afterend", pill); }
     else if (o.after) { box = document.createElement("div"); box.className = "card mCard"; box.id = "mMis"; box.innerHTML = '<em class="pchC"></em><h3></h3><p></p><div class="pchL"></div><button type="button" class="pchMo"></button><div class="pchN" hidden></div>'; box.querySelector(".pchMo").onclick = function () { more = !more; fill(box); }; o.after.insertAdjacentElement("afterend", box); }
-    paint(); addEventListener("storage", function (e) { if (!e.key || /^pst_(mis|bk|pz_bk)/.test(e.key)) paint(); });
+    paint(); addEventListener("storage", function (e) { if (!e.key || /^pst_(mis|bk|pz_bk|prem)/.test(e.key)) paint(); });
     // venit din pagina principală, din fereastra cu toate misiunile: pornește direct misiunea aleasă
     var q = (location.search.match(/[?&]mis=([0-9])(?:&|$)/) || [])[1];
     if (q !== undefined) { try { history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])mis=[^&]*(&|$)/, function (a, b, c) { return c ? b : ""; }) + location.hash); } catch (e) {} var go = function () { setTimeout(function () { if (!st().ok[+q]) C.go(today()[+q]); }, 150); }; if (document.readyState === "complete") go(); else addEventListener("load", go); }
   }
 
-  window.PCH = { init: init, ev: ev, bank: bank, left: left, take: take, eyes: eyes, takeEye: takeEye, give: give, paint: paint, open: open, sum: sum, hub: hub, next: next, star: function () { return STAR; }, today: today, state: st, _text: function (m) { return text(m, { ok: zero(), c: zero() }, 0); }, _tx: TX, _pool: POOL };
+  window.PCH = { cate: cate, msg: function () { return T(4); }, ia: ia, semn: semn, laMisiuni: function (f) { laMis = f; semn(); }, init: init, ev: ev, bank: bank, left: left, take: take, eyes: eyes, takeEye: takeEye, give: give, paint: paint, open: open, sum: sum, hub: hub, next: next, star: function () { return STAR; }, today: today, state: st, _text: function (m) { return text(m, { ok: zero(), c: zero() }, 0); }, _tx: TX, _pool: POOL };
 })();

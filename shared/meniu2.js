@@ -47,7 +47,7 @@
   (C.randuri || []).forEach(function (id) { R.appendChild($(id)); $(id).insertAdjacentHTML("beforeend", ch); });
   function misiuni(x) {
     var m = foaie("foM"), b = rand('<svg viewBox="0 0 24 24"><path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10M4 6.5l1.200 1.200L7 5.5M4 12l1.200 1.200L7 11M4 17.5l1.200 1.200 1.800-2.200"/></svg>', m.open), e = b.querySelector("em"); m.firstChild.appendChild(x); R.insertBefore(b, R.firstChild); e.hidden = false;
-    urmareste(x, function () { b.querySelector("b").textContent = x.querySelector("h3").textContent; e.textContent = x.querySelector(".pchC").textContent; });
+    urmareste(x, function () { b.querySelector("b").textContent = x.querySelector("h3").textContent; e.textContent = x.querySelector(".pchC").textContent; var a = x.classList.contains("are"), z = b.querySelector("small"); b.classList.toggle("are", a); z.hidden = !a; z.textContent = a ? x.dataset.pr : ""; }); b.classList.add("misR");
   }
   function vine() { var x = $("mMis"), l = $("bLive"); if (x && !x.closest(".foM")) misiuni(x); if (l && l.parentNode !== P) P.insertBefore(l, P.children[1] || null); }
   new MutationObserver(vine).observe(IN, { childList: true, subtree: true }); vine();
