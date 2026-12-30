@@ -826,3 +826,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - `shared/nozoom.js` (în toate jocurile și pe pagina principală): a doua atingere apropiată (sub 500 ms, sub 60 px) primește `preventDefault` chiar la `touchstart`; „click”-ul pierdut e trimis de noi la `touchend`, cu `detail: 1`. Dacă un buton pare să nu răspundă la apăsări rapide, aici e primul loc de verificat.
 - Paginile de text (termeni, prețuri, confidențialitate) nu încarcă fișierul: acolo textul rămâne selectabil.
+
+## v336 – Parking: parcări mari și diferite, cu imaginea care merge după mașină
+
+- Cerut de Bogdan pe 30 decembrie: „foarte multe niveluri erau aceleași… poți face parcarea mai mare, dar să se vadă doar când treci pe acolo”. Nivelurile 1–80 vin acum din `PKN.m` (`tools/parking/gen_mari.js`, rulat ultimul): un număr trimite la o parcare mică din `PKN.c`, restul sunt parcări mari. `PKN.c` rămâne neschimbat, de acolo ia duelul. Provocarea zilei, tirurile și 81–120 nu s-au schimbat. Stelele rămân legate de număr.
+- Locurile (`q`): `m` mall, `n` plajă, `z` zăpadă, `g` garaj subteran întunecat, `o` oraș (și livrări, k 25), `p` port, `f` pădure, `s` poligon, `l` poduri. `v: 1` = „caută locul”: fără săgeată și fără punct pe hartă. Două la rând nu au niciodată același loc.
+- Motor (`API` 4): `N.W`, `N.H`; `PKM.lume(N)` spune marginile și se cheamă în `begin`. Zidurile au un fel (`s`): a apă, k container, g curte, l beton, r rulotă. Cercuri noi: `u` umbrelă, `e` brad, `o` om de zăpadă.
+- Ecran (`panza` cu `mare`): straturile sunt cât toată parcarea (cel mult 4,2 milioane de pixeli fiecare, golite la schimbarea nivelului, altfel iPhone-ul rămâne fără memorie), pânza e fereastra. `camera()` urmărește mașina și ține minte pe unde ai fost (`J.vaz`), `peDeasupra()` desenează întunericul, săgeata și harta mică.

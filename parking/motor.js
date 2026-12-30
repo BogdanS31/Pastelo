@@ -29,7 +29,9 @@
   }
   /* remorca tirului; pentru celelalte, chiar mașina */
   const rem = A => { const T = A.tip === 'tir' && TIP.tir; return T ? { x: A.x - Math.cos(A.a) * T.ax / 2 + Math.cos(A.c) * T.R.o, y: A.y - Math.sin(A.a) * T.ax / 2 + Math.sin(A.c) * T.R.o, a: A.c, L: T.R.L, l: T.R.l } : A; };
-  const inAfara = (A, m = 0) => colt(A, m).some(([x, y]) => x < BORD || y < BORD || x > W - BORD || y > H - BORD);
+  /* parcările mari (n.w × n.h) sunt cât vor ele, iar imaginea merge după mașină; lume(N) spune cât e parcarea în care se joacă */
+  let LW = W, LH = H; const lume = N => { LW = N && N.W || W; LH = N && N.H || H; };
+  const inAfara = (A, m = 0) => colt(A, m).some(([x, y]) => x < BORD || y < BORD || x > LW - BORD || y > LH - BORD);
   /* ce atinge mașina: 'bord', un obiect sau null */
   function atinge(A, ob, m = 0) {
     if (A.tip === 'tir') { const { tip, ...cap } = A; return atinge(cap, ob, m) || atinge(rem(A), ob, m); }
@@ -67,12 +69,12 @@
   /* un nivel scris scurt -> obiecte; o = oglindit, același nivel cu stânga și dreapta schimbate între ele */
   function expand(n, o) {
     o = !o !== !n.o;
-    const X = x => o ? W - x : x, U = a => (o ? 180 - a : a) * G, S = d => o ? -d : d;
-    const N = { k: n.k, x: !!n.x, par: n.par, p: n.p, o: !!o, strada: n.s, garaj: !!n.g, st: { x: X(n.st[0]), y: n.st[1], a: U(n.st[2]), tip: ['mica', 'duba', 'tir'][n.st[3] || 0], ...(n.st[3] === 2 ? { c: U(n.st[4]) } : {}) }, t: { x: X(n.t[0]), y: n.t[1], a: U(n.t[2]), L: n.t[3], l: n.t[4], sens: !!n.t[5] } };
-    N.ob = n.ob.map(q => q[0] === 'm' ? { f: 'm', x: X(q[1]), y: q[2], a: U(q[3]), L: 88, l: 43 } : q[0] === 's' ? { f: 's', x: X(q[1]), y: q[2], a: U(q[3]), L: 100, l: 34 } : q[0] === 'z' || q[0] === 'h' ? { f: q[0], x: X(q[1]), y: q[2], a: 0, L: q[3], l: q[4] } : { f: q[0], x: X(q[1]), y: q[2], r: q[3] || 7 });
+    const w = n.w || W, X = x => o ? w - x : x, U = a => (o ? 180 - a : a) * G, S = d => o ? -d : d;
+    const N = { k: n.k, x: !!n.x, par: n.par, p: n.p, o: !!o, strada: n.s, W: w, H: n.h || H, q: n.q || '', caut: !!n.v, dr: (n.d || []).map(d => ({ l: d[0], p: d[1].map(q => [X(q[0]), q[1]]) })), garaj: !!n.g, st: { x: X(n.st[0]), y: n.st[1], a: U(n.st[2]), tip: ['mica', 'duba', 'tir'][n.st[3] || 0], ...(n.st[3] === 2 ? { c: U(n.st[4]) } : {}) }, t: { x: X(n.t[0]), y: n.t[1], a: U(n.t[2]), L: n.t[3], l: n.t[4], sens: !!n.t[5] } };
+    N.ob = n.ob.map(q => q[0] === 'm' ? { f: 'm', x: X(q[1]), y: q[2], a: U(q[3]), L: 88, l: 43 } : q[0] === 's' ? { f: 's', x: X(q[1]), y: q[2], a: U(q[3]), L: 100, l: 34 } : q[0] === 'z' || q[0] === 'h' ? { f: q[0], x: X(q[1]), y: q[2], a: 0, L: q[3], l: q[4], s: q[5] } : { f: q[0], x: X(q[1]), y: q[2], r: q[3] || 7 });
     /* bariera: ['b', x, y, lungimea, 0 culcată / 1 în picioare, cât stă ridicată, cât stă jos, de unde începe]; stâlpul e la capătul din stânga (sau de sus) și e un obiect obișnuit, f: 'p' */
     N.bil = (n.b || []).map(q => ({ x: X(q[0]), y: q[1] }));   // biletele de luat înainte de parcare
-    N.mers = (n.me || []).map(q => q[0] === 'b' ? { f: 'b', x: X(q[1]), y: q[2], L: q[3], a: q[4] ? Math.PI / 2 : o ? Math.PI : 0, sus: q[5], jos: q[6], t: q[7], d: 1, r: 0 } : q[0] === 'r' ? { f: 'r', y: q[1], de: o ? W - q[3] : q[2], la: o ? W - q[2] : q[3], v: q[4], d: S(q[5]) } : { f: 'a', y: q[1], v: q[2], d: S(q[3]), x: X(q[4]) });
+    N.mers = (n.me || []).map(q => q[0] === 'b' ? { f: 'b', x: X(q[1]), y: q[2], L: q[3], a: q[4] ? Math.PI / 2 : o ? Math.PI : 0, sus: q[5], jos: q[6], t: q[7], d: 1, r: 0 } : q[0] === 'r' ? { f: 'r', y: q[1], de: o ? w - q[3] : q[2], la: o ? w - q[2] : q[3], v: q[4], d: S(q[5]) } : { f: 'a', y: q[1], v: q[2], d: S(q[3]), x: X(q[4]) });
     for (const m of N.mers) if (m.f === 'b') N.ob.push({ f: 'p', x: m.x - Math.cos(m.a) * (m.L / 2 - 7), y: m.y - Math.sin(m.a) * (m.L / 2 - 7), a: 0, L: 16, l: 16 });
     return N;
   }
@@ -80,7 +82,7 @@
   const brat = m => { const L = Math.max(1, (m.L - 16) * (1 - m.r)), k = -m.L / 2 + 15 + L / 2; return { f: 'b', x: m.x + Math.cos(m.a) * k, y: m.y + Math.sin(m.a) * k, a: m.a, L, l: 8 }; };
   const PAS = 9, VOL = [-1, -.5, 0, .5, 1];   // literele a–e = înainte, f–j = înapoi, cu volanul la una din cele cinci poziții
   function drum(N) { let A = { ...N.st, ...TIP[N.st.tip] }; const r = [{ x: A.x, y: A.y, a: A.a, c: A.c, d: 0 }], vm = TIP[N.st.tip].vm || VMAX; for (const c of N.p) { const i = c.charCodeAt(0) - 97, d = i < 5 ? 1 : -1; for (let j = 0; j < 3; j++) A = pas(A, d * PAS / 3, (N.o ? -1 : 1) * VOL[i % 5] * vm); r.push({ x: A.x, y: A.y, a: A.a, c: A.c, d }); } return r; }
-  const API = 3;
-  const M = { API, expand, brat, drum, PAS, VOL, W, H, BORD, G, VMAX, TIP, colt, drept, rotund, atinge, pas, rem, indoit, IND, norm, abatere, colturi, parcat, precizie, stele };
+  const API = 4;
+  const M = { API, lume, expand, brat, drum, PAS, VOL, W, H, BORD, G, VMAX, TIP, colt, drept, rotund, atinge, pas, rem, indoit, IND, norm, abatere, colturi, parcat, precizie, stele };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else rad.PKM = M;
 })(this);
