@@ -833,3 +833,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Locurile (`q`): `m` mall, `n` plajă, `z` zăpadă, `g` garaj subteran întunecat, `o` oraș (și livrări, k 25), `p` port, `f` pădure, `s` poligon, `l` poduri. `v: 1` = „caută locul”: fără săgeată și fără punct pe hartă. Două la rând nu au niciodată același loc.
 - Motor (`API` 4): `N.W`, `N.H`; `PKM.lume(N)` spune marginile și se cheamă în `begin`. Zidurile au un fel (`s`): a apă, k container, g curte, l beton, r rulotă. Cercuri noi: `u` umbrelă, `e` brad, `o` om de zăpadă.
 - Ecran (`panza` cu `mare`): straturile sunt cât toată parcarea (cel mult 4,2 milioane de pixeli fiecare, golite la schimbarea nivelului, altfel iPhone-ul rămâne fără memorie), pânza e fereastra. `camera()` urmărește mașina și ține minte pe unde ai fost (`J.vaz`), `peDeasupra()` desenează întunericul, săgeata și harta mică.
+
+## v337 – Biliard: liniile lăsate de bile se șterg încet
+
+- Cerut de Bogdan pe 30 decembrie 2026. După ce se opresc bilele, liniile stau 0,4 s și se sting în 1,7 s (`STA`, `STINGE`, `vad()` și `cretaJoc()` în `biliard/joc.js`). Dacă lovitura următoare pleacă mai repede, cele vechi își termină stingerea (`J.crv`), nu dispar brusc.
+- `J.cre` rămâne întreg: poza de la final (`poza()`) arată mai departe toate liniile ultimei lovituri.

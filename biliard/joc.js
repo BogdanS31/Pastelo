@@ -292,9 +292,12 @@
   // ---------- desenul ----------
   function masoara() { const b = $("loc"); if (!J || !b.clientWidth) return; pz = panza($("cv"), b.clientWidth, b.clientHeight, Math.min(devicePixelRatio || 1, 2.5)); }
   function tac(g, x, y, a, tr) { g.save(); g.translate(x, y); g.rotate(a); const d = -(R + 5 + tr); g.fillStyle = 'rgba(50,40,70,.16)'; g.beginPath(); g.moveTo(d, 5); g.lineTo(d - 430, 11); g.lineTo(d - 430, 22); g.lineTo(d, 10); g.fill(); const p = (c, a0, a1) => { const w = q => 3.4 + (q / 430) * 5.2; g.fillStyle = c; g.beginPath(); g.moveTo(d - a0, -w(a0)); g.lineTo(d - a1, -w(a1)); g.lineTo(d - a1, w(a1)); g.lineTo(d - a0, w(a0)); g.fill(); }; p('#ecca9f', 0, 270); p('#8fc6f0', 0, 6); p('#fff', 6, 15); p('#a08bd6', 270, 430); p('#f6d27a', 278, 284); p('#f6d27a', 290, 293); p('#8672c0', 415, 430); g.restore(); }
-  function creta(g) { g.lineCap = "round"; g.lineJoin = "round"; for (const c of J.cre) { if (c.p.length < 2) continue; g.globalAlpha = c.n ? .75 : .8; g.strokeStyle = c.n ? CUL[c.n > 8 ? c.n - 8 : c.n] : "#fff"; g.lineWidth = c.n ? 4 : 3; g.beginPath(); c.p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); } g.globalAlpha = 1; }
+  /* liniile de cretă: după ce se opresc bilele stau o clipă, apoi se șterg încet; în poza de la final rămân toate */
+  const STA = 400, STINGE = 1700, vad = t0 => { const k = Math.max(0, Math.min(1, (performance.now() - t0 - STA) / STINGE)); return 1 - k * k * (3 - 2 * k); };
+  function cretaJoc(g) { if (J.crv) { const a = vad(J.crv.t); if (a > 0) creta(g, J.crv.l, a); else J.crv = null; } const a = J.faza === "mers" || !J.tcre ? 1 : vad(J.tcre); if (a > 0) creta(g, J.cre, a); }
+  function creta(g, l, a) { l = l || J.cre; a = a == null ? 1 : a; g.lineCap = "round"; g.lineJoin = "round"; for (const c of l) { if (c.p.length < 2) continue; g.globalAlpha = (c.n ? .75 : .8) * a; g.strokeStyle = c.n ? CUL[c.n > 8 ? c.n - 8 : c.n] : "#fff"; g.lineWidth = c.n ? 4 : 3; g.beginPath(); c.p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); } g.globalAlpha = 1; }
   function deseneaza(t) {
-    const p = pz, g = p.g, l = J.l, a = alba(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, p.cv.width, p.cv.height); g.drawImage(p.f, 0, 0); p.T(g); creta(g); if (l.ob) for (const o of l.ob) obstacol(g, o);
+    const p = pz, g = p.g, l = J.l, a = alba(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, p.cv.width, p.cv.height); g.drawImage(p.f, 0, 0); p.T(g); cretaJoc(g); if (l.ob) for (const o of l.ob) obstacol(g, o);
     for (const c of J.cad) { const k = (t - c.t) / 260; if (k < 1) { const b = M.BUZ[c.p], e = Math.max(0, k); deseneazaBila(p, c.n, c.x + (b[0] - c.x) * e, c.y + (b[1] - c.y) * e, 1 - .45 * e, 1 - e * e); } }
     const och = J.faza === "ochit" || J.faza === "gand", al = J.faza === "gand" || net1() && !randEu(); if (och && !a.jos) {
       if (J.mana) { g.strokeStyle = "#9c86d0"; g.lineWidth = 3; g.setLineDash([8, 7]); g.lineDashOffset = RM ? 0 : -t / 60; g.beginPath(); g.arc(a.x, a.y, R + 10, 0, 7); g.stroke(); g.setLineDash([]); if (J.mana === "jos") { g.globalAlpha = .12; g.fillStyle = "#fff"; g.fillRect(0, 745, W, H - 745); g.globalAlpha = 1; } }
@@ -311,11 +314,11 @@
   function cadru(t) {
     const dt = Math.min(.05, (t - ult) / 1000 || 0); ult = t; requestAnimationFrame(cadru); if (!J || !pz || $("menu").classList.contains("on")) return; if (J.faza !== "final" && !anyMenu()) J.t += dt;
     if (uEl !== null && net1() && J.faza === "ochit" && !randEu()) u += Math.atan2(Math.sin(uEl - u), Math.cos(uEl - u)) * Math.min(1, dt * 7);
-    if (J.faza === "tac" && t - J.t0 >= 80) { M.loveste(alba(), J.tir); SND.tac(J.pf); buzz(12); J.faza = "mers"; rest = 0; J.cre = J.l.filter(b => !b.jos).map(b => ({ n: b.n, p: [[b.x, b.y]] })); }
+    if (J.faza === "tac" && t - J.t0 >= 80) { M.loveste(alba(), J.tir); SND.tac(J.pf); buzz(12); J.faza = "mers"; rest = 0; if (J.tcre && vad(J.tcre) > 0) J.crv = { l: J.cre, t: J.tcre }; J.tcre = 0; J.cre = J.l.filter(b => !b.jos).map(b => ({ n: b.n, p: [[b.x, b.y]] })); }
     if (J.faza === "mers") {
       rest += dt; const urma = n => J.cre.find(x => x.n === n); while (rest >= M.DT && !M.stau(J.l)) { rest -= M.DT; M.pas(J.l, J.ev); for (; J.iev < J.ev.length; J.iev++) { const e = J.ev[J.iev], b = J.l.find(x => x.n === (e.k === "b" ? e.a : e.n)), c = urma(b.n); if (e.k === "b") SND.bila(e.v); else { if (e.k === "m") SND.mant(e.v); else { SND.buz(J.cad.length); J.cad.push({ n: e.n, p: e.p, x: b.x, y: b.y, t }); } if (c) c.p.push([b.x, b.y]); } } }
       for (const b of J.l) { if (b.jos) continue; roteste(ORI[b.n], b.wx, b.wy, b.wz, dt); const c = urma(b.n); if (c) { const q = c.p[c.p.length - 1]; if (Math.hypot(q[0] - b.x, q[1] - b.y) > 9) c.p.push([b.x, b.y]); } }
-      if (M.stau(J.l) && !J.cad.some(c => t - c.t < 280)) { J.cre = J.cre.filter(c => c.p.length > 2); gata(); }
+      if (M.stau(J.l) && !J.cad.some(c => t - c.t < 280)) { J.cre = J.cre.filter(c => c.p.length > 2); J.tcre = performance.now(); gata(); }
     }
     SND.rost(J && J.faza === "mers" ? J.l.reduce((s, b) => s + (b.jos ? 0 : Math.hypot(b.vx, b.vy)), 0) : 0); if (!J) return; $("put").classList.toggle("inactiv", !(J.faza === "ochit" && randEu())); deseneaza(t);
   }
