@@ -27,6 +27,28 @@
     document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
   });
   document.addEventListener("touchmove", function (e) { if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+  /* lupa de pe iPhone: apare când atingi și imediat atingi iar și ții (user-select nu o oprește). O oprește doar preventDefault pe a doua atingere, chiar la început.
+     Fără ea, browserul nu mai trimite „click”, așa că îl trimitem noi la ridicarea degetului. Evenimentele pointer vin ca înainte. Câmpurile de scris și barele de volum rămân neatinse. */
+  (function () {
+    var inainte = null, jos = {}, A = { capture: true, passive: false }, LIBER = "input,textarea,select,[contenteditable=true]";
+    var dep = function (a, t) { return Math.max(Math.abs(a.x - t.clientX), Math.abs(a.y - t.clientY)); };
+    addEventListener("touchstart", function (e) {
+      var t = e.changedTouches[0], el = e.target, acum = Date.now(); if (!t || !el || !el.closest) return;
+      var o = { x: t.clientX, y: t.clientY, t: acum, el: el, op: false, unul: e.touches.length === 1 };
+      if (inainte && acum - inainte.t < 500 && dep(inainte, t) < 60 && e.cancelable && !el.closest(LIBER)) { e.preventDefault(); o.op = true; }
+      jos[t.identifier] = o;
+    }, A);
+    addEventListener("touchmove", function (e) { [].forEach.call(e.changedTouches, function (t) { var o = jos[t.identifier]; if (o && dep(o, t) > 12) o.mers = true; }); }, { capture: true, passive: true });
+    addEventListener("touchend", function (e) {
+      [].forEach.call(e.changedTouches, function (t) {
+        var o = jos[t.identifier]; delete jos[t.identifier]; if (!o) return; inainte = o.mers ? null : { x: t.clientX, y: t.clientY, t: Date.now() };
+        if (!o.op || o.mers || !o.unul || !o.el.isConnected) return;
+        var sus = document.elementFromPoint(t.clientX, t.clientY), el = o.el; while (el && sus && !el.contains(sus)) el = el.parentElement; if (!el || !sus || el.closest(":disabled")) return;
+        el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, composed: true, view: window, detail: 1, clientX: t.clientX, clientY: t.clientY }));
+      });
+    }, A);
+    addEventListener("touchcancel", function (e) { [].forEach.call(e.changedTouches, function (t) { delete jos[t.identifier]; }); inainte = null; }, true);
+  })();
   // dublu-click cu mouse-ul/trackpad-ul: nu mai selectează și nu mai mărește
   document.addEventListener("dblclick", function (e) { e.preventDefault(); }, { passive: false });
   // trackpad: ciupitul apare ca rotiță + Ctrl

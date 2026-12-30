@@ -821,3 +821,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - Nivelurile 41–60 (dintr-o mutare) și 61–80 (din două), plus `PFN.zo`: 21 de lovituri cu obstacole; din 3 ianuarie 2027 a doua lovitură a provocării zilei e una dintre ele (lungimea lui `zo` nu are voie să fie multiplu de 5).
 - `gen.js` se rulează pe bucăți mici, câte un nivel pe rulare (`node tools/fotbal/gen.js o3 1 <sămânța> O3_0`), apoi `uneste.js /tmp`, care verifică rezolvările și adaugă la sfârșit.
+
+## v335 – fără lupa de pe iPhone la dublă atingere
+
+- `shared/nozoom.js` (în toate jocurile și pe pagina principală): a doua atingere apropiată (sub 500 ms, sub 60 px) primește `preventDefault` chiar la `touchstart`; „click”-ul pierdut e trimis de noi la `touchend`, cu `detail: 1`. Dacă un buton pare să nu răspundă la apăsări rapide, aici e primul loc de verificat.
+- Paginile de text (termeni, prețuri, confidențialitate) nu încarcă fișierul: acolo textul rămâne selectabil.

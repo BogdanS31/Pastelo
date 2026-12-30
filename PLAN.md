@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v335: Fără lupa de pe iPhone la dublă atingere, în toate jocurile
 - v334: Fotbal: 40 de lovituri noi, cu obstacole
 - v333: Obstacole la Fotbal și Biliard, Parking 81–120, premiile misiunilor se iau cu mâna, volanul revine singur
 - v332: Pagina principală pe calculator: jocul care urmează mare, restul plăci mici; pagina e de două ori mai scurtă
