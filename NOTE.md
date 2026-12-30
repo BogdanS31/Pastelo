@@ -816,3 +816,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Biliard:** `API` 2. Nivelurile 101–140 (`ob` în `niveluri.js`): cretă (`c`), tac scurt (`t`), tac care se plimbă (`m`). Stau pe listă, `l.ob = M.obst(n.ob)`, și `copie()` le duce mai departe; fără `ob` fizica e identică (verificat pe 149 de lovituri), deci duelul nu s-a schimbat.
 - **Parking:** `PKM.API` 3. `PKN.n` = capitolele 9–12 (Labirint, Bariere, Cu bilete, Expert), făcute de `tools/parking/gen_nou.js`, după `gen.js` și `gen_tir.js`. Salvate în `pst_pk_lv` cu numerele 100–139 (80–99 sunt tirurile); pe ecran sunt nivelurile 81–120 (`nrE`, `NIV`). Bariera (`f: "b"` în `mers`) stă pe loc până la prima mișcare și nu coboară peste mașină. Biletele (`bil`): fără ele parcarea nu se încheie. Contează și ele la garaj (`grele()`).
 - Volanul lăsat din mână se întoarce singur la mijloc. Cu mouse-ul se întoarce abia după ce ridici și de pe pedală, altfel nu le-ai putea folosi pe rând. Bara rămâne unde o lași.
+
+## v334 – Fotbal: lovituri cu obstacole
+
+- Nivelurile 41–60 (dintr-o mutare) și 61–80 (din două), plus `PFN.zo`: 21 de lovituri cu obstacole; din 3 ianuarie 2027 a doua lovitură a provocării zilei e una dintre ele (lungimea lui `zo` nu are voie să fie multiplu de 5).
+- `gen.js` se rulează pe bucăți mici, câte un nivel pe rulare (`node tools/fotbal/gen.js o3 1 <sămânța> O3_0`), apoi `uneste.js /tmp`, care verifică rezolvările și adaugă la sfârșit.
