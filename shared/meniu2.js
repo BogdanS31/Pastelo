@@ -32,7 +32,8 @@
     if (C.foi && C.foi.indexOf(id) >= 0) {
       var m = foaie("fo" + id, c), b = el("button", "big"); muta(c, m); c.appendChild(b); b.onclick = m.open;
       var lv = m.querySelector(".lvls"), g = m.querySelector(".big");
-      urmareste(m.firstChild, function () { var o = lv && lv.querySelector(".on"), x = o ? o.textContent : g ? g.textContent : ""; if (b.textContent !== x) b.textContent = x; });
+      urmareste(m.firstChild, function () { var o = lv && lv.querySelector(".on"), x = o ? (g && g.dataset.cont ? g.textContent + " · " : "") + o.textContent : g ? g.textContent : "";   // partidă începută: „Continuă · Ușor”
+         if (b.textContent !== x) b.textContent = x; });
     }
     var bb = c.querySelector(":scope > .big"); if (h.id) bb.setAttribute("aria-labelledby", h.id + " " + (bb.id || (bb.id = id + "bt")));
   });

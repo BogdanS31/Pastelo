@@ -4,6 +4,8 @@
    PFIN.out(el): scoate lin o fereastră făcută din cod (clasamentul, arhiva), în loc de el.remove(). */
 (function () {
   var NO = /^(winMod|endMod|over|adMod|ad|nm|meMod|lastMod|saveMod)$/, PH = matchMedia("(max-width: 600px) and (orientation: portrait)"), RM = matchMedia("(prefers-reduced-motion: reduce)");
+  // degetul e pe ceva care se trage singur (bila de efect, o bară de tărie): fereastra stă pe loc
+  function lucru(e, c) { for (; e && e !== c; e = e.parentElement) if (e.matches('input, canvas, [role="slider"]') || getComputedStyle(e).touchAction === "none") return true; return false; }
   function one(m) { if (!NO.test(m.id) && !m.querySelector('input:not([type="range"])')) m.classList.add("sheet"); }
   function all(r) { if (r.nodeType !== 1) return; if (r.classList.contains("mod")) one(r); else [].forEach.call(r.querySelectorAll(".mod"), one); }
   all(document.body); new MutationObserver(function (l) { l.forEach(function (x) { [].forEach.call(x.addedNodes, all); }); }).observe(document.body, { childList: true });
@@ -12,6 +14,7 @@
   var d = null;
   document.addEventListener("touchstart", function (e) {
     if (d || e.touches.length > 1 || !PH.matches) return; var m = e.target.closest && e.target.closest(".mod.sheet.on"), c = m && m.querySelector(":scope > .card");
+    if (c && lucru(e.target, c)) return;
     if (!c || !c.contains(e.target) || e.target.closest("input, select, .tg, .psTg")) return;
     var y = 0; try { y = new DOMMatrix(getComputedStyle(c).transform).m42; } catch (x) {}   // foaia prinsă din drum pleacă de unde se vede
     d = { m: m, c: c, x0: e.touches[0].clientX, y0: e.touches[0].clientY, b: y, y: y, v: 0, ly: e.touches[0].clientY, lt: performance.now(), on: false };

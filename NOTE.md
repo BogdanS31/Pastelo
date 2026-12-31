@@ -870,3 +870,11 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - `lung()`: misiunile de strâns cer mai mult (la jocurile `NOI` ×2,5 / ×1,8 / ×1,5; la celelalte ×1,6 / ×1,2 / ×1). `SCURT`: felurile care ieșeau dintr-un singur nivel nu mai apar ca „ușoare” la `NOI`.
 - Premiile câștigate cu lista de șapte și neluate au trecut la „Din zilele trecute”.
 - Prima pagină: `tragePuncte(D, B, lat, pos, mergi)` face punctele de atins și de tras; folosit la carusel (`#ndots`) și la insigne (`#bdDots`). Orice rând nou de puncte să-l folosească tot pe acesta.
+
+## v345 – Biliard: bila căzută, ceas cu telefonul, partida nu se mai pierde
+
+- Cerut de Bogdan pe 31 decembrie 2026.
+- **Bila care a intrat** apare mare lângă buzunar două secunde (`intrate()`); cerc verde = bună, roz = alba, neagra înainte de vreme sau a celuilalt. Rândul de bile de sus se schimbă pe loc.
+- **Ceasul** (`ceasul()`, `.cs` în căsuța jucătorului): online 40 s, cu telefonul 30 la Mediu și 20 la Greu (`TEL`), fără la Ușor. Cu telefonul stă cât e deschisă o fereastră sau jocul e în fundal. La zero, telefonul ia alba în mână.
+- **Partida începută** (Biliard, Golf, Fotbal): `cP(mod, treaptă)`, câte o salvare pentru fiecare treaptă (`pst_bl_Pt0…2`) și una în doi (`pst_bl_P`). Placa din meniu scrie „Continuă · Ușor” (`data-cont` pe butonul mare, citit de `meniu2.js`), iar în foaie e și „Ia de la capăt” (`#cTnou`).
+- **Ferestrele care se trag în jos** (`shared/finisaj.js`, `lucru()`): nu se mai mișcă dacă degetul e pe ceva care se trage singur (`touch-action: none`, `role="slider"`, `canvas`).
