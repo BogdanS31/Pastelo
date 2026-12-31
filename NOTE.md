@@ -857,3 +857,8 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Blocuri întreabă numele abia la deschiderea de după prima partidă terminată (`ba()`), nu înaintea ei.
 - Săgeata spre cont (`salut.js`) apare după prima partidă, cu recordul de la Blocuri în titlu.
 - `account.js` trimite `st`: 0 deschis, 1 a atins, 2 a început un joc (trei atingeri), 3 a terminat unul. Un pas mai mare pleacă imediat; SQL în `tools/server/guest_pas.sql`. Admin → Invitați: pâlnia și filtrul „Doar oameni” (`gOm`, `gPal`). La cei dinainte de v341 se ghicește din vizite, durată și partide.
+
+## v342 – Biliard cu telefonul: linia după treaptă, telefonul fără grabă
+
+- Cerut de Bogdan pe 31 decembrie 2026. `LIN` în `biliard/joc.js`: la „Ușor” linia de ochire e întreagă, la „Mediu” puțin mai scurtă, la „Greu” scurtă și fără locul de contact dacă bila e departe. Numai în partida cu telefonul; nivelurile, jocul în doi și duelul au rămas la fel.
+- Telefonul așteaptă 1,1–1,6 s, întoarce tacul în 1–2,3 s, îl trage înapoi 0,7 s și abia apoi lovește (`telefon()`); înainte totul dura cam 1,5 s.
