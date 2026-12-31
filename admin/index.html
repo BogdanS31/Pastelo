@@ -115,6 +115,7 @@
   .gsR summary b { flex:0 1 auto; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; } .gsR summary > span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--mut); font-size:12px; font-weight:700; } .gsR time { color:var(--ink); font-size:12px; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; } .gsR time i { display:inline-block; min-width:46px; margin-left:4px; text-align:right; font-style:normal; color:var(--mut); }
   .gsR > div { display:flex; flex-wrap:wrap; gap:4px 14px; padding:0 2px 9px; font-size:12px; font-weight:700; color:var(--mut); } .gsR > div b { color:var(--ink); }
   .gsT em { font-style:normal; opacity:.75; } .gsT { flex-wrap:wrap; margin:10px 0 8px; } .gsB { display:flex; align-items:center; gap:10px; margin-bottom:10px; padding:9px 12px; border-radius:12px; background:var(--soft); } .gsB p { flex:1; min-width:0; margin:0; font-size:13px; font-weight:700; line-height:1.45; color:var(--mut); } .gsB p b { color:var(--ink); font-weight:900; } .gsB .mini { flex:none; background:var(--card); }
+  .gsR summary > em { flex:none; align-self:center; margin-left:0; font-style:normal; white-space:nowrap; } .gsI { flex:1 0 100%; display:grid; gap:3px; margin:4px 0 0; font-variant-numeric:tabular-nums; } .gsI b { display:inline-block; min-width:62px; }
   .gsM { display:block; margin:8px auto 0; }
   .gf2 { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); align-items:start; }
   .gfS { padding:12px 0; border-top:1px solid var(--soft); } .gfS:first-of-type { border-top:0; padding-top:4px; } .gfS > b { display:block; margin-bottom:8px; font-size:14px; font-weight:900; }
@@ -145,7 +146,7 @@
 
   <main id="app" hidden>
     <nav class="cats" id="cats">
-      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="duel">Dueluri <em id="duN">0</em></button><button data-p="gift">Cadouri <em id="gfN"></em></button><button data-p="push">Notificări <em id="puN"></em></button><button data-p="fb">Feedback <em id="fbN"></em></button><button data-p="srv">Server <i class="sdot" id="srvDot"></i></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="log">Conectări <em id="lgN"></em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button>
+      <button data-p="ov" class="on">Prezentare</button><button data-p="on">Online <em id="onN">0</em></button><button data-p="duel">Dueluri <em id="duN">0</em></button><button data-p="gift">Cadouri <em id="gfN"></em></button><button data-p="push">Notificări <em id="puN"></em></button><button data-p="fb">Feedback <em id="fbN"></em></button><button data-p="srv">Server <i class="sdot" id="srvDot"></i></button><button data-p="sus">Suspecți <em id="susN">0</em></button><button data-p="log">Conectări <em id="lgN"></em></button><button data-p="tops">Topuri</button><button data-p="acc">Conturi <em id="cN"></em></button><button data-p="gst">Invitați <em id="gN"></em></button><button data-p="des">Revin des <em id="dsN"></em></button>
     </nav>
 
     <section class="pane on" data-p="ov">
@@ -248,6 +249,13 @@
 
     <section class="pane" data-p="acc">
       <div class="card"><input type="search" id="q" placeholder="Caută după nume sau e-mail"><div class="scroll"><table id="users"></table></div></div>
+    </section>
+
+    <section class="pane" data-p="des">
+      <div class="card gsC"><p class="gsS" id="dsK"></p>
+        <div class="tabs gsT" id="dsF"><button data-v="all">Toți <em></em></button><button data-v="azi">Azi de mai multe ori <em></em></button><button data-v="new">Doar noi <em></em></button></div>
+        <div id="dsL"></div>
+        <p class="mut" style="margin:12px 0 0">Jucători fără cont care au intrat de cel puțin două ori în aceeași zi sau în trei zile din ultimele șapte. O intrare nouă înseamnă după cel puțin 30 de minute de pauză. „Nou” e cine a venit prima dată în ultimele 7 zile. Orele se țin din 31 decembrie; la intrările mai vechi se știe doar totalul. Același om apare de două ori dacă intră din două browsere.</p></div>
     </section>
 
     <section class="pane" data-p="gst">
@@ -375,6 +383,16 @@
   try { GB = +localStorage.getItem("pastelo_adm_from") || 0; GV = localStorage.getItem("pastelo_adm_gv") || (GB ? "new" : "all"); } catch (e) {}
   function gBase(t, save) { GB = +t || 0; try { localStorage.setItem("pastelo_adm_from", GB); } catch (e) {} if (save && sb.auth.updateUser) sb.auth.updateUser({ data: { adm_from: GB } }).then(function (r) { if (r && r.error) $("gInf").textContent = "Reperul e pus doar pe acest dispozitiv: " + r.error.message; }, function () {}); }
   function gView(v) { GV = v; try { localStorage.setItem("pastelo_adm_gv", v); } catch (e) {} $("gSort").value = GS.k = v === "all" ? "last_seen" : "first_seen"; GS.d = -1; gMax = 25; drawGuests(); }
+  // Cât de des intră un invitat. vis = orele intrărilor (de la v338); o intrare nouă = după cel puțin 30 de minute de pauză. La cei mai vechi există doar totalul.
+  function gFr(x) {
+    if (x._f) return x._f; var z = new Date(), d0 = +z.setHours(0, 0, 0, 0), zi = {}, o = { azi: 0, s: 0, zile: 0, max: 0, l: [] };
+    (x.vis || []).forEach(function (t) { var d = new Date(t), k = new Date(d).setHours(0, 0, 0, 0); (zi[k] = zi[k] || []).push(d); });
+    Object.keys(zi).sort(function (a, b) { return b - a; }).forEach(function (k) { var n = zi[k].length, v = Math.round((d0 - k) / 864e5); if (!v) o.azi = n; if (v < 7) { o.s += n; o.zile++; o.max = Math.max(o.max, n); } o.l.push([+k, zi[k]]); });
+    o.vechi = +x.visits > (x.vis || []).length;   // are și intrări de dinainte să ținem orele
+    o.des = !(x.data && x.data.bot) && (o.max >= 2 || o.zile >= 3 || (o.vechi && +x.visits >= 3 && Date.now() - Date.parse(x.last_seen) < 6048e5));
+    return x._f = o;
+  }
+  function gOri(n) { return n === 1 ? "o dată" : "de " + fmt(n) + " ori"; }
   function gIn(first, v) { var t = Date.parse(first) || 0; if (v === "all") return true; if (v === "new") return GB > 0 && t > GB; if (v === "d1") { var z = new Date(); z.setHours(0, 0, 0, 0); return t >= +z; } return t > Date.now() - 6048e5; }
   function gPlayed(d) { return +d.b_games > 0 || +d.w_played > 0 || +d.n_games > 0; }
   function drawGuestTabs() {
@@ -387,20 +405,34 @@
       (GV === "new" ? "Veniți după " + at + ". " : GB && GV === "all" ? "Reperul pentru „Noi”: " + at + ". " : "") + (GV === "all" ? (GB ? "" : "„Numără de acum” pornește de la zero la „Noi”. Nu șterge pe nimeni.") : R.length ? "<b>" + fmt(pl) + "</b> din " + fmt(R.length) + (pl === 1 ? " a" : " au") + " jucat. De unde: " + S + "." : "Încă nimeni.");
     $("gNow").textContent = GB0 != null ? "Înapoi la reperul vechi" : "Numără de acum";
   }
+  function gObj(x) { var d = x.data || {}, o = {}; for (var k in d) o[k] = d[k]; o.id = x.id; o.first_seen = x.first_seen; o.last_seen = x.last_seen; o.visits = x.visits; o._x = x; var q0 = gFr(x); o.fr = q0.azi * 1e6 + q0.s * 1e4 + q0.zile * 1e3 + Math.min(999, +x.visits || 0); o.nm = String(d.nm || (d.bot ? BOTN : "")); o.lang = String(d.lang || ""); o.cc = String(d.cc || ""); return o; }
+  function gRow(r, open, des) {
+      var st = []; if (+r.b_games) st.push(fmt(r.b_games) + (+r.b_games === 1 ? " partidă" : " partide")); if (+r.b_best) st.push("record " + fmt(r.b_best)); if (+r.w_level > 1) st.push("Cuvinte niv. " + fmt(r.w_level)); if (+r.n_games) st.push("Nuanțe " + fmt(r.n_games));
+      var fq = gFr(r._x), nou = Date.now() - Date.parse(r.first_seen) < 6048e5; if (des) st = [fq.s ? fmt(fq.s) + (fq.s === 1 ? " intrare" : " intrări") + " în 7 zile" + (fq.zile > 1 ? ", în " + fq.zile + " zile" : "") : fmt(r.visits) + " vizite în total"].concat(st);
+      var dl = [["A intrat prima dată", clock(r.first_seen)], ["Ultima dată", clock(r.last_seen)], ["Vizite", fmt(r.visits) + (fq.vechi && fq.l.length ? " în total" : "")], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["De unde", esc(String(r.src || "direct").slice(0, 20))], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Țara", esc(cn(r.cc)) || "–"], ["Cod", esc(String(r.id).slice(0, 8))]];
+      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b>' + (fq.azi >= 2 ? '<em class="tag live">azi ' + gOri(fq.azi) + '</em>' : "") + (des && nou ? '<em class="tag app">nou</em>' : "") + '<span>' + (r.cc && !des ? esc(cn(r.cc)) + " · " : "") + (st.join(" · ") || "doar a vizitat") + '</span><time>' + clock(r.last_seen) + '<i>' + (Date.now() - new Date(r.last_seen) < 2592e6 ? when(r.last_seen) : "") + '</i></time></summary><div>' +
+        dl.map(function (x) { return '<span>' + x[0] + ' <b>' + x[1] + '</b></span>'; }).join("") + (fq.l.length ? '<p class="gsI">' + fq.l.slice(0, 7).map(function (z) { return '<span><b>' + clock(z[1][0]).split(",").slice(0, -1).join(",") + '</b> ' + z[1].map(function (d) { return d.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" }); }).join(" · ") + '</span>'; }).join("") + '</p>' : "") + '</div></details>';
+  }
+  var DV = "all";
+  function drawDes() {
+    var L = (G.list || []).filter(function (x) { return gFr(x).des; }), nou = function (x) { return Date.now() - Date.parse(x.first_seen) < 6048e5; }, az = function (x) { return gFr(x).azi >= 2; }, V = { all: L, azi: L.filter(az), new: L.filter(nou) };
+    $("dsN").textContent = V.azi.length ? fmt(V.azi.length) : ""; $("dsF").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.v === DV); b.lastChild.textContent = fmt(V[b.dataset.v].length); });
+    $("dsK").innerHTML = [[V.azi.length, "azi de mai multe ori"], [L.filter(function (x) { return gFr(x).zile >= 2; }).length, "în mai multe zile din 7"], [V.new.length, "sunt jucători noi"]].map(function (x) { return '<span><b>' + fmt(x[0]) + '</b> ' + x[1] + '</span>'; }).join("");
+    var open = {}; $("dsL").querySelectorAll("details[open]").forEach(function (e) { open[e.dataset.g] = 1; });
+    var R = V[DV].map(gObj).sort(function (a, b) { return b.fr - a.fr; });
+    $("dsL").innerHTML = R.map(function (r) { return gRow(r, open, true); }).join("") || '<div class="empty">' + (DV === "azi" ? "Azi încă nu a intrat nimeni de două ori." : DV === "new" ? "Niciun jucător nou nu revine des deocamdată." : "Încă nimeni nu revine des.") + '</div>';
+  }
+  document.querySelectorAll("#dsF button").forEach(function (b) { b.onclick = function () { DV = b.dataset.v; drawDes(); }; });
   function drawGuests() {
+    drawDes();
     drawGuestTabs();
     var q = $("gq").value.trim().toLowerCase();
-    var rows = (G.list || []).map(function (x) { var d = x.data || {}, o = {}; for (var k in d) o[k] = d[k]; o.id = x.id; o.first_seen = x.first_seen; o.last_seen = x.last_seen; o.visits = x.visits; o.nm = String(d.nm || (d.bot ? BOTN : "")); o.lang = String(d.lang || ""); o.cc = String(d.cc || ""); return o; })
+    var rows = (G.list || []).map(gObj)
       .filter(function (r) { return gIn(r.first_seen, GV); }).filter(function (r) { return !q || r.nm.toLowerCase().indexOf(q) >= 0 || cn(r.cc).toLowerCase().indexOf(q) >= 0 || String(r.id).indexOf(q) === 0; });
     rows.sort(function (a, b) { var x = a[GS.k], y = b[GS.k]; if (x == null) x = ""; if (y == null) y = ""; return (x > y ? 1 : x < y ? -1 : 0) * GS.d; });
     if (!rows.length) { $("guests").innerHTML = '<div class="empty">' + (q ? "Niciun invitat cu numele ăsta." : GV === "all" ? "Niciun invitat încă. Apar aici după ce cineva joacă fără cont." : GV === "new" && !GB ? "Încă nu ai pus un reper." : "Niciun invitat nou în intervalul ăsta.") + '</div>'; return; }
     var open = {}; $("guests").querySelectorAll("details[open]").forEach(function (e) { open[e.dataset.g] = 1; });
-    $("guests").innerHTML = rows.slice(0, gMax).map(function (r) {
-      var st = []; if (+r.b_games) st.push(fmt(r.b_games) + (+r.b_games === 1 ? " partidă" : " partide")); if (+r.b_best) st.push("record " + fmt(r.b_best)); if (+r.w_level > 1) st.push("Cuvinte niv. " + fmt(r.w_level)); if (+r.n_games) st.push("Nuanțe " + fmt(r.n_games));
-      var dl = [["A intrat prima dată", clock(r.first_seen)], ["Ultima dată", clock(r.last_seen)], ["Vizite", fmt(r.visits)], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["De unde", esc(String(r.src || "direct").slice(0, 20))], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Țara", esc(cn(r.cc)) || "–"], ["Cod", esc(String(r.id).slice(0, 8))]];
-      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b><span>' + (r.cc ? esc(cn(r.cc)) + " · " : "") + (st.join(" · ") || "doar a vizitat") + '</span><time>' + clock(r.last_seen) + '<i>' + (Date.now() - new Date(r.last_seen) < 2592e6 ? when(r.last_seen) : "") + '</i></time></summary><div>' +
-        dl.map(function (x) { return '<span>' + x[0] + ' <b>' + x[1] + '</b></span>'; }).join("") + '</div></details>';
-    }).join("") + (rows.length > gMax ? '<button class="mini gsM" id="gMore">Arată încă ' + Math.min(25, rows.length - gMax) + ' din ' + (rows.length - gMax) + '</button>' : "");
+    $("guests").innerHTML = rows.slice(0, gMax).map(function (r) { return gRow(r, open); }).join("") + (rows.length > gMax ? '<button class="mini gsM" id="gMore">Arată încă ' + Math.min(25, rows.length - gMax) + ' din ' + (rows.length - gMax) + '</button>' : "");
     if ($("gMore")) $("gMore").onclick = function () { gMax += 25; drawGuests(); };
   }
 

@@ -838,3 +838,9 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - Cerut de Bogdan pe 30 decembrie 2026. După ce se opresc bilele, liniile stau 0,4 s și se sting în 1,7 s (`STA`, `STINGE`, `vad()` și `cretaJoc()` în `biliard/joc.js`). Dacă lovitura următoare pleacă mai repede, cele vechi își termină stingerea (`J.crv`), nu dispar brusc.
 - `J.cre` rămâne întreg: poza de la final (`poza()`) arată mai departe toate liniile ultimei lovituri.
+
+## v338 – Admin: jucătorii fără cont care revin des
+
+- Cerut de Bogdan pe 31 decembrie 2026. `guests.vis` ține ultimele 60 de intrări (ora serverului); SQL-ul e în `tools/server/guest_visits.sql` și se aplică înaintea paginii. Intrare nouă = după cel puțin 30 de minute de pauză, regula veche de la `visits`.
+- La închiderea paginii, `account.js` trimite `fin: 1`: actualizează progresul, dar nu se mai numără ca vizită (înainte, cine juca peste 30 de minute pe aceeași pagină primea o vizită în plus la plecare).
+- Admin → tabul „Revin des” (`drawDes()`; rândul e comun cu Invitați, `gRow()`): cel puțin 2 intrări într-o zi sau 3 zile din ultimele 7; cei fără ore (dinainte) intră de la 3 vizite în total, dacă au fost pe aici în ultimele 7 zile. Roboții nu se numără. Fără coloana `vis` panoul merge ca înainte.

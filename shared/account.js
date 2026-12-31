@@ -515,7 +515,7 @@
 
   // Jucători fără cont (invitați): un identificator aleator al dispozitivului și un rezumat al progresului
   // (fără e-mail sau alte date personale), ca să apară în panoul de admin. Se trimite cel mult o dată la 10 minute.
-  function guestPing() {
+  function guestPing(fin) {   // fin = 1: pagina se închide (actualizează progresul, dar nu e o intrare nouă)
     try {
       if (user || signedBefore || !window.fetch) return;
       var now = Date.now(), lastP = +localStorage.getItem("pastelo_gping") || 0;
@@ -535,6 +535,7 @@
         app: ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) ? 1 : 0,
         push: localStorage.getItem("pastelo_push") ? 1 : 0, src: localStorage.getItem("pastelo_src") || "", cc: CC, bot: BOT ? 1 : 0
       };
+      if (fin === 1) d.fin = 1;
       localStorage.setItem("pastelo_gping", String(now));
       fetch(SB_URL + "/rest/v1/rpc/guest_ping", { method: "POST", keepalive: true,
         headers: { "Content-Type": "application/json", apikey: SB_KEY },
@@ -596,8 +597,8 @@
   window.__presUpdate = presUpdate;
   setTimeout(country, 1200); setTimeout(sendCc, 7000);
   setTimeout(presStart, 2500);
-  setTimeout(guestPing, 4000);
-  addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(); });
+  setTimeout(function () { guestPing(); }, 4000);
+  addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(1); });
 
   // ---------- îndemn la cont ----------
   // Jucătorul fără cont care a jucat destul (timp activ, partide sau zile) primește o mică notificare jos pe ecran.
