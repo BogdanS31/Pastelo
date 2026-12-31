@@ -506,6 +506,9 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", admCheck); else admCheck();
 
+  // Cine intră acum prima dată n-a știut termenii vechi, deci anunțul „Termenii s-au schimbat” (index.html, până pe 8 ianuarie) nu e pentru el (v343).
+  try { if (!signedBefore && !localStorage.getItem("pastelo_gid") && !Object.keys(localStorage).some(function (k) { return /^pst_(\w+_)?games$|^pst_w_stats_/.test(k); })) localStorage.setItem("pastelo_terms_0108", "1"); } catch (e) {}
+
   // De unde a venit jucătorul prima dată: linkurile noastre de promovare au „?de=tiktok”, „?de=facebook” etc. Se ține doar prima sursă; dacă omul a mai fost pe site, nu se schimbă nimic.
   try {
     var deQ = (location.search.match(/[?&]de=([a-z0-9-]{2,20})(?:&|$)/) || [])[1];

@@ -862,3 +862,4 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - Cerut de Bogdan pe 31 decembrie 2026. `LIN` în `biliard/joc.js`: la „Ușor” linia de ochire e întreagă, la „Mediu” puțin mai scurtă, la „Greu” scurtă și fără locul de contact dacă bila e departe. Numai în partida cu telefonul; nivelurile, jocul în doi și duelul au rămas la fel.
 - Telefonul așteaptă 1,1–1,6 s, întoarce tacul în 1–2,3 s, îl trage înapoi 0,7 s și abia apoi lovește (`telefon()`); înainte totul dura cam 1,5 s.
+- v343: anunțul „Termenii s-au schimbat” nu se mai arată celor care intră prima dată (`account.js` pune `pastelo_terms_0108`); ceilalți îl văd ca înainte.
