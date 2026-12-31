@@ -863,3 +863,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Cerut de Bogdan pe 31 decembrie 2026. `LIN` în `biliard/joc.js`: la „Ușor” linia de ochire e întreagă, la „Mediu” puțin mai scurtă, la „Greu” scurtă și fără locul de contact dacă bila e departe. Numai în partida cu telefonul; nivelurile, jocul în doi și duelul au rămas la fel.
 - Telefonul așteaptă 1,1–1,6 s, întoarce tacul în 1–2,3 s, îl trage înapoi 0,7 s și abia apoi lovește (`telefon()`); înainte totul dura cam 1,5 s.
 - v343: anunțul „Termenii s-au schimbat” nu se mai arată celor care intră prima dată (`account.js` pune `pastelo_terms_0108`); ceilalți îl văd ca înainte.
+
+## v344 – trei misiuni pe zi, premii mai mici, punctele de la insigne se trag
+
+- Cerut de Bogdan pe 31 decembrie 2026: „prea multe misiuni, sau prea repede le îndeplinești, și prea multe indicii se oferă”. `shared/daily.js`: `N = 3`, `TIER = [0, 1, 2]` (una ușoară, una medie, una super grea), premii 1 / 1 / 2 în toate jocurile (înainte 2 / 4 / 8 la cele vechi, până la 30 pe zi). Ce au strâns oamenii rămâne al lor.
+- `lung()`: misiunile de strâns cer mai mult (la jocurile `NOI` ×2,5 / ×1,8 / ×1,5; la celelalte ×1,6 / ×1,2 / ×1). `SCURT`: felurile care ieșeau dintr-un singur nivel nu mai apar ca „ușoare” la `NOI`.
+- Premiile câștigate cu lista de șapte și neluate au trecut la „Din zilele trecute”.
+- Prima pagină: `tragePuncte(D, B, lat, pos, mergi)` face punctele de atins și de tras; folosit la carusel (`#ndots`) și la insigne (`#bdDots`). Orice rând nou de puncte să-l folosească tot pe acesta.

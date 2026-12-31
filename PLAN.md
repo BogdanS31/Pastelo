@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v344: Trei misiuni pe zi în loc de șapte, premii mai mici; punctele de la insigne se trag cu degetul
 - v343: Anunțul despre termeni nu se mai arată celor care intră prima dată
 - v342: Biliard cu telefonul: linia mai scurtă la Mediu și Greu, telefonul lovește mai încet
 - v341: Omul nou intră direct în Blocuri; tutorialul, numele, misiunile și contul vin după prima partidă; Admin: oameni separați de roboți și pașii până la joc
