@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v340: Parking: bara de direcție se întoarce singură la mijloc
 - v339: Admin, „Revin des”: se numără și cine revine după o pauză și e trimis la meniu
 - v338: Admin: tabul „Revin des”, cu orele la care intră jucătorii fără cont
 - v337: Biliard: liniile lăsate de bile se șterg încet după fiecare lovitură

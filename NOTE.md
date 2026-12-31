@@ -659,7 +659,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Generatorul conduce mașina cu regulile jocului și păstrează doar parcările care se pot termina cu câțiva pixeli de rezervă; drumul găsit e indiciul (`p`: a–e înainte, f–j înapoi). Dacă se schimbă `TIP`, `VMAX`, `PAS` sau `VOL` din motor, nivelurile trebuie făcute din nou. **Orice schimbare în `PKN.z` schimbă provocarea de azi**: de făcut doar cu o dată viitoare.
 - Provocarea zilei depinde numai de dată (`aZilei`): luni ușoară, duminică grea; după 119 zile se repetă în oglindă. Fiecare atingere sau indiciu adaugă 10 s, nu se pierde; în clasament g = `parking`, a = secunde, b = atingeri + indicii, contează primul rezultat (`tools/server/day_parking.sql`). „Ia de la capăt” păstrează timpul și atingerile.
 - La niveluri: trei atingeri și o iei de la capăt; o atingere ușoară a bordurii nu se numără. Trei stele = fără atingeri, fără indicii, cel mult `lim` manevre. Primul nivel din fiecare capitol e mereu deschis.
-- Direcția: volan, săgeți sau bară, în stânga sau în dreapta (butonul cu volan din joc sau Setări → Comenzi): `pst_pk_dir`, `pst_pk_drp`. Volanul și bara rămân unde le lași; săgețile și tastele se întorc singure la mijloc.
+- Direcția: volan, săgeți sau bară, în stânga sau în dreapta (butonul cu volan din joc sau Setări → Comenzi): `pst_pk_dir`, `pst_pk_drp`. Toate se întorc singure la mijloc când le lași (volanul din v333, bara din v340).
 - Pe ecran lat parcarea se întoarce cu un sfert (`g.rot`), jocul rămâne același. Ziua plină are 12 provocări din 29 decembrie.
 - Probe: `?test` → `window.__pk`.
 
@@ -815,7 +815,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Fotbal:** `API` 2. Corpuri noi în `motor.js`: riglă (`b`), elastic (`e`), suveică (`m`, se plimbă doar cât se mișcă ceva, se întoarce din ce stă pe loc). Șase terenuri simetrice (`TER`), altul după fiecare gol; se pot opri din meniu (`fo_ter`). Online: canalele `pastelo-fo2-…`, terenul îl alege gazda (`t`). Fără obstacole, mersul e identic cu cel vechi.
 - **Biliard:** `API` 2. Nivelurile 101–140 (`ob` în `niveluri.js`): cretă (`c`), tac scurt (`t`), tac care se plimbă (`m`). Stau pe listă, `l.ob = M.obst(n.ob)`, și `copie()` le duce mai departe; fără `ob` fizica e identică (verificat pe 149 de lovituri), deci duelul nu s-a schimbat.
 - **Parking:** `PKM.API` 3. `PKN.n` = capitolele 9–12 (Labirint, Bariere, Cu bilete, Expert), făcute de `tools/parking/gen_nou.js`, după `gen.js` și `gen_tir.js`. Salvate în `pst_pk_lv` cu numerele 100–139 (80–99 sunt tirurile); pe ecran sunt nivelurile 81–120 (`nrE`, `NIV`). Bariera (`f: "b"` în `mers`) stă pe loc până la prima mișcare și nu coboară peste mașină. Biletele (`bil`): fără ele parcarea nu se încheie. Contează și ele la garaj (`grele()`).
-- Volanul lăsat din mână se întoarce singur la mijloc. Cu mouse-ul se întoarce abia după ce ridici și de pe pedală, altfel nu le-ai putea folosi pe rând. Bara rămâne unde o lași.
+- Volanul lăsat din mână se întoarce singur la mijloc. Cu mouse-ul se întoarce abia după ce ridici și de pe pedală, altfel nu le-ai putea folosi pe rând. La fel face și bara, din v340.
 
 ## v334 – Fotbal: lovituri cu obstacole
 
@@ -844,3 +844,7 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Cerut de Bogdan pe 31 decembrie 2026. `guests.vis` ține ultimele 60 de intrări (ora serverului); SQL-ul e în `tools/server/guest_visits.sql` și se aplică înaintea paginii. Intrare nouă = după cel puțin 30 de minute de pauză, regula veche de la `visits`.
 - La închiderea paginii, `account.js` trimite `fin: 1`: actualizează progresul, dar nu se mai numără ca vizită (înainte, cine juca peste 30 de minute pe aceeași pagină primea o vizită în plus la plecare). v339: `fin` pleacă doar dacă pagina și-a anunțat deja intrarea (`gPorn`); altfel cine revenea după pauză și era trimis la meniu nu se număra deloc.
 - Admin → tabul „Revin des” (`drawDes()`; rândul e comun cu Invitați, `gRow()`): cel puțin 2 intrări într-o zi sau 3 zile din ultimele 7; cei fără ore (dinainte) intră de la 3 vizite în total, dacă au fost pe aici în ultimele 7 zile. Roboții nu se numără. Fără coloana `vis` panoul merge ca înainte.
+
+## v340 – Parking: bara se întoarce la mijloc
+
+- Cerut de Bogdan pe 31 decembrie 2026: bara lăsată din mână se întoarce singură la mijloc, ca volanul (`las` și `taste` în `parking/joc.js`). Cu mouse-ul, abia după ce ridici și de pe pedală.

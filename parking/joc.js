@@ -203,7 +203,7 @@
   const ramB = () => J.bil.filter(b => !b.luat).length;
   function pas(dt) {
     const T = M.TIP[J.tip]; J.scut -= dt; J.pauza -= dt; if (J.zgl > 0) J.zgl -= dt; if (J.ind > 0) J.ind -= dt;
-    if (tasta) { vol = Math.max(-1, Math.min(1, vol + tasta * 2.2 * dt)); arata(); } else if (taste) { vol = Math.abs(vol) < 2.6 * dt ? 0 : vol - Math.sign(vol) * 2.6 * dt; if (!vol) taste = false; arata(); }   // săgețile și volanul se întorc singure la mijloc; bara rămâne unde o lași
+    if (tasta) { vol = Math.max(-1, Math.min(1, vol + tasta * 2.2 * dt)); arata(); } else if (taste) { vol = Math.abs(vol) < 2.6 * dt ? 0 : vol - Math.sign(vol) * 2.6 * dt; if (!vol) taste = false; arata(); }   // săgețile, volanul și bara se întorc singure la mijloc
     J.A.v += Math.max(-4 * dt, Math.min(4 * dt, vol * (T.vm || VMAX) - J.A.v)); misca(dt);
     const usor = J.k >= 2 ? .8 : 1, tinta = J.pauza > 0 ? 0 : ped > 0 ? T.vf * usor : ped < 0 ? -T.vs * usor : 0, fr = tinta === 0 || tinta * J.vit < 0, q = (fr ? 480 : 95) * dt; J.frana = fr && Math.abs(J.vit) > 1; J.vit += Math.max(-q, Math.min(q, tinta - J.vit));
     if (Math.abs(J.vit) > .5) {
@@ -289,9 +289,9 @@
   function dublu(el, e) { const x = e.timeStamp - (el._ap || -1e4) < 300; el._ap = e.timeStamp; if (x) { vol = 0; arata(); } return x; }
   V.addEventListener("pointerdown", e => { if (tr || !live()) return; prinde(V, e); dublu(V, e); taste = false; casa = 0; tr = { id: e.pointerId, u: ung(e), m: e.pointerType === "mouse" }; });
   V.addEventListener("pointermove", e => { if (!tr || e.pointerId !== tr.id) return; const u = ung(e); let d = u - tr.u; d -= 360 * Math.round(d / 360); tr.u = u; vol = Math.max(-1, Math.min(1, vol + d / 200)); arata(); });
-  B.addEventListener("pointerdown", e => { if (tr || !live()) return; prinde(B, e); taste = false; tr = { id: e.pointerId, x: e.clientX, v: dublu(B, e) ? 0 : vol }; const r = B.getBoundingClientRect(), p = (e.clientX - r.left - r.width / 2) / (r.width / 2 - 30); if (Math.abs(p - vol) > .45) { vol = tr.v = Math.max(-1, Math.min(1, p)); arata(); } });
+  B.addEventListener("pointerdown", e => { if (tr || !live()) return; prinde(B, e); taste = false; casa = 0; tr = { id: e.pointerId, x: e.clientX, v: dublu(B, e) ? 0 : vol, m: e.pointerType === "mouse" }; const r = B.getBoundingClientRect(), p = (e.clientX - r.left - r.width / 2) / (r.width / 2 - 30); if (Math.abs(p - vol) > .45) { vol = tr.v = Math.max(-1, Math.min(1, p)); arata(); } });
   B.addEventListener("pointermove", e => { if (!tr || e.pointerId !== tr.id) return; vol = Math.max(-1, Math.min(1, tr.v + (e.clientX - tr.x) / (B.clientWidth / 2 - 30))); arata(); });
-  const las = e => { if (!tr || e.pointerId !== tr.id) return; const v = !tr.x, ms = tr.m; tr = null; if (Math.abs(vol) < .07) { vol = 0; arata(); } else if (v) { if (ms) casa = 1; else taste = true; } };   // volanul lăsat din mână se întoarce singur la mijloc; cu mouse-ul abia după ce ridici și de pe pedală, că altfel nu le poți folosi pe rând
+  const las = e => { if (!tr || e.pointerId !== tr.id) return; const ms = tr.m; tr = null; if (Math.abs(vol) < .07) { vol = 0; arata(); } else if (ms) casa = 1; else taste = true; };   // volanul și bara lăsate din mână se întorc singure la mijloc; cu mouse-ul abia după ce ridici și de pe pedală, că altfel nu le poți folosi pe rând
   [V, B].forEach(x => { x.addEventListener("pointerup", las); x.addEventListener("pointercancel", las); });
   [["pF", 1], ["pS", -1]].forEach(([id, d]) => { const b = $(id), s = () => { if (ped === d) { ped = 0; pedale(); if (casa) { casa = 0; taste = true; } } }; b.addEventListener("pointerdown", e => { prinde(b, e); if (!live()) return; ped = d; pedale(); }); ["pointerup", "pointercancel", "lostpointercapture"].forEach(q => b.addEventListener(q, s)); });
   [["sS", -1], ["sD", 1]].forEach(([id, d]) => { const b = $(id), s = () => { if (tasta === d) { tasta = 0; arata(); } }; b.addEventListener("pointerdown", e => { prinde(b, e); if (!live()) return; tasta = d; taste = true; arata(); }); ["pointerup", "pointercancel", "lostpointercapture"].forEach(q => b.addEventListener(q, s)); });
