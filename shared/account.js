@@ -515,11 +515,24 @@
 
   // Jucători fără cont (invitați): un identificator aleator al dispozitivului și un rezumat al progresului
   // (fără e-mail sau alte date personale), ca să apară în panoul de admin. Se trimite cel mult o dată la 10 minute.
+  // Pasul (v341), ca să deosebim oamenii de roboți: 0 = doar s-a deschis pagina, 1 = a atins ceva, 2 = a început un joc (trei atingeri în el), 3 = a terminat un joc.
+  var ST = "pastelo_pas", STS = "pastelo_past", nAt = 0, pasT = 0, t0 = Date.now();
+  function inJoc() { return !IS_HUB && !!document.querySelector('script[src*="shared/daily.js"]'); }
+  function pas() {
+    try {
+      var v = +localStorage.getItem(ST) || 0; if (nAt) v = Math.max(v, nAt > 2 && inJoc() ? 2 : 1);
+      for (var i = 0; v < 3 && i < localStorage.length; i++) { var k = localStorage.key(i); if (/^pst_(\w+_)?games$/.test(k) && +localStorage.getItem(k) > 0) v = 3; else if (/^pst_w_stats_/.test(k)) { var s = JSON.parse(localStorage.getItem(k)); if (s && +s.played > 0) v = 3; } }
+      if (v > (+localStorage.getItem(ST) || 0)) localStorage.setItem(ST, String(v)); return v;
+    } catch (e) { return 0; }
+  }
+  function pasNou() { try { return pas() > (+localStorage.getItem(STS) || 0); } catch (e) { return false; } }
+  function atins(e) { if (!e.isTrusted) return; nAt++; if (nAt !== 1 && nAt !== 3 || Date.now() - t0 < 4500) return; clearTimeout(pasT); pasT = setTimeout(function () { if (pasNou()) guestPing(); }, 300); }
+  addEventListener("pointerdown", atins, true); addEventListener("keydown", atins, true);
   function guestPing(fin) {   // fin = 1: pagina se închide (actualizează progresul, dar nu e o intrare nouă)
     try {
       if (user || signedBefore || !window.fetch) return;
       var now = Date.now(), lastP = +localStorage.getItem("pastelo_gping") || 0;
-      if (now - lastP < 10 * 60e3) return;
+      if (now - lastP < 10 * 60e3 && !pasNou()) return;
       var gid = getGid();
       var J = function (k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
       var num = function (v) { return typeof v === "number" && isFinite(v) ? v : 0; };
@@ -533,10 +546,10 @@
         badges: Array.isArray(b) ? b.length : 0, days: Array.isArray(h) ? h.length : 0,
         plus: J("plus", false) === true, page: IS_HUB ? "hub" : location.pathname.split("/").filter(Boolean).filter(function (x) { return x !== "index.html"; }).slice(-1)[0] || "",
         app: ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) ? 1 : 0,
-        push: localStorage.getItem("pastelo_push") ? 1 : 0, src: localStorage.getItem("pastelo_src") || "", cc: CC, bot: BOT ? 1 : 0
+        push: localStorage.getItem("pastelo_push") ? 1 : 0, src: localStorage.getItem("pastelo_src") || "", cc: CC, bot: BOT ? 1 : 0, st: pas()
       };
       if (fin === 1) d.fin = 1;
-      localStorage.setItem("pastelo_gping", String(now));
+      localStorage.setItem("pastelo_gping", String(now)); localStorage.setItem(STS, String(d.st));
       fetch(SB_URL + "/rest/v1/rpc/guest_ping", { method: "POST", keepalive: true,
         headers: { "Content-Type": "application/json", apikey: SB_KEY },
         body: JSON.stringify({ gid: gid, d: d }) }).catch(function () {});

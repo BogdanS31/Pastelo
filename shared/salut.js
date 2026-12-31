@@ -1,5 +1,5 @@
 /* Pastelo – săgeata „Fă-ți cont aici” de sub figurină, pe pagina principală (v327).
-   Pentru cine nu are cont: apare după tutorial, când nimic altceva nu e deschis. Cel mult de 3 ori, o dată pe vizită; X o închide de tot.
+   Pentru cine nu are cont și a terminat măcar o partidă (v341): apare la întoarcerea pe pagina principală, cu recordul lui, când nimic altceva nu e deschis. Cel mult de 3 ori, o dată pe vizită; X o închide de tot.
    Butonul deschide direct fereastra de cont. Ținut minte în pastelo_salut. */
 (function () {
   "use strict";
@@ -13,11 +13,14 @@
     de: ["Hier Konto erstellen", "Kostenlos und ohne Passwort: E-Mail eingeben, Code erhalten. Dein Fortschritt bleibt dir auf jedem Handy.", "Konto erstellen", "Schließen"],
     it: ["Crea qui il tuo account", "È gratis e senza password: scrivi l'e-mail e ricevi un codice. I tuoi progressi restano con te su ogni telefono.", "Crea account", "Chiudi"]
   };
+  // titlul când are deja un record la Blocuri
+  var R = { ro: "Ai făcut {n} puncte. Le păstrezi?", en: "You scored {n} points. Keep them?", ru: "Ваш рекорд: {n}. Сохранить его?", es: "Hiciste {n} puntos. ¿Los guardas?", pt: "Você fez {n} pontos. Quer guardá-los?", fr: "Tu as fait {n} points. Tu les gardes ?", de: "Du hast {n} Punkte. Behalten?", it: "Hai fatto {n} punti. Li conservi?" };
+  function titlu(x) { var c = (window.PL && PL.code) || "ro", n = 0; try { n = +JSON.parse(localStorage.getItem("pst_best")) || 0; } catch (e) {} return n > 0 && R[c] ? R[c].replace("{n}", n.toLocaleString(c)) : x[0]; }
   var K = "pastelo_salut", b = null, bun = 0, ceas = 0;
   function st() { try { return +localStorage.getItem(K) || 0; } catch (e) { return 9; } }
   function pune(v) { try { localStorage.setItem(K, String(v)); } catch (e) {} }
   function cont() { try { return !!localStorage.getItem("pastelo_sb_auth") || !!(window.PACC && PACC.user()); } catch (e) { return true; } }
-  function ocupat() { return window.__tur || document.querySelector(".mod.on,.accM.on,#cad,#tur,.accN") || document.visibilityState !== "visible" || window.scrollY > 120; }
+  function ocupat() { return !window.PNOU || PNOU() || window.__tur || document.querySelector(".mod.on,.accM.on,#cad,#tur,.accN") || document.visibilityState !== "visible" || window.scrollY > 120; }
   function css() {
     var s = document.createElement("style"); s.id = "salCss";
     s.textContent = "#sal{position:absolute;left:16px;right:16px;max-width:350px;z-index:22;padding:15px 16px 14px;border-radius:22px;background:var(--card,#fff);color:var(--ink,#3d3550);box-shadow:0 12px 34px rgba(40,30,55,.24);text-align:left;opacity:0;transform:scale(.94) translateY(-6px);transform-origin:30px 0;transition:opacity .16s ease-out,transform .24s cubic-bezier(.23,1,.32,1)}#sal.on{opacity:1;transform:none}" +
@@ -33,7 +36,7 @@
     var x = T[(window.PL && PL.code) || "ro"] || T.en; css(); pune(st() + 1);
     b = document.createElement("div"); b.id = "sal"; b.setAttribute("role", "status");
     b.innerHTML = '<svg class="ar" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3.5 29.5 18.5h-7.2V32H11.7V18.5H4.5z" fill="currentColor" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg><b></b><p></p><button type="button" class="da"></button><button type="button" class="nu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>';
-    b.querySelector("b").textContent = x[0]; b.querySelector("p").textContent = x[1]; b.querySelector(".da").textContent = x[2]; b.querySelector(".nu").setAttribute("aria-label", x[3]);
+    b.querySelector("b").textContent = titlu(x); b.querySelector("p").textContent = x[1]; b.querySelector(".da").textContent = x[2]; b.querySelector(".nu").setAttribute("aria-label", x[3]);
     b.querySelector(".da").onclick = function () { gata(); PACC.open(); }; b.querySelector(".nu").onclick = function () { gata(9); };
     document.body.appendChild(b); $("meBtn").classList.add("sal"); loc(); addEventListener("resize", loc); void b.offsetWidth; b.classList.add("on");
     $("meBtn").addEventListener("click", function () { gata(); }, { once: true });

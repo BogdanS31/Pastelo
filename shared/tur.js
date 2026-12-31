@@ -1,5 +1,5 @@
 /* Pastelo – tutorialul întregii platforme, pe pagina principală (v282).
-   Pornește singur doar la primul om care intră și n-a jucat nimic; oricând, din Setări → „Tutorial” (sau adresa cu ?tur).
+   Din v341 nu mai pornește singur (oamenii noi plecau înainte să joace): doar din Setări → „Tutorial” sau cu adresa ?tur.
    Fiecare pas luminează un loc adevărat din pagină și îl explică pe scurt; „Sari peste” întreabă întâi dacă ești sigur.
    Ținut minte în pst_tur (1 = terminat, 2 = sărit). Cât e deschis, window.__tur = true: cadourile și invitația la cont așteaptă. */
 (function () {
@@ -41,14 +41,13 @@
   };
   function $(i) { return document.getElementById(i); }
   function x() { return TX[(window.PL && PL.code) || "ro"] || TX.en; }
-  function flag() { try { return localStorage.getItem("pst_tur"); } catch (e) { return "1"; } }
   function mark(v) { try { localStorage.setItem("pst_tur", v); } catch (e) {} }
 
   // pașii: el = locul luminat (fără el, fereastra stă în mijloc), g = numărul jocului
   function steps() {
     var L = [{ i: 0 }, { i: 1, el: function () { var c = document.querySelector("#games .lead") || document.querySelector("#games a.game"); if (c) $("games").scrollLeft = 0; return c; } }];
     G.forEach(function (g, n) { L.push({ g: n, el: function () { var a = document.querySelector('#shelf a[href^="' + g + '/"]'), s = $("shelf"); if (a && s) s.scrollLeft += a.getBoundingClientRect().left - s.getBoundingClientRect().left - s.clientWidth / 2 + a.offsetWidth / 2; return a; } }); });
-    return L.concat([{ i: 2, el: function () { return $("misRow") && $("misRow").closest(".card"); } }, { i: 3, el: function () { return $("todayC"); } }, { i: 4, el: function () { return $("meBtn"); } }, { i: 5, el: function () { return $("frBtn"); } }, { i: 6, el: function () { return $("setBtn"); } }, { i: 7 }]);
+    return L.concat([{ i: 2, el: function () { var c = $("misRow") && $("misRow").closest(".card"); return c && c.offsetParent ? c : null; } }, { i: 3, el: function () { return $("todayC"); } }, { i: 4, el: function () { return $("meBtn"); } }, { i: 5, el: function () { return $("frBtn"); } }, { i: 6, el: function () { return $("setBtn"); } }, { i: 7 }]);
   }
   var S = null, k = 0, ov = null, asking = false, lift = 0;
   function css() {
@@ -97,10 +96,7 @@
   }
   // rândul din Setări
   function row() { var p = $("pushRow"), r = $("turRow"), X = x(); if (!p) return; if (!r) { r = document.createElement("div"); r.className = "row turRow"; r.id = "turRow"; r.innerHTML = '<span></span><button type="button"></button>'; p.parentNode.insertBefore(r, p); r.lastChild.onclick = start; css(); } r.firstChild.textContent = X.s; r.lastChild.textContent = X.g; }
-  function fresh() {   // om nou: n-a văzut tutorialul, n-a jucat nimic și nu e conectat la un cont
-    if (flag() || navigator.webdriver) return false; try { if (localStorage.getItem("pastelo_sb_auth")) return false; for (var i = 0; i < localStorage.length; i++) if (/^pst_(games|w_|wlv_|wday|day$|nu_games|s10_games|pz_games|pc_games|tr_games|sd_games|sc_games|pk_games|bl_games|gf_games|pf_games|sg_games|fo_games|xo_games|mis_)/.test(localStorage.key(i))) return false; } catch (e) { return false; } return true;
-  }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#setBtn")) setTimeout(row, 0); });
-  addEventListener("load", function () { row(); var f = /[?&]tur\b/.test(location.search); if (f || fresh() && !/access_token=|[?&](friend|inv|fw|fu|live|de)=/.test(location.href)) setTimeout(function () { if (!document.querySelector(".mod.on,.accM.on,#cad")) start(); }, 700); });
+  addEventListener("load", function () { row(); var f = /[?&]tur\b/.test(location.search); if (f) setTimeout(function () { if (!document.querySelector(".mod.on,.accM.on,#cad")) start(); }, 700); });
   window.PTUR = { start: start };
 })();

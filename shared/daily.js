@@ -315,6 +315,8 @@
     if (o.btn) { pill = document.createElement("button"); pill.type = "button"; pill.className = "pchB"; pill.onclick = function () { if (o.click) o.click(); open(); }; o.after.insertAdjacentElement("afterend", pill); }
     else if (o.after) { box = document.createElement("div"); box.className = "card mCard"; box.id = "mMis"; box.innerHTML = '<em class="pchC"></em><h3></h3><p></p><div class="pchL"></div><button type="button" class="pchMo"></button><div class="pchN" hidden></div>'; box.querySelector(".pchMo").onclick = function () { more = !more; fill(box); }; o.after.insertAdjacentElement("afterend", box); }
     paint(); addEventListener("storage", function (e) { if (!e.key || /^pst_(mis|bk|pz_bk|prem)/.test(e.key)) paint(); });
+    // ?start=1: om nou, venit de pe butonul „Joacă” al paginii principale; intră direct în jocul liber, fără meniu (v341)
+    if (/[?&]start=1(?:&|$)/.test(location.search)) { try { history.replaceState(history.state, "", location.pathname + location.hash); } catch (e) {} var g1 = function () { setTimeout(function () { C.go({ k: "start" }); }, 150); }; if (document.readyState === "complete") g1(); else addEventListener("load", g1); }
     // venit din pagina principală, din fereastra cu toate misiunile: pornește direct misiunea aleasă
     var q = (location.search.match(/[?&]mis=([0-9])(?:&|$)/) || [])[1];
     if (q !== undefined) { try { history.replaceState(history.state, "", location.pathname + location.search.replace(/([?&])mis=[^&]*(&|$)/, function (a, b, c) { return c ? b : ""; }) + location.hash); } catch (e) {} var go = function () { setTimeout(function () { if (!st().ok[+q]) C.go(today()[+q]); }, 150); }; if (document.readyState === "complete") go(); else addEventListener("load", go); }

@@ -262,6 +262,8 @@
       <div class="card gsC"><p class="gsS" id="gkpi"></p>
         <details class="gsR" id="gSrc"><summary><b>De unde vin (30 de zile)</b><span></span></summary><div class="scroll"><table id="gSrcT"></table></div></details>
         <div class="tabs gsT" id="gF"><button data-v="all">Toți <em></em></button><button data-v="new">Noi <em></em></button><button data-v="d1">Azi <em></em></button><button data-v="d7">7 zile <em></em></button></div>
+        <div class="tabs gsT"><button id="gOm" type="button">Doar oameni</button></div>
+        <p class="gsS" id="gPal"></p>
         <div class="gsB"><p id="gInf"></p><button class="mini" id="gNow">Numără de acum</button></div>
         <div class="gsF"><input type="search" id="gq" placeholder="Caută după nume"><select id="gSort" aria-label="Ordonează"><option value="last_seen">Ultima vizită</option><option value="first_seen">Cei mai noi</option><option value="visits">Vizite</option><option value="b_games">Partide</option><option value="b_best">Record Blocuri</option><option value="w_level">Nivel Cuvinte</option><option value="nm">Nume</option></select></div>
         <div id="guests"></div></div>
@@ -394,12 +396,18 @@
   }
   function gOri(n) { return n === 1 ? "o dată" : "de " + fmt(n) + " ori"; }
   function gIn(first, v) { var t = Date.parse(first) || 0; if (v === "all") return true; if (v === "new") return GB > 0 && t > GB; if (v === "d1") { var z = new Date(); z.setHours(0, 0, 0, 0); return t >= +z; } return t > Date.now() - 6048e5; }
-  function gPlayed(d) { return +d.b_games > 0 || +d.w_played > 0 || +d.n_games > 0; }
+  function gPlayed(d) { for (var k in d) if (/^[a-z]_games$/.test(k) && +d[k] > 0) return true; return +d.w_played > 0; }
+  // v341: pâlnia. d.st = pasul trimis de shared/account.js (1 atins, 2 a început un joc, 3 a terminat). La cei dinainte ghicim din vizite, durată și partide.
+  function gOm(x) { var d = x.data || {}; return !d.bot && (+d.st > 0 || gPlayed(d) || +x.visits > 1 || Date.parse(x.last_seen) - Date.parse(x.first_seen) >= 6e4); }
+  function gInc(x) { var d = x.data || {}; return +d.st > 1 || gPlayed(d); }
+  var GOM = true; try { GOM = localStorage.getItem("pastelo_adm_om") !== "0"; } catch (e) {}
+  function gPal(R) { var o = R.filter(gOm), f = function (a, t) { return '<span><b>' + fmt(a) + '</b> ' + t + '</span>'; }; return f(R.length, "au deschis") + f(o.length, "par oameni") + f(o.filter(gInc).length, "au început un joc") + f(o.filter(function (x) { return gPlayed(x.data || {}); }).length, "au terminat unul"); }
   function drawGuestTabs() {
-    var L = G.list || [], n = function (v) { return v === "all" ? +G.total || L.length : L.filter(function (x) { return gIn(x.first_seen, v); }).length; };
+    var L = G.list || [], n = function (v) { return L.filter(function (x) { return (!GOM || gOm(x)) && gIn(x.first_seen, v); }).length; };
     $("gF").querySelectorAll("button").forEach(function (b) { var v = b.dataset.v; b.classList.toggle("on", v === GV); b.lastChild.textContent = v === "new" && !GB ? "" : fmt(n(v)); });
-    $("gN").textContent = fmt(GB ? n("new") : +G.total || 0);
-    var R = L.filter(function (x) { return gIn(x.first_seen, GV); }), src = {}, pl = 0; R.forEach(function (x) { var d = x.data || {}, k = String(d.src || "direct").slice(0, 20); src[k] = (src[k] || 0) + 1; if (gPlayed(d)) pl++; });
+    $("gPal").innerHTML = gPal(L.filter(function (x) { return !(x.data && x.data.bot) && gIn(x.first_seen, GV); })); $("gOm").classList.toggle("on", GOM); $("gOm").setAttribute("aria-pressed", GOM);
+    $("gN").textContent = fmt(n(GB ? "new" : "all"));
+    var R = L.filter(function (x) { return (!GOM || gOm(x)) && gIn(x.first_seen, GV); }), src = {}, pl = 0; R.forEach(function (x) { var d = x.data || {}, k = String(d.src || "direct").slice(0, 20); src[k] = (src[k] || 0) + 1; if (gPlayed(d)) pl++; });
     var at = GB && new Date(GB).toLocaleString("ro-RO", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }), S = Object.keys(src).sort(function (a, b) { return src[b] - src[a]; }).slice(0, 5).map(function (k) { return esc(k === "youtube" ? "YouTube" : k === "tiktok" ? "TikTok" : k) + " <b>" + src[k] + "</b>"; }).join(", ");
     $("gInf").innerHTML = GV === "new" && !GB ? "Apasă „Numără de acum”. De atunci încolo, la „Noi” apar doar cei veniți după." :
       (GV === "new" ? "Veniți după " + at + ". " : GB && GV === "all" ? "Reperul pentru „Noi”: " + at + ". " : "") + (GV === "all" ? (GB ? "" : "„Numără de acum” pornește de la zero la „Noi”. Nu șterge pe nimeni.") : R.length ? "<b>" + fmt(pl) + "</b> din " + fmt(R.length) + (pl === 1 ? " a" : " au") + " jucat. De unde: " + S + "." : "Încă nimeni.");
@@ -410,7 +418,7 @@
       var st = []; if (+r.b_games) st.push(fmt(r.b_games) + (+r.b_games === 1 ? " partidă" : " partide")); if (+r.b_best) st.push("record " + fmt(r.b_best)); if (+r.w_level > 1) st.push("Cuvinte niv. " + fmt(r.w_level)); if (+r.n_games) st.push("Nuanțe " + fmt(r.n_games));
       var fq = gFr(r._x), nou = Date.now() - Date.parse(r.first_seen) < 6048e5; if (des) st = [fq.s ? fmt(fq.s) + (fq.s === 1 ? " intrare" : " intrări") + " în 7 zile" + (fq.zile > 1 ? ", în " + fq.zile + " zile" : "") : fmt(r.visits) + " vizite în total"].concat(st);
       var dl = [["A intrat prima dată", clock(r.first_seen)], ["Ultima dată", clock(r.last_seen)], ["Vizite", fmt(r.visits) + (fq.vechi && fq.l.length ? " în total" : "")], ["Zile jucate", fmt(r.days)], ["Insigne", fmt(r.badges)], ["Ultima pagină", esc(r.page || "–")], ["De unde", esc(String(r.src || "direct").slice(0, 20))], ["Limbă", esc((r.lang || "–").toUpperCase())], ["Țara", esc(cn(r.cc)) || "–"], ["Cod", esc(String(r.id).slice(0, 8))]];
-      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b>' + (fq.azi >= 2 ? '<em class="tag live">azi ' + gOri(fq.azi) + '</em>' : "") + (des && nou ? '<em class="tag app">nou</em>' : "") + '<span>' + (r.cc && !des ? esc(cn(r.cc)) + " · " : "") + (st.join(" · ") || "doar a vizitat") + '</span><time>' + clock(r.last_seen) + '<i>' + (Date.now() - new Date(r.last_seen) < 2592e6 ? when(r.last_seen) : "") + '</i></time></summary><div>' +
+      return '<details class="gsR" data-g="' + esc(r.id) + '"' + (open[r.id] ? " open" : "") + '><summary><b>' + esc(r.nm || "Invitat") + (r.plus ? '<span class="tag p">Plus</span>' : "") + '</b>' + (fq.azi >= 2 ? '<em class="tag live">azi ' + gOri(fq.azi) + '</em>' : "") + (des && nou ? '<em class="tag app">nou</em>' : "") + '<span>' + (r.cc && !des ? esc(cn(r.cc)) + " · " : "") + (st.join(" · ") || (gPlayed(r) ? "a jucat" : gInc(r._x) ? "a început un joc" : gOm(r._x) ? "s-a uitat" : r.bot ? "verificare" : "doar a deschis, probabil robot")) + '</span><time>' + clock(r.last_seen) + '<i>' + (Date.now() - new Date(r.last_seen) < 2592e6 ? when(r.last_seen) : "") + '</i></time></summary><div>' +
         dl.map(function (x) { return '<span>' + x[0] + ' <b>' + x[1] + '</b></span>'; }).join("") + (fq.l.length ? '<p class="gsI">' + fq.l.slice(0, 7).map(function (z) { return '<span><b>' + clock(z[1][0]).split(",").slice(0, -1).join(",") + '</b> ' + z[1].map(function (d) { return d.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" }); }).join(" · ") + '</span>'; }).join("") + '</p>' : "") + '</div></details>';
   }
   var DV = "all";
@@ -423,11 +431,12 @@
     $("dsL").innerHTML = R.map(function (r) { return gRow(r, open, true); }).join("") || '<div class="empty">' + (DV === "azi" ? "Azi încă nu a intrat nimeni de două ori." : DV === "new" ? "Niciun jucător nou nu revine des deocamdată." : "Încă nimeni nu revine des.") + '</div>';
   }
   document.querySelectorAll("#dsF button").forEach(function (b) { b.onclick = function () { DV = b.dataset.v; drawDes(); }; });
+  $("gOm").onclick = function () { GOM = !GOM; try { localStorage.setItem("pastelo_adm_om", GOM ? "1" : "0"); } catch (e) {} gMax = 25; drawGuests(); };
   function drawGuests() {
     drawDes();
     drawGuestTabs();
     var q = $("gq").value.trim().toLowerCase();
-    var rows = (G.list || []).map(gObj)
+    var rows = (G.list || []).filter(function (x) { return !GOM || gOm(x); }).map(gObj)
       .filter(function (r) { return gIn(r.first_seen, GV); }).filter(function (r) { return !q || r.nm.toLowerCase().indexOf(q) >= 0 || cn(r.cc).toLowerCase().indexOf(q) >= 0 || String(r.id).indexOf(q) === 0; });
     rows.sort(function (a, b) { var x = a[GS.k], y = b[GS.k]; if (x == null) x = ""; if (y == null) y = ""; return (x > y ? 1 : x < y ? -1 : 0) * GS.d; });
     if (!rows.length) { $("guests").innerHTML = '<div class="empty">' + (q ? "Niciun invitat cu numele ăsta." : GV === "all" ? "Niciun invitat încă. Apar aici după ce cineva joacă fără cont." : GV === "new" && !GB ? "Încă nu ai pus un reper." : "Niciun invitat nou în intervalul ăsta.") + '</div>'; return; }
@@ -804,7 +813,7 @@
   function draw() {
     var t = D.totals || {};
     var K = function (v, l, c) { return '<div class="k" style="--c:' + c + '"><b>' + v + '</b><span>' + esc(l) + '</span></div>'; };
-    $("kpi").innerHTML = K(fmt(t.accounts), "Conturi", "#c8b6ec") + K(fmt(G.total), "Invitați", "#d9d3e6") + K(fmt(t.active_today), "Conturi active azi", "#a8e0c4") +
+    $("kpi").innerHTML = K(fmt(t.accounts), "Conturi", "#c8b6ec") + K(fmt((G.list || []).filter(gOm).length), "Invitați (par oameni)", "#d9d3e6") + K(fmt(t.active_today), "Conturi active azi", "#a8e0c4") +
       K(fmt(G.active_today), "Invitați activi azi", "#a8e0c4") + K(fmt(t.active_7d), "Conturi active 7 zile", "#aed4ef") + K(fmt(t.new_7d), "Conturi noi 7 zile", "#f4a9b8") +
       K(fmt(t.confirmed), "E-mail confirmat", "#ffd2a8") + K(fmt(t.banned || 0), "Suspendate", "#ff9eae") + K(fmt(t.plus) + " / " + fmt(t.noads), "Plus / fără reclame", "#ffd29a");
     var pl = function (n) { n = +n || 0; return n === 1 ? "1 jucător" : fmt(n) + " jucători"; };

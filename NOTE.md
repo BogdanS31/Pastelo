@@ -848,3 +848,12 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 ## v340 – Parking: bara se întoarce la mijloc
 
 - Cerut de Bogdan pe 31 decembrie 2026: bara lăsată din mână se întoarce singură la mijloc, ca volanul (`las` și `taste` în `parking/joc.js`). Cu mouse-ul, abia după ce ridici și de pe pedală.
+
+## v341 – omul nou joacă din prima, admin fără roboți
+
+- Hotărât de Bogdan pe 31 decembrie 2026, după cifre: din 163 de intrări fără cont, 140 au dat un singur semn; tutorialul de 24 de ferestre și cererea de cont veneau înaintea jocului.
+- `PNOU()` (`index.html`): om nou = fără cont și fără nicio partidă terminată. Vede întâi Blocuri („Începe aici”), butonul duce la `blocuri/index.html?start=1`, iar misiunile (`.misC`) sunt ascunse prin clasa `omNou` de pe `body`. `?start=1` e tratat în `shared/daily.js` (`C.go({ k: "start" })`).
+- Tutorialul platformei nu mai pornește singur: Setări → „Tutorial” sau `?tur`. Blocuri își păstrează lecția scurtă din tablă.
+- Blocuri întreabă numele abia la deschiderea de după prima partidă terminată (`ba()`), nu înaintea ei.
+- Săgeata spre cont (`salut.js`) apare după prima partidă, cu recordul de la Blocuri în titlu.
+- `account.js` trimite `st`: 0 deschis, 1 a atins, 2 a început un joc (trei atingeri), 3 a terminat unul. Un pas mai mare pleacă imediat; SQL în `tools/server/guest_pas.sql`. Admin → Invitați: pâlnia și filtrul „Doar oameni” (`gOm`, `gPal`). La cei dinainte de v341 se ghicește din vizite, durată și partide.
