@@ -597,8 +597,9 @@
   window.__presUpdate = presUpdate;
   setTimeout(country, 1200); setTimeout(sendCc, 7000);
   setTimeout(presStart, 2500);
-  setTimeout(function () { guestPing(); }, 4000);
-  addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(1); });
+  var gPorn = 0;   // 1 după ce pagina și-a anunțat intrarea; dacă pleacă mai devreme (trimis la meniu, închis repede), plecarea ține loc de intrare
+  setTimeout(function () { gPorn = 1; guestPing(); }, 4000);
+  addEventListener("pagehide", function () { try { if (Date.now() - (+localStorage.getItem("pastelo_gping") || 0) > 60e3) localStorage.removeItem("pastelo_gping"); } catch (e) {} guestPing(gPorn); });
 
   // ---------- îndemn la cont ----------
   // Jucătorul fără cont care a jucat destul (timp activ, partide sau zile) primește o mică notificare jos pe ecran.

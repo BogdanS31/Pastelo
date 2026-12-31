@@ -842,5 +842,5 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 ## v338 – Admin: jucătorii fără cont care revin des
 
 - Cerut de Bogdan pe 31 decembrie 2026. `guests.vis` ține ultimele 60 de intrări (ora serverului); SQL-ul e în `tools/server/guest_visits.sql` și se aplică înaintea paginii. Intrare nouă = după cel puțin 30 de minute de pauză, regula veche de la `visits`.
-- La închiderea paginii, `account.js` trimite `fin: 1`: actualizează progresul, dar nu se mai numără ca vizită (înainte, cine juca peste 30 de minute pe aceeași pagină primea o vizită în plus la plecare).
+- La închiderea paginii, `account.js` trimite `fin: 1`: actualizează progresul, dar nu se mai numără ca vizită (înainte, cine juca peste 30 de minute pe aceeași pagină primea o vizită în plus la plecare). v339: `fin` pleacă doar dacă pagina și-a anunțat deja intrarea (`gPorn`); altfel cine revenea după pauză și era trimis la meniu nu se număra deloc.
 - Admin → tabul „Revin des” (`drawDes()`; rândul e comun cu Invitați, `gRow()`): cel puțin 2 intrări într-o zi sau 3 zile din ultimele 7; cei fără ore (dinainte) intră de la 3 vizite în total, dacă au fost pe aici în ultimele 7 zile. Roboții nu se numără. Fără coloana `vis` panoul merge ca înainte.
