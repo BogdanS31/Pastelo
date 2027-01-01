@@ -170,6 +170,7 @@
     else if (g && !M.raman(J.l, g)) s = am ? L.blk : f(L.blkN, { n });
     else if (o && o.nou) s = eu(cine) ? f(L.gotY, { g: L.grp[o.nou === "p" ? 0 : 1] }) : f(L.gotN, { n: nume(cine), g: L.grp[o.nou === "p" ? 0 : 1] });
     else if (o && o.iar) s = am ? L.more : f(L.moreN, { n }); else s = am ? L.turn : f(L.mv, { n });
+    if (o && o.optSus) s = L.negS + (o.fault ? " " + s : "");
     J.text = s; spune(s); tRand = Date.now(); J.rm = J.mod === "t" ? TEL[J.grad || 0] : 0; uEl = null; pEl = 0; if (J.S.spart && !J.mana && randEu()) { const b = permise(), a = alba(), t = J.l.filter(e => !e.jos && b(e.n)).sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y))[0]; if (t && !M.directe(J.l, b).length) u = Math.atan2(t.y - a.y, t.x - a.x); }
     if (J.mod === "t" || J.mod === "d") save(); if (eTel()) telefon(); if (net1()) urmeaza();
   }
@@ -380,10 +381,10 @@
   function anyMenu() { return !!document.querySelector(".psMod.on, .mod.on, .plMod.on, #menu.on, .pdMod, .pchM.on, body.adOn, .accM.on"); }
   function acasa() { if (net1() && N.st()) return modal("exMod", true); showMenu(); }
   if (window.PSHOP) {
-    PSHOP.init({ getLang: () => window.PL ? PL.base : "ro", setLang: v => { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } }, toast, audio: true, onAudio: k => { if (k === "mus") SND.music(); else SND.levels(); }, onChange: () => { setTimeout(() => { masoara(); mini(); }, 60); }, dots: ["setBtn", "mSet"], home: "../index.html", onMenu: acasa, inGame: () => !$("menu").classList.contains("on"), onRestart: () => { if (J.mod === "l") incepe("l", J.nr); else incepe(J.mod, 0, true); }, canRestart: () => !!J && J.faza === "ochit" && J.lov > 0 && J.mod !== "z" && J.mod !== "n" });
+    PSHOP.init({ getLang: () => window.PL ? PL.base : "ro", setLang: v => { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } }, toast, audio: true, onAudio: k => { if (k === "mus") SND.music(); else SND.levels(); }, onChange: () => { setTimeout(() => { masoara(); mini(); }, 60); }, dots: ["setBtn", "mSet"], home: "../index.html", onMenu: acasa, inGame: () => !$("menu").classList.contains("on"), onRestart: () => { if (J.mod === "l") incepe("l", J.nr); else incepe(J.mod, 0, true); }, canRestart: () => !!J && J.faza !== "final" && J.mod !== "z" && J.mod !== "n" && (!solo() || J.faza === "ochit" && J.lov > 0) });
     $("setBtn").onclick = $("mSet").onclick = () => PSHOP.openSettings();
     PSHOP.sunet({ k: "bl_bile", v: "bl_bileVol", nume: L.sun, schimba: SND.levels, proba: SND.proba });
-    const vr = $("psVib") && $("psVib").closest(".row"); if (vr) { const er = document.createElement("div"); er.className = "row pkRow"; er.innerHTML = '<span></span><button type="button" class="pkCt"></button>'; er.firstChild.textContent = L.ctl; er.lastChild.textContent = L.pw + " / " + L.fine; vr.insertAdjacentElement("beforebegin", er); er.lastChild.onclick = () => modal("comMod", true); }
+    const vr = $("psVib") && $("psVib").closest(".row"); if (vr) { const er = document.createElement("div"); er.className = "row pkRow"; er.innerHTML = '<span></span><button type="button" class="pkCt"></button>'; er.firstChild.textContent = L.ctl; er.lastChild.setAttribute("aria-label", L.ctl + ": " + L.pw + " / " + L.fine); er.lastChild.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="3.500" width="5" height="17" rx="2.500"/><path d="M6 7v6"/><rect x="11.500" y="14.500" width="9" height="6" rx="2.200"/><path d="M14.300 14.500v2.600M17.700 14.500v2.600"/><circle cx="16" cy="7.500" r="3.200"/></svg>'; vr.insertAdjacentElement("beforebegin", er); er.lastChild.onclick = () => modal("comMod", true); }
   }
 
   // ---------- meniul ----------

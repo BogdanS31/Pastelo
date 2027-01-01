@@ -225,7 +225,7 @@
   function anyMenu() { return !!document.querySelector(".psMod.on, .mod.on, .plMod.on, #menu.on, .pdMod, .pchM.on, body.adOn, .accM.on"); }
   function acasa() { if (net1() && N.st()) return modal("exMod", true); showMenu(); }
   if (window.PSHOP) {
-    PSHOP.init({ getLang: () => window.PL ? PL.base : "ro", setLang: v => { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } }, toast, audio: true, onAudio: k => { if (k === "mus") SND.music(); else SND.levels(); }, onChange: () => { setTimeout(() => { masoara(); mini(); }, 60); }, dots: ["setBtn", "mSet"], home: "../index.html", onMenu: acasa, inGame: () => !$("menu").classList.contains("on"), onRestart: redo, canRestart: () => !!J && J.mod === "l" && J.faza === "joc" && J.lov > 0 });
+    PSHOP.init({ getLang: () => window.PL ? PL.base : "ro", setLang: v => { if (window.PL && PL.set) PL.set(v); else { set("lang", v); location.reload(); } }, toast, audio: true, onAudio: k => { if (k === "mus") SND.music(); else SND.levels(); }, onChange: () => { setTimeout(() => { masoara(); mini(); }, 60); }, dots: ["setBtn", "mSet"], home: "../index.html", onMenu: acasa, inGame: () => !$("menu").classList.contains("on"), onRestart: () => J.mod === "t" || J.mod === "d" ? incepe(J.mod, 0, true) : redo(), canRestart: () => !!J && (J.mod === "t" || J.mod === "d") && J.faza !== "final" || !!J && J.mod === "l" && J.faza === "joc" && J.lov > 0 });
     $("setBtn").onclick = $("mSet").onclick = () => PSHOP.openSettings(); PSHOP.sunet({ k: "fo_nas", v: "fo_nasVol", nume: L.sun, schimba: SND.levels, proba: SND.proba });
   }
 

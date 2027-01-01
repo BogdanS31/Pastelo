@@ -878,3 +878,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Ceasul** (`ceasul()`, `.cs` în căsuța jucătorului): online 40 s, cu telefonul 30 la Mediu și 20 la Greu (`TEL`), fără la Ușor. Cu telefonul stă cât e deschisă o fereastră sau jocul e în fundal. La zero, telefonul ia alba în mână.
 - **Partida începută** (Biliard, Golf, Fotbal): `cP(mod, treaptă)`, câte o salvare pentru fiecare treaptă (`pst_bl_Pt0…2`) și una în doi (`pst_bl_P`). Placa din meniu scrie „Continuă · Ușor” (`data-cont` pe butonul mare, citit de `meniu2.js`), iar în foaie e și „Ia de la capăt” (`#cTnou`).
 - **Ferestrele care se trag în jos** (`shared/finisaj.js`, `lucru()`): nu se mai mișcă dacă degetul e pe ceva care se trage singur (`touch-action: none`, `role="slider"`, `canvas`).
+
+## v346 – Parking: 20 de tiruri diferite; Biliard: reîncepe din setări
+
+- Cerut de Bogdan pe 1 ianuarie 2027: „la parking cu tirul nivelele tot sunt similare între ele”. `PKN.t` e făcut acum de `tools/parking/gen_tir_mari.js` (locurile desenate cu mâna în `LOCURI`), rulat ultimul; `gen_tir.js` nu se mai rulează. Numerele 80–99 și stelele rămân. Fraza de la început: `L.tt[nr - 80]`.
+- Locuri noi (`q`): `r` fermă, `c` carieră, `h` curte asfaltată. Ziduri noi (`s`): `dj` / `ds` hală cu rampe jos / sus, `b` insulă cu pompe, `v` lan, `w` bușteni. Cercuri noi: `i` insula din sensul giratoriu, `q` bolovan.
+- Căutătorul pentru tir: mersul înainte de la pornire, intrarea cu spatele de la locul de parcare în afară, apoi refăcută pas cu pas (`urmare()`); remorca împinsă înmulțește orice greșeală.
+- Biliard, Golf, Fotbal: „Reîncepe” din setări merge oricând în partida cu telefonul sau în doi, și cât lovește telefonul; butonul are și nume, nu doar săgeată. La Biliard, dacă neagra intră la spargere, scrie că nu pierzi și se pune la loc (`L.negS`). La Comenzi, în setări, e o pictogramă (Biliard și Parking).

@@ -1,4 +1,4 @@
-/* Nivelurile „Tiruri cu remorcă” (PKN.t din parking/niveluri.js). Tirul pleacă de pe locul lui și iese condus la întâmplare; drumul întors pe dos
+/* VECHI: din v346, PKN.t se face cu gen_tir_mari.js; acesta a rămas doar ca amintire, nu-l mai rula. Nivelurile „Tiruri cu remorcă” (PKN.t din parking/niveluri.js). Tirul pleacă de pe locul lui și iese condus la întâmplare; drumul întors pe dos
    e soluția, apoi se verifică de la pornire cu regulile adevărate. Rulare: node tools/parking/gen_tir.js, mereu DUPĂ gen.js (el scrie fișierul de la zero). */
 const M = require('../../parking/motor.js'), fs = require('fs'), path = require('path'), { W, H, G } = M, F = path.join(__dirname, '../../parking/niveluri.js');
 let S = 7; const R = () => { S = (S * 48271) % 2147483647; return S / 2147483647; }, ri = (a, b) => a + Math.floor(R() * (b - a + 1)), al = a => a[Math.floor(R() * a.length)], da = p => R() < p;

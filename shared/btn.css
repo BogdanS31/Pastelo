@@ -13,6 +13,7 @@ html #menu .big:has(small:not(:empty)) { padding-top: 6px; padding-bottom: 7px; 
 html .ti .big, html .fi .big, html .psCard .big { padding: 7px 6px; font-size: 12.5px; }
 html .tg2 .ti .big, html .fi .big { font-size: 12px; padding: 6px 4px; }
 html .psAct .big { width: 54px; height: 42px; padding: 0; }
+html .psAct #psRestart { display: inline-flex; align-items: center; gap: 8px; width: auto; height: 44px; padding: 0 20px; font-size: 16px; } html .psAct #psRestart span { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
 html .accM .pasteRow .big { padding: 0 16px; font-size: 14px; }
 html .rvBar .big { min-height: 42px; padding: 9px 18px; }
 /* în ferestre: acțiunile secundare sunt doar text */

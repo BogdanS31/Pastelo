@@ -147,18 +147,18 @@ var PKD = (function () {
   }
   /* tot ce stă pe loc: se desenează o singură dată */
   /* locurile mari: q = m mall, n plajă, z zăpadă, g garaj subteran, o oraș, p port, f pădure, s poligon, l lac cu poduri. [marginea, jos, pete] */
-  const LOC = { m: 0, n: [['#cfe9f5', '#f6e6c4', '#ecd8ae'], ['#2c4656', '#5d5344', '#51483b']], z: [['#dfeaf6', '#f4f8fd', '#e3ecf6'], ['#39465a', '#566379', '#4c586d']], g: [['#2a2536', '#443d54', '#3a3449'], ['#1f1b29', '#393347', '#312b3d']], o: [['#cfe8c4', '#cfe8c4', '#bfdeb3'], ['#35493c', '#35493c', '#2d4035']], p: [['#9fd2ea', '#dcd9e2', '#cfcbd8'], ['#25495d', '#4c4857', '#433f4e']], f: [['#bfdeb3', '#cfe8c4', '#b9dbab'], ['#2d4035', '#3a5143', '#31463a']], s: [['#cfe8c4', '#e3dcea', '#d6cee0'], ['#35493c', '#4f475e', '#463f54']], l: [['#bfdeb3', '#cfe8c4', '#b9dbab'], ['#2d4035', '#3a5143', '#31463a']] };
+  const LOC = { m: 0, n: [['#cfe9f5', '#f6e6c4', '#ecd8ae'], ['#2c4656', '#5d5344', '#51483b']], z: [['#dfeaf6', '#f4f8fd', '#e3ecf6'], ['#39465a', '#566379', '#4c586d']], g: [['#2a2536', '#443d54', '#3a3449'], ['#1f1b29', '#393347', '#312b3d']], o: [['#cfe8c4', '#cfe8c4', '#bfdeb3'], ['#35493c', '#35493c', '#2d4035']], r: [['#bfdeb3', '#cfe8c4', '#b9dbab'], ['#2d4035', '#3a5143', '#31463a']], c: [['#cdbda6', '#e6dac6', '#d8cab3'], ['#3a342f', '#544c44', '#4a433c']], p: [['#9fd2ea', '#dcd9e2', '#cfcbd8'], ['#25495d', '#4c4857', '#433f4e']], f: [['#bfdeb3', '#cfe8c4', '#b9dbab'], ['#2d4035', '#3a5143', '#31463a']], s: [['#cfe8c4', '#e3dcea', '#d6cee0'], ['#35493c', '#4f475e', '#463f54']], l: [['#bfdeb3', '#cfe8c4', '#b9dbab'], ['#2d4035', '#3a5143', '#31463a']] };
   function drumuri(g, n) {
-    const p = pal(), pam = n.q === 'f' || n.q === 'l', zap = n.q === 'z', c = pam ? noapte ? ['#6d5c4a', '#7d6b57'] : ['#d9bf98', '#ead5b2'] : zap ? noapte ? ['#46526a', '#66738c'] : ['#cfdbea', '#dde7f2'] : [p.bordu, p.asf];
+    const p = pal(), pam = 'flr'.includes(n.q || '-'), car = n.q === 'c', zap = n.q === 'z', c = pam ? noapte ? ['#6d5c4a', '#7d6b57'] : ['#d9bf98', '#ead5b2'] : zap ? noapte ? ['#46526a', '#66738c'] : ['#cfdbea', '#dde7f2'] : car ? noapte ? ['#433c35', '#635a50'] : ['#c9b99f', '#f3eada'] : [p.bordu, p.asf];
     if (n.q === 'l') { for (const d of n.dr) { const [[x, a], [, b]] = d.p, w = d.l; g.fillStyle = p.umbra; g.fillRect(x - w / 2 + 6, a + 6, w, b - a); g.fillStyle = noapte ? '#7d6144' : '#d9b07c'; g.fillRect(x - w / 2, a, w, b - a); g.fillStyle = noapte ? '#92734f' : '#ecca9f'; for (let y = a + 1; y < b - 3; y += 11) g.fillRect(x - w / 2, y, w, 9); g.fillStyle = noapte ? '#5e4932' : '#b98550'; for (const e of [-1, 1]) { rr(g, x + e * w / 2 - 3, a - 4, 6, b - a + 8, 3); g.fill(); } } return; }
     g.save(); g.lineCap = g.lineJoin = 'round'; const t = d => { g.beginPath(); d.p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); };
     for (const d of n.dr) { g.strokeStyle = c[0]; g.lineWidth = d.l + 8; t(d); } for (const d of n.dr) { g.strokeStyle = c[1]; g.lineWidth = d.l; t(d); }
-    for (const d of n.dr) { if (pam || zap) { g.strokeStyle = c[0]; g.globalAlpha = .55; g.lineWidth = 7; g.setLineDash([26, 18, 9, 22]); g.save(); g.translate(-15, 0); t(d); g.translate(30, 0); t(d); g.restore(); } else { g.strokeStyle = p.linie; g.globalAlpha = .9; g.lineWidth = 3; g.setLineDash([16, 15]); t(d); } g.setLineDash([]); g.globalAlpha = 1; } g.restore();
+    for (const d of n.dr) { if (pam || zap || car) { g.strokeStyle = c[0]; g.globalAlpha = .55; g.lineWidth = 7; g.setLineDash([26, 18, 9, 22]); g.save(); g.translate(-15, 0); t(d); g.translate(30, 0); t(d); g.restore(); } else { g.strokeStyle = p.linie; g.globalAlpha = .9; g.lineWidth = 3; g.setLineDash([16, 15]); t(d); } g.setLineDash([]); g.globalAlpha = 1; } g.restore();
   }
   function fundalMare(g, n) {
     const p = pal(), z = zar(n.nr * 97 + 11), { W, H } = n, c = LOC[n.q] ? LOC[n.q][noapte ? 1 : 0] : [p.iarba, p.asf, p.asf2]; g.fillStyle = c[0]; g.fillRect(-60, -60, W + 120, H + 120);
     g.fillStyle = p.bordu; rr(g, 6, 8, W - 12, H - 12, 22); g.fill(); g.fillStyle = n.q === 'n' ? '#fff' : p.bord; rr(g, 6, 6, W - 12, H - 12, 22); g.fill(); g.save(); rr(g, 12, 12, W - 24, H - 24, 17); g.fillStyle = c[1]; g.fill(); g.clip();
-    g.fillStyle = c[2]; const iarba = 'ofl'.includes(n.q || '-'); for (let i = 0; i < W * H / 1400; i++) { const x = 18 + z() * (W - 36), y = 18 + z() * (H - 36); if (iarba) { rr(g, x, y, 2, 5 + z() * 4, 1); g.fill(); rr(g, x + 4, y + 2, 2, 5, 1); g.fill(); } else { cerc(g, x, y, .8 + z() * (n.q === 'z' ? 3.5 : 1.7)); g.fill(); } }
+    g.fillStyle = c[2]; const iarba = 'oflr'.includes(n.q || '-'); for (let i = 0; i < W * H / 1400; i++) { const x = 18 + z() * (W - 36), y = 18 + z() * (H - 36); if (iarba) { rr(g, x, y, 2, 5 + z() * 4, 1); g.fill(); rr(g, x + 4, y + 2, 2, 5, 1); g.fill(); } else { cerc(g, x, y, .8 + z() * (n.q === 'z' ? 3.5 : 1.7)); g.fill(); } }
     if (iarba) for (let i = 0; i < W * H / 16000; i++) { const x = z() * W, y = z() * H; g.fillStyle = ['#fff', '#fbd0dc', '#ffe9a8'][i % 3]; for (let j = 0; j < 5; j++) { cerc(g, x + Math.cos(j * 1.257) * 2.6, y + Math.sin(j * 1.257) * 2.6, 1.8); g.fill(); } }
     if (n.q === 'n') { g.strokeStyle = c[2]; g.lineWidth = 2; for (let i = 0; i < W * H / 22000; i++) { const x = z() * W, y = z() * H; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 9, y - 5, x + 18, y); g.quadraticCurveTo(x + 27, y + 5, x + 36, y); g.stroke(); } }
     drumuri(g, n); g.restore();
@@ -170,6 +170,19 @@ var PKD = (function () {
     if (o.s === 'a') {
       A(noapte ? '#1c4358' : '#7dbfdf', x, y, o.L, o.l, 10); g.save(); rr(g, x + 3, y + 3, o.L - 6, o.l - 6, 8); g.fillStyle = noapte ? '#2a5a74' : '#a5d8ef'; g.fill(); g.clip(); g.strokeStyle = noapte ? '#3f7793' : '#d3eefa'; g.lineWidth = 2.5; g.lineCap = 'round';
       for (let i = 0; i < o.L * o.l / 2400; i++) { const a = x + z() * o.L, b = y + z() * o.l; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(a + 6, b - 4, a + 12, b); g.quadraticCurveTo(a + 18, b + 4, a + 24, b); g.stroke(); } g.restore(); return;
+    }
+    if (o.s === 'dj' || o.s === 'ds') {   // hală cu rampe: j = ușile jos, s = sus
+      const jos = o.s === 'dj', or = o.L, ny = jos ? y + o.l : y; umbraR(g, o, sv, 10, 7); A(noapte ? '#5b5478' : '#b9aee0', x + sv[0] * 4, y + sv[1] * 4, or, o.l, 7); A(noapte ? '#6f678f' : '#d3cbf3', x, y, or, o.l, 7); A(noapte ? '#7d75a0' : '#e6e0fb', x + 8, y + 8, or - 16, o.l - 22, 5); g.strokeStyle = noapte ? '#6f678f' : '#cdc4ef'; g.lineWidth = 2; for (let q = 22; q < or - 14; q += 14) { g.beginPath(); g.moveTo(x + q, y + 10); g.lineTo(x + q, y + o.l - 16); g.stroke(); }
+      for (let q = 50; q < or - 40; q += 120) { A(noapte ? '#f0d890' : '#bfe6f5', x + q, y + 16, 34, Math.max(8, o.l - 44), 4); } for (let q = 22; q < or - 42; q += 66) { A('#8d86a5', x + q, ny - (jos ? 9 : 3), 42, 12, 3); A(noapte ? '#ffe29a' : '#fff3bd', x + q + 4, ny - (jos ? 7 : 1), 34, 8, 2); } return;
+    }
+    if (o.s === 'b') {   // insulă cu două pompe
+      umbraR(g, o, sv, 5, 9); A('#a79fbb', x, y, o.L, o.l, 9); A(noapte ? '#8d86a5' : '#f4f0fb', x + 3, y + 3, o.L - 6, o.l - 6, 7); for (const q of [.27, .73]) { const c = y + o.l * q; A(pal().umbra, o.x - 8, c - 9, 16, 26, 4); A('#5fae9b', o.x - 8, c - 14, 16, 27, 4); A('#8fd6c4', o.x - 8, c - 14, 16, 23, 4); A('#4a4458', o.x - 5, c - 10, 10, 8, 2); g.strokeStyle = '#4a4458'; g.lineWidth = 2; g.beginPath(); g.moveTo(o.x + 8, c); g.quadraticCurveTo(o.x + 13, c + 14, o.x + 3, c + 15); g.stroke(); } return;
+    }
+    if (o.s === 'v') {   // lan semănat, cu rânduri
+      const c = [['#e9cf7a', '#f6e3a0'], ['#9ccf8c', '#bfe3ac'], ['#c8b4e8', '#dfd0f6']][Math.floor(z() * 3)]; A(noapte ? '#4f4a3a' : '#c9a877', x, y, o.L, o.l, 9); g.globalAlpha = noapte ? .45 : 1; const or = o.L >= o.l; for (let q = 7; q < (or ? o.l : o.L) - 6; q += 12) { if (or) { A(c[0], x + 6, y + q, o.L - 12, 8, 4); A(c[1], x + 6, y + q, o.L - 12, 4, 2); } else { A(c[0], x + q, y + 6, 8, o.l - 12, 4); A(c[1], x + q, y + 6, 4, o.l - 12, 2); } } g.globalAlpha = 1; return;
+    }
+    if (o.s === 'w') {   // stivă de bușteni
+      const or = o.L >= o.l, n = Math.max(2, Math.round((or ? o.l : o.L) / 11)), e = (or ? o.l : o.L) / n; umbraR(g, o, sv, 7, 5); for (let i = 0; i < n; i++) { const c = i % 2 ? '#c99767' : '#b98550'; if (or) { A(c, x, y + i * e, o.L, e - .6, e / 2); A('#f0d3a8', x, y + i * e + .6, 7, e - 2, 3); A('#f0d3a8', x + o.L - 7, y + i * e + .6, 7, e - 2, 3); } else { A(c, x + i * e, y, e - .6, o.l, e / 2); A('#f0d3a8', x + i * e + .6, y, e - 2, 7, 3); A('#f0d3a8', x + i * e + .6, y + o.l - 7, e - 2, 7, 3); } } return;
     }
     if (o.s === 'k') { const c = cu(Math.floor(z() * 7)), or = o.L >= o.l; umbraR(g, o, sv, 9, 3); A(c[1], x + sv[0] * 4, y + sv[1] * 4, o.L, o.l, 3); A(c[0], x, y, o.L, o.l, 3); g.strokeStyle = c[1]; g.globalAlpha = .55; g.lineWidth = 2; for (let q = 9; q < (or ? o.L : o.l) - 5; q += 9) { g.beginPath(); if (or) { g.moveTo(x + q, y + 4); g.lineTo(x + q, y + o.l - 4); } else { g.moveTo(x + 4, y + q); g.lineTo(x + o.L - 4, y + q); } g.stroke(); } g.globalAlpha = 1; return; }
     if (o.s === 'l') { umbraR(g, o, sv, 5, 3); A('#7d7591', x, y, o.L, o.l, 3); A('#a79fbb', x + 2, y + 2, o.L - 4, o.l - 4, 2); if (Math.max(o.L, o.l) < 34) { g.save(); rr(g, x + 2, y + 2, o.L - 4, o.l - 4, 2); g.clip(); g.strokeStyle = '#f6d27a'; g.lineWidth = 5; for (let q = -o.l; q < o.L; q += 12) { g.beginPath(); g.moveTo(x + q, y + o.l); g.lineTo(x + q + o.l, y); g.stroke(); } g.restore(); } return; }
@@ -186,6 +199,11 @@ var PKD = (function () {
   function rotundMare(g, o, sv) {   // u umbrelă de plajă, e brad, o om de zăpadă
     g.fillStyle = pal().umbra; cerc(g, o.x + sv[0] * 8, o.y + sv[1] * 8, o.r); g.fill(); const k = Math.round(o.x + o.y) % 5;
     if (o.f === 'u') { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#fff' : CUL[k][0]; g.beginPath(); g.moveTo(o.x, o.y); g.arc(o.x, o.y, o.r, i * P2 / 8, (i + 1) * P2 / 8); g.fill(); } g.fillStyle = CUL[k][1]; cerc(g, o.x, o.y, 3); g.fill(); }
+    else if (o.f === 'i') {   // insula din sensul giratoriu: flori în cerc și o fântână
+      const F = (c, r) => { g.fillStyle = c; cerc(g, o.x, o.y, r); g.fill(); }; F('#a79fbb', o.r); F(noapte ? '#3f6a4c' : '#a9dfb0', o.r - 6); for (let i = 0; i < 26; i++) { const u = i * P2 / 26; g.fillStyle = ['#f58ea0', '#fff', '#f6d27a', '#b9a5ee'][i % 4]; cerc(g, o.x + Math.cos(u) * o.r * .74, o.y + Math.sin(u) * o.r * .74, 5); g.fill(); } F(noapte ? '#5c9068' : '#c9eec9', o.r * .6); F('#a79fbb', o.r * .4); F(noapte ? '#2a5a74' : '#a5d8ef', o.r * .34); F('#fff', o.r * .1); g.strokeStyle = '#fff'; g.lineWidth = 2; g.globalAlpha = .7; cerc(g, o.x, o.y, o.r * .22); g.stroke(); g.globalAlpha = 1;
+    } else if (o.f === 'q') {   // bolovan
+      const c = noapte ? ['#5d5668', '#736b80', '#888096'] : ['#b9ab9a', '#d3c7b6', '#e6ddd0'], n = 8, f = (k, q, dx) => { g.fillStyle = c[q]; g.beginPath(); for (let i = 0; i < n; i++) { const u = i * P2 / n + o.x, e = o.r * k * (.86 + .14 * Math.sin(i * 2.7 + o.y)); g.lineTo(o.x + dx + Math.cos(u) * e, o.y + dx + Math.sin(u) * e); } g.fill(); }; f(1, 0, 0); f(.78, 1, -o.r * .08); f(.42, 2, -o.r * .2);
+    }
     else if (o.f === 'e') { const c = noapte ? ['#2f5a48', '#3f7660', '#dfe9f4'] : ['#6fae8c', '#93cba9', '#fff']; for (const [q, f] of [[1, c[0]], [.72, c[1]], [.44, c[0]], [.2, c[2]]]) { g.fillStyle = f; g.beginPath(); for (let i = 0; i < 16; i++) { const u = i * P2 / 16 + q * 2, e = o.r * q * (i % 2 ? .76 : 1); g.lineTo(o.x + Math.cos(u) * e, o.y + Math.sin(u) * e); } g.fill(); } }
     else { g.fillStyle = '#fff'; cerc(g, o.x, o.y, o.r); g.fill(); g.fillStyle = '#e6eef8'; cerc(g, o.x + 1, o.y + 1, o.r * .7); g.fill(); g.fillStyle = '#fff'; cerc(g, o.x, o.y, o.r * .62); g.fill(); g.fillStyle = '#4a4458'; for (const s of [-1, 1]) { cerc(g, o.x + s * 3, o.y - 1, 1.3); g.fill(); } g.fillStyle = '#f29b52'; g.beginPath(); g.moveTo(o.x - 1.5, o.y + 2); g.lineTo(o.x + 7, o.y + 4); g.lineTo(o.x - 1, o.y + 4.5); g.fill(); }
   }
@@ -201,7 +219,7 @@ var PKD = (function () {
     for (const m of n.mers || []) if (m.f === 'b') { g.save(); g.translate(m.x, m.y); g.rotate(m.a); g.fillStyle = p.str; g.fillRect(-m.L / 2, -13, m.L, 26); g.fillStyle = p.linie; g.globalAlpha = .75; for (let x = -m.L / 2 + 18; x < m.L / 2 - 6; x += 16) { rr(g, x, -12, 9, 3, 1.5); g.fill(); rr(g, x, 9, 9, 3, 1.5); g.fill(); } g.restore(); }
     // dungile dintre locuri
     g.strokeStyle = p.linie; g.lineWidth = 3; g.lineCap = 'round'; g.save(); rr(g, 12, 12, W - 24, H - 24, 17); g.clip(); g.globalAlpha = .85;
-    const tr = n.st.tip === 'tir'; for (const o of n.ob.filter(o => o.f === 'm' || o.f === 's' && n.k > 12 && o.y < 145).concat({ x: n.t.x, y: n.t.y, a: n.t.a })) {
+    const tr = n.st.tip === 'tir'; for (const o of n.ob.filter(o => o.f === 'm' || o.f === 's' && (n.q || n.k > 12 && o.y < 145)).concat({ x: n.t.x, y: n.t.y, a: n.t.a })) {
       const paralel = n.k === 5 || n.k === 9 || n.q && o.sl; g.save(); g.translate(o.x, o.y); g.rotate(o.a);
       if (!paralel) { const k = tr ? 27 : n.st.tip === 'duba' ? 33 : 31, h = tr ? 57 : n.st.tip === 'duba' ? 62 : 50; g.beginPath(); g.moveTo(-h, -k); g.lineTo(h, -k); g.moveTo(-h, k); g.lineTo(h, k); g.stroke(); }
       g.restore();
@@ -212,7 +230,7 @@ var PKD = (function () {
   function obiecte(g, n, sv) {
     const p = pal();
     for (const o of n.ob) {
-      if (o.f === 'z' && o.s) zidMare(g, o, sv); else if ('ueo'.includes(o.f)) rotundMare(g, o, sv);
+      if (o.f === 'z' && o.s) zidMare(g, o, sv); else if ('ueoiq'.includes(o.f)) rotundMare(g, o, sv);
       else if (o.f === 'z' && n.k > 14 && Math.min(o.L, o.l) === 12) {   // în labirint, zidurile sunt gard viu
         const x = o.x - o.L / 2, y = o.y - o.l / 2, or = o.L > o.l, lg = Math.max(o.L, o.l), nr = Math.max(2, Math.round((lg - 8) / 10)), q = noapte ? ['#3f6a4c', '#5c9068'] : ['#7cc08b', '#a9dfb0'], z = zar(Math.round(o.x * 5 + o.y)); g.fillStyle = p.umbra; rr(g, x + sv[0] * 6, y + sv[1] * 6, o.L, o.l, 6); g.fill(); g.fillStyle = q[0]; rr(g, x, y, o.L, o.l, 6); g.fill();
         for (let i = 0; i <= nr; i++) { const d = 5 + (lg - 10) * i / nr, a = or ? x + d : o.x, b = or ? o.y : y + d; g.fillStyle = q[1]; cerc(g, a - sv[0] * 1.2, b - sv[1] * 1.2, 4.4); g.fill(); if (z() < .22) { g.fillStyle = z() < .5 ? '#fbd0dc' : '#fff'; cerc(g, a, b, 2.2); g.fill(); } }
