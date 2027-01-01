@@ -895,3 +895,5 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - `node tools/parking/barci_proba.js 1,2,9 0.05` = marinarul automat; arată că un nivel se poate face. De rulat după orice schimbare la `motor.js` sau `niveluri.js` (al doilea număr e zgomotul; robotul se împotmolește des, mai ales la 2, 4 și 7, deci se încearcă de câteva ori; toate cele 10 au fost făcute cel puțin o dată).
 - `tools/bump.sh` și `tools/mksw.py` știu de pagina asta; o altă pagină din interiorul unui joc trebuie adăugată la fel.
 - „Recomandă unui prieten”: pe iPhone-ul lui Bogdan poza n-a venit după actualizare. Acum e în memoria jocului (`PRE`), se cere din nou dacă lipsește, iar locul ei rămâne la mărimea bună. Panoul se trage în jos: clasele `trage` / `trC`, în `shared/finisaj.js`.
+
+- **v349:** desenul de la Parking de pe prima pagină (`shared/homeart.js`) arată tot ce parchezi: bărci la ponton, mașini, tir cu remorcă (cerut de Bogdan pe 1 ianuarie). Cele trei stau între x 82 și 278, ca să încapă și în decupajele înguste. `og/hub.jpg` e refăcut (`?v=9`). Iconița de la Blocuri nu se mai golește: piesele se micșorează puțin, nu dispar (`blk`).
