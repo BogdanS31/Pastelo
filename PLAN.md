@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v347: Recomandă unui prieten: card pe prima pagină, buton în toate setările, imagine nouă cu toate jocurile
 - v346: Parking: 20 de locuri diferite pentru tiruri; Biliard: reîncepe din setări, mesaj când neagra intră la spargere, pictogramă la Comenzi
 - v345: Biliard: se vede bila căzută, ceas la Mediu, Greu și online, partida începută se continuă; ferestrele nu se mai mișcă odată cu punctul de efect
 - v344: Trei misiuni pe zi în loc de șapte, premii mai mici; punctele de la insigne se trag cu degetul
