@@ -94,3 +94,6 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* „Animații reduse” din setări (clasa o pune pagina principală): nimic nu se mai mișcă singur; rămân doar răspunsurile scurte la apăsare */
+html.lite *, html.lite *::before, html.lite *::after { animation: none !important; }
