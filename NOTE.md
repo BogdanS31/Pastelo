@@ -888,3 +888,10 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - **v347, „Recomandă unui prieten”** (cerut pe 1 ianuarie): card pe prima pagină (`#rcRow`) și buton în setările fiecărui joc, amândouă deschid același panou, `PFEED.recomanda` din `shared/feedback.js`: imaginea care se vede în conversație, butonul telefonului de trimis (`navigator.share`, unde există), WhatsApp, Telegram, Viber (doar pe telefon), Facebook, e-mail, copiază linkul. Pleacă mereu linkul platformei. Pictogramele sunt ale noastre, nu siglele aplicațiilor. Pe lat, panoul stă pe două coloane.
 - `og/hub.jpg` are toate cele 16 jocuri (`?v=8`, în `index.html` și în `feedback.js`); se reface cu `tools/og/hub.py` la un joc nou. Aplicațiile de mesaje țin o vreme imaginea veche.
+
+## Bărci în Parking (v348)
+- Cerut de Bogdan pe 1 ianuarie 2027, după demo: „e bun, pune-l lângă tir”. Cardul „Bărci” (`#cB`, `barci()` în `parking/joc.js`) deschide `parking/barci/?n=1–10`, pagină aparte cu fizica ei (`motor.js`: metri, kilograme, newtoni; masa apei trase, derapaj, vânt, curent, fără frână). Folosește textele comune din `parking/texte.js` plus `barci/texte.js`.
+- Stelele: `pst_pk_lv`, numerele 200–209 (trei lovituri tari = de la capăt). Comenzile și sunetul motorului sunt aceleași chei ca la mașină.
+- `node tools/parking/barci_proba.js 1,2,9 0.05` = marinarul automat; arată că un nivel se poate face. De rulat după orice schimbare la `motor.js` sau `niveluri.js` (al doilea număr e zgomotul; robotul se împotmolește des, mai ales la 2, 4 și 7, deci se încearcă de câteva ori; toate cele 10 au fost făcute cel puțin o dată).
+- `tools/bump.sh` și `tools/mksw.py` știu de pagina asta; o altă pagină din interiorul unui joc trebuie adăugată la fel.
+- „Recomandă unui prieten”: pe iPhone-ul lui Bogdan poza n-a venit după actualizare. Acum e în memoria jocului (`PRE`), se cere din nou dacă lipsește, iar locul ei rămâne la mărimea bună. Panoul se trage în jos: clasele `trage` / `trC`, în `shared/finisaj.js`.

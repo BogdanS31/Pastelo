@@ -13,7 +13,7 @@
   // tragerea foii: 1:1 cu degetul, cu opoziție în sus; la eliberare contează drumul sau viteza. Se închide ca la atingerea fundalului (merge în orice limbă).
   var d = null;
   document.addEventListener("touchstart", function (e) {
-    if (d || e.touches.length > 1 || !PH.matches) return; var m = e.target.closest && e.target.closest(".mod.sheet.on"), c = m && m.querySelector(":scope > .card");
+    if (d || e.touches.length > 1 || !PH.matches) return; var m = e.target.closest && e.target.closest(".mod.sheet.on, .trage.on"), c = m && m.querySelector(":scope > .card, :scope > .trC");   // .trage > .trC = foile făcute din cod (recomandă, comenzile bărcii)
     if (c && lucru(e.target, c)) return;
     if (!c || !c.contains(e.target) || e.target.closest("input, select, .tg, .psTg")) return;
     var y = 0; try { y = new DOMMatrix(getComputedStyle(c).transform).m42; } catch (x) {}   // foaia prinsă din drum pleacă de unde se vede

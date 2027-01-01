@@ -7,7 +7,7 @@ LOGO = ("pastelo-icon.svg", "pastelo-mark.svg", "pastelo-icon-192.png", "pastelo
 def main():
     V = sys.argv[1]
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    pre = ["/", "/biliard/", "/blocuri/", "/cuvinte/", "/fotbal/", "/golf/", "/noua/", "/nuante/", "/parking/", "/pefir/", "/picaturi/", "/puzzle/", "/schite/", "/steaguri/", "/suma10/", "/trio/", "/xo/", "/manifest.webmanifest"]
+    pre = ["/", "/biliard/", "/blocuri/", "/cuvinte/", "/fotbal/", "/golf/", "/noua/", "/nuante/", "/parking/", "/parking/barci/", "/pefir/", "/picaturi/", "/puzzle/", "/schite/", "/steaguri/", "/suma10/", "/trio/", "/xo/", "/og/hub.jpg", "/manifest.webmanifest"]
     lst = []
     for d in ["shared", "biliard", "blocuri", "cuvinte", "fotbal", "golf", "noua", "nuante", "parking", "pefir", "picaturi", "puzzle", "schite", "steaguri", "suma10", "trio", "xo", "logo"]:
         for dp, dn, fn in os.walk(os.path.join(root, d)):
