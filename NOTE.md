@@ -897,3 +897,5 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - „Recomandă unui prieten”: pe iPhone-ul lui Bogdan poza n-a venit după actualizare. Acum e în memoria jocului (`PRE`), se cere din nou dacă lipsește, iar locul ei rămâne la mărimea bună. Panoul se trage în jos: clasele `trage` / `trC`, în `shared/finisaj.js`.
 
 - **v349:** desenul de la Parking de pe prima pagină (`shared/homeart.js`) arată tot ce parchezi: bărci la ponton, mașini, tir cu remorcă (cerut de Bogdan pe 1 ianuarie). Cele trei stau între x 82 și 278, ca să încapă și în decupajele înguste. `og/hub.jpg` e refăcut (`?v=9`). Iconița de la Blocuri nu se mai golește: piesele se micșorează puțin, nu dispar (`blk`).
+
+- **v350:** iconița mică de la Parking trece prin toate cele 14 vehicule (cerut de Bogdan pe 1 ianuarie): `.pkV` în `index.html`, poza `shared/vehicule.png` făcută de `tools/og/vehicule.py` din desenele jocului. La un vehicul nou se reface poza, se schimbă 14 (și `steps`, durata, `107.69%` = 14/13) și `?v=`.
