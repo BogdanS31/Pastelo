@@ -907,3 +907,5 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **Probă ascunsă: `/parking/?pedale`** – pedale de gaz și frână, cu D / R, în loc de Înainte / Înapoi (`pedaleNoi`). De hotărât dacă devine o variantă în „Comenzi”; altfel se scoate.
 
 - **v353, „Animații reduse” pe prima pagină** (Bogdan, 1 ianuarie): până acum oprea doar plutirea literelor. Acum `html.lite` (pusă din `index.html`, regula în `shared/pastelo.css`) oprește și iconițele și tot ce se mișcă singur, iar literele din fundal nu mai fug de deget și nu se mai redesenează. Rămân răspunsurile scurte la apăsare. O animație nouă pe prima pagină trebuie să arate bine și oprită.
+
+- **v354, Suma 10: „zice că nu se poate, dar indiciul arată aceeași pereche”** (Bogdan, 1 ianuarie). Regula era aceeași în ambele locuri; rămânea aleasă o cifră mai veche, iar la nepotrivire se deselectau amândouă, deci o pereche bună se putea respinge la nesfârșit. Acum cifra nouă rămâne aleasă (`tap`), iar degetul alunecat pe o vecină nepotrivită nu mai strică alegerea (`lift`). Probat cu 543 de perechi atinse, o treime cu o cifră uitată aleasă înainte: toate luate.
