@@ -22,6 +22,13 @@
     }
     return true;
   }
+  /* colțurile desenate sunt rotunjite; și atingerea ține cont de asta (v352), altfel „lovești” când pe ecran încă se vede loc. raz = cât de rotunjit e colțul fiecăruia */
+  const raz = o => o.f === 'z' ? (o.s === 'a' || o.s === 'g' ? 10 : 4) : o.f === 'h' ? 5 : o.f === 's' || o.L === 100 ? 5 : o.tip || o.f === 'm' || o.L === 88 || o.L === 114 ? 11 : o.L === 50 ? 8 : Math.min(3, o.l / 2);
+  const laSegm = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1))); return (p[0] - a[0] - x * t) ** 2 + (p[1] - a[1] - y * t) ** 2; };
+  function atins(A, B, m = 0) {
+    if (!drept(A, B, m)) return false; const ra = Math.min(raz(A), A.l / 2 + m - 1), rb = raz(B), a = { ...A, L: A.L + 2 * m - 2 * ra, l: A.l + 2 * m - 2 * ra }, b = { ...B, L: B.L - 2 * rb, l: B.l - 2 * rb }; if (drept(a, b)) return true;
+    const p = colt(a), q = colt(b); let d = 1e9; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) d = Math.min(d, laSegm(p[i], q[j], q[(j + 1) % 4]), laSegm(q[j], p[i], p[(i + 1) % 4])); return d < (ra + rb) ** 2;
+  }
   function rotund(A, c, m = 0) {
     const dx = c.x - A.x, dy = c.y - A.y, k = Math.cos(A.a), s = Math.sin(A.a);
     const u = Math.max(0, Math.abs(dx * k + dy * s) - A.L / 2), v = Math.max(0, Math.abs(dy * k - dx * s) - A.l / 2);
@@ -36,7 +43,7 @@
   function atinge(A, ob, m = 0) {
     if (A.tip === 'tir') { const { tip, ...cap } = A; return atinge(cap, ob, m) || atinge(rem(A), ob, m); }
     if (inAfara(A, m)) return 'bord';
-    for (const o of ob) if (!o.jos && (o.r ? rotund(A, o, m) : drept(A, o, m))) return o;
+    for (const o of ob) if (!o.jos && (o.r ? rotund(A, o, m) : atins(A, o, m))) return o;
     return null;
   }
   /* un pas de drum d (negativ = cu spatele), cu roțile din față întoarse la unghiul v */

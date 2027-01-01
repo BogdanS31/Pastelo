@@ -72,7 +72,8 @@
   }
 
   // ---------- Supabase (încărcat la nevoie) ----------
-  var sb = null, loading = null, user = null, listeners = [], synced = false;
+  var sb = null, loading = null, user = null, listeners = [], synced = false, rupt = false;   // rupt = contul e cel știut de aici, dar sesiunea nu s-a putut reînnoi (fără internet)
+  function stiut() { try { var a = JSON.parse(localStorage.getItem(AUTH_KEY)); return a && a.user && a.user.id && a.refresh_token ? a.user : null; } catch (e) { return null; } }
   function lib() {
     if (sb) return Promise.resolve(sb);
     if (loading) return loading;
@@ -151,14 +152,14 @@
   }
   var banChecked = null;
   function banCheck() {
-    if (!user || !sb || banChecked === user.id) return;
+    if (!user || !sb || rupt || banChecked === user.id) return;
     banChecked = user.id;
     setTimeout(function () {
       sb.rpc("my_ban").then(function (r) {
         if (r && r.data) {
           var why = r.data.reason || "";
           try { sb.auth.signOut({ scope: "local" }); } catch (e) {}
-          user = null; setMeta({}); emit(); showBan(why);
+          user = null; setMeta({}); try { localStorage.removeItem("pastelo_own"); } catch (e) {} emit(); showBan(why);
         }
       }, function () {});
     }, 0);
@@ -172,6 +173,7 @@
   var pushing = false;
   function push(force) {
     if (!sb || !user || pushing) return Promise.resolve(false);
+    if (rupt) return Promise.reject(new Error("offline"));
     var snap = snapshot(), h = hashOf(snap), m = meta();
     if (!force && m.uid === user.id && m.hash === h) return Promise.resolve(false);
     pushing = true;
@@ -213,10 +215,12 @@
   function start() {
     return lib().then(function () {
       sb.auth.onAuthStateChange(function (ev, session) {
-        var was = user && user.id;
-        user = session ? session.user : null;
+        var was = user && user.id, r0 = rupt;
+        /* fără internet, sesiunea expirată (o oră) nu se poate reînnoi, iar biblioteca spune „niciun cont”, deși îl ține minte. Nu e o ieșire din cont: rămâne omul conectat, cu Plus cu tot, și ne legăm când revine internetul. */
+        user = session ? session.user : ev === "SIGNED_OUT" ? null : stiut(); rupt = !session && !!user;
         emit();
-        if (user && user.id !== was && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION")) {
+        if (user && !rupt && (user.id !== was && (ev === "SIGNED_IN" || ev === "INITIAL_SESSION") || r0)) {
+          if (r0) setTimeout(function () { if (window.PPAY) PPAY.sync(); }, 0);
           synced = false; reconcile().catch(function () {}).then(function () { synced = true; });
           // linkul de conectare lasă #access_token=... în adresă; îl curățăm
           if (/access_token=|error_description=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
@@ -229,6 +233,7 @@
   function autosave() { if (user && navigator.onLine !== false) push().catch(function () {}); }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") autosave(); });
   addEventListener("pagehide", autosave);
+  addEventListener("online", function () { if (rupt && sb) setTimeout(function () { sb.auth.getSession().catch(function () {}); }, 800); });
   setInterval(autosave, 30000);
 
   // ---------- interfață (doar pe pagina principală) ----------
@@ -384,7 +389,7 @@
         push(true).then(function () {
           return sb.auth.signOut({ scope: "local" }).catch(function () {});
         }).then(function () {
-          try { localStorage.removeItem(AUTH_KEY); localStorage.removeItem(ADM); } catch (e) {}
+          try { localStorage.removeItem(AUTH_KEY); localStorage.removeItem(ADM); localStorage.removeItem("pastelo_own"); } catch (e) {}
           setMeta({}); clearDevice(); user = null;
           try { sessionStorage.setItem("pastelo_acc_msg", "outOk"); } catch (e) {}
           location.reload();
@@ -397,7 +402,7 @@
       var delAcc = function () {
         sb.rpc("delete_my_account").then(function (r) {
           if (r.error) return sb.from("progress").delete().eq("user_id", user.id);
-        }).then(function () { return sb.auth.signOut(); }).then(function () { setMeta({}); try { localStorage.removeItem(LAST); } catch (e) {} user = null; emit(); render(); toast(x.delOk); }, function () { say(x.err); });
+        }).then(function () { return sb.auth.signOut(); }).then(function () { setMeta({}); try { localStorage.removeItem(LAST); localStorage.removeItem("pastelo_own"); } catch (e) {} user = null; emit(); render(); toast(x.delOk); }, function () { say(x.err); });
       };
     } else if (pending()) {
       var pe = pending().e;

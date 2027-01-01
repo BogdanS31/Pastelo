@@ -90,13 +90,13 @@
 
   // la pornire, din ultima stare știută pentru contul conectat (merge și fără internet)
   (function () {
-    var o = raw(OWN), u = localUid(), mine = o && u && o.uid === u ? o.skus || [] : [];
+    var o = raw(OWN), u = localUid(), mine = o && (!u || o.uid === u) ? o.skus || [] : [];   // fără sesiune, dar cu OWN = s-a pierdut pe drum (rețea proastă), nu a ieșit omul din cont
     if (real() || mine.length) apply(mine, mine);
   })();
 
   function sync() {
     var A = window.PACC, u = A && A.user(); if (!u) return Promise.resolve(null);
-    return A.client().then(function (sb) { return sb.rpc("my_items"); }).then(function (r) {
+    return A.client().then(function (sb) { return sb.rpc("my_items"); }).then(function (r) {   // fără sesiune serverul refuză (doar conturile au voie), deci nu poate veni o listă goală din greșeală
       if (!r || r.error || !Array.isArray(r.data)) return null;
       if (!A.user() || A.user().id !== u.id) return null;   // s-a schimbat contul între timp
       var o = raw(OWN), old = o && o.uid === u.id ? o.skus || [] : [];
@@ -133,7 +133,7 @@
     var id = u ? u.id : null; if (id === last) return; last = id;
     // în afara apelului de autentificare, altfel biblioteca Supabase se blochează
     if (id) setTimeout(sync, 0);
-    else { try { localStorage.removeItem(OWN); } catch (e) {} if (real()) apply([], []); }
+    else if (real() && !raw(OWN)) apply([], []);   // la ieșirea din cont, OWN e șters în account.js; dacă mai e aici, sesiunea s-a pierdut singură și păstrăm ce a cumpărat
   });
 
   var pad = null;
