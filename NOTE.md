@@ -899,3 +899,5 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - **v349:** desenul de la Parking de pe prima pagină (`shared/homeart.js`) arată tot ce parchezi: bărci la ponton, mașini, tir cu remorcă (cerut de Bogdan pe 1 ianuarie). Cele trei stau între x 82 și 278, ca să încapă și în decupajele înguste. `og/hub.jpg` e refăcut (`?v=9`). Iconița de la Blocuri nu se mai golește: piesele se micșorează puțin, nu dispar (`blk`).
 
 - **v350:** iconița mică de la Parking trece prin toate cele 14 vehicule (cerut de Bogdan pe 1 ianuarie): `.pkV` în `index.html`, poza `shared/vehicule.png` făcută de `tools/og/vehicule.py` din desenele jocului. La un vehicul nou se reface poza, se schimbă 14 (și `steps`, durata, `107.69%` = 14/13) și `?v=`.
+
+- **v351, Biliard, telefonul câștiga mereu** (Bogdan, 1 ianuarie): măsurat pe partide simulate, câștiga cam 65 din 100 la Ușor, 93 la Mediu, 99 la Greu contra cuiva care bagă 4 lovituri din 10. Acum cam 25 / 47 / 74. Valorile sunt în `GRAD` din `biliard/joc.js`, măsurătoarea în `tools/biliard/robot.js`; de rulat la orice schimbare a telefonului.

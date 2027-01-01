@@ -219,12 +219,14 @@
   }
 
   // ---------- telefonul: gândește câte puțin pe cadru, apoi întoarce tacul fără grabă, îl trage înapoi și lovește ----------
-  const GRAD = [[.034, .3], [.012, .14], [.0022, .04]];   // cât de strâmb ochește și cât de des uită de efect
+  /* cât de strâmb ochește, cât de des uită de efect, câte lovituri compară, cât de des pune alba la întâmplare când o are în mână, dacă se gândește și la bila următoare.
+     Măsurat cu tools/biliard/robot.js contra unui jucător obișnuit (bagă cam 4 din 10): telefonul câștigă cam 1 din 4 la Ușor, jumătate la Mediu, 3 din 4 la Greu. Până la v350 câștiga 65 / 93 / 99 din 100. */
+  const GRAD = [[.08, .5, 2, .5, 0], [.042, .3, 3, .2, 1], [.024, .2, 5, 0, 1]];
   function telefon() {
-    const g0 = gen, [sg, prost] = GRAD[J.grad || 0], b = permise(), rnd = Math.random; J.faza = "gand"; const viu = () => gen === g0 && J && J.faza === "gand", start = performance.now();
-    if (J.mana && J.S.spart) { const p = M.locAlb(J.l, b, rnd); Object.assign(alba(), M.bila(0, p.x, p.y)); } J.mana = false; const S = J.S, ram = M.ale({ l: J.l, S });
-    const nota = (z, r) => { const o = M.arbitru(S, z, r, ram); return o.castiga === 1 ? 1000 : o.castiga === 0 ? -1000 : o.fault ? -200 : (o.iar ? 100 + Math.min(40, (M.directe(z, b)[0] || { g: 0 }).g * 30) : -Math.min(30, (M.directe(z, e => !b(e) && e !== 8)[0] || { g: 0 }).g * 20)); };
-    const gd = S.spart ? M.gandeste(J.l, b, nota, rnd, J.grad ? 6 : 3) : () => ({ u: Math.atan2(262 - alba().y, W / 2 - alba().x) + (rnd() - .5) * .02, p: .95 + rnd() * .05, x: 0, y: 0 });
+    const g0 = gen, [sg, prost, cate, orb, poz] = GRAD[J.grad || 0], b = permise(), rnd = Math.random; J.faza = "gand"; const viu = () => gen === g0 && J && J.faza === "gand", start = performance.now();
+    if (J.mana && J.S.spart) { let p = M.locAlb(J.l, b, rnd); if (rnd() < orb) for (let i = 0; i < 300; i++) { const x = 20 + rnd() * 460, y = 20 + rnd() * 960; if (M.liber(J.l, x, y, 0)) { p = { x, y }; break; } } Object.assign(alba(), M.bila(0, p.x, p.y)); } J.mana = false; const S = J.S, ram = M.ale({ l: J.l, S });
+    const nota = (z, r) => { const o = M.arbitru(S, z, r, ram); return o.castiga === 1 ? 1000 : o.castiga === 0 ? -1000 : o.fault ? -200 : (o.iar ? 100 + poz * Math.min(40, (M.directe(z, b)[0] || { g: 0 }).g * 30) : -poz * Math.min(30, (M.directe(z, e => !b(e) && e !== 8)[0] || { g: 0 }).g * 20)); };
+    const gd = S.spart ? M.gandeste(J.l, b, nota, rnd, cate) : () => ({ u: Math.atan2(262 - alba().y, W / 2 - alba().x) + (rnd() - .5) * .02, p: .95 + rnd() * .05, x: 0, y: 0 });
     (function pas() { if (!viu()) return; const t = performance.now(); let h = null; while (!h && performance.now() - t < 9) h = gd(); if (!h) return setTimeout(pas, 8); const tinta = h.u + (rnd() + rnd() + rnd() - 1.5) * sg * (S.spart ? 1 : 0), u0 = u, du = Math.atan2(Math.sin(tinta - u0), Math.cos(tinta - u0)), t1 = Math.max(performance.now(), start + 1100 + rnd() * 500), dur = 1000 + Math.abs(du) * 420, trs = 700; ef = { x: 0, y: rnd() < prost ? 0 : h.y || 0 }; aEf();
       (function intoarce() { if (!viu()) return; if (anyMenu()) return setTimeout(intoarce, 200); const z = performance.now() - t1, k = Math.max(0, Math.min(1, z / dur)), e = k * k * (3 - 2 * k), q = Math.max(0, Math.min(1, (z - dur) / trs)); u = u0 + du * e; pEl = q * q * (3 - 2 * q) * h.p; if (q < 1) return requestAnimationFrame(intoarce); u = tinta; setTimeout(() => { if (viu()) trage(M.tir(u, h.p, ef.x, ef.y), h.p); }, 320); })(); })();
   }

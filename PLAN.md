@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v351: Biliard: telefonul se poate bate, măsurat pe partide simulate
 - v350: Iconița de la Parking trece prin toate vehiculele
 - v349: Desenul de la Parking arată mașini, tiruri și bărci; iconița de la Blocuri nu mai rămâne goală
 - v348: Parking: bărci, 10 niveluri cu fizică adevărată; panoul de recomandare se trage în jos, poza din el
