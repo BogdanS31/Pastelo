@@ -910,6 +910,19 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - **v354, Suma 10: „zice că nu se poate, dar indiciul arată aceeași pereche”** (Bogdan, 1 ianuarie). Regula era aceeași în ambele locuri; rămânea aleasă o cifră mai veche, iar la nepotrivire se deselectau amândouă, deci o pereche bună se putea respinge la nesfârșit. Acum cifra nouă rămâne aleasă (`tap`), iar degetul alunecat pe o vecină nepotrivită nu mai strică alegerea (`lift`). Probat cu 543 de perechi atinse, o treime cu o cifră uitată aleasă înainte: toate luate.
 
+## Mozaic (colorat pe numere, cu mărgele)
+
+- Cerut, văzut ca demo și botezat de Bogdan pe 2 ianuarie 2027. Folderul `mozaic/`: `motor.js` (MZM: regulile, pumnul, desenul zilei), `desene.js` (MZD: 84 de desene: 16 mici, 51 medii, 17 mari), `texte.js` (MZTX), `joc.js`, `stil.css`. Prefixul cheilor: `mz`; clasa paginii: `pgM`; litera pentru statistici: `m`.
+- Mozaic e și numele obișnuit al tehnicii; în magazine sunt multe jocuri cu acest cuvânt în titlu, deci îl scriem „Pastelo Mozaic” unde e nevoie să se deosebească. Nu folosim numele mărcilor de mărgele care se calcă.
+- Ce e al nostru: desenele, borcanul care se umple și dă un „pumn” (umple o zonă întreagă, cel mult 60 de mărgele), fierul de călcat din final.
+- Desenele se fac în `tools/mozaic/` (ordinea e în capul lui `gen.py`): 12 desenate direct (`mici.py`), restul din desenele de la Schițe și locurile de la Puzzle, trecute în mărgele. `texte.mjs` scrie `texte.js`; numele desenelor vin din `schite/texte.js` și `noua/texte.js`.
+- Desenul zilei (`MZM.ziua`) depinde doar de dată: duminica unul mare, în rest medii, pe rând. Folosește primele `ZM` medii și `ZL` mari: **desenele noi se adaugă doar la sfârșit**. a = secunde (un indiciu adaugă 30), b = indicii; o atingere greșită nu costă nimic, doar oprește șirul. Serverul: `tools/server/day_mozaic.sql`. Intră la socoteala zilei din 3 ianuarie 2027.
+- Rezultatul se scrie la ultima mărgea, nu după călcat: dacă omul închide în timpul călcatului, nu pierde nimic. Salvarea ține șase căsuțe într-o literă (`MZM.strange`), cel mult 12 desene începute.
+- Când căsuțele sunt sub 14 px, atingerea cu degetul apropie, nu pune. Un deget pornit de pe o căsuță cu numărul ales pune; de pe alta, mută plăcuța. Ținut apăsat, ia culoarea.
+- Cât sunt reclamele oprite, la indicii terminate nu se oferă o reclamă (celelalte jocuri au codul pregătit; aici se adaugă când pornesc).
+- Cadourile: în `shared/cadou.js` lipseau numele pentru Pe fir, Steaguri și Fotbal în fereastra cadoului; sunt puse acum, odată cu Mozaic.
+- Pagina principală are 17 jocuri. Probe: `?test` → `window.__mz`.
+
 ## Widgetul de pe telefon (ecranul principal): câți au intrat azi, câți sunt online
 
 - Cerut de Bogdan pe 2 ianuarie 2027. Widgetul stă în aplicația Claude de pe iPhone, nu în site; site-ul nu s-a schimbat.

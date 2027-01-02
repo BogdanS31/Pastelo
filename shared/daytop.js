@@ -65,7 +65,7 @@
     ".pdPill{display:flex;margin:10px auto 0;background:var(--bg);box-shadow:none}";
   document.head.appendChild(css);
   var CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z" fill="#ffe08a"/><path d="M7 5.5H4c0 3 1.3 4.8 3.4 5M17 5.5h3c0 3-1.3 4.8-3.4 5M12 14v3M8.5 20h7l-1-3h-5z"/></svg>';
-  function val(o, r) { var t = T(); return o.g === "blocuri" || o.g === "suma10" || o.g === "picaturi" || o.g === "trio" ? nf(r.a) : o.g === "pefir" || o.g === "steaguri" ? nf(r.a) + " · " + mmss(r.b) : o.g === "biliard" || o.g === "golf" || o.g === "fotbal" ? f(t.lo, { a: r.a, t: mmss(r.b) }) : o.g === "nuante" ? f(t.mv, { a: r.a, t: mmss(r.b) }) : o.g === "puzzle" || o.g === "noua" || o.g === "schite" || o.g === "parking" ? mmss(r.a) : r.a > 6 ? t.miss : r.a + "/6"; }
+  function val(o, r) { var t = T(); return o.g === "blocuri" || o.g === "suma10" || o.g === "picaturi" || o.g === "trio" ? nf(r.a) : o.g === "pefir" || o.g === "steaguri" ? nf(r.a) + " · " + mmss(r.b) : o.g === "biliard" || o.g === "golf" || o.g === "fotbal" ? f(t.lo, { a: r.a, t: mmss(r.b) }) : o.g === "nuante" ? f(t.mv, { a: r.a, t: mmss(r.b) }) : o.g === "puzzle" || o.g === "noua" || o.g === "schite" || o.g === "mozaic" || o.g === "parking" ? mmss(r.a) : r.a > 6 ? t.miss : r.a + "/6"; }
   function pc(r) { return Math.max(1, Math.min(99, Math.round(100 * (r.low + r.tie) / Math.max(1, r.n - 1)))); }
 
   function line(o, x, t) {   // un rând din clasament: locul, numele, rezultatul
@@ -80,7 +80,7 @@
 
   function result(el, o) {
     var X = window.PLX, lt = o.g === "puzzle" ? "z" : o.g === "noua" ? "u" : o.g === "schite" ? "k" : o.g === "parking" ? "q" : o.g === "biliard" ? "i" : o.g === "golf" ? "g" : o.g === "fotbal" ? "o" : o.g === "pefir" ? "f" : o.g === "steaguri" ? "l" : o.g === "picaturi" ? "d" : o.g.charAt(0) === "c" ? "w" : o.g.charAt(0), w1 = {}; if (o.g === "cuvinte") w1[o.v] = Math.round(o.a);
-    if (X) X.log(lt, o.d || day(), lt === "b" ? Math.round(o.a) : lt === "n" ? [Math.round(o.a), Math.round(o.b || 0), +o.v || 1] : lt === "s" || lt === "d" || lt === "t" || lt === "u" || lt === "k" || lt === "q" || lt === "i" || lt === "g" || lt === "f" || lt === "l" || lt === "o" ? Math.round(o.a) : lt === "z" ? [Math.round(o.a), +o.v] : w1);   // pentru statistici
+    if (X) X.log(lt, o.d || day(), lt === "b" ? Math.round(o.a) : lt === "n" ? [Math.round(o.a), Math.round(o.b || 0), +o.v || 1] : lt === "s" || lt === "d" || lt === "t" || lt === "u" || lt === "k" || lt === "q" || lt === "i" || lt === "g" || lt === "f" || lt === "l" || lt === "o" || lt === "m" ? Math.round(o.a) : lt === "z" ? [Math.round(o.a), +o.v] : w1);   // pentru statistici
     if (!el) return; var t = T(), stamp = el._pd = {};
     el.className = "pdBox"; el.innerHTML = "<small></small>"; el.firstChild.textContent = t.load;
     submit(o).then(function (r) {

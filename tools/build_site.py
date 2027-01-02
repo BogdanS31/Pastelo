@@ -3,7 +3,7 @@
 import base64, hashlib, json, os, re, shutil, sys
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from mksw import amprenta, fisier
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out = os.path.join(root, "dist")
-DIRS = [".well-known", "admin", "biliard", "blocuri", "confidentialitate", "cuvinte", "dezabonare", "licente", "logo", "fotbal", "golf", "noua", "nuante", "og", "parking", "pefir", "picaturi", "preturi", "puzzle", "rambursari", "schite", "shared", "steaguri", "suma10", "termeni", "trio", "xo"]
+DIRS = [".well-known", "admin", "biliard", "blocuri", "confidentialitate", "cuvinte", "dezabonare", "licente", "mozaic", "logo", "fotbal", "golf", "noua", "nuante", "og", "parking", "pefir", "picaturi", "preturi", "puzzle", "rambursari", "schite", "shared", "steaguri", "suma10", "termeni", "trio", "xo"]
 FILES = ["index.html", "ads.txt", "404.html", "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml", "sw.js", "version.json", "_redirects"]
 shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
 for d in DIRS: shutil.copytree(os.path.join(root, d), os.path.join(out, d), ignore=shutil.ignore_patterns(".*", "*.md"))
@@ -17,7 +17,7 @@ for dp, _, fn in os.walk(out):
         if not f.endswith((".html", ".js", ".webmanifest")): continue
         p = os.path.join(dp, f); s = open(p, encoding="utf-8").read()
         if f == "update.js": continue   # aici „index.html” e doar comparat, nu deschis
-        t = re.sub(r'''(["'])((?:\.\./|\./)?(?:blocuri|biliard|fotbal|golf|cuvinte|noua|nuante|parking|pefir|picaturi|puzzle|schite|steaguri|suma10|trio|xo|termeni|licente|confidentialitate|rambursari|preturi|admin)/|\.\./)index\.html(?=["'?#])''', r"\1\2", s)
+        t = re.sub(r'''(["'])((?:\.\./|\./)?(?:blocuri|biliard|fotbal|golf|cuvinte|mozaic|noua|nuante|parking|pefir|picaturi|puzzle|schite|steaguri|suma10|trio|xo|termeni|licente|confidentialitate|rambursari|preturi|admin)/|\.\./)index\.html(?=["'?#])''', r"\1\2", s)
         t = re.sub(r'''(["'])(/?)index\.html\?''', lambda m: m[1] + (m[2] or "./") + "?", t)
         if t != s: n += 1; open(p, "w", encoding="utf-8").write(t)
 # Securitate: pe site rulează doar scripturile scrise de noi. În locul lui 'unsafe-inline', regula fiecărei pagini (CSP) primește amprentele

@@ -4,7 +4,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
-const PG = new Set(["hub", "blocuri", "cuvinte", "nuante", "suma10", "puzzle", "picaturi", "trio", "noua", "schite", "parking", "biliard", "fotbal", "golf", "pefir", "steaguri", "xo"]);
+const PG = new Set(["hub", "blocuri", "cuvinte", "nuante", "suma10", "puzzle", "picaturi", "trio", "noua", "schite", "parking", "biliard", "fotbal", "golf", "pefir", "steaguri", "mozaic", "xo"]);
 
 // null = canalul nu a răspuns la timp
 function online(): Promise<{ n: number; conturi: number; roboti: number; pagini: Record<string, number> } | null> {
