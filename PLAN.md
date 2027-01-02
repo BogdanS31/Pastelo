@@ -160,6 +160,7 @@ Actualizat: 21 decembrie 2026. Detaliile tehnice sunt în `NOTE.md`.
 ## v148 – muzică calmă
 - shared/calm.js: muzică de meditație generată (acorduri lungi Dmaj9–Bm11–Gmaj7–Asus2, ton grav, boluri tibetane rare, foșnet de vânt, ecou). Nuanțe: muzică + sunete (atingere, mutare, rând gata = bol, final = cascadă). Blocuri: muzica ritmată înlocuită cu cea calmă (prin volumul de muzică al jocului).
 - Reparat în shop.js: butoanele data-close ale jocului nu mai sunt preluate de magazin (eroare în Nuanțe).
+- v357: Steaguri pornește din nou (versiunea fișierului comun cu Pe fir)
 - v356: Pe fir: drum ușor, cu continentul arătat; Australia se colorează
 - v355: Mozaic, joc nou: colorat pe numere cu mărgele, 84 de desene, fier de călcat la final, provocarea zilei, misiuni, 4 insigne, 8 limbi; numele lipsă din fereastra cadourilor
 - v354: Suma 10: perechea bună nu mai e respinsă dacă a rămas aleasă altă cifră

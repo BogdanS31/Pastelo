@@ -932,3 +932,5 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 
 - **v356, Pe fir: „Drum ușor”** (Bogdan, 2 ianuarie: „e foarte greu jocul acum”; continentul ca indiciu). Mod `u`, cheia `pst_pf_U`, recordul `pf_recU`. Patru țări cunoscute și una medie (`TRU`), continentul scris sus (`#zona`) și luminat pe glob (`st.zona`, restul cu `--stins`), globul pornește de acolo. O țară de pe alt continent nu se poate alege și nu costă. Puncte pe jumătate (cel mult 250), nu se socotesc la „din primul indiciu”. Continentele: `CONT` în `pefir/motor.js`; țările de la hotarul Europa–Asia (`CZ`) se luminează cu amândouă.
 - Reparat tot acum: Australia era de două ori în `harta.js`, deci nu se colora niciodată (și la Steaguri). `PFM.start` scoate dublura.
+
+- **v357:** v356 a ținut jocul Steaguri închis câteva minute: `PFM.API` a crescut la 2 în `pefir/motor.js`, dar `steaguri/joc.js` cerea 1. Dacă schimbi `API` în `pefir/motor.js`, schimbă-l și în `steaguri/joc.js`, și nu publica până nu trece `proba_pagini.py` întreagă.

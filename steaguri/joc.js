@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   function innoieste() { try { var n = +sessionStorage.getItem("pst_mix") || 0; if (n < 3) { sessionStorage.setItem("pst_mix", n + 1); fetch("../version.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { return Promise.all(["../pefir/harta.js", "../pefir/motor.js", "../pefir/earcut.js", "../pefir/glob3d.js", "../pefir/glob.js", "../pefir/stil.css", "motor.js", "texte.js", "joc.js", "stil.css"].map(function (f) { return fetch(f + "?v=" + j.v, { cache: "reload" }); })).then(function () { var u = new URL(location.href); u.searchParams.set("v", j.v); location.replace(u.href); }); }); } } catch (e) {} }
-  if (!window.PFM || PFM.API !== 1 || !window.PGLOB || !window.SGM || SGM.API !== 1 || !window.SGTX) return innoieste();   // pagină și fișiere din versiuni diferite: luăm totul din nou
+  if (!window.PFM || PFM.API !== 2 || !window.PGLOB || !window.SGM || SGM.API !== 1 || !window.SGTX) return innoieste();   // pagină și fișiere din versiuni diferite: luăm totul din nou
   var $ = function (i) { return document.getElementById(i); }, M = PFM, X = SGM, LG = (window.PL && PL.code) || "ro", LOC = (window.PL && PL.loc) || "ro-RO"; if (!SGTX[LG]) LG = "en"; var L = SGTX[LG];
   function get(k, d) { try { var v = localStorage.getItem("pst_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem("pst_" + k, JSON.stringify(v)); } catch (e) {} }
