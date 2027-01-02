@@ -1,7 +1,7 @@
 /* Pastelo – Pe fir */
-body.pgF { --mare: #dcebf5; --mare2: #bcd7ea; --rim: #a9c6dc; --t0: #fdf6e6; --t1: #cfeadb; --t2: #d9d6f3; --t3: #f3e7b8; --lin: #8d86a3; --gheata: #ffffff; --scris: #4a4458; --alesc: #5b56a8; --alest: #ffffff; --okf: #86d9b4; --gres: #f6cdd3; --firg: #c94863; --firl: #d9647c; }
-:root[data-theme="dark"] body.pgF { --mare: #a9cfe9; --mare2: #6d9cc4; --rim: #b9dcf3; --t0: #f6ebd4; --t1: #aee3c9; --t2: #c9c3f5; --t3: #f0dc95; --lin: #6a6488; --gheata: #f7f9fd; --scris: #2b2640; --alesc: #5049a8; --okf: #4fc596; --gres: #f7c3cc; --firg: #c23a58; --firl: #dd5f7a; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.pgF { --mare: #a9cfe9; --mare2: #6d9cc4; --rim: #b9dcf3; --t0: #f6ebd4; --t1: #aee3c9; --t2: #c9c3f5; --t3: #f0dc95; --lin: #6a6488; --gheata: #f7f9fd; --scris: #2b2640; --alesc: #5049a8; --okf: #4fc596; --gres: #f7c3cc; --firg: #c23a58; --firl: #dd5f7a; } }
+body.pgF { --mare: #dcebf5; --mare2: #bcd7ea; --rim: #a9c6dc; --t0: #fdf6e6; --t1: #cfeadb; --t2: #d9d6f3; --t3: #f3e7b8; --lin: #8d86a3; --gheata: #ffffff; --stins: #e3e7ec; --scris: #4a4458; --alesc: #5b56a8; --alest: #ffffff; --okf: #86d9b4; --gres: #f6cdd3; --firg: #c94863; --firl: #d9647c; }
+:root[data-theme="dark"] body.pgF { --mare: #a9cfe9; --mare2: #6d9cc4; --rim: #b9dcf3; --t0: #f6ebd4; --t1: #aee3c9; --t2: #c9c3f5; --t3: #f0dc95; --lin: #6a6488; --gheata: #f7f9fd; --stins: #94b3ca; --scris: #2b2640; --alesc: #5049a8; --okf: #4fc596; --gres: #f7c3cc; --firg: #c23a58; --firl: #dd5f7a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.pgF { --mare: #a9cfe9; --mare2: #6d9cc4; --rim: #b9dcf3; --t0: #f6ebd4; --t1: #aee3c9; --t2: #c9c3f5; --t3: #f0dc95; --lin: #6a6488; --gheata: #f7f9fd; --stins: #94b3ca; --scris: #2b2640; --alesc: #5049a8; --okf: #4fc596; --gres: #f7c3cc; --firg: #c23a58; --firl: #dd5f7a; } }
 html .pgF #app { display: flex; flex-direction: column; max-width: none; width: 100%; padding: 10px 0 0; gap: 4px; } .pgF #app > .top { padding: 0 12px; } .pgF [hidden] { display: none !important; }
 .pfS { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 12px; } .pfS b { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; } .pfP { display: flex; gap: 5px; align-items: center; } .pfP i { width: 22px; height: 8px; border-radius: 9px; background: var(--cell); transition: background .24s; } .pfP .f { background: var(--okf); } .pfP .x { background: var(--firl); opacity: .6; } .pfP .a { background: #8f86dc; } .pfP svg { width: 24px; height: 24px; transition: opacity .2s, transform .2s; } .pfP .g { opacity: .22; transform: scale(.8); }
 /* povestea */
@@ -36,3 +36,6 @@ html #winMod #winPic { display: flex; flex-flow: row nowrap; gap: 5px; justify-c
 @media (prefers-reduced-motion: reduce) { .pgF *, .pgF *::before { animation-duration: .01ms !important; } }
 html .pgF #menu .hero p { margin-left: auto; margin-right: auto; }
 @media (max-width: 380px) { .pfP i { width: 15px; } .pfS { gap: 8px; } }
+
+/* drumul ușor: continentul căutat */
+#zona { justify-self: center; padding: 5px 14px; border-radius: 99px; background: #cfeadb; color: #24563f; font-weight: 900; font-size: 15px; line-height: 1.3; } #zona[hidden] { display: none; } #zona + #pov { min-height: 2.7em; }

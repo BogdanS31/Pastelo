@@ -1,12 +1,18 @@
 /* Pastelo – Pe fir: regulile, fără nimic pe ecran. PFM.start(limba) se cheamă după ce s-a încărcat liste/<limba>.js. */
 (function (r) {
   var H = {}, ord = [], G = Math.PI / 180;
-  function start(pv, loc) { HARTA.t.forEach(function (t) { if (t[0] === "AQ") return; H[t[0]] = { c: t[0], n: pv.n[t[0]], a: (pv.a || {})[t[0]] || "", lo: t[2], la: t[3], v: t[6] ? t[6].split(" ") : [] }; ord.push(t[0]); }); M.loc = loc; }
+  // Australia apare de două ori în hartă (a doua e o insuliță fără contur, care îi lua locul: nu se colora și avea centrul greșit)
+  function start(pv, loc) { var are = {}; HARTA.t = HARTA.t.filter(function (t) { var d = are[t[0]] && !t[7].length; are[t[0]] = 1; return !d; }); HARTA.t.forEach(function (t) { if (t[0] === "AQ") return; H[t[0]] = { c: t[0], n: pv.n[t[0]], a: (pv.a || {})[t[0]] || "", lo: t[2], la: t[3], v: t[6] ? t[6].split(" ") : [] }; ord.push(t[0]); }); M.loc = loc; }
   function rng(s) { var h = 2166136261, i; for (i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } var a = h >>> 0; return function () { a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function amesteca(a, f) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor((f || Math.random)() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   var TR = [1, 1, 2, 2, 3];   // un drum: două ușoare, două medii, una grea
+  // drumul ușor (v@N): patru țări cunoscute și una medie, cu continentul arătat de la început
+  var TRU = [1, 1, 1, 1, 2], CONT = { EU: "AD AL AT AX BA BE BG BY CH CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK", CZ: "AM AZ CY GE KZ TR", AS: "AE AF BD BH BN BT CN HK ID IL IN IO IQ IR JO JP KG KH KP KR KW LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TW UZ VN YE", AF: "AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RE RW SC SD SH SL SN SO SS ST SZ TD TF TG TN TZ UG YT ZA ZM ZW", OC: "AS AU CK FJ FM GU HM KI MH MP NC NF NR NU NZ PF PG PN PW SB TO TV VU WF WS", NA: "AG AI AW BB BL BM BS BZ CA CR CU CW DM DO GD GL GP GT HN HT JM KN KY LC MF MQ MS MX NI PA PM PR SV SX TC TT US VC VG VI", SA: "AR BO BR CL CO EC FK GF GS GY PE PY SR UY VE" }, INC = {}; Object.keys(CONT).forEach(function (k) { CONT[k] = CONT[k].split(" "); CONT[k].forEach(function (c) { INC[c] = k; }); });
+  var PRIV = { EU: [14, 52, 2.5], CZ: [44, 38, 2.3], AS: [92, 30, 1.45], AF: [19, 3, 1.4], OC: [145, -26, 1.7], NA: [-95, 42, 1.4], SA: [-61, -22, 1.45] };   // de unde se vede fiecare continent: longitudine, latitudine, mărire
+  // țările de la hotarul dintre Europa și Asia se luminează și cu Europa, și cu Asia; dacă una dintre ele e răspunsul, se luminează amândouă continentele
+  function continent(c) { var k = INC[c] || "AS", o = {}; (k === "CZ" ? ["CZ", "EU", "AS"] : k === "EU" || k === "AS" ? [k, "CZ"] : [k]).forEach(function (q) { CONT[q].forEach(function (x) { o[x] = 1; }); }); return { k: k, i: ["EU", "CZ", "AS", "OC", "AF", "NA", "SA"].indexOf(k), t: o, v: PRIV[k] }; }
   function dupaGreu(g) { return PFT.filter(function (t) { return t[1] === g; }).map(function (t) { return t[0]; }); }
-  function drum(vazute) { var o = []; TR.forEach(function (g) { var l = amesteca(dupaGreu(g).filter(function (c) { return o.indexOf(c) < 0; })); l.sort(function (a, b) { return vazute.indexOf(a) - vazute.indexOf(b); }); o.push(l[0]); }); return o; }
+  function drum(vazute, usor) { var o = []; (usor ? TRU : TR).forEach(function (g) { var l = amesteca(dupaGreu(g).filter(function (c) { return o.indexOf(c) < 0; })); l.sort(function (a, b) { return vazute.indexOf(a) - vazute.indexOf(b); }); o.push(l[0]); }); return o; }
   // provocarea zilei: fiecare grup de țări e amestecat o dată și luat pe rând (10, 15 și 11 zile), deci aceeași țară nu revine mai devreme de zece zile, iar cele cinci împreună abia după 330. Depinde numai de dată.
   // Lista e înghețată la primele ZN țări: cele adăugate mai târziu nu schimbă zilele trecute.
   var ZN = 63;
@@ -20,5 +26,5 @@
   // firul timpului: 11 evenimente (primul e deja pus), întâi departe unul de altul, apoi tot mai aproape
   function sir(vazute) { var l = amesteca(PFA.map(function (_, i) { return i; })), o = []; l.sort(function (a, b) { return vazute.indexOf(a) - vazute.indexOf(b); }); [12, 12, 9, 7, 5, 4, 3, 2, 1, 1, 1].forEach(function (m) { for (var k = m; k >= 1; k--) { var g = l.find(function (i) { return o.indexOf(i) < 0 && o.every(function (j) { return Math.abs(i - j) >= k; }); }); if (g != null) { o.push(g); return; } } }); return o; }
   function loc(asezate, i) { var k = 0; asezate.forEach(function (j) { if (PFA[j] < PFA[i]) k++; }); return k; }
-  var M = r.PFM = { API: 1, H: H, ord: ord, start: start, drum: drum, zi: zi, puncte: puncte, spre: spre, vecini: vecini, cauta: cauta, sir: sir, locul: loc, loc: "ro" };
+  var M = r.PFM = { API: 2, continent: continent, H: H, ord: ord, start: start, drum: drum, zi: zi, puncte: puncte, spre: spre, vecini: vecini, cauta: cauta, sir: sir, locul: loc, loc: "ro" };
 })(typeof window !== "undefined" ? window : global);

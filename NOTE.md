@@ -929,3 +929,6 @@ Limite: 8 reclame pe zi; dacă rețeaua nu are reclamă, recompensa se dă cadou
 - Cifrele vin de la funcția de server `widget-stats` (`tools/server/widget-stats.ts`, GET, fără cheie, răspuns ținut 20 s). Întoarce doar numere. Ea cheamă `widget_stats()` (`tools/server/widget_stats.sql`, drept doar pentru `service_role`) și ascultă canalul `pastelo-online`.
 - „Azi” = ziua Chișinăului: dispozitive fără cont plus conturi cu o urmă în ziua aceea, fără roboți. „Online” = oameni diferiți pe canal, tot fără roboți.
 - Dacă se schimbă forma prezenței din `account.js` (`presPayload`: `k`, `id`, `p`, `b`) sau apare un joc nou, se schimbă și funcția (`PG`).
+
+- **v356, Pe fir: „Drum ușor”** (Bogdan, 2 ianuarie: „e foarte greu jocul acum”; continentul ca indiciu). Mod `u`, cheia `pst_pf_U`, recordul `pf_recU`. Patru țări cunoscute și una medie (`TRU`), continentul scris sus (`#zona`) și luminat pe glob (`st.zona`, restul cu `--stins`), globul pornește de acolo. O țară de pe alt continent nu se poate alege și nu costă. Puncte pe jumătate (cel mult 250), nu se socotesc la „din primul indiciu”. Continentele: `CONT` în `pefir/motor.js`; țările de la hotarul Europa–Asia (`CZ`) se luminează cu amândouă.
+- Reparat tot acum: Australia era de două ori în `harta.js`, deci nu se colora niciodată (și la Steaguri). `PFM.start` scoate dublura.

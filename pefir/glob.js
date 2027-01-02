@@ -26,7 +26,7 @@ function contur(l,v,ox,oy){var b=baza(v),d='';l.forEach(function(k){if(k.c[0]*b[
 // puncte de pe cercul mare care pleacă din a în direcția g
 function plec(lo,la,g,d,lat){var f=la*G,s=sfera(lo,la),n=[-Math.sin(f)*Math.cos(lo*G),-Math.sin(f)*Math.sin(lo*G),Math.cos(f)],e=[-Math.sin(lo*G),Math.cos(lo*G),0],cg=Math.cos(g),sg=Math.sin(g),cd=Math.cos(d),sd=Math.sin(d);
   var q=[0,1,2].map(function(i){return s[i]*cd+(n[i]*cg+e[i]*sg)*sd+(e[i]*cg-n[i]*sg)*(lat||0)}),m=Math.hypot(q[0],q[1],q[2]);return[q[0]/m,q[1]/m,q[2]/m]}
-var CUL={};function culori(){var c=getComputedStyle(document.body);['mare','mare2','gheata','firg','gres','scris','alesc','alest','rim','bg','t0','t1','t2','t3','lin','fir','okf','act','ink','card','actt'].forEach(function(k){CUL[k]=c.getPropertyValue('--'+k).trim()});cere()}
+var CUL={};function culori(){var c=getComputedStyle(document.body);['mare','mare2','gheata','firg','gres','scris','alesc','alest','rim','bg','t0','t1','t2','t3','lin','fir','okf','act','ink','card','actt','stins'].forEach(function(k){CUL[k]=c.getPropertyValue('--'+k).trim()});cere()}
 function rbaza(){return Math.min(W,Hh)*.47}
 function marime(){var r=host.getBoundingClientRect();if(!r.width)return;var nou=!W;D=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cg.width=Math.round(W*D);cg.height=Math.round(Hh*D);cv.width=Math.round(W*D);cv.height=Math.round(Hh*D);
   if(nou){V.R=rbaza();V.lon=LIN.matches?15:-75;V.lat=22;if(!LIN.matches)zboara(15,22,V.R,0,1100)}strange();cere()}
@@ -58,9 +58,9 @@ function loculNumelui(l){
     if(!best)break;var z=Math.sqrt(Math.max(0,1-best.x*best.x-best.y*best.y)),qx=z*b[0]+best.x*b[3]+best.y*b[6],qy=z*b[1]+best.x*b[4]+best.y*b[7],qz=z*b[2]+best.y*b[8];c={lo:Math.atan2(qy,qx)/G,la:Math.asin(qz)/G}}
   return best?{s:best.s*.94,lo:c.lo,la:c.la,r:best.v.r,w:best.v.w,h:best.v.h}:{s:0,lo:l.lon,la:l.lat,r:[],w:0,h:0}}
 function deseneaza(){cer=0;if(!W)return;var ac=performance.now(),dt=ac-ultimul;ultimul=ac;if(dt<150)lent=lent*.8+dt*.2;if(!(g3&&g3.merge())&&lent>27&&dt<150&&D>1.3)finete(1.3);clearTimeout(odihna);if(D===1.3)odihna=setTimeout(function(){finete(Math.min(2,devicePixelRatio||1));lent=20;cere()},160);
-  var ox=W/2,oy=Hh/2+V.oy,R=V.R,b=baza(V),fin=R>380,gr=st.gr,ales=st.ales,bun=st.bun,i;
+  var ox=W/2,oy=Hh/2+V.oy,R=V.R,b=baza(V),fin=R>380,gr=st.gr,ales=st.ales,bun=st.bun,zn=st.zona,i;   // zn = țările continentului arătat; restul se estompează
   cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,Hh);var pe3=g3&&g3.merge();cx.save();
-  if(pe3)g3.deseneaza(W,Hh,D,ox,oy,R,b,CUL,gr.map(function(c){return[c,CUL.gres,CUL.firg,1.4]}).concat([[ales,CUL.alesc],[bun,CUL.okf]]).filter(function(q){return q[0]}),fin);else{
+  if(pe3)g3.deseneaza(W,Hh,D,ox,oy,R,b,zn?Object.assign({},CUL,{t0:CUL.stins,t1:CUL.stins,t2:CUL.stins,t3:CUL.stins}):CUL,(zn?L.filter(function(l){return zn[l.c]}).map(function(l){return[l.c,CUL['t'+l.t],CUL.lin,1]}):[]).concat(gr.map(function(c){return[c,CUL.gres,CUL.firg,1.4]}),[[ales,CUL.alesc],[bun,CUL.okf]]).filter(function(q){return q[0]}),fin);else{
   cx.beginPath();cx.arc(ox,oy,R,0,7);
   var g=cx.createRadialGradient(ox-R*.28,oy-R*.36,R*.5,ox,oy,R);g.addColorStop(0,CUL.mare);g.addColorStop(1,CUL.mare2);cx.fillStyle=g;cx.fill();cx.clip();cx.lineJoin='round';
   // linii subțiri pe mare, ca să se simtă rotirea
@@ -68,20 +68,20 @@ function deseneaza(){cer=0;if(!W)return;var ac=performance.now(),dt=ac-ultimul;u
   for(i=-180;i<180;i+=30)linie(function(t){return sfera(i,-80+160*t)},32);for(i=-60;i<=60;i+=30)linie(function(t){return sfera(-180+360*t,i)},60);cx.stroke();cx.globalAlpha=1;
   cx.lineWidth=.7;cx.strokeStyle=CUL.lin;
   // toate țările de aceeași culoare într-un singur desen, ca să meargă lin și pe telefoane
-  var P=[0,1,2,3,4].map(function(){return new Path2D()});
-  L.forEach(function(l){pete(l,b,ox,oy,fin,P[l.c==='AQ'?4:l.t])});
-  P.forEach(function(q,k){cx.fillStyle=k===4?CUL.gheata:CUL['t'+k];cx.fill(q)});
-  for(i=0;i<4;i++)cx.stroke(P[i]);
+  var P=[0,1,2,3,4,5].map(function(){return new Path2D()});
+  L.forEach(function(l){pete(l,b,ox,oy,fin,P[l.c==='AQ'?4:zn&&!zn[l.c]?5:l.t])});
+  P.forEach(function(q,k){cx.fillStyle=k===4?CUL.gheata:k===5?CUL.stins:CUL['t'+k];cx.fill(q)});
+  for(i=0;i<6;i++)if(i!==4)cx.stroke(P[i]);
   gr.forEach(function(c){var q=new Path2D();if(pete(LC[c],b,ox,oy,fin,q)){cx.fillStyle=CUL.gres;cx.fill(q);cx.lineWidth=1.4;cx.strokeStyle=CUL.firg;cx.stroke(q)}});
   [ales,bun].forEach(function(c,i){if(!c)return;var q=new Path2D();if(!pete(LC[c],b,ox,oy,fin,q))return;cx.fillStyle=i?CUL.okf:CUL.alesc;cx.fill(q);cx.lineWidth=2.4;cx.strokeStyle=CUL.scris;cx.stroke(q)});
   }
   var viz=[];L.forEach(function(l){if(!l.n)return;var p=pozitie(l.lon,l.lat);if(p[2]<.12||p[0]<-40||p[0]>W+40||p[1]<-20||p[1]>Hh+20)return;viz.push([l,p])});
   // țările mici primesc un cerculeț, altfel nu se văd
-  viz.forEach(function(q){var l=q[0],p=q[1],s=l.c===ales||l.c===bun;if(l.m*R<7&&(R>230||s)){cx.beginPath();cx.arc(p[0],p[1],s?9:5,0,7);cx.fillStyle=s?(l.c===bun?CUL.okf:CUL.alesc):CUL['t'+l.t];cx.fill();cx.lineWidth=s?2.4:1;cx.strokeStyle=s?CUL.scris:CUL.lin;cx.stroke()}});
+  viz.forEach(function(q){var l=q[0],p=q[1],s=l.c===ales||l.c===bun;if(l.m*R<7&&(R>230||s)){cx.beginPath();cx.arc(p[0],p[1],s?9:5,0,7);cx.fillStyle=s?(l.c===bun?CUL.okf:CUL.alesc):zn&&!zn[l.c]?CUL.stins:CUL['t'+l.t];cx.fill();cx.lineWidth=s?2.4:1;cx.strokeStyle=s?CUL.scris:CUL.lin;cx.stroke()}});
   cx.restore();if(!pe3){cx.beginPath();cx.arc(ox,oy,R,0,7);cx.lineWidth=1.5;cx.strokeStyle=CUL.rim;cx.stroke()}
   // numele stau culcate pe glob, numai dacă încap cu totul în țara lor
   cx.textAlign='center';cx.textBaseline='middle';var calc=5;vizute={};
-  viz.forEach(function(q){var l=q[0],e=l.et;if(l.c===bun||l.m*R<22)return;if(!e){if(calc--<=0){cere();return}e=l.et=loculNumelui(l)}
+  viz.forEach(function(q){var l=q[0],e=l.et;if(l.c===bun||l.m*R<22||zn&&!zn[l.c])return;if(!e){if(calc--<=0){cere();return}e=l.et=loculNumelui(l)}
     var f=Math.min(15,e.s*R);if(f<8.5)return;var p=pozitie(e.lo,e.la);if(p[2]<.42||p[0]<-60||p[0]>W+60||p[1]<-20||p[1]>Hh+20)return;
     var a=e.lo*G,t=e.la*G,ex=-Math.sin(a),ey=Math.cos(a),nx=-Math.sin(t)*Math.cos(a),ny=-Math.sin(t)*Math.sin(a),nz=Math.cos(t);
     cx.setTransform(D*(ex*b[3]+ey*b[4]),-D*(ex*b[6]+ey*b[7]),-D*(nx*b[3]+ny*b[4]),D*(nx*b[6]+ny*b[7]+nz*b[8]),D*p[0],D*p[1]);
